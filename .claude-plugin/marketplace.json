@@ -1,0 +1,13 @@
+{
+  "name": "claude-design-system-marketplace",
+  "owner": {
+    "name": "your-name-here"
+  },
+  "plugins": [
+    {
+      "name": "claude-design-system",
+      "source": "./",
+      "description": "38-skill design and frontend engineering framework: Design Philosophy, Design Tokens, Layout, Typography, Component Design, Motion, Staff Frontend Engineer, Accessibility, Design Review, Awwwards Judge, and more."
+    }
+  ]
+}

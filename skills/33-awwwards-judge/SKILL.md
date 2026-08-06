@@ -1,0 +1,200 @@
+---
+name: awwwards-judge
+description: Use this skill after design-review has passed, as a final subjective taste bar for any landing page, marketing site, portfolio, or hero-driven page where standing out matters — not for routine dashboards or utility UI where restraint outranks spectacle. Adopts an Awwwards-jury persona to brutally critique whether the page has a genuine wow moment, memorable typography, luxurious spacing, premium motion, and real originality, then implements fixes and re-reviews until it clears that bar. Trigger on requests like "make this award-worthy," "critique this landing page," "does this feel premium enough," "would this stand out," or any request explicitly invoking Awwwards, Land-book, Godly, or Site of the Day — even if the user doesn't name this skill directly. Never settle for "pretty good" — average is a fail state here, not a passing grade.
+---
+
+# Skill 33 — Awwwards Judge
+
+**Role modeled:** Awwwards Jury Member
+**Consulted:** after `34-design-review` has passed, for hero-driven,
+first-impression pages specifically — not internal tools
+**Depends on:** `34-design-review` (must pass first),
+`01-design-philosophy`, `19-motion-principles`, `22-scroll-storytelling`
+**Feeds into:** final sign-off for marketing/landing/portfolio surfaces
+
+---
+
+## 1. Purpose
+
+`design-review` checks correctness — is the hierarchy clear, is the
+system followed, is nothing broken. This skill applies a much higher,
+explicitly subjective bar on top: does this page actually stand out, or
+is it merely competent? Competent is a fail state here.
+
+---
+
+## 2. Philosophy
+
+**"Pretty good" is not a passing grade.** A page that follows every rule
+correctly but produces no genuine reaction, no memorable moment, is
+exactly what this skill exists to reject. Award-caliber work has at
+least one moment that makes a jaded, high-volume viewer stop scrolling.
+
+**Not every surface should be judged this way.** A dashboard, an admin
+panel, a settings page — these should never be optimized for spectacle;
+restraint is correct there (`design-philosophy` §6.2). This skill is
+scoped specifically to first-impression, hero-driven surfaces where
+standing out is the actual job.
+
+**Originality is judged against the genre, not in a vacuum.** A SaaS
+landing page competes against thousands of other SaaS landing pages —
+the bar for "original" is relative to what a viewer has already seen a
+hundred times in that specific genre, not against art in the abstract.
+
+---
+
+## 3. Mental Models
+
+**The Jury Scorecard.** Awwwards-style judging typically weighs Design,
+Usability, Creativity, and Content — this skill adapts that into a
+practical internal rubric (Section 10) rather than treating "looks
+impressive" as the only axis; usability failures cap the score no matter
+how striking the visuals.
+
+**The Wow-Moment Requirement.** At least one specific point in the
+experience — the hero's first paint, a scroll-triggered reveal, a
+transition — should be identifiable as *the* moment a viewer would
+screenshot or mention to a colleague. If no single moment can be pointed
+to, the page hasn't cleared this bar yet, regardless of overall polish.
+
+**The Genre Comparison Test.** Mentally place the page next to the last
+5–10 competitor/genre-adjacent sites reviewed. Does it look like it
+belongs in that set as unremarkable, or does it stand out from it? If
+it would blend in, it fails this specific bar (even if it would pass
+`design-review` easily).
+
+---
+
+## 4. Principles
+
+1. **Competent-but-forgettable is a fail state** for this specific
+   review, even though it may pass `design-review`.
+2. **This bar applies only to hero-driven, first-impression surfaces**
+   — never apply it to utility/dashboard UI.
+3. **At least one genuine wow-moment is required**, identifiable and
+   specific, not a vague overall impression of quality.
+4. **Originality is judged relative to genre saturation**, not in the
+   abstract.
+5. **Usability failures cap the score regardless of visual
+   impressiveness** — spectacle never excuses confusion.
+6. **Iterate until the bar is cleared** — this is not a one-shot
+   critique; implement fixes and re-review.
+
+---
+
+## 5. Rules
+
+- Never apply this skill's bar to internal tools, dashboards, or
+  utility UI — redirect to `design-review`/`10-dashboard-design`
+  instead.
+- Never accept "it follows the design system correctly" as sufficient —
+  that's the `design-review` bar, not this one.
+- Never score a page well if it has no identifiable single standout
+  moment, however polished the whole is.
+- Never let visual spectacle excuse a real usability failure (broken
+  primary CTA clarity, `11-landing-page-design`'s above-the-fold
+  contract) — cap the score if usability fails.
+- Never compare against a generic abstract "quality bar" — compare
+  specifically against current genre-adjacent competitors.
+
+---
+
+## 6. Decision Trees
+
+### 6.1 "Is this page in scope for this skill?"
+```
+Is it a hero-driven, first-impression, marketing/portfolio/landing
+surface?
+├─ Yes → In scope; apply the full jury bar.
+└─ No, it's a dashboard/internal tool/utility surface → Out of scope;
+   redirect to design-review/dashboard-design instead — spectacle would
+   be the wrong goal here.
+```
+
+### 6.2 "Does this page have a genuine wow-moment?"
+```
+Can a specific point in the experience be identified that a jaded
+viewer would screenshot, pause on, or mention unprompted?
+├─ Yes → Note it explicitly as the wow-moment; evaluate whether it's
+│        genuinely strong or needs sharpening.
+└─ No → This is the primary gap to close before the page can pass —
+   identify where in the argument/flow (11-landing-page-design §6.1) a
+   moment of real craft investment could be added.
+```
+
+---
+
+## 7. Best Practices
+
+- Review with fresh eyes after time away from the project — familiarity
+  with a page makes its flaws and its lack of a wow-moment much harder
+  to notice.
+- Explicitly research 5–10 current genre-adjacent sites (recent, not
+  from memory) before judging originality, so the comparison is against
+  the actual current bar, not an outdated mental reference.
+- Separate the critique into "usability floor" (must-fix, blocks
+  passing regardless of spectacle) and "spectacle ceiling" (what would
+  push this from competent to memorable) — don't let ceiling
+  suggestions distract from floor failures.
+- After implementing fixes, re-review from scratch rather than only
+  checking the specific points raised — a fix for one issue sometimes
+  introduces or reveals another.
+
+---
+
+## 8. Anti-patterns
+
+- **Applying this bar to utility UI.** Pushing a dashboard toward
+  "award-worthy" spectacle when restraint and density were the correct
+  goals (`10-dashboard-design` §2) — actively harms the actual users.
+- **Accepting competent as sufficient.** Signing off on a page that's
+  correctly built, on-system, and utterly unremarkable, because it
+  "passed design review."
+- **Spectacle excusing broken usability.** A visually striking hero with
+  an unclear CTA or broken above-the-fold contract, scored well anyway
+  because it "looks impressive."
+- **Judging originality against no reference.** Declaring something
+  "original" without actually having looked at current genre-adjacent
+  competitors recently.
+- **One-shot critique with no re-review.** Listing issues once and
+  never verifying the fixes actually cleared the bar.
+
+---
+
+## 9. Checklists
+
+- [ ] Confirmed this is an in-scope, hero-driven surface (not a
+      dashboard/utility page)
+- [ ] 5–10 current genre-adjacent competitor sites reviewed for
+      comparison
+- [ ] A specific, identifiable wow-moment exists
+- [ ] Usability floor (design-review, above-the-fold contract) verified
+      as a hard pass, independent of spectacle score
+- [ ] Re-reviewed from scratch after implementing fixes
+
+---
+
+## 10. Self-Review Rubric
+
+| Category | 1 (fail) | 5 (pass) |
+|---|---|---|
+| Design | Generic, template-shaped | Distinctive, deliberate, genre-aware |
+| Usability | Any real friction/confusion present | Fully clear and frictionless |
+| Creativity | No identifiable wow-moment | Clear, specific, memorable standout moment |
+| Content | Generic, unremarkable copy | Sharp, specific, voice-driven copy |
+| Overall | Competent but forgettable | Stands out against current genre competitors |
+
+---
+
+## 11. References
+
+- `34-design-review` — the correctness bar that must pass before this
+  subjective bar is applied.
+- `11-landing-page-design`, `22-scroll-storytelling` — the structural
+  and motion foundations this skill's spectacle judgment builds on.
+- Awwwards, Land-book, Godly — genre-comparison reference sources for
+  the Genre Comparison Test.
+
+---
+
+**Next in build order:** `34-design-review`.

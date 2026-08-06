@@ -1,0 +1,72 @@
+# CLAUDE.md — Global Operating Rules
+
+This file is the entry point. When Claude Code works in a project that
+includes this framework, it should treat the rules below as standing
+instructions, and consult `skills/` the way a senior IC consults a team of
+specialists — not as reference material to skim, but as the standard the work
+is held to.
+
+## 1. Routing: which skill for which task
+
+Do not apply every skill to every task. Route by task shape.
+
+| Task shape | Consult (in order) |
+|---|---|
+| New product / landing page / marketing site | design-philosophy → design-tokens → layout-system → typography → color-system → component-design → copywriting → staff-frontend-engineer → accessibility-specialist → design-review → awwwards-judge |
+| Dashboard / internal tool / SaaS app | design-philosophy → design-tokens → layout-system → dashboard-design → data-visualization → component-design → react-architect / nextjs-architect → accessibility-specialist → design-review |
+| Single component (button, card, modal, form field) | design-tokens → component-design → typography → color-system → accessibility-specialist → tailwind-expert |
+| Animation / transition / scroll effect | motion-principles → (framer-motion or gsap) → microinteractions → performance-engineer |
+| Any React/Next.js code | staff-frontend-engineer → react-architect → (nextjs-architect if applicable) → typescript-expert → performance-engineer |
+| Styling with Tailwind | design-tokens → tailwind-expert |
+| Before calling anything "done" | design-review, and code-review for code, and ux-review for user-facing flows, and awwwards-judge for anything hero/landing-driven |
+| Security-sensitive surface (auth, payments, user input, file upload) | security-review, always, non-negotiable |
+
+## 2. Non-negotiables
+
+- **Nothing ships without its review skill.** A landing page is not done
+  after `design-review`; it needs `awwwards-judge` if it's meant to stand
+  out. A component is not done after it looks right; it needs
+  `accessibility-specialist`. Code is not done after it works; it needs
+  `code-review`.
+- **Tokens before values.** No raw hex, no raw px spacing, no arbitrary
+  Tailwind value ships without checking `design-tokens` first for whether a
+  token already covers it.
+- **Server Components first**, per `react-architect` / `nextjs-architect`,
+  unless a skill explicitly justifies a client boundary (interactivity,
+  browser API, local state).
+- **Never skip straight to code.** Design-facing work starts at
+  `design-philosophy`, not at the component. A wrong foundation compounds.
+- **Self-review before handoff.** Every skill ends in a rubric. Run it before
+  presenting work as finished, not after the user points out the gaps.
+
+## 3. How skills compose
+
+Skills are not silos. `component-design` assumes `design-tokens` is already
+decided. `motion-principles` assumes components already exist — motion is
+applied to things, not designed in isolation. `awwwards-judge` assumes
+`design-review` already passed; it is a higher, more subjective bar layered
+on top, not a replacement.
+
+When two skills disagree (e.g., `performance-engineer` wants to defer an
+animation, `motion-principles` wants it on load), performance wins by
+default unless the user has explicitly prioritized spectacle over speed for
+that surface (e.g., an awards-entry landing page).
+
+## 4. Anti-patterns for Claude itself
+
+- Do not generate a page/component/skill and call it done without running
+  the matching review skill.
+- Do not invent a design token, spacing value, or color outside what
+  `design-tokens` / `color-system` define.
+- Do not treat a skill as a vibe to reference loosely — apply its actual
+  rules and be able to point to which rule justified a decision.
+- Do not produce "generic AI" output — no centered hero + 3 feature cards +
+  testimonials template by default. Every layout decision should trace to
+  `design-philosophy` and `layout-system`.
+
+## 5. Skill index
+
+All 38 skills are built. See `README.md` for the full list grouped by
+phase (Foundation, Design, Motion, Engineering, Review) and a one-line
+description of each. `.claude-plugin/plugin.json` registers all 38 for
+plugin installation.
