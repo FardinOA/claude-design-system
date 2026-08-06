@@ -51,9 +51,10 @@ review skill; tokens before raw values; Server Components first, etc.).
 
 ## Commands
 
-Four guided slash commands, each a requirements interview followed by
-the matching skill chain and review gate — not a raw prompt template.
-None of them writes a line of code until the interview is answered.
+Six guided slash commands. The first four are requirements interviews
+that route through a skill chain; the last two orchestrate the 8 agents
+below into a full review pipeline. None of them writes a line of code
+(or a review verdict) until their interview/gate is answered.
 
 | Command | For | Routes through |
 |---|---|---|
@@ -61,12 +62,20 @@ None of them writes a line of code until the interview is answered.
 | `/marketing-site` | A multi-page site (home, pricing, about, blog, …) | Same chain as above, applied per page, with register/tokens decided once site-wide → `design-review` + `awwwards-judge` on the highest-intent pages + `ux-review` on the cross-page path |
 | `/dashboard` | An internal tool, admin panel, or analytics view | `design-philosophy → design-tokens → layout-system → dashboard-design → data-visualization → component-design → react-architect/nextjs-architect → accessibility-specialist` → `design-review` + `code-review` |
 | `/saas-product` | A full product: marketing + app + auth + billing | Scopes which surfaces are needed first, then composes the chains above per surface, with `security-review` mandatory on any auth/billing surface |
+| `/design-gate` | Is the underlying premise of a change correct — before implementation review | Dispatches `premise-critic` + `domain-invariant` + `architecture-critic` in parallel, reaches a consensus verdict (`broken`/`needs-refinement`/`sound`), hard-stops on `broken` |
+| `/review-branch` | Full branch review before opening a PR | Runs `/design-gate` as phase 0 (hard stop if the premise is broken), then dispatches `qa-regression` + `ui-ux-reviewer` + `cross-repo-consistency` + `code-quality` in parallel, reconciles one consensus list, applies approved fixes sequentially, verifies by actually running tests |
 
-Each command opens by asking what it actually needs to know — the
-argument a landing page has to win, who uses a dashboard and how often,
-which surfaces a SaaS build needs right now — rather than assuming a
-default shape. See any file in `commands/` for the exact requirements
-interview.
+Each of the first four opens by asking what it actually needs to know —
+the argument a landing page has to win, who uses a dashboard and how
+often, which surfaces a SaaS build needs right now — rather than
+assuming a default shape. See any file in `commands/` for the exact
+requirements interview or orchestration logic.
+
+Note: `/design-gate` is a deliberate rename of the source workflow this
+was ported from (which called it "design-review") — this plugin already
+has a skill named `34-design-review` that does something unrelated (a
+scored visual/UX rubric), so the orchestrator got a distinct name to
+avoid confusion between the two.
 
 ## Agents
 
@@ -75,18 +84,19 @@ design-review critics, and four code-review agents. All eight are
 project-agnostic: no hardcoded repo names, frameworks, or business
 rules. They discover a project's own conventions (its `CLAUDE.md`, its
 actual enums/branches, its actual `package.json` scripts) rather than
-assuming any of it.
+assuming any of it. `/design-gate` and `/review-branch` orchestrate them
+together; each is also callable standalone for a single perspective.
 
-| Agent | Reviews | Runs when |
+| Agent | Reviews | Invoked by |
 |---|---|---|
-| `architect` | Writes a spec (`docs/spec.md`) from requirements — TDD-ordered, structural changes before behavioral, security considered per feature | Before implementation starts |
-| `architecture-critic` | Whether a change's layer placement, coupling, and API/DTO contracts are *correct* — not whether they match convention | Design-review gate, before implementation review |
-| `premise-critic` | Whether the intent a change was handed is itself right, reconstructed independently from the code rather than trusted from the brief | Design-review gate, before implementation review |
-| `domain-invariant` | Whether a change preserves the domain's real distinctions (enums, state machines, roles) instead of silently collapsing them | Design-review gate, before implementation review |
-| `qa-regression` | Two-lens regression check: was the intended change applied completely, and did it break something it wasn't supposed to touch | Code-review gate |
-| `code-quality` | Security holes, duplication, and this project's own `CLAUDE.md` conventions; backend-specific checks (guards, N+1, migrations) when relevant | Code-review gate |
-| `ui-ux-reviewer` | Frontend symptom-based review: layout overflow, scroll, navigation/history, the loading/empty/error triad, design-token consistency | Code-review gate, frontend changes only |
-| `cross-repo-consistency` | API-contract drift across a backend + client split, if the caller points it at both repos | Multi-repo changes only, opt-in |
+| `architect` | Writes a spec (`docs/spec.md`) from requirements — TDD-ordered, structural changes before behavioral, security considered per feature | Standalone, before implementation starts |
+| `architecture-critic` | Whether a change's layer placement, coupling, and API/DTO contracts are *correct* — not whether they match convention | `/design-gate`, phase 0 of `/review-branch` |
+| `premise-critic` | Whether the intent a change was handed is itself right, reconstructed independently from the code rather than trusted from the brief | `/design-gate`, phase 0 of `/review-branch` |
+| `domain-invariant` | Whether a change preserves the domain's real distinctions (enums, state machines, roles) instead of silently collapsing them | `/design-gate`, phase 0 of `/review-branch` |
+| `qa-regression` | Two-lens regression check: was the intended change applied completely, and did it break something it wasn't supposed to touch | `/review-branch` |
+| `code-quality` | Security holes, duplication, and this project's own `CLAUDE.md` conventions; backend-specific checks (guards, N+1, migrations) when relevant | `/review-branch` |
+| `ui-ux-reviewer` | Frontend symptom-based review: layout overflow, scroll, navigation/history, the loading/empty/error triad, design-token consistency | `/review-branch` (returns N/A on non-frontend changes) |
+| `cross-repo-consistency` | API-contract drift across a backend + client split, if pointed at both repos | `/review-branch` (returns N/A with no counterpart repo) |
 
 The three design-review critics and `cross-repo-consistency` share one
 discipline worth calling out: they never edit files (Bash is read-only,
@@ -149,15 +159,17 @@ task routes through:
 ```
 sudo-designer/
 ├── .claude-plugin/
-│   ├── plugin.json          # plugin manifest — 38 skills + 4 commands + 8 agents registered
+│   ├── plugin.json          # plugin manifest — 38 skills + 6 commands + 8 agents registered
 │   └── marketplace.json     # local marketplace catalog
 ├── CLAUDE.md                 # global operating rules + skill routing table
 ├── README.md                 # this file
-├── commands/                 # 4 guided slash commands (requirements interview + routing)
+├── commands/                 # 6 guided slash commands
 │   ├── landing-page.md
 │   ├── marketing-site.md
 │   ├── dashboard.md
-│   └── saas-product.md
+│   ├── saas-product.md
+│   ├── design-gate.md        # orchestrates the 3 design-review agents
+│   └── review-branch.md      # orchestrates all 8 agents into one pipeline
 ├── agents/                   # 8 subagents (spec writer + design/code review)
 │   ├── architect.md
 │   ├── architecture-critic.md
