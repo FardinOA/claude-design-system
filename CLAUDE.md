@@ -70,19 +70,23 @@ that surface (e.g., an awards-entry landing page).
   testimonials template by default. Every layout decision should trace to
   `design-philosophy` and `layout-system`.
 - The centered template isn't the only generic default, and color/type
-  changes alone are not distinctiveness. Three specific sections have
+  changes alone are not distinctiveness. Four specific sections have
   each been caught converging to one memorized shape regardless of a
   product's actual register, just recolored: the **hero** ("badge pill →
   stacked headline → gray subhead → primary/secondary CTA pair →
   right-side floating card"), the **nav** ("logo left → links centered →
-  one CTA right"), and the **footer** ("logo+tagline → 3-4 link columns
-  → copyright bar") — the last one hit hardest since it's built last and
-  gets zero design attention by default. These three are examples, not
+  one CTA right"), the **footer** ("logo+tagline → 3-4 link columns →
+  copyright bar" — hit hardest since it's built last and gets zero
+  design attention by default), and **pricing** ("cards → a rounded
+  Recommended/Most Popular pill on one of them → checkmark bullet list →
+  button" — shipped with no check against tone, up to and including an
+  urgency-red badge on a stark dark theme for a product about something
+  personal like coaching or relationships). These four are examples, not
   an exhaustive list — `layout-system`'s "Every Recurring Section Is a
   Decision" mental model is the general check: any section built more
-  than once (pricing tables, testimonial layouts, FAQ accordions, ...)
-  is exactly as vulnerable. See `layout-system` §3 and
-  `landing-page-design` §3 for the concrete decision tables.
+  than once (testimonial layouts, FAQ accordions, ...) is exactly as
+  vulnerable. See `layout-system` §3 and `landing-page-design` §3 for
+  the concrete decision tables.
 - **The eyebrow pill specifically defaults to off, not "depends on
   register."** It was originally documented as a per-register decision
   (`landing-page-design` §3's Hero Anatomy table) — in practice, real

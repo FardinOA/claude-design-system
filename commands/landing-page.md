@@ -86,6 +86,15 @@ differentiator, use one of §3's alternatives instead: fold it into the
 headline, a plain unboxed kicker line (no border/fill), an inline
 accent word within the headline, or an unboxed icon+label pairing.
 
+**If this page includes pricing**, run `landing-page-design` §3's
+Pricing Anatomy table before defaulting to cards + a "Recommended"
+pill + checkmark list. Check the featured-tier signal and the whole
+section's visual tone (color, contrast, weight) against the register
+from Phase 1 specifically — a considered or emotionally-loaded purchase
+(coaching, health, anything personal) needs this checked with real
+scrutiny, not inherited from whatever a generic pricing section looks
+like. Use one of §3's pill alternatives if a signal is still needed.
+
 **Before laying out the nav**, run the same check using
 `landing-page-design` §3's nav table: item count, CTA pairing, chrome
 weight, sticky-or-not — each decided against the register, not carried

@@ -47,6 +47,15 @@ complete list.
   "it fits." → `11-landing-page-design` §3 (concrete alternatives:
   fold into the headline, plain unboxed text, an inline accent, unboxed
   icon+label)
+- **The template pricing table.** Side-by-side cards, the same rounded
+  "Recommended"/"Most Popular" pill on the featured tier, a checkmark
+  bullet list — shipped with no check against register or tone. Worst
+  case: an urgency-red badge and a stark dark theme on a product about
+  something personal (coaching, health, relationships), actively
+  undercutting the trust the rest of the product built. →
+  `11-landing-page-design` §3 (Pricing Anatomy table + pill
+  alternatives: scale/elevation, a background difference, a
+  benefit-driven line, or no signal at all)
 - **Nested cards.** A card inside a card inside a card, each adding a
   border/shadow/padding layer with no distinct grouping purpose —
   usually a sign two of the "cards" should be one component

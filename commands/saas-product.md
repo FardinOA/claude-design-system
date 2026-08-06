@@ -51,6 +51,10 @@ starting point only.
   of how simple the flow looks.
 - **Onboarding or settings forms** → add `forms` to the chain for
   field-necessity and validation-timing rules.
+- **Pricing/billing surface specifically** → before laying it out, run
+  `landing-page-design` §3's Pricing Anatomy table — the default cards
+  + "Recommended" pill + checkmark list needs checking against the
+  pricing model and register from Phase 1, not inherited by default.
 
 Design tokens, register, and the component library are decided **once**
 — in Phase 2, for whichever surface is built first — and every
