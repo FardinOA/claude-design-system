@@ -179,6 +179,20 @@ sudo-designer/
 │   ├── code-quality.md
 │   ├── ui-ux-reviewer.md
 │   └── cross-repo-consistency.md
+├── templates/                 # fill-in-the-blank briefs, referenced by skills/commands
+│   ├── design-brief-template.md
+│   ├── page-brief-template.md
+│   └── component-spec-template.md
+├── checklists/                # cross-cutting checklists (span multiple skills)
+│   └── award-winning-launch-checklist.md
+├── prompts/                   # single-shot spot-check prompts (lighter than commands/)
+│   ├── grayscale-hierarchy-test.md
+│   ├── awwwards-critique.md
+│   ├── token-leak-audit.md
+│   ├── accessibility-quick-check.md
+│   └── color-ramp-generator.md
+├── references/                 # condensed notes on external authorities
+│   └── refactoring-ui.md
 └── skills/                   # all 38 skills, each with SKILL.md
     ├── 01-design-philosophy/
     ├── 02-design-tokens/
@@ -186,12 +200,27 @@ sudo-designer/
     └── 38-performance-audit/
 ```
 
-(`templates/`, `checklists/`, `prompts/` exist as placeholders for
-future expansion — starter project shapes and reusable prompt snippets
-distinct from the `commands/` slash commands above. `references/` holds
-condensed notes on external authorities like Refactoring UI/Apple
-HIG/Material 3; `references/refactoring-ui.md` is already
-populated. Not required for the skills to function.)
+- **`templates/`** — fill-in-the-blank briefs, not code scaffolding.
+  Each traces its fields directly to a skill's own checklist/decision
+  trees (e.g. `design-brief-template.md` is `01-design-philosophy` §10
+  turned into a document you actually fill out and keep with the
+  project, referenced during review).
+- **`checklists/award-winning-launch-checklist.md`** — the master gate,
+  synthesizing the hard bars from all 38 skills (tokens → hierarchy →
+  accessibility → code review → performance → the scored design-review
+  rubric → the award-caliber bar for hero surfaces → final sign-off)
+  into one sequence, so nothing gets skipped under deadline pressure.
+  This is the single most direct answer to "is this actually
+  award-winning" — see [See it in action](#see-it-in-action) below for
+  how it composes with the rest of the plugin.
+- **`prompts/`** — short, single-shot prompts for a quick spot-check
+  mid-build (grayscale/hierarchy test, a fast Awwwards-style critique,
+  a token-leak grep audit, an accessibility pass, an HSL ramp
+  generator) — lighter-weight than the full guided `commands/` or a
+  complete skill application, for when you just need one quick check.
+- **`references/`** — condensed notes on external authorities cited by
+  several skills; `refactoring-ui.md` is populated, `apple-hig.md` and
+  `material3.md` are cited but not yet written.
 
 ## The 38 skills
 
