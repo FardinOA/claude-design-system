@@ -20,6 +20,7 @@ Do not apply every skill to every task. Route by task shape.
 | Styling with Tailwind | design-tokens → tailwind-expert |
 | Before calling anything "done" | design-review, and code-review for code, and ux-review for user-facing flows, and awwwards-judge for anything hero/landing-driven |
 | Security-sensitive surface (auth, payments, user input, file upload) | security-review, always, non-negotiable |
+| Studying a competitor/inspiration site for reusable lessons | website-case-study, standalone — applies the relevant lenses above (typography, color-system, motion-principles, accessibility-specialist, awwwards-judge, etc.) outward at a site you didn't build |
 
 ## 2. Non-negotiables
 
@@ -80,7 +81,7 @@ that surface (e.g., an awards-entry landing page).
 
 ## 5. Skill index
 
-All 38 skills are built. See `README.md` for the full list grouped by
-phase (Foundation, Design, Motion, Engineering, Review) and a one-line
-description of each. `.claude-plugin/plugin.json` registers all 38 for
-plugin installation.
+All 39 skills are built. See `README.md` for the full list grouped by
+phase (Foundation, Design, Motion, Engineering, Review, Research) and a
+one-line description of each. `.claude-plugin/plugin.json` registers all
+39 for plugin installation.

@@ -1,12 +1,12 @@
 # sudo-designer
 
-![skills](https://img.shields.io/badge/skills-38-6366f1)
+![skills](https://img.shields.io/badge/skills-39-6366f1)
 ![status](https://img.shields.io/badge/status-complete-22c55e)
 ![claude code](https://img.shields.io/badge/claude%20code-plugin-111827)
 
 > Elevated privileges for design taste.
 
-A production-grade Claude Code plugin: 38 skills, each a standalone
+A production-grade Claude Code plugin: 39 skills, each a standalone
 internal-handbook-style document that encodes the mindset, rules, and
 review bar of a real specialist — a Design Director, a Staff Frontend
 Engineer, a Motion Director, an Awwwards jury member. Not prompts —
@@ -26,6 +26,7 @@ assistant.
 | **Motion** | 5 | Does this animation earn its place, and how is it actually implemented? |
 | **Engineering** | 9 | Is the code itself correct — architecture, types, performance, security, accessibility? |
 | **Review** | 6 | Is this actually done, and by whose bar? |
+| **Research** | 1 | What can be reverse-engineered from a site you didn't build? |
 
 ## Install
 
@@ -159,7 +160,7 @@ task routes through:
 ```
 sudo-designer/
 ├── .claude-plugin/
-│   ├── plugin.json          # plugin manifest — 38 skills + 6 commands + 8 agents registered
+│   ├── plugin.json          # plugin manifest — 39 skills + 6 commands + 8 agents registered
 │   └── marketplace.json     # local marketplace catalog
 ├── CLAUDE.md                 # global operating rules + skill routing table
 ├── README.md                 # this file
@@ -193,11 +194,12 @@ sudo-designer/
 │   └── color-ramp-generator.md
 ├── references/                 # condensed notes on external authorities
 │   └── refactoring-ui.md
-└── skills/                   # all 38 skills, each with SKILL.md
+└── skills/                   # all 39 skills, each with SKILL.md
     ├── 01-design-philosophy/
     ├── 02-design-tokens/
     ├── ...
-    └── 38-performance-audit/
+    ├── 38-performance-audit/
+    └── 39-website-case-study/
 ```
 
 - **`templates/`** — fill-in-the-blank briefs, not code scaffolding.
@@ -222,7 +224,7 @@ sudo-designer/
   several skills; `refactoring-ui.md` is populated, `apple-hig.md` and
   `material3.md` are cited but not yet written.
 
-## The 38 skills
+## The 39 skills
 
 ### Foundation — the taste and token layer everything else builds on
 1. **Design Philosophy** — the mindset/taste filter all downstream design passes through
@@ -271,6 +273,9 @@ sudo-designer/
 36. **Product Review** — does this actually solve the problem, calibrated to reversibility
 37. **UX Review** — end-to-end flow usability, not just per-screen design
 38. **Performance Audit** — measured Core Web Vitals and bundle budgets, pass/fail
+
+### Research — standalone, independent of build order
+39. **Website Case Study** — reverse-engineers any third-party site into reusable design/engineering lessons, applying this plugin's own skills (typography, color, motion, accessibility, awwwards-judge) outward instead of re-deriving them
 
 ## How every skill is written
 
