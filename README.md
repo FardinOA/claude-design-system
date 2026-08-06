@@ -194,7 +194,10 @@ sudo-designer/
 │   ├── accessibility-quick-check.md
 │   └── color-ramp-generator.md
 ├── references/                 # condensed notes on external authorities
-│   └── refactoring-ui.md
+│   ├── refactoring-ui.md
+│   ├── apple-hig.md
+│   ├── material3.md
+│   └── nng.md
 └── skills/                   # all 45 skills, each with SKILL.md
     ├── 01-design-philosophy/
     ├── 02-design-tokens/
@@ -227,8 +230,8 @@ sudo-designer/
   generator) — lighter-weight than the full guided `commands/` or a
   complete skill application, for when you just need one quick check.
 - **`references/`** — condensed notes on external authorities cited by
-  several skills; `refactoring-ui.md` is populated, `apple-hig.md` and
-  `material3.md` are cited but not yet written.
+  several skills: `refactoring-ui.md`, `apple-hig.md`, `material3.md`,
+  and `nng.md` (Nielsen Norman Group) are all populated.
 
 ## The 45 skills
 
