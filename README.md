@@ -1,12 +1,12 @@
 # sudo-designer
 
-![skills](https://img.shields.io/badge/skills-39-6366f1)
+![skills](https://img.shields.io/badge/skills-45-6366f1)
 ![status](https://img.shields.io/badge/status-complete-22c55e)
 ![claude code](https://img.shields.io/badge/claude%20code-plugin-111827)
 
 > Elevated privileges for design taste.
 
-A production-grade Claude Code plugin: 39 skills, each a standalone
+A production-grade Claude Code plugin: 45 skills, each a standalone
 internal-handbook-style document that encodes the mindset, rules, and
 review bar of a real specialist — a Design Director, a Staff Frontend
 Engineer, a Motion Director, an Awwwards jury member. Not prompts —
@@ -21,11 +21,12 @@ assistant.
 
 | Phase | Skills | Answers |
 |---|---|---|
-| **Foundation** | 8 | What are the tokens, and what's the taste filter everything else passes through? |
+| **Product Intelligence** | 4 | What are we building, for whom, and why would they care — before any pixel? |
+| **Foundation** | 9 | What are the tokens and visual mood, and what's the taste filter everything else passes through? |
 | **Design** | 10 | How does that foundation become a real screen — dashboard, landing page, form, empty state? |
 | **Motion** | 5 | Does this animation earn its place, and how is it actually implemented? |
 | **Engineering** | 9 | Is the code itself correct — architecture, types, performance, security, accessibility? |
-| **Review** | 6 | Is this actually done, and by whose bar? |
+| **Review** | 7 | Is this actually done, by whose bar, and could it be simpler? |
 | **Research** | 1 | What can be reverse-engineered from a site you didn't build? |
 
 ## Install
@@ -160,7 +161,7 @@ task routes through:
 ```
 sudo-designer/
 ├── .claude-plugin/
-│   ├── plugin.json          # plugin manifest — 39 skills + 6 commands + 8 agents registered
+│   ├── plugin.json          # plugin manifest — 45 skills + 6 commands + 8 agents registered
 │   └── marketplace.json     # local marketplace catalog
 ├── CLAUDE.md                 # global operating rules + skill routing table
 ├── README.md                 # this file
@@ -194,12 +195,17 @@ sudo-designer/
 │   └── color-ramp-generator.md
 ├── references/                 # condensed notes on external authorities
 │   └── refactoring-ui.md
-└── skills/                   # all 39 skills, each with SKILL.md
+└── skills/                   # all 45 skills, each with SKILL.md
     ├── 01-design-philosophy/
     ├── 02-design-tokens/
     ├── ...
-    ├── 38-performance-audit/
-    └── 39-website-case-study/
+    ├── 39-website-case-study/
+    ├── 40-apple-judge/
+    ├── 41-product-strategist/
+    ├── 42-ux-researcher/
+    ├── 43-information-architect/
+    ├── 44-product-psychology/
+    └── 45-art-director/
 ```
 
 - **`templates/`** — fill-in-the-blank briefs, not code scaffolding.
@@ -224,7 +230,18 @@ sudo-designer/
   several skills; `refactoring-ui.md` is populated, `apple-hig.md` and
   `material3.md` are cited but not yet written.
 
-## The 39 skills
+## The 45 skills
+
+Numbered by the order they were added to the plugin, not by consultation
+order — the phase groupings below (and `CLAUDE.md`'s routing table) are
+the actual order to consult them in. Product Intelligence, for instance,
+runs *before* Foundation despite being numbered `41`–`44`.
+
+### Product Intelligence — the pre-design layer, before any pixel
+41. **Product Strategist** — one-sentence positioning, primary CTA, success metrics, decided before design starts
+42. **UX Researcher** — real pain points and JTBD framing, not an assumed persona
+43. **Information Architect** — sitemap and content grouping decided before navigation
+44. **Product Psychology** — cognitive load and conversion psychology as one lens, always with a stated mechanism
 
 ### Foundation — the taste and token layer everything else builds on
 1. **Design Philosophy** — the mindset/taste filter all downstream design passes through
@@ -235,6 +252,7 @@ sudo-designer/
 6. **Spacing System** — inset/stack/section spacing roles and rhythm
 7. **Iconography** — one icon language, label-unless-universal
 8. **Visual Hierarchy** — the synthesis diagnostic (squint test, five-second test)
+45. **Art Director** — mood, photography/illustration direction, depth and materiality, beyond token values
 
 ### Design — applying the foundation to real surfaces
 9. **Component Design** — the six required properties every component needs
@@ -273,6 +291,7 @@ sudo-designer/
 36. **Product Review** — does this actually solve the problem, calibrated to reversibility
 37. **UX Review** — end-to-end flow usability, not just per-screen design
 38. **Performance Audit** — measured Core Web Vitals and bundle budgets, pass/fail
+40. **Apple Judge** — a third, distinct bar: reduction, not correctness or spectacle
 
 ### Research — standalone, independent of build order
 39. **Website Case Study** — reverse-engineers any third-party site into reusable design/engineering lessons, applying this plugin's own skills (typography, color, motion, accessibility, awwwards-judge) outward instead of re-deriving them

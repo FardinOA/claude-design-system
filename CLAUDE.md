@@ -12,13 +12,15 @@ Do not apply every skill to every task. Route by task shape.
 
 | Task shape | Consult (in order) |
 |---|---|
-| New product / landing page / marketing site | design-philosophy → design-tokens → layout-system → typography → color-system → component-design → copywriting → staff-frontend-engineer → accessibility-specialist → design-review → awwwards-judge |
-| Dashboard / internal tool / SaaS app | design-philosophy → design-tokens → layout-system → dashboard-design → data-visualization → component-design → react-architect / nextjs-architect → accessibility-specialist → design-review |
+| Brand new product, before any design work | product-strategist → ux-researcher → information-architect (if multi-page/multi-section) — then hand off to the row below |
+| New product / landing page / marketing site | (product-strategist → ux-researcher, if not already done) → design-philosophy → art-director → design-tokens → layout-system → typography → color-system → component-design → copywriting → staff-frontend-engineer → accessibility-specialist → design-review → awwwards-judge → apple-judge |
+| Dashboard / internal tool / SaaS app | (product-strategist → ux-researcher, if not already done) → design-philosophy → design-tokens → layout-system → dashboard-design → data-visualization → component-design → react-architect / nextjs-architect → accessibility-specialist → design-review → apple-judge |
+| Pricing, onboarding, checkout, or any conversion-relevant flow | product-psychology, alongside the row above — trust, urgency, and decision-load checks layer onto whichever chain applies |
 | Single component (button, card, modal, form field) | design-tokens → component-design → typography → color-system → accessibility-specialist → tailwind-expert |
 | Animation / transition / scroll effect | motion-principles → (framer-motion or gsap) → microinteractions → performance-engineer |
 | Any React/Next.js code | staff-frontend-engineer → react-architect → (nextjs-architect if applicable) → typescript-expert → performance-engineer |
 | Styling with Tailwind | design-tokens → tailwind-expert |
-| Before calling anything "done" | design-review, and code-review for code, and ux-review for user-facing flows, and awwwards-judge for anything hero/landing-driven |
+| Before calling anything "done" | design-review, and code-review for code, and ux-review for user-facing flows, and awwwards-judge for anything hero/landing-driven, and apple-judge as a third, distinct bar (reduction, not correctness or spectacle) |
 | Security-sensitive surface (auth, payments, user input, file upload) | security-review, always, non-negotiable |
 | Studying a competitor/inspiration site for reusable lessons | website-case-study, standalone — applies the relevant lenses above (typography, color-system, motion-principles, accessibility-specialist, awwwards-judge, etc.) outward at a site you didn't build |
 
@@ -26,9 +28,10 @@ Do not apply every skill to every task. Route by task shape.
 
 - **Nothing ships without its review skill.** A landing page is not done
   after `design-review`; it needs `awwwards-judge` if it's meant to stand
-  out. A component is not done after it looks right; it needs
-  `accessibility-specialist`. Code is not done after it works; it needs
-  `code-review`.
+  out, and `apple-judge` as a third, distinct bar — reduction, not
+  correctness or spectacle. A component is not done after it looks
+  right; it needs `accessibility-specialist`. Code is not done after it
+  works; it needs `code-review`.
 - **Tokens before values.** No raw hex, no raw px spacing, no arbitrary
   Tailwind value ships without checking `design-tokens` first for whether a
   token already covers it.
@@ -81,7 +84,7 @@ that surface (e.g., an awards-entry landing page).
 
 ## 5. Skill index
 
-All 39 skills are built. See `README.md` for the full list grouped by
-phase (Foundation, Design, Motion, Engineering, Review, Research) and a
-one-line description of each. `.claude-plugin/plugin.json` registers all
-39 for plugin installation.
+All 45 skills are built. See `README.md` for the full list grouped by
+phase (Product Intelligence, Foundation, Design, Motion, Engineering,
+Review, Research) and a one-line description of each.
+`.claude-plugin/plugin.json` registers all 45 for plugin installation.
