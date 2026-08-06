@@ -30,15 +30,16 @@ assistant.
 ## Install
 
 **Quick (no marketplace):** copy `skills/*` into your project's
-`.claude/skills/`, and `commands/*` into `.claude/commands/` — Claude
-Code picks both up automatically.
+`.claude/skills/`, `commands/*` into `.claude/commands/`, and `agents/*`
+into `.claude/agents/` — Claude Code picks all three up automatically.
 
 ```bash
 cp -r skills/* /path/to/your-project/.claude/skills/
 cp -r commands/* /path/to/your-project/.claude/commands/
+cp -r agents/* /path/to/your-project/.claude/agents/
 ```
 
-**As a proper plugin (skills and commands both included):**
+**As a proper plugin (skills, commands, and agents all included):**
 ```
 /plugin marketplace add /path/to/sudo-designer
 /plugin install sudo-designer@claude-design-system-marketplace
@@ -66,6 +67,35 @@ argument a landing page has to win, who uses a dashboard and how often,
 which surfaces a SaaS build needs right now — rather than assuming a
 default shape. See any file in `commands/` for the exact requirements
 interview.
+
+## Agents
+
+Eight subagents under `agents/` — a spec writer, three adversarial
+design-review critics, and four code-review agents. All eight are
+project-agnostic: no hardcoded repo names, frameworks, or business
+rules. They discover a project's own conventions (its `CLAUDE.md`, its
+actual enums/branches, its actual `package.json` scripts) rather than
+assuming any of it.
+
+| Agent | Reviews | Runs when |
+|---|---|---|
+| `architect` | Writes a spec (`docs/spec.md`) from requirements — TDD-ordered, structural changes before behavioral, security considered per feature | Before implementation starts |
+| `architecture-critic` | Whether a change's layer placement, coupling, and API/DTO contracts are *correct* — not whether they match convention | Design-review gate, before implementation review |
+| `premise-critic` | Whether the intent a change was handed is itself right, reconstructed independently from the code rather than trusted from the brief | Design-review gate, before implementation review |
+| `domain-invariant` | Whether a change preserves the domain's real distinctions (enums, state machines, roles) instead of silently collapsing them | Design-review gate, before implementation review |
+| `qa-regression` | Two-lens regression check: was the intended change applied completely, and did it break something it wasn't supposed to touch | Code-review gate |
+| `code-quality` | Security holes, duplication, and this project's own `CLAUDE.md` conventions; backend-specific checks (guards, N+1, migrations) when relevant | Code-review gate |
+| `ui-ux-reviewer` | Frontend symptom-based review: layout overflow, scroll, navigation/history, the loading/empty/error triad, design-token consistency | Code-review gate, frontend changes only |
+| `cross-repo-consistency` | API-contract drift across a backend + client split, if the caller points it at both repos | Multi-repo changes only, opt-in |
+
+The three design-review critics and `cross-repo-consistency` share one
+discipline worth calling out: they never edit files (Bash is read-only,
+`sed -i` and git-state changes are refused), verify via a disposable
+`git worktree` rather than touching your checkout, and every finding
+needs a concrete repro scenario or it gets dropped — findings that can't
+clear that bar get demoted to `needs intent confirmation` with a stated
+decision criterion, not silently dropped or silently kept. Each reports
+in whichever language it was invoked in.
 
 ## See it in action
 
@@ -119,7 +149,7 @@ task routes through:
 ```
 sudo-designer/
 ├── .claude-plugin/
-│   ├── plugin.json          # plugin manifest — 38 skills + 4 commands registered
+│   ├── plugin.json          # plugin manifest — 38 skills + 4 commands + 8 agents registered
 │   └── marketplace.json     # local marketplace catalog
 ├── CLAUDE.md                 # global operating rules + skill routing table
 ├── README.md                 # this file
@@ -128,6 +158,15 @@ sudo-designer/
 │   ├── marketing-site.md
 │   ├── dashboard.md
 │   └── saas-product.md
+├── agents/                   # 8 subagents (spec writer + design/code review)
+│   ├── architect.md
+│   ├── architecture-critic.md
+│   ├── premise-critic.md
+│   ├── domain-invariant.md
+│   ├── qa-regression.md
+│   ├── code-quality.md
+│   ├── ui-ux-reviewer.md
+│   └── cross-repo-consistency.md
 └── skills/                   # all 38 skills, each with SKILL.md
     ├── 01-design-philosophy/
     ├── 02-design-tokens/

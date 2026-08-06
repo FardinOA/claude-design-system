@@ -1,7 +1,7 @@
 {
   "name": "sudo-designer",
   "version": "1.0.0",
-  "description": "Complete 38-skill production-grade design and frontend engineering framework — Foundation (design philosophy, tokens, layout, typography, color, spacing, iconography, hierarchy), Design (components, dashboards, landing pages, mobile, responsive, dark mode, data viz, empty states, forms, copywriting), Motion (principles, Framer Motion, GSAP, scroll storytelling, microinteractions), Engineering (staff frontend engineer, Next.js, React, TypeScript, Tailwind, performance, accessibility, security, testing), and Review (Awwwards judge, design review, code review, product review, UX review, performance audit). Each skill reads like an internal engineering handbook, not a prompt. Ships with 4 guided slash commands (/landing-page, /marketing-site, /dashboard, /saas-product) that gather requirements before routing through the skill chain.",
+  "description": "Complete 38-skill production-grade design and frontend engineering framework — Foundation (design philosophy, tokens, layout, typography, color, spacing, iconography, hierarchy), Design (components, dashboards, landing pages, mobile, responsive, dark mode, data viz, empty states, forms, copywriting), Motion (principles, Framer Motion, GSAP, scroll storytelling, microinteractions), Engineering (staff frontend engineer, Next.js, React, TypeScript, Tailwind, performance, accessibility, security, testing), and Review (Awwwards judge, design review, code review, product review, UX review, performance audit). Each skill reads like an internal engineering handbook, not a prompt. Ships with 4 guided slash commands (/landing-page, /marketing-site, /dashboard, /saas-product) that gather requirements before routing through the skill chain, plus 8 subagents (a spec writer, 3 adversarial design-review critics, and 4 code-review agents) for reviewing changes project-agnostically.",
   "author": {
     "name": "your-name-here"
   },
@@ -10,6 +10,16 @@
     "./commands/marketing-site.md",
     "./commands/dashboard.md",
     "./commands/saas-product.md"
+  ],
+  "agents": [
+    "./agents/architect.md",
+    "./agents/architecture-critic.md",
+    "./agents/premise-critic.md",
+    "./agents/domain-invariant.md",
+    "./agents/qa-regression.md",
+    "./agents/code-quality.md",
+    "./agents/ui-ux-reviewer.md",
+    "./agents/cross-repo-consistency.md"
   ],
   "skills": [
     "./skills/01-design-philosophy",
