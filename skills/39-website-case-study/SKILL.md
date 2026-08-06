@@ -19,11 +19,15 @@ as research. Independent of build order — usable before `01` or after
 `08-visual-hierarchy`, `12-mobile-design`, `13-responsive-design`,
 `18-copywriting`, `19-motion-principles`, `23-microinteractions`,
 `29-performance-engineer`, `30-accessibility-specialist`,
-`33-awwwards-judge` — outward, at a site you didn't build, rather than
-re-deriving each analysis from scratch
+`33-awwwards-judge`, `43-information-architect` (site mapping),
+`44-product-psychology` (trust/conversion analysis) — outward, at a
+site you didn't build, rather than re-deriving each analysis from
+scratch
 **Feeds into:** `01-design-philosophy` (register decisions grounded in
 real references), `11-landing-page-design` (a growing pattern library
-instead of re-deciding hero/nav/footer choices from zero every time)
+instead of re-deciding hero/nav/footer choices from zero every time),
+`patterns/` (every extracted pattern is written there, persisting
+across research sessions — see §7)
 
 ---
 
@@ -225,6 +229,14 @@ Genre Comparison Test.
   the report — the pattern library is the most valuable output, and
   reconstructing it from memory afterward loses the specific detail that
   made it worth extracting.
+- **Write every extracted pattern to `patterns/<category>/<pattern-
+  name>.md`**, using the format in `patterns/README.md`, in addition to
+  including it in this report's Pattern Library section. The report is
+  ephemeral; the file in `patterns/` is what makes the library
+  accumulate across research sessions instead of starting over every
+  time. Check `patterns/<category>/` for existing entries before
+  writing a new one — if a close match already exists, refine it (note
+  the new source) rather than duplicating it.
 - Research 5-10 genre-adjacent sites when judging originality, the same
   discipline `33-awwwards-judge` requires for your own work.
 
@@ -242,9 +254,10 @@ Genre Comparison Test.
    screens and why (cite `12-mobile-design`)
 8. Accessibility (cite `30`)
 9. Performance & Engineering Inference — confidence-scaled (cite `29`)
-10. Product Psychology & Conversion Strategy
+10. Product Psychology & Conversion Strategy (cite `44-product-psychology`)
 11. **Pattern Library** — the core deliverable; every entry has purpose,
-    why it works, when to use it, when not to, implementation notes
+    why it works, when to use it, when not to, implementation notes —
+    and is also written to `patterns/` (see §7)
 12. Weaknesses & Critique — honest, specific, what an Awwwards judge
     (`33-awwwards-judge`) would flag
 13. 10 Reusable Lessons — non-site-specific, transferable
@@ -358,8 +371,11 @@ Genre Comparison Test.
   `05-color-system`, `08-visual-hierarchy`, `11-landing-page-design`,
   `12-mobile-design`, `13-responsive-design`, `18-copywriting`,
   `19-motion-principles`, `23-microinteractions`, `29-performance-engineer`,
-  `30-accessibility-specialist`, `33-awwwards-judge` — the lenses this
+  `30-accessibility-specialist`, `33-awwwards-judge`,
+  `43-information-architect`, `44-product-psychology` — the lenses this
   skill applies outward.
+- `patterns/README.md` — the format every extracted pattern is written
+  to, so the library accumulates across research sessions.
 - Awwwards, Land-book, Godly, Site of the Day archives — primary source
   material for what's worth studying.
 - AIDA / PAS direct-response copywriting frameworks — the narrative-arc

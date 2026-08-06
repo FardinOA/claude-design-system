@@ -1,0 +1,136 @@
+# Reference — Consolidated Anti-Patterns
+
+Every one of the 45 skills already has its own §8 Anti-patterns section
+— this document doesn't replace those. It's a cross-cutting index of
+the anti-patterns that recur most often, organized by category instead
+of by skill, so "does this fall into a known trap" can be checked in
+one pass instead of hunting across 45 files. Each entry links to the
+skill with the full explanation, rules, and fix.
+
+Not exhaustive by design — see the source skill's own §8 for its
+complete list.
+
+---
+
+## Decoration & Visual Excess
+
+- **Gradient/glow as a substitute for hierarchy.** Adding visual noise
+  to make something "pop" instead of fixing its actual size, weight, or
+  position. → `01-design-philosophy` §8
+- **Shadow-as-decoration.** A shadow with no real elevation/stacking
+  relationship behind it, applied because it "looks nice." →
+  `02-design-tokens` §9
+- **Glass/blur applied by trend, not register.** Glassmorphism,
+  neumorphism, or heavy depth treatments used because they're currently
+  common, without checking them against the product's actual register.
+  → `45-art-director` §8
+- **Trend-chasing over earned metaphor.** A visual style or motif
+  chosen for appeal rather than because it traces to something true
+  about the product — fails the swapped-logo test. → `45-art-director`
+  §6.2, `11-landing-page-design` §6.3
+
+## Layout & Structure
+
+- **The centered template.** Hero, three feature cards, testimonial
+  carousel, pricing table, FAQ, footer — in that order, regardless of
+  what the content needs to say. → `01-design-philosophy` §8,
+  `03-layout-system` §8
+- **The recolored hero / nav / footer.** Two products with different
+  registers producing identical *structure* — badge/headline/CTA
+  pattern, nav item count and weight, footer column layout — with only
+  the palette changed. → `03-layout-system` §3 (Every Recurring Section
+  Is a Decision), `11-landing-page-design` §8
+- **Nested cards.** A card inside a card inside a card, each adding a
+  border/shadow/padding layer with no distinct grouping purpose —
+  usually a sign two of the "cards" should be one component
+  (`09-component-design` §6.1) or that borders were reached for instead
+  of spacing (`11-landing-page-design`/`design-tokens` "use fewer
+  borders" pattern).
+- **Density mismatch.** A dashboard with landing-page whitespace, or a
+  landing page with dashboard density. → `03-layout-system` §8
+
+## Typography & Color
+
+- **Tiny typography.** Type sized for visual density rather than actual
+  reading comfort — often a symptom of trying to fit too much onto one
+  screen instead of using progressive disclosure. →
+  `04-typography` §8, `43-information-architect` §3
+- **Low contrast.** Text/background pairs that fail WCAG AA, frequently
+  introduced by an overly-subtle gray chosen for "elegance." →
+  `05-color-system` §8, `30-accessibility-specialist` §8
+- **Eyeballed color ramps.** Individually-picked hex values instead of
+  a systematically generated ramp, producing visible unevenness. →
+  `05-color-system` §8
+
+## Motion
+
+- **Animation overload.** Multiple simultaneous or competing animations
+  with no single communicative purpose, or motion applied because a
+  screen "felt static" rather than to answer a specific "why." →
+  `19-motion-principles` §8
+- **Motion with no reduced-motion fallback.** Any non-trivial animation
+  shipped without checking `prefers-reduced-motion`. →
+  `19-motion-principles` §8, `30-accessibility-specialist` §8
+
+## Buttons & Interactive Elements
+
+- **Floating buttons everywhere.** Every action promoted to a floating/
+  sticky affordance, so nothing is actually prioritized over anything
+  else — the interactive-element version of `01-design-philosophy`'s
+  "more than one thing can't be most important." → `08-visual-hierarchy`
+  §8, `40-apple-judge` §8 (minimalism theater's inverse — decoration
+  posing as prominence)
+- **CTA competition.** Two calls-to-action given equal visual weight,
+  forcing the visitor to make a decision the page should have made for
+  them. → `11-landing-page-design` §8, `41-product-strategist` §5
+
+## Reduction & Simplicity
+
+- **Minimalism theater.** A visually sparse interface hiding a
+  genuinely complicated flow underneath — fewer visible elements, same
+  number of actual decisions. → `40-apple-judge` §8
+- **Reduction that strips a safeguard.** Removing a delete-confirmation
+  or required validation step "to reduce clicks," trading real
+  protection for a lower step count. → `40-apple-judge` §5
+
+## Trust & Persuasion
+
+- **Fabricated urgency.** Fake countdown timers, fake low-stock claims,
+  fake "X people viewing this" — a trust violation the moment it's
+  noticed, not a growth tactic. → `44-product-psychology` §8
+- **Buried cancellation.** A downgrade/cancel path requiring
+  meaningfully more effort to find than the upgrade path. →
+  `44-product-psychology` §5, sourced from NNG's user-control-and-
+  freedom heuristic (`references/nng.md`)
+- **Price bait-and-switch.** A number shown early in a flow that
+  differs from what's shown at the actual commitment point. →
+  `44-product-psychology` §5
+
+## Engineering & Code Quality
+
+- **Derived state stored and manually synced**, instead of computed
+  during render. → `24-staff-frontend-engineer` §8
+- **Type-based folders** instead of colocated feature folders. →
+  `24-staff-frontend-engineer` §8
+- **Reinventing what this plugin already owns** — re-deriving
+  typography/color/motion/accessibility analysis from scratch instead
+  of citing and applying the actual skill. → `39-website-case-study` §8
+
+## Accessibility
+
+- **Hue-only state signaling.** Error/success/active states
+  communicated by color alone, with no icon/shape/text backup. →
+  `05-color-system` §8, `30-accessibility-specialist` §8
+- **Invisible or default focus states.** Relying on the unstyled
+  browser-default outline, or removing it entirely. →
+  `09-component-design` §8, `30-accessibility-specialist` §8
+
+---
+
+## References
+
+- Every skill's own §8 Anti-patterns section — the full-detail source
+  for every entry above.
+- `checklists/award-winning-launch-checklist.md` — the sequential gate
+  these anti-patterns should already be caught by, before this
+  reference is needed as a last-pass check.

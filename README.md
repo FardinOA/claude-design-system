@@ -197,7 +197,19 @@ sudo-designer/
 │   ├── refactoring-ui.md
 │   ├── apple-hig.md
 │   ├── material3.md
-│   └── nng.md
+│   ├── nng.md
+│   └── anti-patterns.md      # cross-cutting index of all 45 skills' §8 sections
+├── patterns/                  # accumulating library, populated by website-case-study
+│   ├── hero/
+│   ├── navigation/
+│   ├── footer/
+│   ├── pricing/
+│   ├── dashboard/
+│   ├── forms/
+│   ├── onboarding/
+│   ├── empty-states/
+│   ├── motion/
+│   └── search/
 └── skills/                   # all 45 skills, each with SKILL.md
     ├── 01-design-philosophy/
     ├── 02-design-tokens/
@@ -232,6 +244,18 @@ sudo-designer/
 - **`references/`** — condensed notes on external authorities cited by
   several skills: `refactoring-ui.md`, `apple-hig.md`, `material3.md`,
   and `nng.md` (Nielsen Norman Group) are all populated.
+  `anti-patterns.md` is different in kind — a cross-cutting index of
+  every skill's own §8 Anti-patterns section, organized by category
+  (decoration, layout, motion, trust, accessibility, ...) instead of by
+  skill, for a fast last-pass check.
+- **`patterns/`** — an accumulating pattern library, not seeded with
+  invented examples. `39-website-case-study` writes every pattern it
+  extracts here (in addition to that run's report), so real research
+  compounds across sessions instead of starting from zero each time.
+  Ten categories (hero, navigation, footer, pricing, dashboard, forms,
+  onboarding, empty-states, motion, search), each with a `README.md`
+  explaining what belongs there and cross-referencing the skill that
+  governs it.
 
 ## The 45 skills
 
