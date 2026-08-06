@@ -41,6 +41,13 @@ nothing — a case study that ends in "restraint reads as trust because it
 removes every signal that would normally justify a price" taught
 something transferable.
 
+For a large or complex site, `/case-study` runs this same skill with
+Phase 3's analytical lenses (visual, motion, technical, narrative/
+psychology) parallelized across independent agents instead of one long
+serial pass — the lenses don't depend on each other's findings, so they
+parallelize cleanly. For a smaller site, running this skill directly in
+one pass is simpler and sufficient.
+
 ---
 
 ## 2. Philosophy

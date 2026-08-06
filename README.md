@@ -53,9 +53,9 @@ review skill; tokens before raw values; Server Components first, etc.).
 
 ## Commands
 
-Six guided slash commands. The first four are requirements interviews
-that route through a skill chain; the last two orchestrate the 8 agents
-below into a full review pipeline. None of them writes a line of code
+Eight guided slash commands. The first four are requirements interviews
+that route through a skill chain; the last four orchestrate the 10
+agents below into review pipelines. None of them writes a line of code
 (or a review verdict) until their interview/gate is answered.
 
 | Command | For | Routes through |
@@ -66,6 +66,8 @@ below into a full review pipeline. None of them writes a line of code
 | `/saas-product` | A full product: marketing + app + auth + billing | Scopes which surfaces are needed first, then composes the chains above per surface, with `security-review` mandatory on any auth/billing surface |
 | `/design-gate` | Is the underlying premise of a change correct — before implementation review | Dispatches `premise-critic` + `domain-invariant` + `architecture-critic` in parallel, reaches a consensus verdict (`broken`/`needs-refinement`/`sound`), hard-stops on `broken` |
 | `/review-branch` | Full branch review before opening a PR | Runs `/design-gate` as phase 0 (hard stop if the premise is broken), then dispatches `qa-regression` + `ui-ux-reviewer` + `cross-repo-consistency` + `code-quality` in parallel, reconciles one consensus list, applies approved fixes sequentially, verifies by actually running tests |
+| `/aesthetic-gate` | Reduction vs. spectacle on a hero-driven surface, after `design-review` | Dispatches `apple-judge` + `awwwards-judge` in parallel, **blind to each other** (judging one first can anchor the other), then reconciles any conflict against the product's register instead of splitting the difference |
+| `/case-study` | A large/complex site, for `website-case-study` | Runs Phase 1/2 once, then parallelizes Phase 3's independent lenses (visual, motion, technical, narrative/psychology) across agents instead of one long serial pass |
 
 Each of the first four opens by asking what it actually needs to know —
 the argument a landing page has to win, who uses a dashboard and how
@@ -81,13 +83,22 @@ avoid confusion between the two.
 
 ## Agents
 
-Eight subagents under `agents/` — a spec writer, three adversarial
-design-review critics, and four code-review agents. All eight are
-project-agnostic: no hardcoded repo names, frameworks, or business
-rules. They discover a project's own conventions (its `CLAUDE.md`, its
-actual enums/branches, its actual `package.json` scripts) rather than
-assuming any of it. `/design-gate` and `/review-branch` orchestrate them
-together; each is also callable standalone for a single perspective.
+Ten subagents under `agents/` — a spec writer, three adversarial
+design-review critics, four code-review agents, and two aesthetic-bar
+judges. All ten are project-agnostic: no hardcoded repo names,
+frameworks, or business rules. They discover a project's own
+conventions (its `CLAUDE.md`, its actual enums/branches, its actual
+`package.json` scripts) rather than assuming any of it. The four
+orchestrating commands dispatch them together; each is also callable
+standalone for a single perspective.
+
+Not every skill has (or needs) an agent counterpart — subagents earn
+their place for *independent, simultaneous* perspectives on one
+artifact where blindness to each other's conclusions matters (it
+prevents one verdict anchoring the next). Sequential, generative skills
+(the Product Intelligence family, `art-director`, `seo`,
+`asset-management`) are applied inline by whoever's building instead —
+see [CLAUDE.md](CLAUDE.md) §1 for the full routing logic.
 
 | Agent | Reviews | Invoked by |
 |---|---|---|
@@ -96,9 +107,11 @@ together; each is also callable standalone for a single perspective.
 | `premise-critic` | Whether the intent a change was handed is itself right, reconstructed independently from the code rather than trusted from the brief | `/design-gate`, phase 0 of `/review-branch` |
 | `domain-invariant` | Whether a change preserves the domain's real distinctions (enums, state machines, roles) instead of silently collapsing them | `/design-gate`, phase 0 of `/review-branch` |
 | `qa-regression` | Two-lens regression check: was the intended change applied completely, and did it break something it wasn't supposed to touch | `/review-branch` |
-| `code-quality` | Security holes, duplication, and this project's own `CLAUDE.md` conventions; backend-specific checks (guards, N+1, migrations) when relevant | `/review-branch` |
+| `code-quality` | Security holes, duplication, SEO/asset conventions, and this project's own `CLAUDE.md` conventions; backend-specific checks (guards, N+1, migrations) when relevant | `/review-branch` |
 | `ui-ux-reviewer` | Frontend symptom-based review: layout overflow, scroll, navigation/history, the loading/empty/error triad, design-token consistency | `/review-branch` (returns N/A on non-frontend changes) |
 | `cross-repo-consistency` | API-contract drift across a backend + client split, if pointed at both repos | `/review-branch` (returns N/A with no counterpart repo) |
+| `apple-judge` | Reduction — is every element/screen/step/word actually necessary, could two things become one, does it feel inevitable | `/aesthetic-gate`, blind to `awwwards-judge` |
+| `awwwards-judge` | Spectacle — a genuine wow-moment, genre-comparison originality, a usability floor spectacle can't excuse (hero-driven surfaces only) | `/aesthetic-gate`, blind to `apple-judge` |
 
 The three design-review critics and `cross-repo-consistency` share one
 discipline worth calling out: they never edit files (Bash is read-only,
@@ -161,18 +174,20 @@ task routes through:
 ```
 sudo-designer/
 ├── .claude-plugin/
-│   ├── plugin.json          # plugin manifest — 48 skills + 6 commands + 8 agents registered
+│   ├── plugin.json          # plugin manifest — 48 skills + 8 commands + 10 agents registered
 │   └── marketplace.json     # local marketplace catalog
 ├── CLAUDE.md                 # global operating rules + skill routing table
 ├── README.md                 # this file
-├── commands/                 # 6 guided slash commands
+├── commands/                 # 8 guided slash commands
 │   ├── landing-page.md
 │   ├── marketing-site.md
 │   ├── dashboard.md
 │   ├── saas-product.md
 │   ├── design-gate.md        # orchestrates the 3 design-review agents
-│   └── review-branch.md      # orchestrates all 8 agents into one pipeline
-├── agents/                   # 8 subagents (spec writer + design/code review)
+│   ├── review-branch.md      # orchestrates all 4 code-review agents into one pipeline
+│   ├── aesthetic-gate.md     # dispatches apple-judge + awwwards-judge, blind to each other
+│   └── case-study.md         # parallelizes website-case-study's Phase 3 lenses
+├── agents/                   # 10 subagents (spec writer + design/code review + aesthetic judges)
 │   ├── architect.md
 │   ├── architecture-critic.md
 │   ├── premise-critic.md
@@ -180,7 +195,9 @@ sudo-designer/
 │   ├── qa-regression.md
 │   ├── code-quality.md
 │   ├── ui-ux-reviewer.md
-│   └── cross-repo-consistency.md
+│   ├── cross-repo-consistency.md
+│   ├── apple-judge.md
+│   └── awwwards-judge.md
 ├── templates/                 # fill-in-the-blank briefs, referenced by skills/commands
 │   ├── design-brief-template.md
 │   ├── page-brief-template.md

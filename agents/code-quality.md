@@ -82,7 +82,25 @@ framework/files present, don't assume one).
 - **Response shape**: exposing more fields than needed (internal ids,
   PII), leaking internal detail in an error message.
 
-## 3. Duplication
+## 3. Public-facing pages and assets (if this diff touches either)
+
+Apply whenever the diff adds or changes a publicly indexable page, or
+adds/changes an image, icon, font, or other static asset.
+
+- **SEO** (per `46-seo`): does the page have a unique title/meta
+  description, not a copy-pasted or templated one? Is anything
+  accidentally set to `noindex` or blocked in `robots.txt` that
+  shouldn't be? If structured data was added, does every field match
+  content actually visible on the page — not a fabricated claim?
+- **Assets** (per `48-asset-management`): does a new image/icon/font
+  follow this project's naming convention, or is it an ad hoc filename?
+  Is a full-resolution, unoptimized image being committed directly
+  instead of going through the project's optimization pipeline? If the
+  asset is sourced externally (stock photo, downloaded font, icon
+  pack), is its license recorded anywhere, or is this an untracked
+  legal risk?
+
+## 4. Duplication
 
 Did this diff reimplement something that already exists?
 
@@ -94,7 +112,7 @@ grep -rn "<name similar to the new function>" src --include='*.ts' --include='*.
 Date formatting, currency/amount formatting, phone-number normalization,
 masking, and API-client wrappers are common repeat offenders.
 
-## 4. Project conventions (`CLAUDE.md`)
+## 5. Project conventions (`CLAUDE.md`)
 
 - **Flag any commented-out dead code, unconditionally** — a hard rule in
   most well-run projects.
