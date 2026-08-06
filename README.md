@@ -1,12 +1,12 @@
 # sudo-designer
 
-![skills](https://img.shields.io/badge/skills-45-6366f1)
+![skills](https://img.shields.io/badge/skills-48-6366f1)
 ![status](https://img.shields.io/badge/status-complete-22c55e)
 ![claude code](https://img.shields.io/badge/claude%20code-plugin-111827)
 
 > Elevated privileges for design taste.
 
-A production-grade Claude Code plugin: 45 skills, each a standalone
+A production-grade Claude Code plugin: 48 skills, each a standalone
 internal-handbook-style document that encodes the mindset, rules, and
 review bar of a real specialist — a Design Director, a Staff Frontend
 Engineer, a Motion Director, an Awwwards jury member. Not prompts —
@@ -21,11 +21,11 @@ assistant.
 
 | Phase | Skills | Answers |
 |---|---|---|
-| **Product Intelligence** | 4 | What are we building, for whom, and why would they care — before any pixel? |
+| **Product Intelligence** | 5 | What are we building, for whom, and why would they care — before any pixel? |
 | **Foundation** | 9 | What are the tokens and visual mood, and what's the taste filter everything else passes through? |
 | **Design** | 10 | How does that foundation become a real screen — dashboard, landing page, form, empty state? |
 | **Motion** | 5 | Does this animation earn its place, and how is it actually implemented? |
-| **Engineering** | 9 | Is the code itself correct — architecture, types, performance, security, accessibility? |
+| **Engineering** | 11 | Is the code itself correct — architecture, types, performance, security, accessibility, SEO, assets? |
 | **Review** | 7 | Is this actually done, by whose bar, and could it be simpler? |
 | **Research** | 1 | What can be reverse-engineered from a site you didn't build? |
 
@@ -161,7 +161,7 @@ task routes through:
 ```
 sudo-designer/
 ├── .claude-plugin/
-│   ├── plugin.json          # plugin manifest — 45 skills + 6 commands + 8 agents registered
+│   ├── plugin.json          # plugin manifest — 48 skills + 6 commands + 8 agents registered
 │   └── marketplace.json     # local marketplace catalog
 ├── CLAUDE.md                 # global operating rules + skill routing table
 ├── README.md                 # this file
@@ -198,7 +198,7 @@ sudo-designer/
 │   ├── apple-hig.md
 │   ├── material3.md
 │   ├── nng.md
-│   └── anti-patterns.md      # cross-cutting index of all 45 skills' §8 sections
+│   └── anti-patterns.md      # cross-cutting index of all 48 skills' §8 sections
 ├── patterns/                  # accumulating library, populated by website-case-study
 │   ├── hero/
 │   ├── navigation/
@@ -210,7 +210,7 @@ sudo-designer/
 │   ├── empty-states/
 │   ├── motion/
 │   └── search/
-└── skills/                   # all 45 skills, each with SKILL.md
+└── skills/                   # all 48 skills, each with SKILL.md
     ├── 01-design-philosophy/
     ├── 02-design-tokens/
     ├── ...
@@ -220,7 +220,10 @@ sudo-designer/
     ├── 42-ux-researcher/
     ├── 43-information-architect/
     ├── 44-product-psychology/
-    └── 45-art-director/
+    ├── 45-art-director/
+    ├── 46-seo/
+    ├── 47-content-research/
+    └── 48-asset-management/
 ```
 
 - **`templates/`** — fill-in-the-blank briefs, not code scaffolding.
@@ -257,18 +260,19 @@ sudo-designer/
   explaining what belongs there and cross-referencing the skill that
   governs it.
 
-## The 45 skills
+## The 48 skills
 
 Numbered by the order they were added to the plugin, not by consultation
 order — the phase groupings below (and `CLAUDE.md`'s routing table) are
 the actual order to consult them in. Product Intelligence, for instance,
-runs *before* Foundation despite being numbered `41`–`44`.
+runs *before* Foundation despite being numbered `41`–`44` and `47`.
 
 ### Product Intelligence — the pre-design layer, before any pixel
 41. **Product Strategist** — one-sentence positioning, primary CTA, success metrics, decided before design starts
 42. **UX Researcher** — real pain points and JTBD framing, not an assumed persona
 43. **Information Architect** — sitemap and content grouping decided before navigation
 44. **Product Psychology** — cognitive load and conversion psychology as one lens, always with a stated mechanism
+47. **Content Research** — what to write about and why, grounded in a real question, before copywriting executes
 
 ### Foundation — the taste and token layer everything else builds on
 1. **Design Philosophy** — the mindset/taste filter all downstream design passes through
@@ -310,6 +314,8 @@ runs *before* Foundation despite being numbered `41`–`44`.
 30. **Accessibility Specialist** — WCAG AA as the floor, checked throughout
 31. **Security Review** — never trust the client, validate at every boundary
 32. **Testing** — behavior over implementation, the testing pyramid
+46. **SEO** — crawlability as a prerequisite, metadata specific per page, never a post-launch pass
+48. **Asset Management** — naming conventions, an automated optimization pipeline, licensing tracked
 
 ### Review — the mandatory gates before anything ships
 33. **Awwwards Judge** — the subjective spectacle bar for hero surfaces
