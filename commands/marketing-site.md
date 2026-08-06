@@ -65,6 +65,13 @@ structurally identical to a different, different-register project's nav
 with only the palette changed, that's `layout-system`'s Navigation Is
 Not Fixed problem — re-decide it, don't reuse it.
 
+**Same discipline for the shared footer** — a multi-page site's footer
+usually needs a real sitemap, which makes it even easier to default to
+generic column-of-links chrome than a single landing page's footer.
+Work through `landing-page-design` §3's footer table: does the visual
+language still read as this product, or has it quietly reset to a
+template the moment the "interesting" pages were done?
+
 ## Phase 3 — Review gate (non-negotiable)
 
 - `design-review` on every page

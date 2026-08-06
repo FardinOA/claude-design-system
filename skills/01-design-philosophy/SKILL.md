@@ -188,6 +188,14 @@ How often / how early do users see this surface?
    custom-design it, but don't leave it broken or unstyled either.
 ```
 
+A footer doesn't map cleanly onto any single branch above — it's seen by
+nearly everyone but focused on by almost no one, which is exactly why it
+tends to get **zero** craft by default rather than the *systematic*
+craft the "rare/edge case" branch actually calls for. Systematic still
+means on-register: a footer under a spectacle-register hero shouldn't
+revert to generic chrome just because it isn't a high-craft moment — see
+`11-landing-page-design` §3's footer table for the concrete decisions.
+
 ### 6.3 "Is this decoration or signal?"
 
 ```

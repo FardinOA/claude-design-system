@@ -116,6 +116,36 @@ the same failure as the recolored hero, and just as easy to default
 into without noticing, because nav gets built once early and then never
 revisited.
 
+**Footer Is Not Fixed.** The same failure, one section further down and
+even easier to miss: logo + one-line tagline on the left, three or four
+label-and-links columns (Product/Company/Resources/Legal), a divider,
+then a copyright line and a stray tagline in the bottom bar. This is the
+single most common footer shape regardless of what the product actually
+is, because a footer is built last, treated as pure utility, and gets
+essentially zero design attention by default — which means it's the
+section most likely to silently revert to generic chrome the moment a
+distinctive hero and nav are done. That's a real inconsistency, not a
+neutral choice: a page that commits to a specific visual identity in the
+hero and then ends on boilerplate reads as the identity being a
+costume, not a character. Column count, whether the footer needs a
+comprehensive sitemap at all (a five-page marketing site doesn't need
+four columns of links), and — the part that's easiest to skip — whether
+the footer's *visual language* (shape, texture, iconography, motion)
+still looks like this specific product or has quietly reset to generic
+SaaS chrome, are each a decision. See `11-landing-page-design` §3 for
+the concrete footer table.
+
+**Every Recurring Section Is a Decision, Not Just These Three.** Hero,
+nav, and footer are the three most commonly recolored-instead-of-
+redesigned sections, but they're instances of one general failure, not
+an exhaustive list: any section that recurs across multiple builds —
+a pricing table, a testimonial layout, an FAQ accordion, an empty
+state — is exactly as vulnerable to silently inheriting a memorized
+shape as these three. The check is always the same one used in Decision
+Tree 6.5: compare this section's actual structure against another build
+of it, and if it matches for a different-register product, that's
+evidence of a default, not a decision.
+
 ---
 
 ## 4. Principles
@@ -163,6 +193,11 @@ revisited.
   re-deciding item count, CTA treatment, and top-bar-vs-sidebar against
   *this* product's register and information architecture — see the
   Navigation Is Not Fixed mental model above.
+- Never let a footer default to generic multi-column sitemap chrome
+  just because it's built last and treated as pure utility — its column
+  count, whether it needs a full sitemap at all, and whether its visual
+  language still reads as this specific product are decisions, same as
+  every other section (Footer Is Not Fixed, above).
 
 ---
 
@@ -219,21 +254,26 @@ intentional full-bleed moment — that staying on-grid can't?
 └─ No  → Stay on-grid. "It looked more interesting" is not a reason.
 ```
 
-### 6.5 "Did this structure actually come from the register, or did I default to a memorized shape?"
+### 6.5 "Did this section's structure actually come from the register, or did I default to a memorized shape?"
+
+Applies to any recurring section, not only the hero — nav, footer,
+pricing tables, testimonial layouts, FAQ accordions, anything built more
+than once across different products:
 
 ```
-If you've built another hero/page recently, compare this one's actual
-anatomy against it — not the colors, the structure: is there a badge
-pill or not, how many lines the headline stacks to, whether the CTA is
-one button or a two-button pair, whether there's a side visual and what
-kind (photo / product screenshot / abstract diagram / none), whether
-the layout even splits into two columns at all.
+If you've built another instance of this same kind of section recently
+(another hero, another nav, another footer, ...), compare this one's
+actual anatomy against it — not the colors, the structure. For a hero:
+badge or not, headline line count, one CTA or a pair, visual type. For
+a nav: item count, CTA pairing, chrome weight. For a footer: column
+count, whether it needs a full sitemap at all, whether its visual
+language still reads as this product or has reverted to generic chrome.
 ├─ Structure matches the other build → Stop. That's evidence you
 │  reused a memorized shape rather than deriving one. Go back to
 │  design-philosophy §3 (the register) and re-decide each structural
 │  choice against THIS product specifically — see
-│  `11-landing-page-design`'s Hero Anatomy Is Not Fixed section for the
-│  concrete choices to re-make.
+│  `11-landing-page-design` §3 for the concrete hero, nav, and footer
+│  tables.
 └─ Structure genuinely diverges, for a reason you can state → Correct;
    the register work reached the structure, not just the palette.
 ```

@@ -77,6 +77,14 @@ as genre-saturated as the hero shape, and easier to miss since it
 rarely gets a second look once built (`layout-system`'s Navigation Is
 Not Fixed mental model).
 
+**Check the footer specifically, last.** A wow-moment hero followed by
+a generic multi-column sitemap footer is an internal contradiction: it
+tells a reviewer the distinctive treatment was applied to one surface,
+not to the product's identity. A footer that reverts to boilerplate
+chrome right after a genuinely original hero should cap the Design
+score even if nothing else on the page has an issue — see
+`11-landing-page-design` §3's footer table and its swapped-logo test.
+
 ---
 
 ## 4. Principles
@@ -184,6 +192,8 @@ viewer would screenshot, pause on, or mention unprompted?
 - [ ] A specific, identifiable wow-moment exists
 - [ ] Usability floor (design-review, above-the-fold contract) verified
       as a hard pass, independent of spectacle score
+- [ ] Footer checked specifically — doesn't revert to generic sitemap
+      chrome after a distinctive hero
 - [ ] Re-reviewed from scratch after implementing fixes
 
 ---

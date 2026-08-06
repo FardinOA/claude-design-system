@@ -85,6 +85,14 @@ over. Nav is the easier one to default on since it's built first and
 revisited least; don't let "I'll come back to this" become "I never
 reconsidered it."
 
+**Before finalizing the footer**, run `landing-page-design` §3's footer
+table — column count, sitemap depth, and specifically whether its
+visual language still reads as this product or has quietly reset to
+generic sitemap chrome. The footer is the highest-risk section for this:
+it's built last, after the interesting decisions already feel "done,"
+which is exactly when a default is most likely to slip through
+unexamined.
+
 ## Phase 3 — Review gate (non-negotiable)
 
 Before presenting anything as finished:
@@ -99,5 +107,9 @@ Before presenting anything as finished:
 - Confirm the hero visual passes `landing-page-design` Decision Tree
   6.3's swapped-logo test — if it would still make sense with a
   competitor's logo on it, it hasn't said anything product-specific yet
+- Confirm the footer passes the same swapped-logo test, and specifically
+  that it doesn't revert to generic sitemap chrome right after a
+  distinctive hero — `awwwards-judge` caps the Design score for exactly
+  this inconsistency
 
 Report the actual rubric scores. "Looks good" is not a review.

@@ -63,20 +63,20 @@ that surface (e.g., an awards-entry landing page).
 - Do not produce "generic AI" output — no centered hero + 3 feature cards +
   testimonials template by default. Every layout decision should trace to
   `design-philosophy` and `layout-system`.
-- The centered template isn't the only generic default — the asymmetric
-  "badge pill → big stacked headline → gray subhead → primary/secondary
-  CTA pair → right-side floating card or diagram" hero is just as
-  templated, and it's the current default failure mode: two products
-  with genuinely different registers (a loud consumer utility vs. a
-  calm enterprise SaaS) still coming out with identical hero *structure*,
-  just recolored. Color/type changes alone are not distinctiveness — see
-  `landing-page-design`'s Hero Anatomy Is Not Fixed section and
-  `design-philosophy` §8.
-- The same applies to navigation, and it's easier to miss there because
-  nav gets built once, early, and rarely revisited. "Logo left, links
-  centered, one CTA button right" by default is `layout-system`'s
-  Navigation Is Not Fixed problem — item count, CTA pairing, chrome
-  weight, and top-bar-vs-sidebar are each a decision, not a template.
+- The centered template isn't the only generic default, and color/type
+  changes alone are not distinctiveness. Three specific sections have
+  each been caught converging to one memorized shape regardless of a
+  product's actual register, just recolored: the **hero** ("badge pill →
+  stacked headline → gray subhead → primary/secondary CTA pair →
+  right-side floating card"), the **nav** ("logo left → links centered →
+  one CTA right"), and the **footer** ("logo+tagline → 3-4 link columns
+  → copyright bar") — the last one hit hardest since it's built last and
+  gets zero design attention by default. These three are examples, not
+  an exhaustive list — `layout-system`'s "Every Recurring Section Is a
+  Decision" mental model is the general check: any section built more
+  than once (pricing tables, testimonial layouts, FAQ accordions, ...)
+  is exactly as vulnerable. See `layout-system` §3 and
+  `landing-page-design` §3 for the concrete decision tables.
 
 ## 5. Skill index
 
