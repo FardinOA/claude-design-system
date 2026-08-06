@@ -83,6 +83,17 @@ that surface (e.g., an awards-entry landing page).
   than once (pricing tables, testimonial layouts, FAQ accordions, ...)
   is exactly as vulnerable. See `layout-system` §3 and
   `landing-page-design` §3 for the concrete decision tables.
+- **The eyebrow pill specifically defaults to off, not "depends on
+  register."** It was originally documented as a per-register decision
+  (`landing-page-design` §3's Hero Anatomy table) — in practice, real
+  builds on both a loud-consumer register and a calm-enterprise
+  register still reached for it regardless, meaning "can work if the
+  register calls for it" was too permissive to actually stop the
+  default. The rule now is: no pill without a stated reason beyond
+  register-fit. See `landing-page-design` §3 for concrete alternatives
+  (fold into the headline, plain unboxed text, an inline accent,
+  unboxed icon+label) — there's almost always one of these that carries
+  the same information without the chip.
 
 ## 5. Skill index
 

@@ -78,6 +78,14 @@ did it default to the same shape? If it's the same shape for a
 different-register product, that's a stop — re-decide per
 `layout-system` Decision Tree 6.5.
 
+**The eyebrow pill defaults to off.** Do not add a rounded-border chip
+above the headline unless you can state a reason beyond "it fits the
+register" — that reasoning has already failed in practice on both loud
+and calm registers. If the pill was going to carry a category signal or
+differentiator, use one of §3's alternatives instead: fold it into the
+headline, a plain unboxed kicker line (no border/fill), an inline
+accent word within the headline, or an unboxed icon+label pairing.
+
 **Before laying out the nav**, run the same check using
 `landing-page-design` §3's nav table: item count, CTA pairing, chrome
 weight, sticky-or-not — each decided against the register, not carried

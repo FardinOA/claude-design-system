@@ -75,7 +75,7 @@ it:
 | Decision | A loud, physical, real-world consumer product (register: playful, loud, accessible, warm) | A calm, enterprise/professional platform (register: serious, quiet, premium) |
 |---|---|---|
 | Headline | Short, punchy, could be spoken aloud — energy over precision | Can afford to be longer/more precise; energy would read as untrustworthy |
-| Badge/eyebrow pill | Often unnecessary — the headline should carry all the energy itself | Can work as a calm category-signal, if it's not doing the headline's job for it |
+| Badge/eyebrow pill | **Default: no pill.** The headline should carry all the energy itself | **Default: no pill here either.** A calm register doesn't make the pill free — it's still the single most genre-saturated element in the current hero shape (§8) |
 | CTA pairing | A single, unmistakable action often beats two competing buttons — this audience decides fast | Primary + a lower-stakes secondary (demo, docs) is often genuinely useful — this audience needs to evaluate before committing |
 | Visual | A real photo of the product in actual use, or literal device/context — abstraction reads as evasive for something physical | A screenshot, diagram, or abstraction can work — but should look like *this* product's actual system, not a generic node-web/orbit diagram every AI tool uses |
 | Layout split | Full-bleed, motion, or asymmetric-but-unconventional splits fit an energetic register better than a tidy 50/50 | A calm, even split can be the *correct* deliberate choice here (`layout-system` §6.2) — this is one of the few registers where that's true |
@@ -84,6 +84,43 @@ This table is illustrative, not exhaustive — the point isn't "consumer
 products look like column A." It's that **every row is a decision**, and
 if two products with different registers land in the same cell on every
 row, nobody actually made the decision.
+
+**The eyebrow pill specifically needs a higher bar than the rest of the
+table.** Every other row has a real "it depends on register" answer.
+This one doesn't — a rounded-border chip sitting above the headline,
+containing a short phrase, is currently the single most reached-for
+element in AI-generated heroes, regardless of what the product actually
+is or what register it's in. "It's calm/premium so a pill fits" is not
+a real justification; it's the same default with a different excuse.
+**Treat it as needing an explicit, stated reason to include at all —
+not a default with an opt-out.**
+
+If the pill was trying to carry a category signal, a key
+differentiator, or a trust claim, that information still usually needs
+to exist — it just doesn't need a pill-shaped container to hold it.
+Concrete alternatives, roughly in order of how often they're the right
+call:
+
+1. **Cut it.** Fold whatever it was saying into the headline or subhead
+   directly — a category signal ("wireless microphone") or a
+   differentiator ("zero hardware") is usually stronger as the
+   headline's actual subject than as a preamble to it.
+2. **Plain text, no container.** A short kicker line above the headline
+   — smaller size, a distinct weight or color from the headline — with
+   **no border, no background fill, no rounded shape**. This keeps the
+   "read this first, small" hierarchy signal without the chip object
+   that's become the genre cliché.
+3. **An inline accent within the headline itself** — one word or phrase
+   in the brand color or a different weight, doing the "this is the
+   category/differentiator" job inside the sentence instead of above it.
+4. **Icon + label, unboxed.** If a category marker genuinely needs to
+   stand apart from the headline (rare), pair a small icon with text
+   directly, with no pill/badge container around the pair.
+
+The test either way: would this element survive if every other AI-
+generated landing page stopped using a pill tomorrow? If the honest
+answer is "I'm using it because it's what heroes look like," that's the
+default talking, not a decision.
 
 **The nav bar gets the same treatment.** "Logo left, links centered,
 one CTA button right" is the marketing-site equivalent of the recolored
@@ -164,6 +201,10 @@ the first.
   product's register — a badge pill, a two-button CTA pair, and a
   right-side floating visual are each defaults to justify, not a
   starting template.
+- Never add an eyebrow pill (a rounded-border chip above the headline)
+  without a stated reason beyond "it fits the register" — default to
+  none, per §3's alternatives (fold it into the headline, plain text
+  with no container, an inline accent, or unboxed icon+label).
 - Never let the footer be the one section that gets zero design
   attention — its column count, sitemap depth, and visual language are
   decisions like every other section's, not an exemption because it's
@@ -249,6 +290,13 @@ abstract/systemic (data, integrations, orchestration)?
   icons/logos used as "the AI/integration visual" — recognizable as a
   stock composition regardless of what the product actually connects to
   or how. Passes Decision Tree 6.3's swapped-logo test as a fail.
+- **The eyebrow pill.** A rounded-border chip above the headline,
+  present regardless of register — a loud consumer app and a calm
+  enterprise platform both reaching for the identical chip shape, just
+  recolored. The single most common individual element in genre-
+  saturated AI heroes right now; see §3's alternatives (fold into the
+  headline, plain unboxed text, an inline accent, unboxed icon+label)
+  before defaulting to it.
 - **The recolored nav.** Logo left, links centered, one CTA button
   right, same item count, same weight — across every project regardless
   of register, because nav gets built once and never revisited. See §3's
@@ -278,6 +326,8 @@ abstract/systemic (data, integrations, orchestration)?
 - [ ] Footer's column count, sitemap depth, and visual language were
       decided against this product's register — it isn't the one section
       that got zero design attention by default
+- [ ] No eyebrow pill above the headline unless it has a stated reason
+      beyond "it fits the register" — default is none (§3)
 
 ---
 

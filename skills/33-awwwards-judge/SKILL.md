@@ -71,11 +71,16 @@ button, and a floating card or radiating-hub diagram on the right. A
 page that matches this shape fails the Genre Comparison Test
 automatically, regardless of how well-executed the individual pieces
 are — see `11-landing-page-design`'s Hero Anatomy Is Not Fixed section
-for the decision-by-decision alternative. The same check applies to the
-nav bar above it — "logo left, links centered, one CTA right" is just
-as genre-saturated as the hero shape, and easier to miss since it
-rarely gets a second look once built (`layout-system`'s Navigation Is
-Not Fixed mental model).
+for the decision-by-decision alternative. The eyebrow pill specifically
+is common enough to check on its own, independent of the rest of the
+shape — a page can vary every other row of the Hero Anatomy table and
+still fail this check on the pill alone, since it's the single most
+reached-for individual element regardless of register
+(`11-landing-page-design` §3). The same check applies to the nav bar
+above it — "logo left, links centered, one CTA right" is just as
+genre-saturated as the hero shape, and easier to miss since it rarely
+gets a second look once built (`layout-system`'s Navigation Is Not
+Fixed mental model).
 
 **Check the footer specifically, last.** A wow-moment hero followed by
 a generic multi-column sitemap footer is an internal contradiction: it

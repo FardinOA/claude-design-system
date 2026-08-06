@@ -54,7 +54,10 @@ staff-frontend-engineer → accessibility-specialist
 The register and token decisions from Phase 1 are made **once**, site-
 wide — every page must stay visually consistent with them
 (`design-philosophy` §2: "Consistency is a trust signal, not a style
-rule"). Design the nav and footer once, as a shared `component-design`
+rule"). Any hero across the site defaults to no eyebrow pill above the
+headline, same as a single landing page (`landing-page-design` §3) —
+this default doesn't loosen just because there are more pages to fill.
+Design the nav and footer once, as a shared `component-design`
 component, not rebuilt per page.
 
 **When designing that shared nav**, work through `landing-page-design`

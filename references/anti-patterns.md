@@ -40,6 +40,13 @@ complete list.
   pattern, nav item count and weight, footer column layout — with only
   the palette changed. → `03-layout-system` §3 (Every Recurring Section
   Is a Decision), `11-landing-page-design` §8
+- **The eyebrow pill.** A rounded-border chip above the headline,
+  present on both a loud-consumer register and a calm-enterprise one —
+  the single most reached-for individual hero element right now,
+  regardless of register. Defaults to off; needs a stated reason beyond
+  "it fits." → `11-landing-page-design` §3 (concrete alternatives:
+  fold into the headline, plain unboxed text, an inline accent, unboxed
+  icon+label)
 - **Nested cards.** A card inside a card inside a card, each adding a
   border/shadow/padding layer with no distinct grouping purpose —
   usually a sign two of the "cards" should be one component
