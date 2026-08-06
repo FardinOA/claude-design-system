@@ -77,6 +77,51 @@ general-purpose global state management replacement, and using it for
 high-frequency-updating state causes broad, hard-to-diagnose re-renders
 across every consumer.
 
+**The Feature Folder.** Every feature gets one folder, colocating
+everything that folder needs to be understood and used without hunting
+across the codebase: its component(s), styles, tests, docs, and a single
+`index.ts` that is its entire public API. Genuinely cross-feature
+reusable components (the ones that clear `09-component-design`'s six
+required properties and are actually used by more than one feature) live
+in a separate `shared/ui/` tree, one folder per component, in the same
+shape:
+
+```
+src/
+├── features/
+│   └── checkout/
+│       ├── index.ts              # public API — the ONLY thing other
+│       │                         #   code is allowed to import from
+│       ├── README.md             # what this feature does, key decisions
+│       ├── Checkout.tsx          # main component(s)
+│       ├── Checkout.module.css   # styles
+│       ├── Checkout.test.tsx     # tests
+│       ├── components/           # feature-local sub-components —
+│       │   └── CheckoutSummary.tsx  #   NOT imported by other features
+│       ├── hooks/
+│       │   └── useCheckout.ts
+│       ├── types.ts
+│       └── docs/                 # longer-form docs beyond the README,
+│           └── payment-flow.md   #   if the feature is complex enough
+│                                 #   to need them
+└── shared/
+    └── ui/
+        └── Button/                # one folder per shared component
+            ├── index.ts
+            ├── Button.tsx
+            ├── Button.module.css
+            ├── Button.test.tsx
+            └── README.md
+```
+
+A component belongs in `features/<x>/components/` until a second,
+unrelated feature genuinely needs it — at that point it graduates to
+`shared/ui/`, with its own six-property spec (see
+`templates/component-spec-template.md`), not before. Promoting
+something to shared before it has a second real consumer is speculative
+abstraction; see `09-component-design` §6.1 for the same judgment call
+applied to variants vs. new components.
+
 ---
 
 ## 4. Principles
@@ -94,6 +139,9 @@ across every consumer.
 6. **Memoization is a measurement tool, not a default habit** — apply
    `useMemo`/`useCallback` in response to a measured problem, not
    preemptively everywhere.
+7. **Colocate by feature, not by file type** — a feature's component,
+   styles, tests, and docs live together in one folder; only genuinely
+   cross-feature components live in `shared/ui/`.
 
 ---
 
@@ -115,6 +163,15 @@ across every consumer.
 - Never let a component grow past a single clear responsibility — split
   when a component is doing data-fetching, business logic, and complex
   rendering simultaneously.
+- Never import a file directly from inside another feature's folder
+  (e.g. `features/checkout/components/CheckoutSummary`) — import only
+  from that feature's `index.ts`. If something needs to be used outside
+  its feature, that's the signal to promote it to `shared/ui/`, not to
+  reach past the boundary.
+- Never ship a feature folder or a `shared/ui/` component folder missing
+  its `index.ts` or `README.md` — an undocumented public API is exactly
+  as incomplete as an unspecified component state
+  (`09-component-design` §2).
 
 ---
 
@@ -148,14 +205,33 @@ same time in a way that shouldn't be possible (loading AND error)?
    valid → Separate booleans are fine.
 ```
 
+### 6.4 "Does this component belong in `features/<x>/components/` or `shared/ui/`?"
+```
+Does a second, unrelated feature actually need this right now — not
+"might need it later"?
+├─ No → Keep it in the owning feature's components/ folder. It isn't
+│       exported from the feature's index.ts.
+└─ Yes → Promote it to shared/ui/, give it its own folder and README,
+   and verify it clears 09-component-design's six required properties
+   first — a shared component gets held to a higher completeness bar
+   than a feature-local one, since more callers now depend on it.
+```
+
 ---
 
 ## 7. Best Practices
 
 - Structure folders by feature/domain, not by file type, for anything
-  beyond a small app (`features/checkout/` containing its components,
-  hooks, and types together, rather than a global `components/`,
-  `hooks/`, `types/` split).
+  beyond a small app — see the Feature Folder mental model (§3) for the
+  concrete shape. A global `components/`, `hooks/`, `types/` split
+  scales badly past a handful of features; colocation doesn't.
+- Write the feature's `README.md` as you build it, not retroactively —
+  it should answer "what does this do and why" for someone who has
+  never opened the folder, the same standard `09-component-design`
+  holds a component's spec to.
+- Keep a feature's `index.ts` as its only public export surface —
+  reviewers should be able to tell a feature's entire contract by
+  reading one short file.
 - Name things for what they are, not how they're implemented
   (`useCurrentUser`, not `useUserContextValue`).
 - Keep components focused on one responsibility — extract data-fetching
@@ -185,6 +261,18 @@ same time in a way that shouldn't be possible (loading AND error)?
 - **Preemptive memoization everywhere.** `useMemo`/`useCallback` wrapped
   around every value and function "for performance" with no measured
   bottleneck, adding complexity without benefit.
+- **Type-based folders.** A global `components/`, `hooks/`, `utils/`
+  split where understanding one feature means jumping between three
+  unrelated top-level folders, instead of one colocated feature folder.
+- **Reaching across a feature boundary.** Importing
+  `features/checkout/components/CheckoutSummary` directly from a
+  different feature instead of through `checkout`'s `index.ts` — or,
+  worse, instead of promoting the component to `shared/ui/` once it's
+  genuinely needed in two places.
+- **Premature promotion to `shared/ui/`.** Moving a component out of its
+  feature folder "in case it's useful elsewhere" before a second real
+  consumer exists — speculative shared components drift out of sync
+  with the one feature that actually uses them.
 
 ---
 
@@ -196,6 +284,11 @@ same time in a way that shouldn't be possible (loading AND error)?
 - [ ] Components have a single clear responsibility
 - [ ] Error boundaries present around risky UI boundaries
 - [ ] Data-fetching centralized, not scattered inline
+- [ ] Every feature folder has an `index.ts` (its only public API) and a
+      `README.md`
+- [ ] No cross-feature import reaches past a feature's `index.ts`
+- [ ] Every `shared/ui/` component clears `09-component-design`'s six
+      required properties, not just "it works"
 
 ---
 
@@ -208,6 +301,7 @@ same time in a way that shouldn't be possible (loading AND error)?
 | State modeling | Boolean soup with possible contradictions | Discriminated unions where states are exclusive |
 | Component focus | God components with mixed responsibilities | Each component has one clear responsibility |
 | Architecture predictability | Novel, inconsistent patterns per file | Consistent, boring, well-understood patterns |
+| Folder structure | Type-based split, no clear public API per feature | Colocated feature folders, `index.ts` is the only import surface |
 
 ---
 

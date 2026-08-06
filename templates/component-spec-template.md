@@ -5,6 +5,12 @@ missing any one of these sections below is not done, regardless of how
 polished its default state looks. Fill this out before implementation
 starts, not retroactively documented after.
 
+**For a genuinely cross-feature component**, this filled-out document
+*is* that component's `shared/ui/<Component>/README.md` — see
+`24-staff-frontend-engineer`'s Feature Folder mental model for the full
+folder shape (`index.ts`, styles, tests, and this README colocated
+together). Don't keep this spec somewhere it can drift from the code.
+
 ---
 
 ## Component: _______________

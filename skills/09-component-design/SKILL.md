@@ -128,6 +128,11 @@ Does this component have more than 2–3 optional sections/slots
 - Write the Six Properties spec as documentation living next to the
   component, not only in a design file — engineers implementing it should
   find states/accessibility/responsive behavior without hunting.
+  Concretely: for a genuinely cross-feature component, this spec *is*
+  that component's `shared/ui/<Component>/README.md` (see
+  `24-staff-frontend-engineer`'s Feature Folder mental model for the
+  folder shape, and `templates/component-spec-template.md` for the spec
+  itself) — not a separate doc that drifts from the code.
 - Default every interactive component to a real, visible focus ring
   (using `border-focus` / `duration-fast` tokens) rather than
   `outline: none` — a shockingly common and serious accessibility
