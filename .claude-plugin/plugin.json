@@ -1,10 +1,16 @@
 {
   "name": "sudo-designer",
   "version": "1.0.0",
-  "description": "Complete 38-skill production-grade design and frontend engineering framework — Foundation (design philosophy, tokens, layout, typography, color, spacing, iconography, hierarchy), Design (components, dashboards, landing pages, mobile, responsive, dark mode, data viz, empty states, forms, copywriting), Motion (principles, Framer Motion, GSAP, scroll storytelling, microinteractions), Engineering (staff frontend engineer, Next.js, React, TypeScript, Tailwind, performance, accessibility, security, testing), and Review (Awwwards judge, design review, code review, product review, UX review, performance audit). Each skill reads like an internal engineering handbook, not a prompt.",
+  "description": "Complete 38-skill production-grade design and frontend engineering framework — Foundation (design philosophy, tokens, layout, typography, color, spacing, iconography, hierarchy), Design (components, dashboards, landing pages, mobile, responsive, dark mode, data viz, empty states, forms, copywriting), Motion (principles, Framer Motion, GSAP, scroll storytelling, microinteractions), Engineering (staff frontend engineer, Next.js, React, TypeScript, Tailwind, performance, accessibility, security, testing), and Review (Awwwards judge, design review, code review, product review, UX review, performance audit). Each skill reads like an internal engineering handbook, not a prompt. Ships with 4 guided slash commands (/landing-page, /marketing-site, /dashboard, /saas-product) that gather requirements before routing through the skill chain.",
   "author": {
     "name": "your-name-here"
   },
+  "commands": [
+    "./commands/landing-page.md",
+    "./commands/marketing-site.md",
+    "./commands/dashboard.md",
+    "./commands/saas-product.md"
+  ],
   "skills": [
     "./skills/01-design-philosophy",
     "./skills/02-design-tokens",

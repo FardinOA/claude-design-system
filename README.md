@@ -30,13 +30,15 @@ assistant.
 ## Install
 
 **Quick (no marketplace):** copy `skills/*` into your project's
-`.claude/skills/` — Claude Code picks them up automatically.
+`.claude/skills/`, and `commands/*` into `.claude/commands/` — Claude
+Code picks both up automatically.
 
 ```bash
 cp -r skills/* /path/to/your-project/.claude/skills/
+cp -r commands/* /path/to/your-project/.claude/commands/
 ```
 
-**As a proper plugin:**
+**As a proper plugin (skills and commands both included):**
 ```
 /plugin marketplace add /path/to/sudo-designer
 /plugin install sudo-designer@claude-design-system-marketplace
@@ -45,6 +47,25 @@ cp -r skills/* /path/to/your-project/.claude/skills/
 See `CLAUDE.md` for the full routing table — which skills to consult for
 which kind of task, and the non-negotiables (nothing ships without its
 review skill; tokens before raw values; Server Components first, etc.).
+
+## Commands
+
+Four guided slash commands, each a requirements interview followed by
+the matching skill chain and review gate — not a raw prompt template.
+None of them writes a line of code until the interview is answered.
+
+| Command | For | Routes through |
+|---|---|---|
+| `/landing-page` | A single conversion-driven page | `design-philosophy → design-tokens → layout-system → landing-page-design → typography → color-system → component-design → copywriting → staff-frontend-engineer → accessibility-specialist` → `design-review` + `awwwards-judge` |
+| `/marketing-site` | A multi-page site (home, pricing, about, blog, …) | Same chain as above, applied per page, with register/tokens decided once site-wide → `design-review` + `awwwards-judge` on the highest-intent pages + `ux-review` on the cross-page path |
+| `/dashboard` | An internal tool, admin panel, or analytics view | `design-philosophy → design-tokens → layout-system → dashboard-design → data-visualization → component-design → react-architect/nextjs-architect → accessibility-specialist` → `design-review` + `code-review` |
+| `/saas-product` | A full product: marketing + app + auth + billing | Scopes which surfaces are needed first, then composes the chains above per surface, with `security-review` mandatory on any auth/billing surface |
+
+Each command opens by asking what it actually needs to know — the
+argument a landing page has to win, who uses a dashboard and how often,
+which surfaces a SaaS build needs right now — rather than assuming a
+default shape. See any file in `commands/` for the exact requirements
+interview.
 
 ## See it in action
 
@@ -98,10 +119,15 @@ task routes through:
 ```
 sudo-designer/
 ├── .claude-plugin/
-│   ├── plugin.json          # plugin manifest, all 38 skills registered
+│   ├── plugin.json          # plugin manifest — 38 skills + 4 commands registered
 │   └── marketplace.json     # local marketplace catalog
 ├── CLAUDE.md                 # global operating rules + skill routing table
 ├── README.md                 # this file
+├── commands/                 # 4 guided slash commands (requirements interview + routing)
+│   ├── landing-page.md
+│   ├── marketing-site.md
+│   ├── dashboard.md
+│   └── saas-product.md
 └── skills/                   # all 38 skills, each with SKILL.md
     ├── 01-design-philosophy/
     ├── 02-design-tokens/
@@ -109,10 +135,11 @@ sudo-designer/
     └── 38-performance-audit/
 ```
 
-(`templates/`, `checklists/`, `references/`, `prompts/` exist as
-placeholders for future expansion — starter project shapes, condensed
-notes on external authorities like Refactoring UI/Apple HIG/Material 3,
-and cross-cutting checklists. `references/refactoring-ui.md` is already
+(`templates/`, `checklists/`, `prompts/` exist as placeholders for
+future expansion — starter project shapes and reusable prompt snippets
+distinct from the `commands/` slash commands above. `references/` holds
+condensed notes on external authorities like Refactoring UI/Apple
+HIG/Material 3; `references/refactoring-ui.md` is already
 populated. Not required for the skills to function.)
 
 ## The 38 skills
