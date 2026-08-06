@@ -21,7 +21,7 @@ assistant.
 **As a proper plugin:**
 ```
 /plugin marketplace add /path/to/claude-design-system
-/plugin install claude-design-system@claude-design-system-marketplace
+/plugin install sudo-designer@claude-design-system-marketplace
 ```
 
 See `CLAUDE.md` for the full routing table — which skills to consult for

@@ -1,5 +1,5 @@
 {
-  "name": "claude-design-system",
+  "name": "sudo-designer",
   "version": "1.0.0",
   "description": "Complete 38-skill production-grade design and frontend engineering framework — Foundation (design philosophy, tokens, layout, typography, color, spacing, iconography, hierarchy), Design (components, dashboards, landing pages, mobile, responsive, dark mode, data viz, empty states, forms, copywriting), Motion (principles, Framer Motion, GSAP, scroll storytelling, microinteractions), Engineering (staff frontend engineer, Next.js, React, TypeScript, Tailwind, performance, accessibility, security, testing), and Review (Awwwards judge, design review, code review, product review, UX review, performance audit). Each skill reads like an internal engineering handbook, not a prompt.",
   "author": {
