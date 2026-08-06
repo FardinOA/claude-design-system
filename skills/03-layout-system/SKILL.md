@@ -197,6 +197,25 @@ intentional full-bleed moment — that staying on-grid can't?
 └─ No  → Stay on-grid. "It looked more interesting" is not a reason.
 ```
 
+### 6.5 "Did this structure actually come from the register, or did I default to a memorized shape?"
+
+```
+If you've built another hero/page recently, compare this one's actual
+anatomy against it — not the colors, the structure: is there a badge
+pill or not, how many lines the headline stacks to, whether the CTA is
+one button or a two-button pair, whether there's a side visual and what
+kind (photo / product screenshot / abstract diagram / none), whether
+the layout even splits into two columns at all.
+├─ Structure matches the other build → Stop. That's evidence you
+│  reused a memorized shape rather than deriving one. Go back to
+│  design-philosophy §3 (the register) and re-decide each structural
+│  choice against THIS product specifically — see
+│  `11-landing-page-design`'s Hero Anatomy Is Not Fixed section for the
+│  concrete choices to re-make.
+└─ Structure genuinely diverges, for a reason you can state → Correct;
+   the register work reached the structure, not just the palette.
+```
+
 ---
 
 ## 7. Best Practices

@@ -67,13 +67,30 @@ Write the emotional register down explicitly before touching layout.
 Every surviving section from Phase 1 must be justifiable in one sentence
 (`design-philosophy` §10 checklist) or it doesn't ship.
 
+**Before laying out the hero specifically**, work through
+`landing-page-design`'s Hero Anatomy Is Not Fixed table (§3) row by row
+against the register from Phase 1 — badge or not, headline length, CTA
+count and pairing, visual type, layout split. State the decision and the
+one-sentence reason for each row. If you've built another landing page
+in this session, explicitly compare: does this hero's anatomy actually
+differ from that one in a way that traces to a different register, or
+did it default to the same shape? If it's the same shape for a
+different-register product, that's a stop — re-decide per
+`layout-system` Decision Tree 6.5.
+
 ## Phase 3 — Review gate (non-negotiable)
 
 Before presenting anything as finished:
 - `design-review` — the scored 10-category correctness gate
 - `awwwards-judge` — landing pages are explicitly named in `CLAUDE.md`'s
-  non-negotiables as needing this on top of design-review
+  non-negotiables as needing this on top of design-review. Its Genre
+  Comparison Test explicitly fails a page matching the "badge + stacked
+  headline + two-button CTA + floating visual" shape by name — check
+  against that specifically, not just general polish.
 - Re-run `design-philosophy`'s own checklist: grayscale test, one
   focal point per view, register match
+- Confirm the hero visual passes `landing-page-design` Decision Tree
+  6.3's swapped-logo test — if it would still make sense with a
+  competitor's logo on it, it hasn't said anything product-specific yet
 
 Report the actual rubric scores. "Looks good" is not a review.

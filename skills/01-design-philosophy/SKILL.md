@@ -136,6 +136,12 @@ is a craft-allocation failure, not a design win.
   3 cards + testimonials + CTA") without deliberately deciding that shape is
   correct for this product's message. See `layout-system` for the layout
   consequences of this rule.
+- Never let two products with genuinely different emotional registers
+  (§3) end up with the same hero *structure* — same badge-or-not, same
+  headline line count, same CTA pairing, same visual type and position.
+  If only the color palette changed between them, the register work
+  didn't actually reach the structure — it stopped at the surface. See
+  `landing-page-design`'s Hero Anatomy Is Not Fixed section.
 - Never introduce a new color, weight, radius, or shadow value that isn't
   already in the token set (see `design-tokens`) without a documented
   reason and a token update — one-off values are how systems rot.
@@ -230,6 +236,15 @@ Does it communicate state, hierarchy, or affordance
   in that order, on every project, regardless of what the product actually
   needs to communicate. This is the single most common failure mode and the
   fastest way to look like every other AI-generated site.
+- **The other template shape.** Badge pill above the headline, a big
+  bold headline stacked across 3-5 lines, a gray one-paragraph subhead,
+  a solid-brand-color primary button next to an outline/dark secondary
+  button, and a floating card or abstract diagram on the right — applied
+  to a loud consumer utility app and a calm enterprise SaaS platform
+  alike, with only the palette swapped. This is just as generic as the
+  centered template; it just doesn't feel that way because it isn't
+  centered. Two products with different registers producing this same
+  anatomy is the signal, not the color difference between them.
 - **Decoration as a substitute for hierarchy.** Adding a gradient or a
   glow to make something "pop" instead of fixing its size, weight, or
   position in the actual hierarchy.

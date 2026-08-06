@@ -61,6 +61,30 @@ legitimate) and map each to a specific section that addresses it. Sections
 that don't map to a real objection or a step toward conversion should be
 cut.
 
+**Hero Anatomy Is Not Fixed.** A hero has no default shape. "Badge pill
++ big stacked headline + gray subhead + two-button CTA + right-side
+floating visual" is not a neutral starting point — it's one specific
+composition that happens to be extremely common right now, and reaching
+for it by habit produces the exact failure `01-design-philosophy` §8
+warns about: two products with different registers ending up
+structurally identical, just recolored. Every piece of hero anatomy is a
+decision that should be re-made per product, against its register
+(`design-philosophy` §3) and the psychology of who's actually looking at
+it:
+
+| Decision | A loud, physical, real-world consumer product (register: playful, loud, accessible, warm) | A calm, enterprise/professional platform (register: serious, quiet, premium) |
+|---|---|---|
+| Headline | Short, punchy, could be spoken aloud — energy over precision | Can afford to be longer/more precise; energy would read as untrustworthy |
+| Badge/eyebrow pill | Often unnecessary — the headline should carry all the energy itself | Can work as a calm category-signal, if it's not doing the headline's job for it |
+| CTA pairing | A single, unmistakable action often beats two competing buttons — this audience decides fast | Primary + a lower-stakes secondary (demo, docs) is often genuinely useful — this audience needs to evaluate before committing |
+| Visual | A real photo of the product in actual use, or literal device/context — abstraction reads as evasive for something physical | A screenshot, diagram, or abstraction can work — but should look like *this* product's actual system, not a generic node-web/orbit diagram every AI tool uses |
+| Layout split | Full-bleed, motion, or asymmetric-but-unconventional splits fit an energetic register better than a tidy 50/50 | A calm, even split can be the *correct* deliberate choice here (`layout-system` §6.2) — this is one of the few registers where that's true |
+
+This table is illustrative, not exhaustive — the point isn't "consumer
+products look like column A." It's that **every row is a decision**, and
+if two products with different registers land in the same cell on every
+row, nobody actually made the decision.
+
 ---
 
 ## 4. Principles
@@ -74,6 +98,10 @@ cut.
    (`03-layout-system` §6.1).
 5. **Social proof is specific, not generic** — a named result beats a
    vague "loved by thousands."
+6. **Hero anatomy is re-decided per product** — badge or not, headline
+   length, CTA count and pairing, visual type, and layout split are each
+   a register-driven decision (§3, Hero Anatomy Is Not Fixed), not
+   inherited from the last hero built.
 
 ---
 
@@ -90,6 +118,11 @@ cut.
   specific, checkable claim is available.
 - Never bury the primary CTA below multiple scroll-lengths of content
   it's the destination of — repeat it at logical intervals instead.
+- Never carry a hero's structure over from a different product without
+  re-deciding each row of §3's Hero Anatomy table against *this*
+  product's register — a badge pill, a two-button CTA pair, and a
+  right-side floating visual are each defaults to justify, not a
+  starting template.
 
 ---
 
@@ -111,6 +144,22 @@ visitor toward the primary CTA?
 ├─ Yes → Keep, sized per its importance to that objection
          (03-layout-system §6.3).
 └─ No → Cut it.
+```
+
+### 6.3 "What should the hero visual actually show?"
+```
+Is the product's value fundamentally physical/real-world (used in a
+real room, on a real body, on a real device) or fundamentally
+abstract/systemic (data, integrations, orchestration)?
+├─ Physical/real-world → A literal photo or recognizable real-use
+│  context beats an abstract diagram — abstraction here reads as
+│  evasive ("show me it actually working," not a stylized icon of it).
+└─ Abstract/systemic → A diagram or screenshot can work, but it must
+   represent THIS product's actual model (its real integrations, its
+   real data flow) — not a generic radiating-hub-and-nodes shape that
+   would be equally true of any AI/SaaS product. If the diagram would
+   still make sense with the logo swapped for a competitor's, it hasn't
+   said anything product-specific yet.
 ```
 
 ---
@@ -144,6 +193,17 @@ visitor toward the primary CTA?
   headline instead of picking the single strongest one.
 - **Unmapped sections.** A section that exists because "landing pages
   usually have one" rather than because it addresses a real objection.
+- **The recolored hero.** Badge pill, big stacked headline, gray
+  subhead, primary/secondary CTA pair, right-side floating card or
+  diagram — built for a loud consumer app and a calm enterprise
+  platform alike, with only the palette changed between them. See §3's
+  Hero Anatomy table: if every row landed in the same place for two
+  different-register products, the structure was inherited, not
+  decided.
+- **The generic systems diagram.** A radiating hub with lines to app
+  icons/logos used as "the AI/integration visual" — recognizable as a
+  stock composition regardless of what the product actually connects to
+  or how. Passes Decision Tree 6.3's swapped-logo test as a fail.
 
 ---
 
@@ -154,6 +214,10 @@ visitor toward the primary CTA?
 - [ ] One primary CTA, consistent and repeated at natural intervals
 - [ ] Every section traces to a real objection or conversion step
 - [ ] Social proof is specific and checkable, not generic
+- [ ] Every row of the Hero Anatomy table (§3) was a deliberate decision
+      for this product, not inherited from a prior build
+- [ ] Hero visual passes the swapped-logo test (6.3) — it says something
+      specific to this product, not any product in its category
 
 ---
 
@@ -164,6 +228,7 @@ visitor toward the primary CTA?
 | Fold clarity | What/who/next unclear on first screen | All three answered within the first viewport |
 | CTA focus | Multiple competing CTAs | One clear primary, consistently weighted |
 | Structural intent | Generic template order | Structure follows this product's specific argument |
+| Hero distinctiveness | Same badge/headline/CTA-pair/visual anatomy as other products, just recolored | Every hero anatomy decision (§3) traced to this product's specific register |
 | Proof quality | Vague superlatives | Specific, checkable social proof |
 
 ---

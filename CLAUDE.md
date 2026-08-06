@@ -63,6 +63,15 @@ that surface (e.g., an awards-entry landing page).
 - Do not produce "generic AI" output — no centered hero + 3 feature cards +
   testimonials template by default. Every layout decision should trace to
   `design-philosophy` and `layout-system`.
+- The centered template isn't the only generic default — the asymmetric
+  "badge pill → big stacked headline → gray subhead → primary/secondary
+  CTA pair → right-side floating card or diagram" hero is just as
+  templated, and it's the current default failure mode: two products
+  with genuinely different registers (a loud consumer utility vs. a
+  calm enterprise SaaS) still coming out with identical hero *structure*,
+  just recolored. Color/type changes alone are not distinctiveness — see
+  `landing-page-design`'s Hero Anatomy Is Not Fixed section and
+  `design-philosophy` §8.
 
 ## 5. Skill index
 

@@ -63,6 +63,16 @@ belongs in that set as unremarkable, or does it stand out from it? If
 it would blend in, it fails this specific bar (even if it would pass
 `design-review` easily).
 
+**The named genre-saturated hero.** One specific composition is common
+enough right now to check for by name every time: badge pill above the
+headline, a big bold headline stacked 3-5 lines, a gray one-paragraph
+subhead, a solid-color primary button beside an outline/dark secondary
+button, and a floating card or radiating-hub diagram on the right. A
+page that matches this shape fails the Genre Comparison Test
+automatically, regardless of how well-executed the individual pieces
+are — see `11-landing-page-design`'s Hero Anatomy Is Not Fixed section
+for the decision-by-decision alternative.
+
 ---
 
 ## 4. Principles
