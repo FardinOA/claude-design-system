@@ -1,6 +1,10 @@
-# Claude Design System (CDSF)
+# sudo-designer
 
-**Status: complete — all 38 skills built.**
+![skills](https://img.shields.io/badge/skills-38-6366f1)
+![status](https://img.shields.io/badge/status-complete-22c55e)
+![claude code](https://img.shields.io/badge/claude%20code-plugin-111827)
+
+> Elevated privileges for design taste.
 
 A production-grade Claude Code plugin: 38 skills, each a standalone
 internal-handbook-style document that encodes the mindset, rules, and
@@ -13,14 +17,28 @@ Drop this into any Claude Code project so Claude behaves like a
 coordinated team of specialists instead of a single generalist
 assistant.
 
+## At a glance
+
+| Phase | Skills | Answers |
+|---|---|---|
+| **Foundation** | 8 | What are the tokens, and what's the taste filter everything else passes through? |
+| **Design** | 10 | How does that foundation become a real screen — dashboard, landing page, form, empty state? |
+| **Motion** | 5 | Does this animation earn its place, and how is it actually implemented? |
+| **Engineering** | 9 | Is the code itself correct — architecture, types, performance, security, accessibility? |
+| **Review** | 6 | Is this actually done, and by whose bar? |
+
 ## Install
 
 **Quick (no marketplace):** copy `skills/*` into your project's
 `.claude/skills/` — Claude Code picks them up automatically.
 
+```bash
+cp -r skills/* /path/to/your-project/.claude/skills/
+```
+
 **As a proper plugin:**
 ```
-/plugin marketplace add /path/to/claude-design-system
+/plugin marketplace add /path/to/sudo-designer
 /plugin install sudo-designer@claude-design-system-marketplace
 ```
 
@@ -28,10 +46,57 @@ See `CLAUDE.md` for the full routing table — which skills to consult for
 which kind of task, and the non-negotiables (nothing ships without its
 review skill; tokens before raw values; Server Components first, etc.).
 
+## See it in action
+
+A prompt like *"add dark mode to the settings page"* doesn't get treated
+as one undifferentiated ask. Per `CLAUDE.md`'s routing table, a
+dashboard/internal-tool task pulls in:
+
+```
+design-philosophy → design-tokens → layout-system → dashboard-design →
+data-visualization → component-design → react-architect/nextjs-architect →
+accessibility-specialist → design-review
+```
+
+and `14-dark-mode` + `05-color-system` layer on for the dark-mode work
+specifically. That's the difference between "make it dark" and enforcing
+a rule like this one, straight from `05-color-system`'s anti-patterns:
+
+> **Mechanically inverted dark mode.** Light-mode hex values run through
+> an automatic invert filter — produces muddy, harsh, or washed-out
+> results instead of a deliberately tuned dark palette.
+
+Every skill ends in a scored self-review rubric, so "done" isn't a vibe —
+before shipping, this work gets checked against rows like:
+
+| Category | 1 (fail) | 5 (pass) |
+|---|---|---|
+| Dark mode quality | Naive inversion, harsh/muddy | Deliberately tuned per token, comfortable to view |
+
+*(from `05-color-system`'s Self-Review Rubric, §11)*
+
+## Non-negotiables
+
+Straight from `CLAUDE.md` §2 — these apply regardless of which skills a
+task routes through:
+
+> - **Nothing ships without its review skill.** A component isn't done
+>   after it looks right; it needs `accessibility-specialist`. Code
+>   isn't done after it works; it needs `code-review`.
+> - **Tokens before values.** No raw hex, no raw px spacing, no
+>   arbitrary Tailwind value ships without checking `design-tokens`
+>   first.
+> - **Server Components first**, unless a skill explicitly justifies a
+>   client boundary.
+> - **Never skip straight to code.** Design-facing work starts at
+>   `design-philosophy`, not at the component.
+> - **Self-review before handoff.** Every skill's rubric runs before
+>   presenting work as finished, not after the user points out the gaps.
+
 ## Structure
 
 ```
-claude-design-system/
+sudo-designer/
 ├── .claude-plugin/
 │   ├── plugin.json          # plugin manifest, all 38 skills registered
 │   └── marketplace.json     # local marketplace catalog
@@ -47,7 +112,8 @@ claude-design-system/
 (`templates/`, `checklists/`, `references/`, `prompts/` exist as
 placeholders for future expansion — starter project shapes, condensed
 notes on external authorities like Refactoring UI/Apple HIG/Material 3,
-and cross-cutting checklists. Not required for the skills to function.)
+and cross-cutting checklists. `references/refactoring-ui.md` is already
+populated. Not required for the skills to function.)
 
 ## The 38 skills
 
