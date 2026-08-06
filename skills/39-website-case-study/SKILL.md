@@ -16,10 +16,11 @@ as research. Independent of build order — usable before `01` or after
 `38`.
 **Depends on:** applies the analytical lenses already defined by
 `03-layout-system`, `04-typography`, `05-color-system`,
-`08-visual-hierarchy`, `18-copywriting`, `19-motion-principles`,
-`23-microinteractions`, `29-performance-engineer`,
-`30-accessibility-specialist`, `33-awwwards-judge` — outward, at a site
-you didn't build, rather than re-deriving each analysis from scratch
+`08-visual-hierarchy`, `12-mobile-design`, `13-responsive-design`,
+`18-copywriting`, `19-motion-principles`, `23-microinteractions`,
+`29-performance-engineer`, `30-accessibility-specialist`,
+`33-awwwards-judge` — outward, at a site you didn't build, rather than
+re-deriving each analysis from scratch
 **Feeds into:** `01-design-philosophy` (register decisions grounded in
 real references), `11-landing-page-design` (a growing pattern library
 instead of re-deciding hero/nav/footer choices from zero every time)
@@ -84,10 +85,16 @@ all of this into a first impression wearing the format of an analysis.
 size alone; the two-weight discipline). Color through `05-color-system`
 (is there evidence of a systematic ramp, or eyeballed one-offs). Motion
 through `19-motion-principles` (does every animation answer a "why").
-Accessibility through `30-accessibility-specialist`'s actual checklist.
-Spectacle through `33-awwwards-judge`'s Genre Comparison Test. Applying
-someone else's site to this plugin's own rubrics is what turns research
-into something the rest of the system can use.
+Responsive behavior through `13-responsive-design`'s actual test — does
+the layout genuinely *reflow* at breakpoints (different column counts,
+different information priority, different navigation pattern) or does
+it just resize the same structure smaller, and mobile-specific
+interaction through `12-mobile-design` (touch target sizing, thumb
+reach, what got deprioritized on the small screen and why). Accessibility
+through `30-accessibility-specialist`'s actual checklist. Spectacle
+through `33-awwwards-judge`'s Genre Comparison Test. Applying someone
+else's site to this plugin's own rubrics is what turns research into
+something the rest of the system can use.
 
 **The Narrative Arc.** Marketing pages tend to follow a
 hook → problem → agitation → solution → proof → objection-handling →
@@ -199,12 +206,17 @@ lenses in Phase 3.
 **Phase 3 — Apply each existing skill's lens to what was observed,**
 by name: navigation structure via `layout-system`'s Navigation Is Not
 Fixed framework; typography via `04-typography`; color via
-`05-color-system`; grid/rhythm via `03-layout-system`; motion via
-`19-motion-principles` and `23-microinteractions`; narrative and copy
-via `18-copywriting` plus the hook→problem→agitation→solution→proof→CTA
-arc; accessibility via `30-accessibility-specialist`'s checklist;
-performance via `29-performance-engineer`; originality/spectacle via
-`33-awwwards-judge`'s Genre Comparison Test.
+`05-color-system`; grid/rhythm via `03-layout-system`; responsive
+behavior via `13-responsive-design` (reflow vs. resize — did structure,
+column count, or information priority actually change at breakpoints,
+or did everything just scale down) and mobile-specific interaction via
+`12-mobile-design` (touch targets, thumb reach, what was cut for small
+screens and why); motion via `19-motion-principles` and
+`23-microinteractions`; narrative and copy via `18-copywriting` plus the
+hook→problem→agitation→solution→proof→CTA arc; accessibility via
+`30-accessibility-specialist`'s checklist; performance via
+`29-performance-engineer`; originality/spectacle via `33-awwwards-judge`'s
+Genre Comparison Test.
 
 - Map the full information architecture — every section, its purpose,
   its audience, its message, and why it sits where it does in the
@@ -224,17 +236,21 @@ performance via `29-performance-engineer`; originality/spectacle via
 4. Storytelling & Narrative Arc
 5. Visual Design — typography, color, layout, spacing (cite `04`/`05`/`03`/`06`)
 6. Motion & Interaction (cite `19`/`23`)
-7. Accessibility (cite `30`)
-8. Performance & Engineering Inference — confidence-scaled (cite `29`)
-9. Product Psychology & Conversion Strategy
-10. **Pattern Library** — the core deliverable; every entry has purpose,
+7. **Responsive & Mobile Behavior** — does structure genuinely reflow at
+   breakpoints or just resize (cite `13-responsive-design`'s Reflow
+   Point); touch targets, thumb reach, and what got cut for small
+   screens and why (cite `12-mobile-design`)
+8. Accessibility (cite `30`)
+9. Performance & Engineering Inference — confidence-scaled (cite `29`)
+10. Product Psychology & Conversion Strategy
+11. **Pattern Library** — the core deliverable; every entry has purpose,
     why it works, when to use it, when not to, implementation notes
-11. Weaknesses & Critique — honest, specific, what an Awwwards judge
+12. Weaknesses & Critique — honest, specific, what an Awwwards judge
     (`33-awwwards-judge`) would flag
-12. 10 Reusable Lessons — non-site-specific, transferable
-13. Scores — Originality, Storytelling, Hierarchy, Typography, Motion,
-    Accessibility, Performance, Conversion, Overall (1-10 each, every
-    score with stated reasoning, not a bare number)
+13. 10 Reusable Lessons — non-site-specific, transferable
+14. Scores — Originality, Storytelling, Hierarchy, Typography, Motion,
+    Responsive Craft, Accessibility, Performance, Conversion, Overall
+    (1-10 each, every score with stated reasoning, not a bare number)
 
 ---
 
@@ -256,6 +272,11 @@ performance via `29-performance-engineer`; originality/spectacle via
   typography, color, or motion rules from scratch instead of citing and
   applying `30-accessibility-specialist`, `04-typography`,
   `05-color-system`, `19-motion-principles` directly.
+- **"Checked responsive" as a screenshot, not an analysis.** Resizing the
+  window and noting "it looks fine on mobile" without checking whether
+  anything actually *reflowed* (`13-responsive-design`'s core question)
+  — a different column count, a different nav pattern, reprioritized
+  content — versus everything just scaling down proportionally.
 
 ---
 
@@ -293,7 +314,10 @@ performance via `29-performance-engineer`; originality/spectacle via
 - [ ] Forms and validation states
 - [ ] Pricing and FAQ
 - [ ] Footer
-- [ ] Responsive behavior across at least mobile/tablet/desktop
+- [ ] Responsive behavior across at least mobile/tablet/desktop — check
+      for actual reflow (`13-responsive-design`), not just resizing
+- [ ] Mobile-specific interaction — touch target sizing, thumb reach,
+      what content/features were cut for small screens (`12-mobile-design`)
 - [ ] Dark mode, if present
 - [ ] Loading, empty, and error states
 - [ ] 404 / not-found page
@@ -332,9 +356,10 @@ performance via `29-performance-engineer`; originality/spectacle via
 
 - `01-design-philosophy`, `03-layout-system`, `04-typography`,
   `05-color-system`, `08-visual-hierarchy`, `11-landing-page-design`,
-  `18-copywriting`, `19-motion-principles`, `23-microinteractions`,
-  `29-performance-engineer`, `30-accessibility-specialist`,
-  `33-awwwards-judge` — the lenses this skill applies outward.
+  `12-mobile-design`, `13-responsive-design`, `18-copywriting`,
+  `19-motion-principles`, `23-microinteractions`, `29-performance-engineer`,
+  `30-accessibility-specialist`, `33-awwwards-judge` — the lenses this
+  skill applies outward.
 - Awwwards, Land-book, Godly, Site of the Day archives — primary source
   material for what's worth studying.
 - AIDA / PAS direct-response copywriting frameworks — the narrative-arc
