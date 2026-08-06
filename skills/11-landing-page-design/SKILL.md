@@ -76,14 +76,48 @@ it:
 |---|---|---|
 | Headline | Short, punchy, could be spoken aloud — energy over precision | Can afford to be longer/more precise; energy would read as untrustworthy |
 | Badge/eyebrow pill | **Default: no pill.** The headline should carry all the energy itself | **Default: no pill here either.** A calm register doesn't make the pill free — it's still the single most genre-saturated element in the current hero shape (§8) |
-| CTA pairing | A single, unmistakable action often beats two competing buttons — this audience decides fast | Primary + a lower-stakes secondary (demo, docs) is often genuinely useful — this audience needs to evaluate before committing |
+| CTA pairing | **Default: one CTA.** A second button needs a stated reason ("see how it works" genuinely answers a different question than "download") — decided fast, one clear action | A secondary CTA (demo, docs) is more often earned here — this audience needs to evaluate before committing — but still state the reason, don't add it by habit |
 | Visual | A real photo of the product in actual use, or literal device/context — abstraction reads as evasive for something physical | A screenshot, diagram, or abstraction can work — but should look like *this* product's actual system, not a generic node-web/orbit diagram every AI tool uses |
 | Layout split | Full-bleed, motion, or asymmetric-but-unconventional splits fit an energetic register better than a tidy 50/50 | A calm, even split can be the *correct* deliberate choice here (`layout-system` §6.2) — this is one of the few registers where that's true |
+
+Whatever the headline row decides, check its actual rendered line
+breaks at every breakpoint against `04-typography`'s Deliberate Line
+Breaks model — a short, punchy headline can still wrap mid-clause by
+accident, which undoes the "could be spoken aloud" quality this table
+just asked for.
 
 This table is illustrative, not exhaustive — the point isn't "consumer
 products look like column A." It's that **every row is a decision**, and
 if two products with different registers land in the same cell on every
 row, nobody actually made the decision.
+
+**The table's rows assume a fixed arrangement — that's a decision too,
+and the easiest one to skip.** It's possible to vary every row above
+(no pill, different CTA count, a product-specific visual) and still end
+up with the same hero as every other product, because the *order and
+rhythm* of the text column was never questioned: eyebrow, then
+headline, then subhead, then CTA, then a trust line underneath, evenly
+spaced, left-aligned, top to bottom. That arrangement is itself a
+template the same way the badge pill is. Concrete alternatives worth
+actually considering, not just the default stack:
+- **Lead with proof or a trust signal**, not a category label — for a
+  register where credibility is the harder problem than clarity.
+- **Put the CTA earlier**, directly under the headline, with supporting
+  detail *after* it instead of gating the action behind a full
+  paragraph — for a register where the visitor already knows what they
+  want and the paragraph is just friction before it.
+- **Let the visual interrupt the text column** instead of sitting fully
+  separate beside it — a supporting image or diagram breaking up the
+  headline and the CTA can read as more considered than two clean,
+  independent halves.
+- **Compress the CTA into the input itself** (an email field with an
+  inline button, a single combined action) instead of a headline →
+  paragraph → separate button sequence — this changes the *rhythm*, not
+  just which words are used.
+
+None of these is a new default to replace the old one — the point is
+that the arrangement is a decision with real alternatives, the same as
+every row in the table above it.
 
 **The eyebrow pill specifically needs a higher bar than the rest of the
 table.** Every other row has a real "it depends on register" answer.
@@ -247,6 +281,11 @@ product in a completely different register?
   without a stated reason beyond "it fits the register" — default to
   none, per §3's alternatives (fold it into the headline, plain text
   with no container, an inline accent, or unboxed icon+label).
+- Never add a second hero CTA button by habit. Default to one. A
+  second button needs a stated reason it answers a genuinely different
+  question than the first ("see how it works" for a skeptical browser
+  vs. "download" for a ready buyer) — "it's common to pair a primary
+  and secondary button" is not that reason.
 - Never let the footer be the one section that gets zero design
   attention — its column count, sitemap depth, and visual language are
   decisions like every other section's, not an exemption because it's

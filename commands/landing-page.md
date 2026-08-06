@@ -71,10 +71,15 @@ Every surviving section from Phase 1 must be justifiable in one sentence
 `landing-page-design`'s Hero Anatomy Is Not Fixed table (§3) row by row
 against the register from Phase 1 — badge or not, headline length, CTA
 count and pairing, visual type, layout split. State the decision and the
-one-sentence reason for each row. If you've built another landing page
-in this session, explicitly compare: does this hero's anatomy actually
-differ from that one in a way that traces to a different register, or
-did it default to the same shape? If it's the same shape for a
+one-sentence reason for each row. Then check the *arrangement* itself,
+not just the rows: does the text column have to be eyebrow → headline →
+subhead → CTA → trust line, top to bottom, evenly spaced? Or does one
+of §3's arrangement alternatives (lead with proof, CTA earlier, visual
+interrupting the text column, CTA compressed into an input) actually
+fit this register better? If you've built another landing page in this
+session, explicitly compare both the rows *and* the arrangement — does
+either actually differ in a way that traces to a different register, or
+did both default to the same shape? If it's the same for a
 different-register product, that's a stop — re-decide per
 `layout-system` Decision Tree 6.5.
 
@@ -85,6 +90,17 @@ and calm registers. If the pill was going to carry a category signal or
 differentiator, use one of §3's alternatives instead: fold it into the
 headline, a plain unboxed kicker line (no border/fill), an inline
 accent word within the headline, or an unboxed icon+label pairing.
+
+**The hero CTA defaults to one button.** A second one needs a stated
+reason it answers a genuinely different question than the first, not
+"it's common to pair a primary and secondary" — that reasoning already
+failed in practice too.
+
+**Check the headline's actual rendered line breaks** at every
+breakpoint against `04-typography`'s Deliberate Line Breaks model — a
+short, punchy headline can still wrap mid-clause by accident. If a
+natural wrap isolates an incomplete phrase, force the break at a clause
+boundary instead of leaving it to container width.
 
 **If this page includes pricing**, run `landing-page-design` §3's
 Pricing Anatomy table before defaulting to cards + a "Recommended"

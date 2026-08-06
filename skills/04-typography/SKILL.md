@@ -86,6 +86,19 @@ secondary vs. muted) simultaneously — see `color-system` and
 `accessibility-specialist` for the minimum-contrast floor this must never
 go below regardless of hierarchy intent.
 
+**Line Breaks Are Composed, Not Left to the Container.** A large display
+headline (`text-4xl` and above) that wraps across multiple lines should
+break where the *phrasing* naturally pauses, not wherever a fixed
+container width happens to force a wrap. "Your phone / is now the /
+loudest thing / in the room" breaks mid-clause — the eye has to hold
+"is now the" incomplete until the next line resolves it, which reads as
+accidental, not composed. The same words broken at clause boundaries
+("Your phone is now / the loudest thing / in the room") read as
+deliberate because each line is a complete thought. This is a real
+readability cost, not a stylistic nitpick — check it explicitly at
+every breakpoint a headline actually renders at, since a break that
+works at one width can land mid-clause at another.
+
 ---
 
 ## 4. Principles
@@ -133,6 +146,11 @@ go below regardless of hierarchy intent.
 - Never let text color drop below the accessibility contrast floor for the
   sake of a "softer" hierarchy look — use size/weight instead of
   under-contrasting text.
+- Never leave a multi-line display headline's break points to whatever
+  the container width happens to produce — check the actual rendered
+  break at every breakpoint it appears at, and force a break (e.g. a
+  manual `<br>` at the phrase boundary) if the natural wrap lands
+  mid-clause.
 
 ---
 
@@ -219,6 +237,10 @@ weight/color adjustments?
 - **Heading levels chosen for size, not structure.** Using `<h3>` because
   it happened to render at the right visual size, breaking the actual
   document outline a screen reader or SEO crawler relies on.
+- **Mid-clause line breaks.** A hero headline wrapping wherever the
+  container width forces it, splitting a phrase across lines in a way
+  that reads as accidental rather than composed — e.g. "is now the"
+  isolated on its own line, incomplete until the next one resolves it.
 
 ---
 
@@ -261,6 +283,9 @@ weight/color adjustments?
 - [ ] Every text/background pairing passes accessibility contrast
       minimums
 - [ ] No arbitrary in-between font sizes outside the defined scale
+- [ ] Any multi-line display headline's actual rendered break points
+      checked at every breakpoint — no line isolates an incomplete
+      clause
 
 ---
 

@@ -74,6 +74,10 @@ complete list.
 - **Low contrast.** Text/background pairs that fail WCAG AA, frequently
   introduced by an overly-subtle gray chosen for "elegance." →
   `05-color-system` §8, `30-accessibility-specialist` §8
+- **Mid-clause line breaks.** A display headline wrapping wherever the
+  container width forces it instead of at a phrase boundary — a line
+  isolating an incomplete clause reads as accidental, not composed. →
+  `04-typography` §8
 - **Eyeballed color ramps.** Individually-picked hex values instead of
   a systematically generated ramp, producing visible unevenness. →
   `05-color-system` §8
