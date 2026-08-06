@@ -53,6 +53,14 @@ question each visualization answers (trend? comparison? single number?
 distribution?), the chart type is close to already decided. Don't reach
 for something novel because it's more visually interesting.
 
+**Navigation shape is a decision, not a default.** Run
+`layout-system`'s Decision Tree 6.6 before defaulting to a sidebar: how
+many top-level sections does this dashboard actually have, and how
+deep do they nest? Sidebar-by-default without checking this is exactly
+the failure `dashboard-design`'s Sidebar vs. Top Bar mental model
+exists to prevent — a handful of flat, un-nested sections may genuinely
+be better served by a top bar that gives the data more vertical room.
+
 ## Phase 3 — Review gate (non-negotiable)
 
 - `design-review`

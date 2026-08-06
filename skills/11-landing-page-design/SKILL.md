@@ -85,6 +85,25 @@ products look like column A." It's that **every row is a decision**, and
 if two products with different registers land in the same cell on every
 row, nobody actually made the decision.
 
+**The nav bar gets the same treatment.** "Logo left, links centered,
+one CTA button right" is the marketing-site equivalent of the recolored
+hero (`layout-system`'s Navigation Is Not Fixed mental model) — and
+because nav gets built once, early, and rarely revisited, it's actually
+*more* likely than the hero to silently carry over from the last
+project unchanged:
+
+| Decision | A loud, physical, real-world consumer product | A calm, enterprise/professional platform |
+|---|---|---|
+| Item count | Fewer, or none — a single-purpose app may need only a logo and one CTA, not a five-item menu | Can carry more items (Product, Pricing, Docs, Company) — this audience expects to survey the offering before acting |
+| CTA count | One unmistakable action; a second nav CTA competes for attention this register can't spare | Primary + a lower-commitment secondary ("Book a demo," "Talk to sales") is often genuinely useful here |
+| Weight/chrome | Can be minimal or float over the hero, transparent, low-chrome — energy comes from content, not frame | A more structured, solid bar from the first pixel often reads as more trustworthy/stable for this audience |
+| Persistence | Consider whether it needs to be sticky at all — for a short, punchy page the nav may matter less than getting out of the way | Sticky is often worth it — a longer evaluation journey benefits from the primary action staying reachable |
+
+If a landing page for a loud consumer app and one for a calm B2B
+platform end up with the same item count, the same CTA pairing, and the
+same chrome weight, that's the nav version of the recolored hero —
+check it with the same discipline.
+
 ---
 
 ## 4. Principles
@@ -204,6 +223,10 @@ abstract/systemic (data, integrations, orchestration)?
   icons/logos used as "the AI/integration visual" — recognizable as a
   stock composition regardless of what the product actually connects to
   or how. Passes Decision Tree 6.3's swapped-logo test as a fail.
+- **The recolored nav.** Logo left, links centered, one CTA button
+  right, same item count, same weight — across every project regardless
+  of register, because nav gets built once and never revisited. See §3's
+  nav table.
 
 ---
 
@@ -216,6 +239,8 @@ abstract/systemic (data, integrations, orchestration)?
 - [ ] Social proof is specific and checkable, not generic
 - [ ] Every row of the Hero Anatomy table (§3) was a deliberate decision
       for this product, not inherited from a prior build
+- [ ] Nav item count, CTA pairing, and chrome weight were decided
+      against this product's register, not carried over from the last one
 - [ ] Hero visual passes the swapped-logo test (6.3) — it says something
       specific to this product, not any product in its category
 

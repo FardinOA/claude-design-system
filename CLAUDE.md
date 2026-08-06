@@ -72,6 +72,11 @@ that surface (e.g., an awards-entry landing page).
   just recolored. Color/type changes alone are not distinctiveness — see
   `landing-page-design`'s Hero Anatomy Is Not Fixed section and
   `design-philosophy` §8.
+- The same applies to navigation, and it's easier to miss there because
+  nav gets built once, early, and rarely revisited. "Logo left, links
+  centered, one CTA button right" by default is `layout-system`'s
+  Navigation Is Not Fixed problem — item count, CTA pairing, chrome
+  weight, and top-bar-vs-sidebar are each a decision, not a template.
 
 ## 5. Skill index
 

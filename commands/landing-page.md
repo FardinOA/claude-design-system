@@ -78,6 +78,13 @@ did it default to the same shape? If it's the same shape for a
 different-register product, that's a stop — re-decide per
 `layout-system` Decision Tree 6.5.
 
+**Before laying out the nav**, run the same check using
+`landing-page-design` §3's nav table: item count, CTA pairing, chrome
+weight, sticky-or-not — each decided against the register, not carried
+over. Nav is the easier one to default on since it's built first and
+revisited least; don't let "I'll come back to this" become "I never
+reconsidered it."
+
 ## Phase 3 — Review gate (non-negotiable)
 
 Before presenting anything as finished:

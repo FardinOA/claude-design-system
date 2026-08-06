@@ -60,6 +60,16 @@ one click away (expand, drill-in, modal) rather than showing everything
 at once. This is how density and clarity coexist — density at the summary
 level, full detail on demand.
 
+**Sidebar vs. Top Bar Is an Information-Architecture Decision, Not a
+Default.** A persistent left sidebar is the common shape for dashboards
+because it scales to deep, nested section hierarchies without competing
+for the horizontal space content needs — but it's not automatic. Fewer
+than roughly 5-6 top-level sections with no real nesting often works
+fine as a top bar, freeing vertical space that a data-dense view usually
+wants more than a marketing page does. Choosing sidebar-by-default
+without checking this is the dashboard version of `layout-system`'s
+Navigation Is Not Fixed problem — see that skill's Decision Tree 6.6.
+
 ---
 
 ## 4. Principles

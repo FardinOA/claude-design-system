@@ -57,6 +57,14 @@ wide — every page must stay visually consistent with them
 rule"). Design the nav and footer once, as a shared `component-design`
 component, not rebuilt per page.
 
+**When designing that shared nav**, work through `landing-page-design`
+§3's nav table against this site's register before defaulting to "logo
+left, links centered, one CTA right" — item count, CTA pairing, chrome
+weight, sticky-or-not are each a decision. If this site's nav ends up
+structurally identical to a different, different-register project's nav
+with only the palette changed, that's `layout-system`'s Navigation Is
+Not Fixed problem — re-decide it, don't reuse it.
+
 ## Phase 3 — Review gate (non-negotiable)
 
 - `design-review` on every page
