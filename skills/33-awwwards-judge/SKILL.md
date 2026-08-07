@@ -90,6 +90,21 @@ chrome right after a genuinely original hero should cap the Design
 score even if nothing else on the page has an issue — see
 `11-landing-page-design` §3's footer table and its swapped-logo test.
 
+**The swapped-logo test applies to the whole page, not just the
+footer.** If a competitor replaced the logo and product name, would the
+design still make identical sense? A page that passes the genre
+comparison test on individual sections can still fail overall if no
+single structural or visual decision is actually traceable to *this*
+product — see `references/anti-patterns.md` for the cross-cutting index
+of the specific compositions this test catches most often.
+
+**Reduction and spectacle can genuinely conflict.** `40-apple-judge`
+runs the same surface for a different bar — whether the page could say
+the same thing with less. Its recommendation to cut a decorative
+interaction and this skill's identification of that same interaction as
+the wow-moment are not automatically reconcilable by either skill alone
+— see §6.3.
+
 ---
 
 ## 4. Principles
@@ -149,6 +164,19 @@ viewer would screenshot, pause on, or mention unprompted?
    moment of real craft investment could be added.
 ```
 
+### 6.3 "Does this recommendation conflict with apple-judge?"
+```
+Does closing a gap found here (adding/keeping a moment of spectacle)
+run against a reduction apple-judge would recommend for the same
+element?
+├─ Yes → Report both positions explicitly (this skill's case for
+│        keeping/adding it, apple-judge's case for cutting it) and
+│        defer the resolution to the orchestration/reconciliation
+│        layer (CLAUDE.md §3) — never silently override apple-judge's
+│        verdict, and never let this skill's verdict silently win.
+└─ No → No conflict to report; proceed normally.
+```
+
 ---
 
 ## 7. Best Practices
@@ -199,6 +227,11 @@ viewer would screenshot, pause on, or mention unprompted?
       as a hard pass, independent of spectacle score
 - [ ] Footer checked specifically — doesn't revert to generic sitemap
       chrome after a distinctive hero
+- [ ] Swapped-logo test applied to the page as a whole, not just the
+      hero/footer
+- [ ] Checked against `references/anti-patterns.md`
+- [ ] Any conflict with `40-apple-judge`'s reduction bar reported
+      explicitly, not silently resolved either direction
 - [ ] Re-reviewed from scratch after implementing fixes
 
 ---
@@ -221,6 +254,10 @@ viewer would screenshot, pause on, or mention unprompted?
   subjective bar is applied.
 - `11-landing-page-design`, `22-scroll-storytelling` — the structural
   and motion foundations this skill's spectacle judgment builds on.
+- `40-apple-judge` — the reduction bar this skill can genuinely
+  conflict with (§3, §6.3); neither skill resolves the conflict alone.
+- `references/anti-patterns.md` — the cross-cutting index this skill's
+  anti-pattern check runs against.
 - Awwwards, Land-book, Godly — genre-comparison reference sources for
   the Genre Comparison Test.
 

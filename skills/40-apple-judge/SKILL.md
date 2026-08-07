@@ -24,7 +24,18 @@ page stands out. Neither checks whether the product is carrying weight
 it doesn't need — extra screens, extra steps, extra words, extra
 elements that each individually seem justified but collectively make
 the thing feel assembled instead of inevitable. This skill exists to
-find that weight and remove it.
+find that weight — not to remove it.
+
+**Diagnosis, not surgery.** This skill produces evidence-backed
+recommendations for the caller to route through the normal skill chain.
+It does not itself edit source, redesign the interface, generate
+replacement components, rewrite copy, or otherwise implement any
+recommendation it makes — a recommendation to "remove X" means X passed
+the removal test (6.1), not that this skill removed it. It works
+read-only, inspecting source code, markup, component structure, routes,
+interaction flows, accessibility attributes, and relevant configuration
+to build that evidence — never by modifying files or git state. See §5
+for the full constraint.
 
 ---
 
@@ -105,19 +116,42 @@ active confusion.
 - Never accept "it looks minimal" as passing this bar — visual sparseness
   and actual reduction (fewer decisions, fewer screens, fewer steps) are
   different things, and only the latter counts.
-- Never strip a genuinely necessary safeguard (a delete confirmation, a
-  required validation step) in the name of reduction — this bar serves
-  the user's actual task, not a visual ideal.
+- Never strip a genuinely necessary safeguard in the name of reduction —
+  this bar serves the user's actual task, not a visual ideal. Before
+  recommending removal, explicitly check whether the element is one of:
+  - a destructive-action confirmation
+  - validation
+  - a permission boundary
+  - a security control
+  - an accessibility requirement
+  - a legal/compliance requirement
+  - error recovery
+  - user feedback necessary to understand system state
+
+  If it's any of these, it is not weight to cut — do not recommend
+  removing it for simplicity.
 - Never apply this bar to a density-appropriate surface (a dashboard's
   data table) without checking `design-philosophy` §6.2's
   craft-allocation model first — some surfaces need density, and
-  reduction applied there is a regression, not an improvement.
+  reduction applied there is a regression, not an improvement. On such
+  surfaces, reduce unnecessary *decisions*, not necessary *information*.
 - Never score this bar from impression alone — each candidate element
   gets an actual removal/merge test (Decision Trees 6.1/6.2), not a
-  visual scan.
+  visual scan. Trace where the element is used, whether the task still
+  works without it, and whether another feature depends on it before
+  concluding anything.
 - Never let this skill's reduction bar and `awwwards-judge`'s spectacle
   bar silently cancel each other into a compromise that satisfies
-  neither — state explicitly which one wins for this surface and why.
+  neither — state explicitly which one wins for this surface and why,
+  per Decision Tree 6.3, and never let this bar override
+  `awwwards-judge` unilaterally.
+- Never recommend in vague terms. "Simplify the UI," "remove unnecessary
+  elements," "make it cleaner," "reduce clutter," and "make it more
+  Apple-like" are not findings — every recommendation names the specific
+  element or decision and the evidence-based reason it passed 6.1 or 6.2.
+- Never implement a recommendation, silently or otherwise — this skill
+  diagnoses; the caller routes approved changes through the normal skill
+  chain. A finding is a report, not an edit.
 
 ---
 
@@ -133,6 +167,21 @@ element gone?
    alone?
 ```
 
+**Verification procedure — run every step before reporting a finding,
+don't stop at the first "yes":**
+1. Identify the element, step, screen, or decision precisely enough
+   that someone else could locate it without guessing.
+2. Trace where it's actually used — read the markup/flow, don't infer
+   from its name or position.
+3. Apply the tree above.
+4. Determine whether the user's task still works without it.
+5. Check whether another feature depends on it (a prop other
+   components read, a step another flow branches from).
+6. Check whether it's a required safeguard (§5's checklist) — a
+   safeguard is not removable regardless of how step 4 answers.
+7. Report the evidence for steps 2, 4, 5, and 6 together — a bare
+   "this can be removed" without the trace is not a finding.
+
 ### 6.2 "Can two things become one?"
 ```
 Do these two elements/screens/steps serve overlapping purposes that a
@@ -143,6 +192,18 @@ user experiences as two separate decisions?
 └─ No, each serves a genuinely distinct purpose → Keep both, but each
    must still independently pass 6.1.
 ```
+
+**Verification procedure — run every step before reporting a finding:**
+1. Identify both elements/steps precisely.
+2. Explain each one's individual purpose — what decision or action it
+   exists to support.
+3. Determine whether those purposes actually overlap from the user's
+   point of view, not just structurally.
+4. Apply the tree above.
+5. Explain concretely what happens if they're merged — what the
+   resulting single decision looks like, and what (if anything) is
+   lost.
+6. Report the evidence for steps 2, 3, and 5 together.
 
 ### 6.3 "Does this conflict with the Awwwards spectacle bar?"
 ```
@@ -157,6 +218,20 @@ Is this a hero-driven, first-impression surface (33-awwwards-judge
    this skill's reduction bar still does — dense UI can still carry
    more decisions than its own necessary density requires.
 ```
+
+### 6.4 "Is this surface density-appropriate?"
+```
+Is this a dashboard, admin tool, analytics view, data table, or other
+surface where dashboard-design §2 calls for more information visible
+at once, not less?
+├─ Yes → Classify as density-appropriate. Reduction still applies to
+│  decision count and interaction complexity — do not flag row/column
+│  count or information density itself as a finding.
+└─ No → Classify as normal-density. The full reduction test (6.1/6.2)
+   applies without this caveat.
+```
+State the classification first, before any findings — it scopes
+everything that follows.
 
 ---
 
@@ -194,6 +269,18 @@ Is this a hero-driven, first-impression surface (33-awwwards-judge
 - **Silently splitting the difference with Awwwards.** Landing
   somewhere between "reduced" and "spectacular" that fully satisfies
   neither bar, instead of explicitly choosing one per Decision Tree 6.3.
+- **Vague recommendation.** "Simplify the UI," "remove unnecessary
+  elements," "reduce clutter," "make it cleaner," "make it more
+  Apple-like" — none of these name a specific element or the test it
+  failed, so none of them are findings.
+- **Recommending without the trace.** Concluding "this can be removed"
+  or "these should merge" without having actually walked the
+  verification steps under 6.1/6.2 — the conclusion may be right, but
+  it isn't a finding until the evidence is shown.
+- **Implementing the recommendation.** Editing the source, redesigning
+  the flow, or rewriting copy to match a finding instead of reporting
+  it — this skill diagnoses only; implementation is the caller's job,
+  after reconciling this report with the other applicable judges.
 
 ---
 
@@ -228,6 +315,13 @@ Is this a hero-driven, first-impression surface (33-awwwards-judge
       checking `design-philosophy` §6.2 first
 - [ ] Where this bar conflicts with `awwwards-judge`, the resolution
       and its reasoning are stated explicitly, not left implicit
+- [ ] The surface was classified density-appropriate or normal-density
+      (6.4) before any findings were written
+- [ ] Every removal finding names the element, the trace, and the
+      safeguard check — not a bare conclusion
+- [ ] No recommendation uses a banned vague phrase (§5)
+- [ ] Nothing was modified — no source file, no git state, no
+      implementation of any finding
 
 ---
 
@@ -255,6 +349,92 @@ Is this a hero-driven, first-impression surface (33-awwwards-judge
   possible," already cited by `design-philosophy`, the clearest
   statement of this skill's actual test.
 - Apple Human Interface Guidelines — see `references/apple-hig.md`.
+
+---
+
+## 13. Output Format
+
+First line states scope, from Decision Tree 6.4:
+
+```
+Scope: full reduction test
+```
+or
+```
+Scope: density-adjusted — <surface type>
+```
+
+Then:
+
+```markdown
+# Apple Judge
+
+## Score
+
+| Category | Score (1-5) | Evidence |
+|---|---:|---|
+| Reduction rigor | | |
+| Inevitability | | |
+| Safeguard preservation | | |
+| Density judgment | | |
+
+## Removable Elements
+
+For every finding:
+- Element:
+- Location:
+- Decision Tree: 6.1
+- What it currently does:
+- What happens if removed:
+- Evidence:
+- Safeguard check:
+- Recommendation:
+- Confidence:
+
+## Mergeable Pairs
+
+For every finding:
+- Element A:
+- Element B:
+- Location:
+- Decision Tree: 6.2
+- Why their purposes overlap:
+- Current decision count:
+- Proposed conceptual merge:
+- Evidence:
+- Confidence:
+
+## Inevitability Problems
+
+The specific parts that make the experience feel accumulated rather
+than inevitable, named individually — not a general impression.
+
+## Safeguards
+
+Every safeguard identified during the audit that must remain, and why
+(§5's checklist).
+
+## Awwwards Conflict
+
+If applicable (6.3):
+- Apple recommendation:
+- Awwwards consideration:
+- Conflict: yes/no
+- Left unresolved for `/aesthetic-gate` reconciliation.
+
+## Final Verdict
+
+1. What should be removed.
+2. What should be merged.
+3. What must remain, and why (safeguards, density).
+4. What should not be changed.
+5. The single highest-impact simplification.
+```
+
+A score below 4 requires at least one concrete finding explaining what
+prevents a stronger score. A score of 5 requires evidence that removal
+and merging opportunities were actively tested, not merely that nothing
+objectionable was found.
 
 ---
 

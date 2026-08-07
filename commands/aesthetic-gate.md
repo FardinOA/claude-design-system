@@ -1,78 +1,1454 @@
+# Award-Winning Launch Gate
+
+The final quality gate for every production surface.
+
+This is not a suggestion list.
+
+This is a release gate.
+
+A surface is NOT considered complete because it:
+
+* looks polished
+* compiles
+* passes automated tests
+* feels premium
+* has impressive animation
+* received a single design review
+
+It is complete only when the applicable gates below have been
+executed, evidence has been collected, failures have been fixed, and
+the relevant checks have been re-run.
+
 ---
-description: Dispatches apple-judge and awwwards-judge in parallel, blind to each other, on a hero-driven surface — reduction vs. spectacle are two bars that can genuinely conflict, and judging one first can anchor the other. Reconciles both verdicts explicitly rather than letting one silently win. Use after design-review has passed, before calling a landing page or marketing surface done.
-argument-hint: [optional: path or description of the surface to review]
+
+# OPERATING PRINCIPLE
+
+Run this gate top-to-bottom.
+
+For every check, report one of:
+
+* `PASS` — verified
+* `FAIL` — verified problem
+* `BLOCKED` — could not be tested
+* `N/A` — genuinely not applicable
+
+Never silently skip a check.
+
+Never convert:
+
+> "I think this is fine"
+
+into:
+
+> PASS
+
+Never claim a measurement, test, review, or browser check that was not
+actually performed.
+
 ---
 
-# Aesthetic Gate
+# EVIDENCE RULE
 
-Reduction (`apple-judge`) and spectacle (`awwwards-judge`) are
-different bars that can pull in opposite directions. Judging them
-serially risks the second judgment anchoring on the first — decide a
-page needs less, and you're primed to also downgrade whether it needs
-a wow-moment; decide it needs a bigger moment, and you're primed to
-wave through elements reduction would have cut. Dispatching both blind,
-then reconciling explicitly, is what prevents that.
+Every important PASS must have evidence.
 
-## 1. Gather context once
+Evidence may be:
 
-```bash
-git diff $(git merge-base main HEAD)
+* file/path
+* test output
+* measured value
+* screenshot
+* browser observation
+* review score
+* code inspection
+* accessibility test result
+* performance measurement
+
+If evidence cannot be produced:
+
+> `BLOCKED`
+
+not:
+
+> `PASS`
+
+---
+
+# SEVERITY
+
+Every failure receives:
+
+### BLOCKING
+
+Must be fixed before release.
+
+### HIGH
+
+Should be fixed before release unless explicitly accepted.
+
+### MEDIUM
+
+Should be fixed before the next iteration.
+
+### LOW
+
+Polish opportunity.
+
+For this launch gate:
+
+> Accessibility, security, data-loss risk, broken core flows,
+> severe performance regressions, and critical UX failures are always
+> BLOCKING.
+
+---
+
+# 0 — FOUNDATION
+
+Before touching implementation, verify:
+
+### Emotional Register
+
+* [ ] Serious ↔ playful explicitly defined
+* [ ] Quiet ↔ loud explicitly defined
+* [ ] Premium ↔ accessible explicitly defined
+* [ ] Warm ↔ clinical explicitly defined
+
+### Product Position
+
+* [ ] One sentence explains what this product should feel like
+  compared with its closest relevant competitor.
+* [ ] The sentence is specific enough to influence design decisions.
+
+### Attention Budget
+
+Rank:
+
+1. first 5 seconds
+2. core product moment
+3. conversion moment
+4. high-stakes interaction
+5. edge cases
+
+Assign craft budget accordingly.
+
+Do not spend 80% of craft on a decorative hero while the actual
+product experience remains generic.
+
+### Design Tokens
+
+* [ ] Every required token exists.
+* [ ] No arbitrary inline design values were introduced.
+* [ ] New tokens have documented reasons.
+* [ ] Token names communicate semantic intent.
+
+---
+
+# 1 — PRODUCT CORRECTNESS
+
+Before visual quality, verify that the product actually works.
+
+* [ ] Primary user problem is clearly defined.
+* [ ] Primary user is clearly defined.
+* [ ] Primary action is functional.
+* [ ] Primary user journey works end-to-end.
+* [ ] Important content is accurate.
+* [ ] Product claims are not fabricated.
+* [ ] Placeholder content is removed or intentionally marked.
+* [ ] Fake metrics, testimonials, logos, users, and results are absent.
+
+A beautiful interface that communicates a false product promise FAILS.
+
+---
+
+# 2 — STRUCTURE & INFORMATION ARCHITECTURE
+
+From:
+
+`03-layout-system`
+
+`43-information-architect`
+
+For every surface:
+
+* [ ] Content argument is understood.
+* [ ] Information hierarchy is intentional.
+* [ ] Primary focal point is identified.
+* [ ] Attention flow is deliberate.
+* [ ] Section order follows the user's questions.
+* [ ] Navigation follows information architecture.
+* [ ] No section exists merely to fill vertical space.
+
+For conversion pages:
+
+* [ ] Objection map exists.
+* [ ] Each major section answers an objection or advances the primary
+  conversion.
+* [ ] Above-the-fold communicates:
+  - what
+  - who
+  - why it matters
+  - what's next
+
+---
+
+# 3 — NAVIGATION & FOOTER
+
+Both are decided explicitly, before implementation — neither defaults
+to whatever shape was fastest to build.
+
+## Navigation
+
+Evaluate against the established emotional register (§0):
+
+* [ ] number of items
+* [ ] information architecture it reflects
+* [ ] CTA pairing
+* [ ] chrome weight
+* [ ] sticky vs. non-sticky behavior
+* [ ] desktop vs. mobile behavior
+* [ ] top navigation vs. an alternative navigation model
+
+Do not default to:
+
+> logo left + centered links + CTA right
+
+If that structure is selected anyway, the reason it fits *this*
+product must be stated — "it's standard" is not a reason.
+
+The navigation must derive from the sitemap and visitor intent (§2).
+It does not determine the sitemap; if the nav shape is driving what
+pages/sections exist, the causality is backwards.
+
+## Footer
+
+Evaluate:
+
+* [ ] column count
+* [ ] sitemap depth reflected
+* [ ] grouping logic
+* [ ] CTA presence
+* [ ] visual weight
+* [ ] brand expression
+* [ ] mobile structure
+
+Do not allow the footer to become generic sitemap chrome — a
+wow-moment hero followed by a boilerplate multi-column footer is an
+internal contradiction (`33-awwwards-judge`).
+
+### Footer Swapped-Logo Test
+
+> If the product logo were removed, would this footer still clearly
+> feel designed for this product?
+
+If not:
+
+`FAIL` — redesign it before continuing.
+
+---
+
+# 4 — SECTION-BY-SECTION JUSTIFICATION
+
+Before implementation, produce:
+
+| Section | Purpose | User Question Answered | Objection Addressed | Why It Exists |
+| ------- | ------- | ----------------------- | -------------------- | -------------- |
+
+Every section must have a concrete reason to exist. Remove any section
+that cannot justify itself in this table.
+
+Do not add a section merely because it is common on SaaS websites.
+Specifically challenge:
+
+* logo clouds
+* generic feature grids
+* testimonial sections
+* pricing sections
+* FAQ sections
+* newsletter sections
+* decorative separators
+* repeated CTA blocks
+
+> "Competitors have this section" is not a justification.
+
+---
+
+# 5 — PRODUCT-SPECIFICITY GATE
+
+This is a mandatory anti-generic gate.
+
+Ask:
+
+> Could this design belong to a competitor if the logo were replaced?
+
+Test:
+
+* hero
+* typography
+* imagery
+* navigation
+* feature presentation
+* interaction
+* pricing
+* footer
+
+If replacing the logo leaves the design conceptually unchanged:
+
+`FAIL`
+
+The design must communicate something specific about:
+
+* product
+* audience
+* workflow
+* technology
+* personality
+* positioning
+* business model
+
+A palette change does NOT count as product specificity.
+
+---
+
+# 6 — ANTI-AI / ANTI-TEMPLATE GATE
+
+Check for unnecessary use of familiar generated patterns.
+
+Flag:
+
+* badge + giant headline + two buttons
+* floating dashboard mockup
+* gradient blobs
+* glassmorphism without purpose
+* excessive rounded cards
+* generic logo wall
+* repetitive 3-column feature grid
+* generic testimonial cards
+* generic pricing cards
+* oversized decorative typography without meaning
+* generic "trusted by" sections
+* generic footer
+* identical section rhythm throughout
+* excessive scroll-triggered fade-ins
+* animation added without communication purpose
+* interchangeable SaaS imagery
+
+The presence of one pattern is not automatically a failure.
+
+The question is:
+
+> Was the pattern deliberately selected for this product?
+
+If not:
+
+`FAIL`
+
+---
+
+# 7 — CONTENT & COPY INTEGRITY
+
+Before implementation, verify that copy supports the actual product.
+
+Do not invent:
+
+* customer logos
+* customer names
+* testimonials
+* performance statistics
+* revenue claims
+* security certifications
+* adoption numbers
+* awards
+* integrations that do not exist
+* fabricated social proof
+
+If proof is unavailable, design the section without fabricated
+evidence — an honest, sparser section beats a persuasive, fabricated
+one. This is the same rule as §1's "fake metrics/testimonials/logos"
+check, applied at the copy level rather than the product-claims level.
+
+Copy must communicate:
+
+1. what the product does
+2. who it is for
+3. why the existing approach is insufficient
+4. how this product is different
+5. what happens after the CTA
+
+Avoid generic AI/SaaS language. Do not use a phrase merely because it
+sounds premium — every line should survive "would this sentence be
+true and specific if you swapped in a competitor's product?"
+
+---
+
+# 8 — COMPONENT QUALITY
+
+From:
+
+`09-component-design`
+
+Every reusable component must have:
+
+* [ ] documented purpose
+* [ ] usage context
+* [ ] alternative/when-not-to-use
+* [ ] closed variant matrix
+* [ ] responsive behavior
+
+### State Model
+
+Every interactive component needs an explicit state model — never
+leave state behavior to accidental browser defaults on a custom
+component. At minimum consider:
+
+* default
+* hover
+* focus-visible
+* active
+* disabled
+* loading
+* success
+* error
+* empty
+* selected
+
+Not every component needs every state, but which states are
+applicable must be an explicit decision, not an omission. For each
+applicable state, specify:
+
+* [ ] visual treatment
+* [ ] interaction behavior
+* [ ] accessibility behavior
+* [ ] motion behavior
+
+Do not create speculative variants. Do not build:
+
+> ButtonPrimary
+> ButtonSecondary
+> ButtonTertiary
+> ButtonGhost
+> ButtonSoft
+> ButtonMinimal
+> ButtonSubtle
+> ButtonPremium
+
+unless the product genuinely requires those distinctions.
+
+---
+
+# 9 — VISUAL HIERARCHY
+
+From:
+
+`08-visual-hierarchy`
+
+Perform with real content.
+
+### Squint Test
+
+* [ ] Most visually dominant element is actually most important.
+
+### Five-Second Test
+
+A new viewer should correctly identify:
+
+* what this is
+* who it is for
+* what matters
+* what action to take
+
+### Hierarchy
+
+* [ ] No accidental competing focal points.
+* [ ] Contrast supports hierarchy.
+* [ ] Typography supports hierarchy.
+* [ ] Spacing supports hierarchy.
+* [ ] Mobile hierarchy remains intentional.
+
+---
+
+# 10 — TYPOGRAPHY
+
+From:
+
+`04-typography`
+
+Verify:
+
+* [ ] Display hierarchy
+* [ ] Body hierarchy
+* [ ] Font weights
+* [ ] Line height
+* [ ] Measure
+* [ ] Tracking
+* [ ] Responsive scale
+* [ ] Deliberate line breaks
+
+Check actual rendered text — see §22 for the browser pass this
+requires. Do not judge typography from CSS declarations alone.
+
+Verify at:
+
+* desktop
+* tablet
+* mobile
+
+A headline that accidentally wraps into an awkward fragment FAILS.
+
+---
+
+# 11 — COLOR
+
+From:
+
+`05-color-system`
+
+Verify:
+
+* [ ] Semantic color roles
+* [ ] Primary action
+* [ ] Secondary action
+* [ ] Background hierarchy
+* [ ] Surface hierarchy
+* [ ] Border hierarchy
+* [ ] Interactive states
+* [ ] Error/success/warning states
+* [ ] Dark/light behavior where applicable
+
+Do not use color as decoration without hierarchy or semantic purpose.
+
+---
+
+# 12 — SPACING & LAYOUT
+
+From:
+
+`03-layout-system`
+
+`06-spacing-system`
+
+Verify:
+
+* [ ] Grid is intentional.
+* [ ] Container widths are intentional.
+* [ ] Section rhythm is intentional.
+* [ ] Alignment is consistent.
+* [ ] Whitespace supports hierarchy.
+* [ ] Density matches the product.
+* [ ] Desktop composition works.
+* [ ] Mobile composition works.
+
+Do not solve every section with:
+
+> centered container + max-width + same vertical padding.
+
+---
+
+# 13 — MOTION & INTERACTION
+
+From:
+
+`19-motion-principles`
+
+Every meaningful animation must answer:
+
+> Why does this move?
+
+Allowed purposes include:
+
+* state change
+* spatial relationship
+* attention direction
+* feedback
+* hierarchy
+* progressive disclosure
+* continuity
+
+For every significant animation, record:
+
+| Animation | Trigger | Purpose | User Meaning | Reduced Motion |
+| --------- | ------- | ------- | ------------- | --------------- |
+
+Reject animations whose only justification is aesthetic novelty. A
+memorable animation is valuable only when it strengthens the product
+story — not merely because it looks impressive.
+
+For each row also check:
+
+* [ ] timing
+* [ ] easing
+* [ ] interruption behavior
+* [ ] sequencing
+* [ ] performance cost
+* [ ] whether motion reinforces spatial relationships, not just decorates
+
+Do not use:
+
+> fade in on scroll
+
+as a sufficient motion specification.
+
+Also verify:
+
+* [ ] hover
+* [ ] focus
+* [ ] active
+* [ ] loading
+* [ ] success
+* [ ] error
+* [ ] menu transitions
+* [ ] modal transitions
+* [ ] page transitions where applicable
+
+---
+
+# 14 — RESPONSIVE COMPOSITION
+
+Responsive design is not:
+
+> desktop layout + smaller widths.
+
+For every major section, explicitly determine:
+
+* [ ] desktop composition
+* [ ] tablet composition
+* [ ] mobile composition
+* [ ] typography changes
+* [ ] spacing changes
+* [ ] visual hierarchy changes
+* [ ] interaction changes
+* [ ] navigation changes
+* [ ] content visibility changes
+
+If an element exists on desktop but not mobile, state why. If content
+order changes on mobile, state why — an unexplained reorder is a
+regression waiting to be found, not a design decision.
+
+Also verify, across the same breakpoints as §22:
+
+* [ ] navigation transformation
+* [ ] content ordering
+* [ ] imagery
+* [ ] CTA placement
+* [ ] touch targets
+* [ ] forms
+* [ ] pricing
+* [ ] tables
+* [ ] footer
+* [ ] motion
+
+The design should remain intentional at every major breakpoint, and
+actual rendered line breaks must be checked, not assumed from CSS.
+
+---
+
+# 15 — ACCESSIBILITY
+
+From:
+
+`30-accessibility-specialist`
+
+This is a BLOCKING gate.
+
+* [ ] Keyboard-only flow works.
+* [ ] Focus is visible.
+* [ ] Focus order is logical.
+* [ ] Semantic HTML is used.
+* [ ] Semantic headings exist and nest correctly.
+* [ ] Landmarks are present.
+* [ ] Buttons are buttons.
+* [ ] Links are links.
+* [ ] Form controls have labels.
+* [ ] Form errors are announced, not only shown visually.
+* [ ] Icon-only controls have accessible names.
+* [ ] No information depends on color alone.
+* [ ] Contrast meets WCAG AA.
+* [ ] Touch targets are sized appropriately.
+* [ ] Custom widgets follow appropriate keyboard patterns.
+* [ ] Reduced motion is respected.
+* [ ] Screen-reader behavior was tested where applicable.
+* [ ] Automated accessibility testing was performed (axe, Lighthouse,
+  or equivalent).
+
+Run both:
+
+1. automated testing
+2. manual testing
+
+Automated testing alone is insufficient — do not report an automated
+pass as proof the interface is fully accessible.
+
+---
+
+# 16 — ENGINEERING QUALITY
+
+From:
+
+`35-code-review`
+
+Review:
+
+* [ ] architecture
+* [ ] component boundaries
+* [ ] state management
+* [ ] types
+* [ ] error handling
+* [ ] maintainability
+* [ ] duplication
+* [ ] dependency choices — no unnecessary dependencies introduced
+* [ ] styling architecture
+* [ ] responsive implementation
+* [ ] performance-sensitive code
+
+Route through the appropriate specialist skills.
+
+Never accept:
+
+> It works, therefore the implementation is done.
+
+---
+
+# 17 — SECURITY
+
+If the surface touches:
+
+* authentication
+* payments
+* user input
+* uploads
+* personal data
+* external integrations
+
+run:
+
+`31-security-review`
+
+This is BLOCKING.
+
+Verify:
+
+* [ ] input handling
+* [ ] authorization
+* [ ] authentication
+* [ ] sensitive data handling
+* [ ] upload validation
+* [ ] dependency risks
+* [ ] client/server boundaries
+
+Do not skip because the change is small.
+
+---
+
+# 18 — PERFORMANCE
+
+From:
+
+`38-performance-audit`
+
+Performance must be measured, not assumed.
+
+Where applicable measure:
+
+* LCP
+* INP
+* CLS
+* bundle size
+* image weight
+* font loading
+* JavaScript execution
+* third-party scripts
+* network requests
+* animation/rendering cost
+
+Test under realistic conditions. Do not use:
+
+> local machine feels fast
+
+as evidence.
+
+Classify every finding explicitly as one of:
+
+* **Measured** — an actual number was captured.
+* **Observed** — seen in the browser but not instrumented.
+* **Potential risk** — inferred from source, not yet checked.
+
+Never present a potential performance problem as a measured result.
+
+If a metric exceeds the project's budget:
+
+1. identify cause
+2. fix cause
+3. re-measure
+
+---
+
+# 19 — CONVERSION QUALITY
+
+For marketing / landing / conversion surfaces:
+
+Verify:
+
+* [ ] primary CTA is obvious
+* [ ] CTA answers the user's next question
+* [ ] CTA hierarchy is clear
+* [ ] unnecessary CTAs removed
+* [ ] objections are addressed
+* [ ] proof appears where needed
+* [ ] friction is minimized
+* [ ] forms ask only necessary information
+* [ ] post-action state is clear
+
+The page should not merely persuade. It should make the next action
+obvious.
+
+---
+
+# 20 — SEO
+
+From:
+
+`46-seo`
+
+For public, indexable marketing pages only — `N/A` for dashboards,
+internal tools, and authenticated app surfaces.
+
+Verify:
+
+* [ ] title
+* [ ] meta description
+* [ ] canonical URL
+* [ ] heading hierarchy
+* [ ] crawlability
+* [ ] robots directives
+* [ ] sitemap
+* [ ] internal linking
+* [ ] structured data where appropriate
+* [ ] image metadata
+* [ ] indexability
+
+Do not optimize SEO by damaging the UX or stuffing copy with
+keywords — a page that ranks but fails §9's five-second test has
+solved the wrong problem.
+
+---
+
+# 21 — EMPTY / LOADING / ERROR STATES
+
+From:
+
+`01-design-philosophy`
+
+Every important asynchronous or stateful area must receive design
+attention.
+
+Verify:
+
+* [ ] first-use empty state
+* [ ] zero-results state
+* [ ] cleared state
+* [ ] loading
+* [ ] partial loading
+* [ ] error
+* [ ] retry behavior
+* [ ] success
+* [ ] disabled
+
+Do not use:
+
+> spinner
+
+as a complete loading-state strategy. Do not use:
+
+> Something went wrong.
+
+without actionable recovery guidance where recovery is possible — for
+every error, state what the user should do next.
+
+---
+
+# 22 — BROWSER & INTERACTION VERIFICATION
+
+After implementation, inspect the actual rendered application. Do not
+call the implementation complete based solely on static source
+inspection — anything judged in §9–§14 that depends on rendered
+appearance must actually be re-checked here, in a browser.
+
+## 22.1 Rendered-State Check
+
+Verify at minimum:
+
+**Desktop** — 1440px, 1280px
+**Mobile** — 390px, 375px
+
+Check:
+
+* [ ] first paint
+* [ ] hero hierarchy
+* [ ] headline wrapping
+* [ ] CTA visibility
+* [ ] navigation
+* [ ] scrolling
+* [ ] sticky behavior
+* [ ] section transitions
+* [ ] hover states
+* [ ] focus states
+* [ ] buttons
+* [ ] links
+* [ ] forms
+* [ ] loading states
+* [ ] error states
+* [ ] animations
+* [ ] reduced-motion behavior
+* [ ] footer
+* [ ] horizontal overflow
+* [ ] viewport clipping
+
+## 22.2 Interaction Audit
+
+Treat the page as a real user would. Walk the primary journey:
+
+1. arrive
+2. understand
+3. explore
+4. interact
+5. decide
+6. convert
+
+For every interaction along the way, ask:
+
+> Did the interface clearly communicate what just happened?
+
+Check:
+
+* [ ] hover feedback
+* [ ] click feedback
+* [ ] transitions
+* [ ] state changes
+* [ ] focus movement
+* [ ] validation
+* [ ] success feedback
+* [ ] error recovery
+
+Interact with the page — click important controls, scroll through the
+entire experience. No interaction should exist purely because it looks
+impressive.
+
+---
+
+# 23 — AWARD-CALIBER REVIEW
+
+Only applicable to:
+
+* landing pages
+* marketing sites
+* portfolios
+* launch experiences
+* first-impression surfaces
+
+NOT:
+
+* dashboards
+* internal tools
+* utility interfaces
+
+Before running this:
+
+`design-review`
+
+must already PASS, and §22's browser pass must already be complete —
+this review depends on having actually seen the rendered surface, not
+just its source.
+
+## 23.1 Dispatch
+
+Dispatch the `apple-judge` and `awwwards-judge` subagents in parallel,
+blind to each other's findings — neither bar should anchor the other.
+Give both the same context (the surface under review, its register
+from §0, its scope from §2). If either returns `N/A` (out of scope —
+e.g. this is a dashboard), record that and skip the rest of this
+section for that judge.
+
+Their full reports feed §26 (Multi-Judge Reconciliation) directly; do
+not summarize away disagreement between them here.
+
+## 23.2 Genre Comparison
+
+Review 5–10 current relevant sites. Do not rely on memory alone — if
+current references genuinely aren't available, say so explicitly
+rather than inventing named competitors (`33-awwwards-judge`).
+
+Ask:
+
+> What does this project do that its genre normally does not?
+
+Identify:
+
+* composition
+* typography
+* interaction
+* storytelling
+* visual system
+* motion
+* product demonstration
+
+If there is no identifiable difference:
+
+`FAIL`
+
+## 23.3 Wow Moment
+
+There must be at least one memorable moment. It may be:
+
+* interaction
+* product demonstration
+* transition
+* composition
+* typography
+* storytelling
+* visual reveal
+* unusual navigation
+
+But it must reinforce the product — not decoration for decoration's
+sake.
+
+## 23.4 Screenshot Test
+
+Ask:
+
+> If someone screenshots one moment from this site, what moment would
+> they choose?
+
+If the answer is:
+
+> the hero because it is big
+
+that is insufficient. The moment must demonstrate craft or product
+specificity.
+
+## 23.5 Swapped-Logo Test
+
+Replace the brand mentally with a competitor. If the experience still
+makes equal sense:
+
+`FAIL`
+
+## 23.6 Mobile Award Test
+
+The award-worthy idea must survive mobile. A desktop-only spectacle
+does not qualify.
+
+## 23.7 Reduction Check
+
+From `apple-judge`'s dispatch in §23.1: is every element, screen, step,
+and word in this experience actually necessary? A visually striking
+page that is also carrying unnecessary weight does not get a pass here
+merely because it's memorable — see §26 when this disagrees with
+§23.3's wow-moment finding.
+
+---
+
+# 24 — FINAL DESIGN REVIEW
+
+Run:
+
+`34-design-review`
+
+Score all ten categories:
+
+| Category          | Minimum |
+| ----------------- | ------: |
+| Hierarchy         |       9 |
+| Layout             |       9 |
+| Typography        |       9 |
+| Color             |       9 |
+| Spacing           |       9 |
+| Component Quality |       9 |
+| Motion            |       9 |
+| Accessibility     |       9 |
+| Content / Copy    |       9 |
+| Distinctiveness   |       9 |
+
+Every score must be explicit. Every score must have evidence.
+
+No:
+
+> looks good
+
+No:
+
+> feels premium
+
+No:
+
+> polished
+
+---
+
+# 25 — UX REVIEW
+
+Run:
+
+`37-ux-review`
+
+Evaluate the complete user journey. Not just individual screens.
+
+For example:
+
+```text
+Landing
+   ↓
+Product explanation
+   ↓
+Pricing
+   ↓
+Signup
+   ↓
+Onboarding
+   ↓
+Core product
 ```
 
-If `git merge-base` fails (no local `main`), confirm the base branch
-with the caller — `origin/main` is safer than a stale local one. If the
-caller specifies a target instead (a path, a description), use that.
+Identify:
 
-Confirm this has already passed `design-review` (or `/design-gate` if
-not yet run) — this gate is a *higher* bar layered on top, not a
-substitute for correctness.
+* expectation gaps
+* friction
+* dead ends
+* unclear transitions
+* unnecessary steps
+* inconsistent terminology
+* broken mental models
 
-## 2. Dispatch both, blind, in parallel
+---
 
-Dispatch `apple-judge` and `awwwards-judge` **in a single response,
-concurrently**. Each gets the same source context from step 1. Neither
-should see the other's output before forming its own verdict — that's
-the entire point of dispatching them this way instead of running one
-skill after the other in the same context.
+# 26 — MULTI-JUDGE RECONCILIATION
 
-If `subagent_type` dispatch fails because an agent isn't loaded yet,
-fall back to `general-purpose`: read the agent's definition file
-(`agents/apple-judge.md` or `agents/awwwards-judge.md`, relative to
-this plugin) and have `general-purpose` execute it verbatim, with the
-same "never modify any file — return only the report" instruction the
-other orchestrating commands use, since `general-purpose` has write
-tools the review agents don't.
+Run the applicable judges independently — at minimum, for an
+award-driven surface:
 
-Note: `awwwards-judge` will return `N/A` if the surface isn't
-hero-driven (dashboards, utility UI). If it does, treat this as
-`apple-judge`-only — there's no conflict to reconcile.
+1. Design Review (§24)
+2. Apple Judge (§23.1, §23.7)
+3. Awwwards Judge (§23.1–§23.6)
+4. Accessibility (§15)
+5. Performance (§18)
+6. Code Review (§16)
 
-## 3. Reconcile
+Do not let one judge's findings silently overwrite another's. Collect
+every finding into one table:
 
-Read both verdicts.
+| Finding | Source | Severity | Conflict | Action |
+| ------- | ------ | -------- | -------- | ------ |
 
-- **No conflict** (both pass, or `awwwards-judge` returned `N/A`) →
-  Report both score tables as-is. Done.
-- **Conflict** — `apple-judge` flags something as removable/excessive
-  that `awwwards-judge` is counting toward (or wants for) the
-  wow-moment, or vice versa → Resolve per `CLAUDE.md` §3 and
-  `apple-judge` §6.3: favor whichever the product's actual emotional
-  register (`design-philosophy` §3) calls for, and **state explicitly
-  which bar won and why** — don't quietly split the difference into
-  something that clears neither bar fully.
+When judges disagree — most commonly Apple Judge wanting to cut
+something Awwwards Judge flagged as the wow-moment — do not resolve it
+by averaging scores. Instead:
 
-## Output
+1. identify the underlying user/product goal each recommendation
+   protects
+2. determine whether the conflict can be solved through
+   simplification (a version of the moment that is both reduced and
+   distinctive)
+3. if not, preserve the stronger product-specific decision and remove
+   the unnecessary complexity elsewhere
+4. re-test after applying the resolution
 
-Both score tables, followed by:
+This is the same conflict-reporting shape both judges already produce
+individually (`apple-judge` §5, `awwwards-judge` §10) — this section is
+where those two individual reports actually get reconciled into one
+decision, per `CLAUDE.md` §3.
 
+---
+
+# 27 — FINAL CROSS-SYSTEM REVIEW
+
+Check whether these layers agree:
+
+```text
+Product
+   ↓
+Strategy
+   ↓
+Narrative
+   ↓
+Information Architecture
+   ↓
+Visual Design
+   ↓
+Interaction
+   ↓
+Motion
+   ↓
+Engineering
+   ↓
+Accessibility
+   ↓
+Performance
 ```
-Conflict: none / resolved
 
-[If resolved:] apple-judge flagged <X> as removable. awwwards-judge
-counts <X> as part of the wow-moment. Register (design-philosophy §3):
-<serious/playful, quiet/loud, ...>. Resolution: <which bar wins and
-the one-sentence reason>.
+A beautiful visual layer cannot compensate for a broken product layer.
+
+A fast product cannot compensate for a confusing experience.
+
+A technically correct product can still fail the distinctiveness gate.
+
+The final experience must work as one system.
+
+---
+
+# 28 — FIX → VERIFY → RE-REVIEW LOOP
+
+A review is not complete when a problem is documented.
+
+If ANY blocking gate fails:
+
+```text
+FIND
+ ↓
+DIAGNOSE
+ ↓
+FIX
+ ↓
+BROWSER VERIFY (§22)
+ ↓
+REVIEW AGAIN
+ ↓
+CHECK FOR REGRESSION
+ ↓
+CONTINUE
 ```
 
-Anything either agent flagged as needing human/rendered verification is
-merged into one `## Needs human verification` list.
+Never simply record:
+
+> Known issue — ship anyway.
+
+Blocking issues must be fixed before completion. After every fix,
+re-check adjacent areas — changing one system can create new problems
+elsewhere:
+
+* typography fix → re-check hierarchy (§9) and responsive wrapping (§14)
+* animation fix → re-check performance (§18) and reduced motion (§15)
+* layout fix → re-check mobile (§14)
+* component fix → re-check accessibility (§15)
+* navigation fix → re-check information architecture (§2)
+* footer fix → re-check sitemap and visual consistency (§3)
+
+---
+
+# 29 — FINAL SIGN-OFF
+
+Before declaring the work complete, verify every applicable box below.
+This replaces a flat pass/fail with the actual shape of what "done"
+means — a beautiful page that skips a category here is not done, it's
+unaudited.
+
+## Product
+
+* [ ] The product's actual value is immediately understandable.
+* [ ] The primary CTA is obvious.
+* [ ] The next step after conversion is clear.
+
+## Design
+
+* [ ] Emotional register is consistent.
+* [ ] Visual hierarchy is intentional.
+* [ ] No generic SaaS composition survived accidentally.
+* [ ] Product-specific visual language exists.
+* [ ] Hero passes the swapped-logo test (§5).
+* [ ] Footer passes the swapped-logo test (§3).
+* [ ] Navigation was deliberately designed (§3).
+* [ ] Footer was deliberately designed (§3).
+
+## Content
+
+* [ ] No fabricated proof (§7).
+* [ ] No unsupported claims.
+* [ ] Copy supports the product argument.
+* [ ] Sections exist for reasons, not convention (§4).
+
+## Components
+
+* [ ] Applicable states are complete (§8).
+* [ ] Responsive behavior is intentional (§14).
+* [ ] Accessibility behavior is defined.
+* [ ] Motion behavior is defined.
+
+## Accessibility
+
+* [ ] Keyboard flow works.
+* [ ] Focus is visible.
+* [ ] Semantic HTML is used.
+* [ ] Contrast passes.
+* [ ] Reduced motion works.
+* [ ] Manual and automated checks completed.
+
+## Performance
+
+* [ ] Core Web Vitals measured, not assumed (§18).
+* [ ] Bundle cost checked.
+* [ ] Image/font cost checked.
+* [ ] Major performance risks resolved.
+* [ ] Performance re-measured after fixes.
+
+## Engineering
+
+* [ ] Architecture reviewed.
+* [ ] TypeScript reviewed.
+* [ ] Component boundaries reviewed.
+* [ ] Duplication reviewed.
+* [ ] Security reviewed where applicable.
+* [ ] No unnecessary dependencies introduced.
+
+## Award Quality
+
+* [ ] Genre comparison completed (§23.2).
+* [ ] Specific wow moment identified (§23.3).
+* [ ] Wow moment is product-specific.
+* [ ] Usability floor passes.
+* [ ] Apple reduction test passes (§23.7).
+* [ ] Awwwards test passes (§23).
+* [ ] Any conflict between the two was reconciled, not silently
+  dropped (§26).
+
+## Verification
+
+* [ ] Desktop browser verification completed (§22.1).
+* [ ] Mobile browser verification completed (§22.1).
+* [ ] Primary user journey completed manually (§22.2).
+* [ ] Important interactions tested.
+* [ ] Final fixes re-reviewed (§28).
+* [ ] No known blocking issues remain.
+
+---
+
+# FINAL REPORT
+
+Return:
+
+## Release Status
+
+`RELEASED` / `BLOCKED`
+
+## Scores
+
+| Gate             | Result | Score | Evidence |
+| ---------------- | ------ | ----: | -------- |
+| Product          | PASS   |     — | ...      |
+| UX               | PASS   |   ... | ...      |
+| Design           | PASS   |   ... | ...      |
+| Accessibility    | PASS   |   ... | ...      |
+| Performance      | PASS   |   ... | ...      |
+| SEO              | PASS   |   ... | ...      |
+| Engineering      | PASS   |   ... | ...      |
+| Distinctiveness  | PASS   |   ... | ...      |
+| Apple Judge      | PASS   |   ... | ...      |
+| Awwwards Judge   | PASS   |   ... | ...      |
+
+## Blocking Issues
+
+List every unresolved blocking issue.
+
+If none:
+
+> None.
+
+## High Priority Issues
+
+List unresolved HIGH issues.
+
+## Measurements
+
+Report actual:
+
+* LCP
+* INP
+* CLS
+* bundle size
+* other relevant metrics
+
+Do not invent measurements.
+
+## Design Review
+
+Report all ten category scores.
+
+## Award Review
+
+If applicable, report:
+
+* genre comparison
+* originality
+* wow moment
+* product specificity
+* interaction quality
+* mobile quality
+* apple-judge's reduction findings
+* any judge conflict and how §26 resolved it
+
+## Final Recommendation
+
+One of:
+
+### RELEASE
+
+All applicable blocking gates passed.
+
+### RELEASE WITH ACCEPTED RISKS
+
+Only if explicitly authorized and no non-negotiable gate is failing.
+
+### BLOCKED
+
+One or more blocking gates failed.
+
+---
+
+# NON-NEGOTIABLE RULE
+
+The purpose of this checklist is not to make every project perfect.
+
+The purpose is to prevent the system from declaring something finished
+because it is merely:
+
+> beautiful, functional, or technically correct.
+
+The standard is:
+
+> Product-correct + intentional + accessible + performant +
+> maintainable + distinctive + genuinely useful.
+
+For award-oriented surfaces:
+
+> Add memorable craft without sacrificing any of the above.
+
+```text
+REQUIREMENTS
+    ↓
+DESIGN SYSTEM
+    ↓
+IMPLEMENTATION
+    ↓
+BROWSER VERIFICATION
+    ↓
+ACCESSIBILITY
+    ↓
+PERFORMANCE
+    ↓
+DESIGN REVIEW
+    ↓
+APPLE JUDGE ──────┐
+    ↓              │
+AWWWARDS JUDGE ────┤
+    ↓              │
+RECONCILIATION ←───┘
+    ↓
+FIX
+    ↓
+BROWSER VERIFICATION
+    ↓
+RE-REVIEW
+    ↓
+FINAL LAUNCH CHECKLIST
+    ↓
+DONE
+```
+
+If a blocking gate fails, the workflow continues at FIX — it does not
+stop, and it does not convert the failure into a warning to finish
+faster.
