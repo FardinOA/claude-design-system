@@ -1,6 +1,6 @@
 {
   "name": "sudo-designer",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "description": "Complete 48-skill production-grade design and frontend engineering framework — Product Intelligence (strategist, UX researcher, information architect, content research, product psychology — the pre-design layer), Foundation (design philosophy, art direction, tokens, layout, typography, color, spacing, iconography, hierarchy), Design (components, dashboards, landing pages, mobile, responsive, dark mode, data viz, empty states, forms, copywriting), Motion (principles, Framer Motion, GSAP, scroll storytelling, microinteractions), Engineering (staff frontend engineer, Next.js, React, TypeScript, Tailwind, performance, accessibility, security, testing, SEO, asset management), Review (Awwwards judge, Apple judge, design review, code review, product review, UX review, performance audit), and Research (website case study — reverse-engineers any third-party site into reusable design/engineering lessons using this plugin's own analytical lenses). Each skill reads like an internal engineering handbook, not a prompt. Ships with 8 guided slash commands (/landing-page, /marketing-site, /dashboard, /saas-product, /design-gate, /review-branch, /aesthetic-gate, /case-study) and 10 subagents (a spec writer, 3 adversarial design-review critics, 4 code-review agents, and 2 aesthetic-bar judges dispatched blind to each other) — the orchestrating commands run these in parallel and reconcile, project-agnostically.",
   "author": {
     "name": "your-name-here"

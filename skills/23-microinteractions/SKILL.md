@@ -70,6 +70,34 @@ color shift), hover state (subtle color/elevation shift), loading
 (spinner or skeleton, per context), success (checkmark or brief color
 flash), error (per `05-color-system` §5, color + icon + text).
 
+**Cursor Personality Is a Register Signal, Scoped by Section — Never a
+Global Default.** The cursor is the one interface element that covers
+every pixel the user moves across, which makes it the highest-risk place
+to apply decoration with no purpose — the same "why" gate
+`motion-principles` applies to every animation applies here. Whether a
+product should touch the cursor at all is a register decision
+(`design-philosophy` §3), and it varies by section, not just by product:
+
+| Register | Default | When a custom cursor earns its place |
+|---|---|---|
+| Quiet / premium / clinical / utility (SaaS dashboard, fintech, admin, productivity) | Native system cursor everywhere — deviating from OS convention reads as friction in a register defined by predictability, not delight | Rare: a genuine direct-manipulation surface (a canvas, a drag-to-reorder list) where a custom state communicates a capability the native arrow can't — scoped to that surface only |
+| Loud / playful / warm / social (dating, lifestyle, entertainment, consumer social) | Native cursor for utility chrome (nav, forms, settings) | A custom cursor scoped to specific delight-moments only — a heart/spark cursor over a "like" action, a magnetic pull on a primary CTA — never applied to the whole page |
+| Portfolio / agency / storytelling (case studies, awwwards-register sites) | A persistent custom cursor (a lagging dot/ring, physics per `19-motion-principles`' Damping Ceiling for the product's register) across the page is one of the few places this is well-established and expected, since craft-signaling *is* part of the product's message here | Plus contextual swaps over specific interactive media — a "View" label following the cursor over a project thumbnail, a drag-cursor over a horizontal-scroll gallery |
+
+**A Custom Cursor Must Preserve Every Native Semantic It Replaces.**
+The system cursor already carries real meaning: an I-beam over editable
+text, a pointer over a link, `not-allowed` over a disabled control, a
+grab/grabbing hand over something draggable. A custom-cursor
+implementation that replaces the system cursor globally without
+reproducing these states loses real, load-bearing information — the user
+can no longer tell a field is editable or a control is disabled just by
+looking at their own pointer. It must also be gated behind
+`(hover: hover) and (pointer: fine)` — touch devices have no cursor at
+all, so custom-cursor code should never run or render on them — and must
+respect `prefers-reduced-motion`, since a lagging/spring-driven cursor is
+exactly the kind of persistent motion that bothers vestibular-sensitive
+users.
+
 ---
 
 ## 4. Principles
@@ -85,6 +113,9 @@ flash), error (per `05-color-system` §5, color + icon + text).
    per feature.
 5. **Craft scales with frequency** — the most-used interactions
    (primary buttons, form fields) deserve the most tuning attention.
+6. **Cursor changes trace to the product's register and a stated
+   purpose** — native by default; never a global reskin applied without
+   checking `design-philosophy` §3 first.
 
 ---
 
@@ -101,6 +132,14 @@ flash), error (per `05-color-system` §5, color + icon + text).
 - Never design only the visual feedback without deciding the loop/mode
   — does this toggle persist? does repeating the action do something
   different the second time?
+- Never apply a custom cursor sitewide without checking the product's
+  register first — a quiet/clinical/utility product should stay on the
+  native cursor almost without exception.
+- Never replace the system cursor without reproducing its native
+  semantic states (text, pointer, `not-allowed`, grab) in the custom
+  design — this is real information, not decoration.
+- Never let custom-cursor code run on touch input — gate it behind
+  `(hover: hover) and (pointer: fine)`.
 
 ---
 
@@ -126,6 +165,24 @@ behavior (a toggle, a "saved" state, a rate-limited action)?
 │        just the first-activation feedback.
 └─ No, it's a one-shot action with no persisted state → Feedback design
    alone is sufficient.
+```
+
+### 6.3 "Should this product/section use a custom cursor?"
+```
+What's the product's register (design-philosophy §3)?
+├─ Quiet / premium / clinical / utility → Native cursor, full stop,
+│  unless a specific direct-manipulation surface (canvas, drag-reorder)
+│  genuinely needs a custom state — scoped to that surface only.
+├─ Loud / playful / warm / social → Native cursor for utility chrome;
+│  a custom cursor scoped to specific delight-moments only (a like
+│  button, a swipe surface) — never the whole page.
+└─ Portfolio / agency / storytelling → A persistent custom cursor across
+   the page is well-established and expected here, plus contextual
+   swaps over specific interactive media.
+
+Regardless of branch: gate behind `(hover: hover) and (pointer: fine)`,
+preserve every native semantic state the custom cursor replaces, and
+respect `prefers-reduced-motion`.
 ```
 
 ---
@@ -155,6 +212,11 @@ behavior (a toggle, a "saved" state, a rate-limited action)?
 - Test microinteractions at actual production latency (throttled
   network), not just on a fast local connection where delays are
   invisible during design review.
+- If a custom cursor is warranted (Decision Tree 6.3), implement it as
+  an added layer on top of the native cursor's semantics, not a
+  replacement built from scratch — mirror `:disabled`, `:text`, and
+  `:grab` states in the custom design rather than only handling the
+  default/pointer case.
 
 ---
 
@@ -175,6 +237,18 @@ behavior (a toggle, a "saved" state, a rate-limited action)?
 - **Frozen controls during long operations.** A button that just sits
   disabled with no spinner or progress indication during a multi-second
   operation.
+- **The global cursor reskin.** A custom cursor imposed sitewide on a
+  quiet/clinical/utility product "for polish" — actively works against
+  that register's core promise of predictability, the same recolored-
+  template genericism already caught elsewhere, here applied to the one
+  element that covers every pixel the user moves across.
+- **The semantic-blind cursor.** A custom-cursor implementation that
+  never changes over disabled buttons, text fields, or draggable
+  elements — the user loses real, load-bearing native cursor
+  information for a purely decorative effect.
+- **The touch-device tax.** Custom-cursor JS/DOM listeners still running
+  (and costing performance/battery) on mobile, where there's no cursor
+  to show at all.
 
 ---
 
@@ -191,6 +265,12 @@ behavior (a toggle, a "saved" state, a rate-limited action)?
       verified it doesn't snap under rapid repeated triggering
 - [ ] Tested at realistic (throttled) latency, not just local-fast
       conditions
+- [ ] Custom cursor use (if any) checked against product register —
+      native is the default
+- [ ] Native cursor semantics (text/pointer/`not-allowed`/grab)
+      preserved if the system cursor is replaced
+- [ ] Custom-cursor behavior gated behind `(hover: hover) and
+      (pointer: fine)` and respects `prefers-reduced-motion`
 
 ---
 
@@ -200,6 +280,7 @@ behavior (a toggle, a "saved" state, a rate-limited action)?
 |---|---|---|
 | Feedback presence | Dead/silent interactions | Every action has clear, immediate feedback |
 | Consistency | Bespoke pattern per feature | Shared, recognizable feedback library reused |
+| Cursor register fit | Global custom cursor regardless of product, or missing native semantics | Native by default; custom cursor (if any) scoped, purposeful, and register-appropriate |
 | Completeness | Only visual feedback considered | All four parts (trigger/rules/feedback/loop) designed |
 | Realistic testing | Only tested on fast local connections | Verified under realistic latency conditions |
 
@@ -211,6 +292,14 @@ behavior (a toggle, a "saved" state, a rate-limited action)?
   framework this skill is built on.
 - `09-component-design` §3 — the States property this skill's feedback
   design fulfills at the component level.
+- `design-philosophy` §3 — the register axes the cursor-personality
+  decision is gated by.
+- `19-motion-principles`' Damping Ceiling model — the physics behind a
+  lagging/spring-driven custom cursor's feel.
+- `references/apple-hig.md` — Consistency ("upholds platform
+  conventions... implements features in ways people expect"), the
+  backing principle for why quiet/utility registers default to the
+  native cursor.
 
 ---
 
