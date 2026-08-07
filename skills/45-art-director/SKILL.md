@@ -70,6 +70,45 @@ territory — glassmorphism, flat design, neumorphism, skeuomorphic
 depth are each a deliberate register-driven choice, not a trend applied
 by default because it's currently common.
 
+**The Background Decision Stack — and Why "None" Is Often Correct.**
+Backgrounds have converged to two defaults regardless of product (a
+plain surface, or a gradient wash) even as the available vocabulary has
+gotten much richer — grid/dot patterns, scroll-reactive beams or shapes,
+particle fields, hover-reveal product imagery at low opacity. Treat this
+the same as the Imagery Decision Stack: four independent, optional
+layers, each a deliberate choice, not accumulated because they're all
+available.
+
+1. **Base** — the surface token itself (`design-tokens` §5.1). Correct
+   as the entire answer for most content-dense sections.
+2. **Texture** — none, a subtle grid/dot pattern, or fine noise/grain.
+   A grid pattern isn't decoration on a developer-tools or technical
+   product — it's a real convention signaling "structured, systematic,
+   built for builders," the same way it would read as out-of-place
+   texture on a warm consumer-lifestyle product.
+3. **Motion element** — none, an ambient gradient blob, a beam, or a
+   particle field; and separately, whether it's idle/ambient or
+   scroll-reactive. This is `19-motion-principles`' "why" gate applied
+   to atmosphere: a moving background element still needs a reason
+   (reinforcing scroll position, hinting at depth) beyond "it looks
+   alive."
+4. **Reveal layer** — none, or a product screenshot/UI fragment
+   surfaced at low opacity (roughly 10-20%) on hover or scroll
+   position. The mechanism is credibility, not decoration: it signals
+   "there's a real product behind this marketing section" without the
+   full commitment of showing the whole interface upfront — which is
+   why it belongs on a feature-highlight or transition moment, not
+   smeared across every section as ambient wallpaper.
+
+Which layers a product actually uses, and how much, is a register
+decision (Decision Tree 6.3) — but regardless of register, **richness
+should decrease as content density/task-seriousness increases within
+the same page.** A hero can carry the most atmosphere; a pricing table,
+a dashboard body, or an FAQ almost always shouldn't, because that's
+where `design-philosophy`'s Signal vs. Noise model bites hardest —
+atmosphere behind content someone is trying to actually read or decide
+on competes with it rather than setting a mood for it.
+
 ---
 
 ## 4. Principles
@@ -83,6 +122,12 @@ by default because it's currently common.
 4. **Depth/materiality is register-driven**, not trend-driven.
 5. **Generic stock imagery is a last resort**, not a default, wherever
    product-specific imagery could say something more specific.
+6. **Background treatment is a deliberate, per-layer decision** (base/
+   texture/motion/reveal), not a default plain-or-gradient choice — and
+   "none" for a given layer is frequently the correct answer.
+7. **Background richness decreases as content density increases** within
+   a page — a hero can carry atmosphere that content-dense sections
+   usually shouldn't.
 
 ---
 
@@ -98,6 +143,21 @@ by default because it's currently common.
   neumorphism) without checking it against the register first.
 - Never use generic stock photography where custom or product-specific
   imagery is available and would communicate something more specific.
+- Never default every product to the same plain-surface-or-gradient
+  background — check the full Background Decision Stack (texture,
+  motion, reveal) against the register before settling on "plain."
+- Never stack more than one animated/ambient background element in the
+  same viewport — a grid pattern, a beam, and a gradient blob together
+  read as noise, not craft, regardless of how good each looks in
+  isolation.
+- Never let a scroll-reactive or ambient background element ship without
+  a `prefers-reduced-motion` fallback (`19-motion-principles` §5).
+- Never let a hover-reveal image or texture layer reduce foreground text
+  contrast below WCAG AA (`30-accessibility-specialist`) — a "clean"
+  background is also a legible one.
+- Never carry hero-level background richness into content-dense sections
+  (pricing tables, dashboards, FAQs, docs) — atmosphere there competes
+  with what the user is actually trying to read or decide on.
 
 ---
 
@@ -128,6 +188,35 @@ swapped?
    story → Correct; the metaphor is earned, not decorative.
 ```
 
+### 6.3 "What background treatment fits this section?"
+```
+First, how content-dense/task-serious is this specific section (not the
+product as a whole)?
+├─ Hero, section transitions, feature-highlight moments → Full
+│  Background Decision Stack (§3) is in play; pick per-layer below.
+└─ Pricing table, dashboard body, FAQ, docs, forms → Base surface only,
+   near-always — drop texture/motion/reveal layers regardless of the
+   product's register (Signal vs. Noise wins here).
+
+For a section where atmosphere is appropriate, where does the product
+sit on design-philosophy §3's axes?
+├─ Quiet / premium / clinical / enterprise → Base + at most one subtle
+│  layer (a faint grid, or one soft ambient gradient) — restraint is
+│  the premium signal here, not richness.
+├─ Technical / developer-facing → A grid or dot-grid texture is a real,
+│  earned convention (signals "structured, systematic"), not decoration
+│  — still just one texture layer, not stacked with motion/reveal.
+├─ Loud / playful / warm / consumer → Gradient blobs, warmer color
+│  washes, and a hover-reveal product shot on feature sections are
+│  appropriate — still one motion layer at a time (Rule: never stack).
+└─ Portfolio / agency / storytelling → The richest tier: scroll-reactive
+   beams/particles are an established, expected pattern here — pair
+   with `19-motion-principles`' Damping Ceiling for the settle physics
+   and `23-microinteractions`' Cursor Personality model, since this is
+   the same register where a persistent custom cursor also earns its
+   place.
+```
+
 ---
 
 ## 7. Best Practices
@@ -143,6 +232,13 @@ swapped?
   can actually stay consistent at the volume this product needs (a
   fast-growing content site may not sustain custom photography; a
   small, controlled marketing site often can).
+- Audit background treatment section-by-section down the page, not just
+  once for the hero — the same richness-decreases-with-density check
+  (§3) applies at every scroll depth, and it's easy to let a hero
+  decision "leak" into sections that should have dropped back to plain.
+- Keep a hover-reveal product image genuinely low-opacity (roughly
+  10-20%) and check it against foreground text contrast in both light
+  and dark mode — this layer is meant to be felt more than seen.
 
 ---
 
@@ -161,6 +257,19 @@ swapped?
   illustrated, some abstract, with no stated reason for the mix.
 - **Mood decided per-screen.** No mood board or documented direction —
   each screen's imagery chosen reactively as it's built.
+- **The plain-or-gradient default.** Every product's background
+  resolved to the same two options regardless of register — the same
+  recolored-template genericism already caught for hero/nav/footer/
+  pricing/motion/buttons/cursor, here applied to the surface behind
+  everything else.
+- **The stacked background.** A grid pattern, a scroll-reactive beam,
+  and an ambient gradient all animating in the same viewport at once —
+  each individually defensible, together reading as busy rather than
+  crafted, which is exactly the "clean" failure mode to check for.
+- **Atmosphere that outlives the hero.** Rich background treatment
+  copy-pasted into a pricing table, dashboard, or FAQ section because it
+  "matches the rest of the page," competing with content the user is
+  actually trying to read or decide on.
 
 ---
 
@@ -193,6 +302,15 @@ swapped?
       register, not defaulted to a trend
 - [ ] No generic stock imagery where product-specific imagery would say
       more
+- [ ] Background Decision Stack (base/texture/motion/reveal) decided
+      per section, not defaulted to plain-or-gradient everywhere
+- [ ] No more than one animated/ambient background element per viewport
+- [ ] Background richness decreases in content-dense sections
+      (pricing/dashboard/FAQ/docs) vs. the hero
+- [ ] Scroll-reactive/ambient background motion has a
+      `prefers-reduced-motion` fallback
+- [ ] Any hover-reveal or texture layer checked against foreground text
+      contrast (WCAG AA)
 
 ---
 
@@ -205,6 +323,7 @@ swapped?
 | System consistency | Ad hoc imagery, mixed styles with no reason | Closed, consistent Imagery Decision Stack |
 | Depth intentionality | Trend applied by default | Depth/materiality chosen deliberately against register |
 | Imagery specificity | Generic stock photography | Product-specific imagery wherever available |
+| Background restraint | Plain-or-gradient default, or stacked effects reading as busy | Per-layer, per-section decision; richness matched to register and content density |
 
 ---
 
@@ -218,6 +337,14 @@ swapped?
   this skill reuses for visual metaphor generally.
 - `33-awwwards-judge` — genre-comparison discipline, relevant when
   judging whether an imagery direction is genuinely distinctive.
+- `01-design-philosophy`'s Signal vs. Noise model — the reasoning behind
+  why background richness must decrease as content density increases.
+- `03-layout-system`'s "Every Recurring Section Is a Decision" model —
+  per-section background variation is one instance of that general
+  check.
+- `19-motion-principles` §5, `30-accessibility-specialist` —
+  reduced-motion and contrast requirements a scroll-reactive or
+  hover-reveal background layer must still satisfy.
 
 ---
 
