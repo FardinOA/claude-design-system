@@ -58,12 +58,27 @@ that route through a skill chain; the rest orchestrate parallel agents
 or lenses into review/diagnosis pipelines. None of them writes a line
 of code (or a review verdict) until their interview/gate is answered.
 
+The first four don't each carry their own review logic — they all end
+by handing off to `/aesthetic-gate`, the one closed loop: implement →
+browser verification → parallel review → reconcile findings → fix →
+browser verification again → re-review → sign-off. One command owns
+that loop instead of four slightly-drifted copies of it.
+
+Reconciliation isn't a vibe — `CLAUDE.md` §3 fixes a priority
+hierarchy (product correctness > usability/accessibility > performance
+> engineering correctness > aesthetic quality > spectacle) that every
+review-facing command falls back to when findings conflict.
+`awwwards-judge` sits at the bottom on purpose: it's a layer applied on
+top of an already-correct, accessible, performant, well-engineered
+surface, never a reason to compromise one of those to look more
+impressive.
+
 | Command | For | Routes through |
 |---|---|---|
-| `/landing-page` | A single conversion-driven page | `design-philosophy → design-tokens → layout-system → landing-page-design → typography → color-system → component-design → copywriting → staff-frontend-engineer → accessibility-specialist` → `design-review` + `awwwards-judge` + `apple-judge` |
-| `/marketing-site` | A multi-page site (home, pricing, about, blog, …) | Same chain as above, applied per page, with register/tokens decided once site-wide → `design-review` + `awwwards-judge` on the highest-intent pages + `apple-judge` on every page + `ux-review` on the cross-page path |
-| `/dashboard` | An internal tool, admin panel, or analytics view | `design-philosophy → design-tokens → layout-system → dashboard-design → data-visualization → component-design → react-architect/nextjs-architect → accessibility-specialist` → `design-review` + `code-review` + `apple-judge` |
-| `/saas-product` | A full product: marketing + app + auth + billing | Scopes which surfaces are needed first, then composes the chains above per surface, with `security-review` mandatory on any auth/billing surface |
+| `/landing-page` | A single conversion-driven page | `(product-strategist → ux-researcher → information-architect) → design-philosophy → art-director → design-tokens → layout-system → landing-page-design → typography → color-system → component-design → copywriting → asset-management → staff-frontend-engineer → accessibility-specialist → seo → performance-engineer` → `/aesthetic-gate` (implement → browser-verify → parallel review → reconcile → fix → browser-verify again → re-review → sign-off) |
+| `/marketing-site` | A multi-page site (home, pricing, about, blog, …) | Same chain as above, applied per page, register/tokens decided once site-wide → `/aesthetic-gate` per page (full Award-Caliber Review on Home + highest-intent page, `apple-judge`-only reduction pass elsewhere) → `ux-review` once across the cross-page path |
+| `/dashboard` | An internal tool, admin panel, or analytics view | `design-philosophy → design-tokens → layout-system → dashboard-design → data-visualization → component-design → react-architect/nextjs-architect → accessibility-specialist → performance-engineer` → `/aesthetic-gate` (`awwwards-judge` resolves `N/A` — not hero-driven) |
+| `/saas-product` | A full product: marketing + app + auth + billing | Scopes which surfaces are needed first, then composes the chains above per surface, each ending in its own `/aesthetic-gate` run, with `security-review` mandatory on any auth/billing surface and `ux-review` once across the cross-surface journey |
 | `/design-gate` | Is the underlying premise of a change correct — before implementation review | Dispatches `premise-critic` + `domain-invariant` + `architecture-critic` in parallel, reaches a consensus verdict (`broken`/`needs-refinement`/`sound`), hard-stops on `broken` |
 | `/review-branch` | Full branch review before opening a PR | Runs `/design-gate` as phase 0 (hard stop if the premise is broken), then dispatches `qa-regression` + `ui-ux-reviewer` + `cross-repo-consistency` + `code-quality` in parallel, reconciles one consensus list, applies approved fixes sequentially, verifies by actually running tests |
 | `/aesthetic-gate` | Full pre-release sign-off on any production surface, after `design-review` | Runs the 30-section launch gate — product correctness, navigation/footer decisions, section-by-section justification, anti-generic/anti-template checks, copy-integrity checks, component/hierarchy/typography/color/layout/motion/responsive/accessibility/engineering/security/performance/conversion/SEO checks, browser + interaction verification, award-caliber review (dispatching `apple-judge` + `awwwards-judge` in parallel, blind to each other), `design-review`, `ux-review`, and multi-judge reconciliation — each scored `PASS`/`FAIL`/`BLOCKED`/`N/A` with required evidence, iterated until every blocking gate clears |

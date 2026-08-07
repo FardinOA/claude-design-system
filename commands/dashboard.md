@@ -207,7 +207,8 @@ Build only what the current workflow requires.
 
 # PHASE 2 — DESIGN ROUTE
 
-Once requirements are complete, route through:
+Once requirements are complete, route through — per `CLAUDE.md` §1's
+"Dashboard / internal tool / SaaS app" row:
 
 `design-philosophy`
 → `design-tokens`
@@ -217,15 +218,15 @@ Once requirements are complete, route through:
 → `component-design`
 → `react-architect` / `nextjs-architect`
 → `accessibility-specialist`
+→ `performance-engineer`
 
-Then apply:
-
-`design-review`
-→ `code-review`
-→ `apple-judge`
+Not every step runs every time — the router determines applicability.
 
 Do not skip a relevant skill simply because the output looks visually
 convincing.
+
+Implementation and the launch gate come after this chain, in Phase 3
+and Phase 4 below — not folded into it.
 
 ---
 
@@ -377,109 +378,59 @@ Do not introduce dependencies without justification.
 
 ---
 
-# PHASE 3A — PERFORMANCE
+# PHASE 4 — LAUNCH GATE
 
-Check:
+Implementation is not followed by a single static review pass. Run:
 
-* large table rendering / virtualization
-* chart rendering cost
-* data fetching strategy
-* re-render cost on filter/sort
-* network requests
-* unnecessary polling
+`/aesthetic-gate`
 
-Avoid expensive visual effects when a cheaper implementation
-communicates the same data.
+against the built dashboard, and do not hand-roll a thinner version of
+what it already does. It runs the full closed loop, in order:
 
----
+```text
+BROWSER VERIFICATION (actually navigate, filter, sort, paginate,
+submit forms, trigger bulk actions, keyboard-navigate tables, resize
+to mobile/tablet, hit loading/error/empty/permission-denied states)
+   ↓
+PARALLEL REVIEW (design-review, accessibility-specialist,
+performance-audit, code-review — Award-Caliber Review resolves to
+`N/A` for awwwards-judge here, since a dashboard isn't hero-driven,
+but apple-judge's reduction pass still applies in full)
+   ↓
+RECONCILE FINDINGS against CLAUDE.md §3's priority hierarchy
+   ↓
+FIX everything BLOCKING
+   ↓
+BROWSER VERIFICATION AGAIN
+   ↓
+RE-REVIEW
+   ↓
+FINAL SIGN-OFF
+```
 
-# PHASE 3B — INTERACTION QA
+This subsumes what this command used to check inline: large-table and
+chart rendering cost, interaction QA across filters/sorting/
+pagination/bulk actions, `design-review`, `code-review`, and the
+dense-UI-specific accessibility regressions (keyboard traps in data
+tables, sortable headers without accessible state, focus loss on
+filter/pagination updates). Don't re-run a lighter version of those
+here — `/aesthetic-gate` runs them with actual evidence (browser
+observation, measured performance, scored rubrics), not
+inferred-from-source judgment.
 
-Actually test:
+The `apple-judge` reduction pass is the relevant aesthetic bar for
+this surface: is every panel, control, and metric actually necessary,
+could two things become one, does the result feel inevitable rather
+than accumulated. A dashboard with a KPI row, a chart nobody reads, and
+a table that already contains the same numbers fails this even if each
+piece is individually well-built.
 
-* navigation
-* filters
-* sorting
-* pagination
-* forms
-* bulk actions
-* keyboard-only table/list navigation
-* loading states
-* error states
-* empty states
-* permission-denied states
+If `/aesthetic-gate` returns `BLOCKED`, fix what it flagged and hand
+back to it — it re-runs its own loop, not a separate iteration cycle
+maintained here.
 
-Do not assume interaction works because the code compiles.
-
----
-
-# PHASE 4 — DESIGN REVIEW
-
-Before presenting the result as finished:
-
-Run:
-
-`design-review`
-
-Report the actual scores.
-
-Do not say:
-
-> Looks good.
-
----
-
-# PHASE 4A — CODE REVIEW
-
-Run:
-
-`code-review`
-
-A dashboard is application code, not a static page.
-
-Evaluate:
-
-* architecture
-* component boundaries
-* state management
-* data-fetching correctness
-* duplication
-* maintainability
-
----
-
-# PHASE 4B — ACCESSIBILITY
-
-Re-run the `accessibility-specialist` checklist explicitly.
-
-Dense, data-heavy UIs are where accessibility regressions hide:
-
-* low-contrast small text
-* keyboard traps in data tables
-* missing labels on icon-only actions
-* sortable headers without accessible state
-* focus loss on filter/pagination updates
-* screen-reader behavior on live-updating metrics
-
-Accessibility is part of the implementation, not a final cosmetic
-pass.
-
----
-
-# PHASE 4C — APPLE JUDGE
-
-Run:
-
-`apple-judge`
-
-Dashboards are not hero-driven, so `awwwards-judge` doesn't apply
-here — this is the relevant aesthetic bar for this surface: is every
-panel, control, and metric actually necessary, could two things become
-one, does the result feel inevitable rather than accumulated.
-
-A dashboard with a KPI row, a chart nobody reads, and a table that
-already contains the same numbers fails this even if each piece is
-individually well-built.
+Do not present the dashboard as finished until `/aesthetic-gate`
+returns `RELEASED`.
 
 ---
 
@@ -517,25 +468,13 @@ Never invent pattern sources.
 List the most important non-default decisions (navigation shape,
 chart types, table density).
 
-## Performance
+## Launch Gate
 
-Report relevant findings.
-
-## Accessibility
-
-Report relevant findings.
-
-## Design Review
-
-Report actual scores.
-
-## Code Review
-
-Report actual findings.
-
-## Apple Judge Review
-
-Report the actual score.
+Report `/aesthetic-gate`'s Release Status, score table, and any
+blocking/high-priority issues verbatim — this command doesn't
+duplicate that report, it points to it. If `/aesthetic-gate` hasn't
+been run yet, say so explicitly rather than reporting the dashboard as
+finished.
 
 ## Remaining Risks
 
@@ -562,12 +501,9 @@ It is complete when:
 6. Empty, loading, and error states were designed, not left generic.
 7. Patterns were adapted rather than blindly copied.
 8. No unsupported data or metrics were fabricated.
-9. Accessibility was reviewed with dense-UI failure modes in mind.
-10. Performance is acceptable under realistic data volume.
-11. Design review has been performed.
-12. Code review has been performed.
-13. Apple judge review has been performed.
-14. The final result is specific to this tool's actual workflows
+9. `/aesthetic-gate` has been run — not skipped, not replaced with a
+   lighter inline check — and returned `RELEASED`.
+10. The final result is specific to this tool's actual workflows
     rather than a generic admin template.
 
 The objective is not to build the most impressive-looking dashboard.

@@ -429,6 +429,7 @@ Route ONLY the selected surfaces.
 Route:
 
 design-philosophy
+→ art-director
 → design-tokens
 → layout-system
 → landing-page-design
@@ -436,11 +437,13 @@ design-philosophy
 → color-system
 → component-design
 → copywriting
+→ asset-management (if new assets are involved)
 → staff-frontend-engineer
 → accessibility-specialist
-→ design-review
-→ awwwards-judge
-→ apple-judge
+→ seo
+→ performance-engineer
+→ `/aesthetic-gate` (full loop, including Award-Caliber Review —
+awwwards-judge + apple-judge dispatched blind and reconciled)
 
 Before implementation:
 
@@ -468,8 +471,10 @@ design-philosophy
 → component-design
 → react-architect / nextjs-architect
 → accessibility-specialist
-→ design-review
-→ apple-judge
+→ performance-engineer
+→ `/aesthetic-gate` (Award-Caliber Review is `N/A` here — not
+hero-driven — so this resolves to apple-judge's reduction pass +
+design-review + code-review + accessibility + performance)
 
 Before implementation determine:
 
@@ -498,7 +503,7 @@ design-philosophy
 → component-design
 → security-review
 → accessibility-specialist
-→ design-review
+→ `/aesthetic-gate` (Award-Caliber Review `N/A` — not hero-driven)
 
 Priorities:
 
@@ -534,7 +539,7 @@ design-philosophy
 → forms
 → component-design
 → accessibility-specialist
-→ design-review
+→ `/aesthetic-gate` (Award-Caliber Review `N/A` — not hero-driven)
 
 Primary question:
 
@@ -569,7 +574,7 @@ design-philosophy
 → component-design
 → security-review
 → accessibility-specialist
-→ design-review
+→ `/aesthetic-gate` (Award-Caliber Review `N/A` — not hero-driven)
 
 Before implementation:
 
@@ -606,7 +611,7 @@ design-philosophy
 → component-design
 → accessibility-specialist
 → security-review where applicable
-→ design-review
+→ `/aesthetic-gate` (Award-Caliber Review `N/A` — not hero-driven)
 
 Determine:
 
@@ -840,40 +845,24 @@ Do not sacrifice application performance for decorative polish.
 
 ---
 
-# PHASE 5 — SURFACE REVIEW
+# PHASE 5 — LAUNCH GATE PER SURFACE
 
-Run:
+Each surface's route above already ends in `/aesthetic-gate` — this is
+where that actually runs, per built surface.
 
-`design-review`
+Do not re-derive a thinner version of it here. It already covers what
+used to be separate phases: `design-review`, `code-review`,
+`accessibility-specialist`, `performance-audit`, browser verification,
+and — on the marketing surface only — the Award-Caliber Review
+(`awwwards-judge` + `apple-judge`, dispatched blind and reconciled per
+`CLAUDE.md` §3's priority hierarchy). On every non-marketing surface,
+Award-Caliber Review resolves to `N/A` for `awwwards-judge` and just
+the `apple-judge` reduction pass — dashboards, auth, onboarding,
+billing, and settings all still get evaluated for whether every
+screen/step/control is actually necessary, just not for spectacle.
 
-on EVERY built surface.
-
-Report actual scores.
-
-Do not use:
-
-> Looks good.
-
----
-
-# PHASE 5A — CODE REVIEW
-
-Run:
-
-`code-review`
-
-on all shipped code.
-
-Evaluate:
-
-- architecture
-- duplication
-- maintainability
-- correctness
-- component boundaries
-- state management
-- performance
-- error handling
+Do not present any surface as finished until its `/aesthetic-gate` run
+returns `RELEASED`.
 
 ---
 
@@ -927,42 +916,22 @@ product journey.
 
 ---
 
-# PHASE 5D — AWWWARDS REVIEW
+# PHASE 6 — CROSS-SURFACE ITERATION
 
-Run `awwwards-judge` ONLY on the marketing surface.
+`/aesthetic-gate` already fixes and re-verifies within one surface.
 
-Do not apply the marketing rubric blindly to application surfaces.
+This phase is for the failure mode it can't see on its own: a fix on
+one surface breaking the cross-surface journey Phase 5C just checked
+(e.g. a terminology change on Settings that no longer matches what
+Onboarding promised).
 
----
+After any fix that touches shared components, tokens, or terminology:
 
-# PHASE 5E — APPLE JUDGE
-
-Run `apple-judge` on EVERY built surface — marketing, dashboard, auth,
-onboarding, billing, settings.
-
-Unlike `awwwards-judge`, this is not restricted to hero-driven
-surfaces. It evaluates reduction — is every element/screen/step/word
-actually necessary, could two things become one, does it feel
-inevitable rather than accumulated — and that question applies just as
-much to a settings page as to a landing hero.
-
-On the marketing surface, `apple-judge` and `awwwards-judge` can
-genuinely conflict — one wants less, the other wants a bigger moment.
-Resolve per `CLAUDE.md` §3: favor whichever the product's actual
-register calls for, and state explicitly which bar won and why. Do not
-split the difference into something that clears neither bar.
-
----
-
-# PHASE 6 — ITERATION
-
-For every failed review criterion:
-
-1. Identify root cause.
-2. Identify affected surface.
-3. Fix the underlying issue.
-4. Re-test.
-5. Re-score.
+1. Identify which other surfaces consume the thing that changed.
+2. Re-run Phase 5C (`ux-review`) if the journey crosses the changed
+   surface.
+3. Re-run that surface's `/aesthetic-gate` if the fix touched anything
+   it scores.
 
 Do not patch symptoms when the problem is architectural.
 
@@ -1012,13 +981,11 @@ Code review is complete.
 
 Cross-surface UX review is complete when applicable.
 
-## Marketing
+## Launch Gate
 
-Awwwards review is complete when marketing exists.
-
-## Reduction
-
-Apple judge review is complete on every built surface.
+Every built surface has been through `/aesthetic-gate` and returned
+`RELEASED` — including Award-Caliber Review on the marketing surface,
+and the Apple judge reduction pass on every other surface.
 
 ---
 
@@ -1071,38 +1038,20 @@ Do not fabricate sources.
 
 Summarize architecture and important implementation decisions.
 
-## Accessibility
-
-Summarize findings.
-
 ## Security
 
 Summarize findings.
 
-## Performance
+## Launch Gate
 
-Summarize findings.
-
-## Design Review
-
-Report actual scores per surface.
-
-## Code Review
-
-Report actual findings.
+Report `/aesthetic-gate`'s Release Status and score table per built
+surface — this covers design review, accessibility, performance, code
+review, and (marketing surface) Awwwards/Apple judge scores. Point to
+each surface's actual report rather than restating it.
 
 ## UX Review
 
 Report cross-surface findings when applicable.
-
-## Awwwards Review
-
-Report marketing score when applicable.
-
-## Apple Judge Review
-
-Report the score per surface. Note any conflict with the Awwwards
-review and which bar won.
 
 ## Remaining Risks
 
@@ -1122,17 +1071,14 @@ The SaaS product is complete only when:
 6. Patterns were selected by context.
 7. No unsupported product claims were fabricated.
 8. Responsive behavior is intentional.
-9. Accessibility was reviewed.
-10. Performance was reviewed.
-11. Code review passed.
-12. Security review passed where required.
-13. Cross-surface UX was reviewed where applicable.
-14. Marketing received Awwwards review where applicable.
-15. Every built surface received Apple judge review, and any conflict
-    with the Awwwards review on the marketing surface was resolved
-    explicitly, not split down the middle.
-16. Failed review criteria were iterated on.
-17. The product feels like one coherent system rather than a collection
+9. Security review passed where required.
+10. Cross-surface UX was reviewed where applicable.
+11. Every built surface has been through `/aesthetic-gate`'s full
+    closed loop — not a lighter, hand-rolled substitute — and returned
+    `RELEASED`. Marketing's run included Award-Caliber Review; every
+    other surface's run at minimum included the Apple judge reduction
+    pass.
+12. The product feels like one coherent system rather than a collection
     of unrelated screens.
 
 The objective is NOT to build the most features.
