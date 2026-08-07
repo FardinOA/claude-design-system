@@ -1,67 +1,108 @@
 ---
-description: Runs `49-reimagine`'s Diagnose-Before-Rebuild phase with its five review lenses (design, code, accessibility, performance, SEO) parallelized across independent agents instead of one long serial pass, then reconciles the findings into a Keep/Rebuild/Remove triage before any rebuild work starts. For a small existing product, running the skill directly in one pass is simpler and sufficient.
+description: Runs `49-reimagine`'s Diagnose-Before-Rebuild phase with its five review lenses (design, code, accessibility, performance, SEO) parallelized across independent agents instead of one long serial pass, reconciles the findings, and produces the Keep/Rebuild/Remove triage before any rebuild work starts. For a small existing product, running the skill directly in one pass is simpler and sufficient.
 argument-hint: [path or URL of the existing product to reimagine]
 ---
 
-# Reimagine (Parallel Diagnosis)
+# Reimagine (Parallel Diagnosis → Triage)
 
-`49-reimagine` opens with a diagnosis phase — auditing the existing
-product against this plugin's own review skills before deciding what
-to rebuild. The five lenses (design, code, accessibility, performance,
-SEO) don't depend on each other's findings, so — same reasoning as
-`/review-branch` and `/case-study` — they parallelize cleanly instead of
-running one long serial pass.
+`49-reimagine` is a controlled sequence, not "look at this and redesign
+everything": diagnose → reconcile → triage → prioritize → route to the
+normal skill chain → implement → review → validate. This command covers
+the first two phases — the five diagnosis lenses don't depend on each
+other's findings, so — same reasoning as `/review-branch` and
+`/case-study` — they parallelize cleanly instead of running one long
+serial pass. **Diagnosis and implementation are separate phases: do not
+begin any rebuild work while diagnosis is still running or before the
+triage below is complete.**
 
-## 1. Scope, once, shared
+## Phase 1 — Scope, once, shared
 
-Before dispatching anything, establish what's actually being
-reimagined: the repo/site path, which surfaces are in scope (the whole
-product, or specific pages/flows), and the product's current register
-if already documented (`design-philosophy` §3) or "unknown, infer it."
-This context goes to every dispatched agent — none of them independently
-re-discovers the product's scope.
+Establish scope before dispatching anything, and never let an
+individual diagnosis agent redefine it independently:
 
-## 2. Dispatch the five diagnosis lenses in parallel
+- Repository/site path and product name
+- Surfaces, pages, and flows in scope
+- Current register, if already documented (`design-philosophy` §3) —
+  otherwise mark it "unknown, infer during diagnosis"
+- Existing design system, framework, architecture, and any known
+  constraints
 
-Dispatch 5 `general-purpose` agents concurrently, each given: (a) the
-full text of `49-reimagine/SKILL.md` §2-3 so every agent shares the
+Write this down as the shared **Reimagine Scope** and pass it verbatim
+to every agent in Phase 2 — none of them should independently
+rediscover what's in or out of scope.
+
+## Phase 2 — Dispatch the five diagnosis lenses in parallel
+
+Dispatch 5 `general-purpose` agents concurrently. Every agent receives:
+(a) the full text of `49-reimagine/SKILL.md` §2–3, so it shares the
 Diagnose-Before-Rebuild philosophy and the Keep/Rebuild/Remove framing
-its findings feed into, (b) the full text of its one assigned lens
-skill, (c) the shared scope from step 1, and (d) an instruction to
-return findings as a flat list: `surface/feature → what's wrong →
-severity → which skill rule it violates` — not a full report in that
-skill's own format.
+its findings feed into; (b) the full text of its one assigned skill;
+(c) the shared scope from Phase 1; (d) an explicit instruction to
+**diagnose, not redesign** — no essays, no redesign proposals, no
+rewriting the product; and (e) the required output format: a flat list,
 
-- **Agent A — Design**: `34-design-review`'s full 10-category rubric
-  against every in-scope surface (also flag any hero/nav/footer/
-  pricing/button/background/cursor pattern matching an anti-pattern this
-  plugin already documents in `references/anti-patterns.md`)
-- **Agent B — Code**: `35-code-review`'s architecture/types/security/
-  a11y gate against the existing codebase
-- **Agent C — Accessibility**: `30-accessibility-specialist`'s WCAG AA
-  floor, checked directly (not just as a code-review subset)
-- **Agent D — Performance**: `38-performance-audit`'s measured Core Web
-  Vitals and bundle-budget checks
-- **Agent E — SEO**: `46-seo`'s crawlability/metadata/indexed-URL checks
-  — flag anything a later URL-structure change would put at risk
+```text
+surface/feature → what's wrong → severity → violated rule → evidence
+```
 
-## 3. Reconcile into the Keep/Rebuild/Remove triage
+with severity one of Critical / High / Medium / Low.
 
-Merge the five agents' findings into one list, deduplicated where
-multiple lenses flag the same surface (e.g., a hero that's both a
-design-review anti-pattern and a performance-budget violation). For
-each existing surface/feature, run it through `49-reimagine` Decision
-Tree 6.1: no findings against it → **Keep**; findings show the purpose
-holds but execution is broken/generic/inaccessible → **Rebuild**;
-findings plus a Chesterton's Fence check show the purpose itself no
-longer applies → **Remove**. Every surface gets one of these three,
-written down — nothing left undecided.
+- **Agent A — Design** (`34-design-review`): the full 10-category rubric
+  against every in-scope surface, explicitly including hero, navigation,
+  footer, pricing, buttons, backgrounds, cursor interactions, and
+  motion. Flag patterns matching `references/anti-patterns.md`, with
+  evidence — never flag something merely because it differs from
+  personal preference.
+- **Agent B — Code** (`35-code-review`): architecture, component
+  boundaries, duplication, types, state management, security,
+  accessibility *implementation*, maintainability, performance risks —
+  evaluated against the actual codebase, never inferred from
+  screenshots.
+- **Agent C — Accessibility** (`30-accessibility-specialist`): an
+  independent audit against WCAG AA directly — semantic structure,
+  keyboard navigation, focus, contrast, forms, labels, accessible
+  names, headings, landmarks, motion, touch targets, screen readers,
+  error handling. Independent of Agent B; never assume the code lens's
+  accessibility observations are sufficient on their own.
+- **Agent D — Performance** (`38-performance-audit`): Core Web Vitals,
+  bundle size, JS/image/font cost, network requests, rendering, layout
+  shifts, animation cost, third-party scripts, caching. Measure where
+  possible, and explicitly distinguish **measured** results from
+  **potential risk** — never report an unmeasured number as fact.
+- **Agent E — SEO** (`46-seo`): crawlability, metadata, canonical URLs,
+  sitemap, robots, indexability, structured data, headings, internal
+  links, content discoverability, indexed URL structure. Flag anything
+  a future URL or IA change could put at risk.
 
-## 4. Hand off to the normal chain
+## Phase 3 — Reconcile into the triage
 
-For everything triaged **Rebuild**, route it through `CLAUDE.md` §1's
-normal routing table exactly as a greenfield surface — a rebuilt hero
-still owes the full landing-page-design chain, a rebuilt button still
-owes the full component-design chain. Decide rollout strategy per
-`49-reimagine` Decision Tree 6.2 before implementation starts on any
-conversion-critical or SEO-carrying surface.
+Merge the five agents' findings per `49-reimagine`'s Cross-Lens Finding
+Reconciliation model (§3): deduplicate only where two lenses point at
+the *same underlying problem* (combine into one cross-lens entry,
+citing both agents); keep findings separate when they target the same
+surface but require different fixes (e.g. a generic hero structure
+from the Design agent and an oversized hero asset from the Performance
+agent stay as two entries).
+
+For every existing surface/feature, run the reconciled findings through
+`49-reimagine` Decision Tree 6.1 and produce one row per surface:
+
+| Surface / Feature | Findings | Purpose | Decision | Reason |
+|---|---|---|---|---|
+
+Every row must resolve to exactly **Keep**, **Rebuild**, or **Remove** —
+nothing left in an undecided fourth bucket. Anything trending toward
+Remove gets a Chesterton's Fence check first (§3): if the reason the
+surface exists can't be established, mark it "purpose unclear —
+requires verification" instead of removing it.
+
+## Handoff
+
+The triage table is the deliverable of this command. From here, follow
+`49-reimagine` directly for the remaining phases: rank and bucket every
+Rebuild item P0–P3 (Decision Tree 6.4), select a rollout strategy
+(Decision Tree 6.2), check `patterns/` before designing each rebuild
+from scratch, route each Rebuild surface through its normal skill chain
+(`CLAUDE.md` §1) exactly as a greenfield surface, and close with
+before/after validation and a regression check (§10) before calling any
+of it done.
