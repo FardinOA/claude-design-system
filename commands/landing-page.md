@@ -249,9 +249,13 @@ A complete landing page is not automatically a good landing page.
 
 # PHASE 2 — DESIGN ROUTE
 
-Once requirements are complete, route through:
+Once requirements are complete, route through — per `CLAUDE.md` §1's
+"New product / landing page / marketing site" row:
 
-design-philosophy
+(product-strategist → ux-researcher → information-architect, if not
+already established this session)
+→ design-philosophy
+→ art-director
 → design-tokens
 → layout-system
 → landing-page-design
@@ -259,17 +263,23 @@ design-philosophy
 → color-system
 → component-design
 → copywriting
+→ asset-management (if the page adds/reorganizes images, icons, or
+fonts)
 → staff-frontend-engineer
 → accessibility-specialist
+→ seo
+→ performance-engineer
 
-Then apply:
-
-design-review
-→ awwwards-judge
-→ apple-judge
+Not every step runs every time — the router determines applicability
+(e.g. skip the product-intelligence trio if this session already
+established them; skip `asset-management` if no new assets are
+involved). What's non-negotiable is the order when a step does apply.
 
 Do not skip a relevant skill simply because the output looks visually
 convincing.
+
+Implementation and the review/launch gate come after this chain, in
+Phase 3 and Phase 4 below — not folded into it.
 
 ---
 
@@ -632,209 +642,52 @@ Do not introduce dependencies without justification.
 
 ---
 
-# PHASE 3A — PERFORMANCE
-
-Check:
-
-- image sizing
-- image formats
-- lazy loading
-- font loading
-- JavaScript cost
-- animation cost
-- layout shifts
-- unnecessary rerenders
-- large assets
-- third-party scripts
-
-Avoid expensive visual effects when a cheaper implementation
-communicates the same idea.
-
----
-
-# PHASE 3B — INTERACTION QA
-
-Actually test:
-
-- navigation
-- buttons
-- forms
-- hover
-- focus
-- mobile interactions
-- scroll behavior
-- responsive layout
-- loading states
-- error states
-- empty states
-- page transitions
-
-Do not assume interaction works because the code compiles.
-
----
-
-# PHASE 4 — DESIGN REVIEW
-
-Before presenting the result as finished:
-
-Run:
-
-`design-review`
-
-Report the actual scores.
-
-Do not say:
-
-> Looks good.
-
-Evaluate the actual rubric.
-
----
-
-# PHASE 4A — AWWWARDS REVIEW
-
-Run:
-
-`awwwards-judge`
-
-Evaluate:
-
-- visual impact
-- originality
-- hierarchy
-- typography
-- composition
-- interaction
-- motion
-- usability
-- consistency
-- implementation quality
-
-Specifically run the:
-
-## Genre Comparison Test
-
-Check whether the page accidentally matches the generic:
-
-> badge + stacked headline + two-button CTA + floating visual
-
-pattern.
-
-If it does:
-
-STOP.
-
-Redesign the relevant structure.
-
----
-
-# PHASE 4A.5 — APPLE JUDGE (REDUCTION)
-
-Run:
-
-`apple-judge`
-
-This is a distinct bar from `awwwards-judge` — reduction, not
-correctness or spectacle.
-
-Evaluate:
-
-- whether every element, section, and word actually needs to exist
-- whether two things could become one
-- whether the result feels inevitable rather than accumulated
-
-`apple-judge` and `awwwards-judge` can genuinely conflict — one wants
-less, the other wants a bigger moment. If they disagree on the same
-element, resolve per `CLAUDE.md` §3: favor whichever the product's
-actual emotional register calls for, and state explicitly which bar
-won and why. Do not quietly split the difference into something that
-clears neither bar fully.
-
----
-
-# PHASE 4B — DESIGN PHILOSOPHY CHECK
-
-Run:
-
-- grayscale test
-- focal-point test
-- register test
-- hierarchy test
-- consistency test
-
-### Grayscale Test
-
-Does hierarchy still work without color?
-
-### Focal Point Test
-
-Does every viewport have one dominant focal point?
-
-### Register Test
-
-Does the page actually match the emotional register?
-
----
-
-# PHASE 4C — SWAPPED-LOGO TEST
-
-Perform on:
-
-- hero
-- footer
-- major visual sections
-
-Ask:
-
-> Could a competitor replace the logo and still make this design
-> feel completely appropriate?
-
-If yes:
-
-Identify what is generic.
-
-Then make the section product-specific.
-
----
-
-# PHASE 4D — FINAL SECTION AUDIT
-
-For every surviving section:
-
-Write one sentence answering:
-
-> Why does this section exist?
-
-If the answer cannot trace back to the Core Argument:
-
-REMOVE IT.
-
----
-
-# PHASE 5 — ITERATION
-
-Do NOT stop after the first review.
-
-For every failed criterion:
-
-1. Identify the root cause.
-2. Identify the affected design decision.
-3. Modify the implementation.
-4. Re-test.
-5. Re-score.
-
-Repeat until:
-
-- no major structural issues remain
-- accessibility issues are resolved
-- responsive issues are resolved
-- performance issues are addressed
-- design review passes
-- Awwwards review passes
-- Apple judge review passes
-- the page has a coherent visual register
-
-Do not artificially inflate scores.
+# PHASE 4 — LAUNCH GATE
+
+Implementation is not followed by a single static review pass. Run:
+
+`/aesthetic-gate`
+
+against the built page, and do not hand-roll a thinner version of what
+it already does. It runs the full closed loop, in order:
+
+```text
+BROWSER VERIFICATION (§22 — actually scroll, click, hover, keyboard-
+navigate, resize to mobile/tablet, trigger animations, submit forms,
+hit loading/error/empty states)
+   ↓
+PARALLEL REVIEW (design-review §24, awwwards-judge + apple-judge §23
+dispatched blind to each other, accessibility-specialist §15,
+performance-audit §18, code-review §16)
+   ↓
+RECONCILE FINDINGS (§26, against CLAUDE.md §3's priority hierarchy —
+product correctness > usability/accessibility > performance >
+engineering correctness > aesthetic quality > spectacle)
+   ↓
+FIX everything BLOCKING
+   ↓
+BROWSER VERIFICATION AGAIN
+   ↓
+RE-REVIEW
+   ↓
+FINAL SIGN-OFF (§29)
+```
+
+This subsumes everything this command used to check inline:
+performance, interaction QA, `design-review`, `awwwards-judge`,
+`apple-judge`, the grayscale/focal-point/register checks, the
+swapped-logo test on hero and footer, and the section-by-section
+justification audit. Don't re-run a lighter version of those here —
+`/aesthetic-gate` runs them with actual evidence (browser observation,
+measured performance, scored rubrics), not inferred-from-source
+judgment.
+
+If `/aesthetic-gate` returns `BLOCKED`, fix what it flagged and hand
+back to it — it re-runs its own loop, not a separate iteration cycle
+maintained here.
+
+Do not present the page as finished until `/aesthetic-gate` returns
+`RELEASED`.
 
 ---
 
@@ -875,26 +728,13 @@ Never invent pattern sources.
 
 List the most important non-default decisions.
 
-## Performance
+## Launch Gate
 
-Report relevant findings.
-
-## Accessibility
-
-Report relevant findings.
-
-## Design Review
-
-Report actual scores.
-
-## Awwwards Review
-
-Report actual scores.
-
-## Apple Judge Review
-
-Report actual scores. If it conflicted with the Awwwards review on any
-element, state which bar won and why.
+Report `/aesthetic-gate`'s Release Status, score table, and any
+blocking/high-priority issues verbatim — this command doesn't
+duplicate that report, it points to it. If `/aesthetic-gate` hasn't
+been run yet, say so explicitly rather than reporting the page as
+finished.
 
 ## Remaining Risks
 
@@ -923,14 +763,9 @@ It is complete when:
 8. Patterns were adapted rather than blindly copied.
 9. No unsupported claims were fabricated.
 10. Responsive behavior is intentional.
-11. Accessibility is addressed.
-12. Performance is acceptable.
-13. Design review has been performed.
-14. Awwwards review has been performed.
-15. Apple judge review has been performed, and any conflict with the
-    Awwwards review was resolved explicitly, not split down the middle.
-16. Failed criteria have been iterated on.
-17. The final result is specific to the product rather than merely
+11. `/aesthetic-gate` has been run — not skipped, not replaced with a
+    lighter inline check — and returned `RELEASED`.
+12. The final result is specific to the product rather than merely
     "premium-looking."
 
 The objective is not to make every landing page look award-winning.
