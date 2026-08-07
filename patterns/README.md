@@ -12,6 +12,12 @@ invented examples. A pattern file's whole value is that it traces to a
 real, cited piece of research; a fabricated one would be worse than no
 file at all.
 
+One category, `buttons/`, is the exception to "case-study populated":
+component-level patterns rarely come from a full case study, so that
+category is populated directly from real, shipped component code the
+user provides. The same non-fabrication rule still applies — see
+`patterns/buttons/README.md` for how sourcing works there.
+
 ---
 
 ## Format
@@ -64,6 +70,10 @@ reused without care.
   each surface, cross-referencing the matching skill
   (`17-forms`, `16-empty-states`, `10-dashboard-design`,
   `19-motion-principles`, etc.).
+- **`buttons/`** — component-level, not page-level; see
+  `patterns/buttons/README.md` for its different sourcing rule.
+  Cross-references `09-component-design`'s Button Personality Is Not
+  Fixed model.
 
 ## Using this library
 

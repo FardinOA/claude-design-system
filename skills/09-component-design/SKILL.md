@@ -87,6 +87,12 @@ sharp or warm should move both fill and hover treatment together, the
 same way one hero/nav decision doesn't get made in isolation from the
 others.
 
+Before defaulting a button's shape/fill/hover treatment from scratch,
+check `patterns/buttons/` for an existing, register-tagged example to
+reuse or adapt — the same discipline `39-website-case-study`'s pattern
+library gives hero/nav/footer/pricing decisions, applied to the most-
+repeated component in the product.
+
 ---
 
 ## 4. Principles
