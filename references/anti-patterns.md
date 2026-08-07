@@ -1,10 +1,10 @@
 # Reference — Consolidated Anti-Patterns
 
-Every one of the 45 skills already has its own §8 Anti-patterns section
+Every one of the 49 skills already has its own §8 Anti-patterns section
 — this document doesn't replace those. It's a cross-cutting index of
 the anti-patterns that recur most often, organized by category instead
 of by skill, so "does this fall into a known trap" can be checked in
-one pass instead of hunting across 45 files. Each entry links to the
+one pass instead of hunting across 49 files. Each entry links to the
 skill with the full explanation, rules, and fix.
 
 Not exhaustive by design — see the source skill's own §8 for its
@@ -144,6 +144,27 @@ complete list.
 - **Invisible or default focus states.** Relying on the unstyled
   browser-default outline, or removing it entirely. →
   `09-component-design` §8, `30-accessibility-specialist` §8
+
+## Redesign & Migration
+
+- **The reskin masquerading as a reimagine.** New colors/fonts on the
+  same generic hero/nav/footer/pricing/button/background structure —
+  cosmetic change with none of the underlying rethink. →
+  `49-reimagine` §8
+- **The undiagnosed rebuild.** Deciding what to redo from a first
+  impression instead of running `design-review`/`code-review`/
+  `accessibility-specialist`/`performance-audit`/`seo` against the
+  current state first. → `49-reimagine` §8
+- **The fence torn down blind.** Removing an existing component or
+  design element without checking why it was there, discovering the
+  reason only after production breaks or a metric drops. →
+  `49-reimagine` §8
+- **The big-bang cutover on a live, conversion-critical flow.**
+  Replacing checkout/signup in one irreversible deploy with no flag, no
+  monitoring, no rollback plan. → `49-reimagine` §8
+- **The silently broken URL structure.** Changing indexed page paths as
+  part of a redesign with no redirect plan, forfeiting accumulated
+  search ranking. → `49-reimagine` §8, `46-seo`
 
 ---
 

@@ -1,7 +1,7 @@
 {
   "name": "sudo-designer",
-  "version": "1.14.0",
-  "description": "Complete 48-skill production-grade design and frontend engineering framework — Product Intelligence (strategist, UX researcher, information architect, content research, product psychology — the pre-design layer), Foundation (design philosophy, art direction, tokens, layout, typography, color, spacing, iconography, hierarchy), Design (components, dashboards, landing pages, mobile, responsive, dark mode, data viz, empty states, forms, copywriting), Motion (principles, Framer Motion, GSAP, scroll storytelling, microinteractions), Engineering (staff frontend engineer, Next.js, React, TypeScript, Tailwind, performance, accessibility, security, testing, SEO, asset management), Review (Awwwards judge, Apple judge, design review, code review, product review, UX review, performance audit), and Research (website case study — reverse-engineers any third-party site into reusable design/engineering lessons using this plugin's own analytical lenses). Each skill reads like an internal engineering handbook, not a prompt. Ships with 8 guided slash commands (/landing-page, /marketing-site, /dashboard, /saas-product, /design-gate, /review-branch, /aesthetic-gate, /case-study) and 10 subagents (a spec writer, 3 adversarial design-review critics, 4 code-review agents, and 2 aesthetic-bar judges dispatched blind to each other) — the orchestrating commands run these in parallel and reconcile, project-agnostically.",
+  "version": "1.15.0",
+  "description": "Complete 49-skill production-grade design and frontend engineering framework — Product Intelligence (strategist, UX researcher, information architect, content research, product psychology — the pre-design layer), Foundation (design philosophy, art direction, tokens, layout, typography, color, spacing, iconography, hierarchy), Design (components, dashboards, landing pages, mobile, responsive, dark mode, data viz, empty states, forms, copywriting), Motion (principles, Framer Motion, GSAP, scroll storytelling, microinteractions), Engineering (staff frontend engineer, Next.js, React, TypeScript, Tailwind, performance, accessibility, security, testing, SEO, asset management), Review (Awwwards judge, Apple judge, design review, code review, product review, UX review, performance audit), and Research (website case study — reverse-engineers any third-party site into reusable design/engineering lessons; reimagine — diagnoses and rebuilds a product you already own, Keep/Rebuild/Remove triaged, using this plugin's own analytical lenses). Each skill reads like an internal engineering handbook, not a prompt. Ships with 9 guided slash commands (/landing-page, /marketing-site, /dashboard, /saas-product, /design-gate, /review-branch, /aesthetic-gate, /case-study, /reimagine) and 10 subagents (a spec writer, 3 adversarial design-review critics, 4 code-review agents, and 2 aesthetic-bar judges dispatched blind to each other) — the orchestrating commands run these in parallel and reconcile, project-agnostically.",
   "author": {
     "name": "your-name-here"
   },
@@ -13,7 +13,8 @@
     "./commands/design-gate.md",
     "./commands/review-branch.md",
     "./commands/aesthetic-gate.md",
-    "./commands/case-study.md"
+    "./commands/case-study.md",
+    "./commands/reimagine.md"
   ],
   "agents": [
     "./agents/architect.md",
@@ -75,6 +76,7 @@
     "./skills/45-art-director",
     "./skills/46-seo",
     "./skills/47-content-research",
-    "./skills/48-asset-management"
+    "./skills/48-asset-management",
+    "./skills/49-reimagine"
   ]
 }

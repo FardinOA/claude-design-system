@@ -25,6 +25,7 @@ Do not apply every skill to every task. Route by task shape.
 | Before calling anything "done" | design-review, and code-review for code, and ux-review for user-facing flows, and awwwards-judge for anything hero/landing-driven, and apple-judge as a third, distinct bar (reduction, not correctness or spectacle) |
 | Security-sensitive surface (auth, payments, user input, file upload) | security-review, always, non-negotiable |
 | Studying a competitor/inspiration site for reusable lessons | website-case-study, standalone — applies the relevant lenses above (typography, color-system, motion-principles, accessibility-specialist, awwwards-judge, etc.) outward at a site you didn't build |
+| Redesigning/rebuilding an existing product you own (a live site, a running app, an inherited codebase) | reimagine, first — diagnose with design-review/code-review/accessibility-specialist/performance-audit/seo, triage every surface Keep/Rebuild/Remove, then route whatever's Rebuild through the matching row above, full chain, no lighter bar for having existed before |
 
 ## 2. Non-negotiables
 
@@ -101,7 +102,7 @@ that surface (e.g., an awards-entry landing page).
 
 ## 5. Skill index
 
-All 48 skills are built. See `README.md` for the full list grouped by
+All 49 skills are built. See `README.md` for the full list grouped by
 phase (Product Intelligence, Foundation, Design, Motion, Engineering,
 Review, Research) and a one-line description of each.
-`.claude-plugin/plugin.json` registers all 48 for plugin installation.
+`.claude-plugin/plugin.json` registers all 49 for plugin installation.
