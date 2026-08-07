@@ -74,6 +74,23 @@ urgency (a countdown timer that resets, a fabricated "3 people viewing
 this") builds trust right up until the moment a user notices it's fake
 — and then destroys more trust than it ever built.
 
+**Shape Psychology — the stated mechanism behind radius, not decoration.**
+Sharp angles are processed, pre-consciously, as a mild threat cue (the
+same low-level visual system that flags a knife or a shard reacts to any
+acute angle, a well-established finding in visual perception research);
+rounded, curved forms carry no such cue and read as safer, softer,
+friendlier. This is the actual mechanism behind why a dating app,
+wellness app, or anything else asking a user to be vulnerable benefits
+from pill-shaped buttons and soft radii — not "rounded looks cute," but
+"rounded doesn't trigger the same low-level wariness sharp corners do."
+The same mechanism runs in reverse for a product that needs to signal
+precision or authority (fintech, security tooling, developer tools):
+sharper corners read as more serious/exact, and over-rounding them
+undercuts that. This is `09-component-design`'s Button Personality model's
+justification, not a separate claim — like every persuasion claim in this
+skill, it names its mechanism rather than asserting an unexplained
+"builds trust."
+
 ---
 
 ## 4. Principles

@@ -193,6 +193,13 @@ color that still reads correctly against a near-black surface?
   use case, so a new contributor doesn't have to guess whether
   `feedback-warning` or `feedback-danger` is correct for a given
   situation.
+- Treat a gradient fill as a saturation-ceiling decision, not a free
+  visual upgrade: a gradient between two adjacent-hue ramp steps (never
+  two arbitrary hex values) reads as warm/energetic and earns its place
+  on a register where that warmth is the point (`09-component-design`'s
+  Button Personality model — dating, wellness, social, lifestyle); it
+  actively works against a quiet/clinical register the same way an
+  uncapped saturation ceiling would.
 
 ---
 

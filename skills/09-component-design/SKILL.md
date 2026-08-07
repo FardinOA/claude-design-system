@@ -67,6 +67,26 @@ own one-off variant instead of fitting the matrix.
 component with a dozen boolean props (`showHeader`, `showFooter`,
 `headerVariant`...). Composition scales; configuration explosion doesn't.
 
+**Button Personality Is Not Fixed.** "The button" is the most-repeated
+component in any product, and it's exactly as vulnerable to the
+recolored-template failure `layout-system`/`landing-page-design` already
+caught for hero/nav/footer/pricing — a `shadcn`-default rounded-rect,
+solid-fill, scale-on-tap button shipped on every product regardless of
+what that product is. Shape, fill, and hover treatment are all register
+decisions (`design-philosophy` §3), not a fixed baseline:
+
+| Property | Sharp / clinical register | Rounded / balanced register (default) | Pill / warm register |
+|---|---|---|---|
+| Corner radius | `radius-none`/`sm` — fintech, dev tools, enterprise, data-dense admin | `radius-md`/`lg` — most SaaS, general consumer | `radius-full` — dating, wellness, social, lifestyle, anything that should read soft and approachable before it reads efficient (see `44-product-psychology`'s Shape Psychology model for the mechanism) |
+| Fill | Solid flat, one brand hue at full saturation | Solid flat, or a subtle single-hue tint | Gradient fill (`05-color-system`'s hue/saturation rules still apply — a gradient is not an excuse to skip the ramp) reads warm/energetic; reserve for registers where that warmth is the point, not a clinical one |
+| Hover motion | Minimal — a small opacity/shadow shift, controlled damping ceiling (`19-motion-principles`) | Scale + shadow lift, controlled-to-mid damping | Gradient-shift or glow + scale, energetic damping ceiling — the hover itself should feel inviting, not just responsive |
+
+The middle column is a reasonable default when nothing else is known —
+but it's a default, not a rule, and evidence the product's register is
+sharp or warm should move both fill and hover treatment together, the
+same way one hero/nav decision doesn't get made in isolation from the
+others.
+
 ---
 
 ## 4. Principles
@@ -83,6 +103,9 @@ component with a dozen boolean props (`showHeader`, `showFooter`,
    optional sections.
 5. **A component's accessibility behavior is part of its design spec**,
    decided by the designer, not left for the engineer to improvise.
+6. **A button's shape, fill, and hover treatment trace to the product's
+   register**, same as any other recurring section — never shipped as
+   one generic default regardless of product.
 
 ---
 
@@ -99,6 +122,11 @@ component with a dozen boolean props (`showHeader`, `showFooter`,
   matrix could be extended to cover the need.
 - Never leave keyboard interaction undefined for an interactive component
   — every component's spec states what Tab, Enter, Space, and Escape do.
+- Never default a button's radius/fill/hover treatment to whatever the
+  UI library ships without checking it against the product's register —
+  a `radius-md` solid-fill scale-on-tap button is a reasonable default,
+  not a rule that overrides evidence the product is sharper or warmer
+  than that.
 
 ---
 
@@ -160,6 +188,12 @@ Does this component have more than 2–3 optional sections/slots
   composable sub-components.
 - **Undefined keyboard behavior.** An interactive custom dropdown that
   only works with a mouse, with no defined Tab/Arrow/Escape behavior.
+- **The one-size button.** Every button on every product built as the
+  same `radius-md`, solid-fill, scale-0.98-on-tap default regardless of
+  whether the product is a fintech dashboard or a dating app — the same
+  recolored-template genericism already caught for hero/nav/footer/
+  pricing/motion damping, here expressed as the single most-repeated
+  component in the product.
 
 ---
 
@@ -174,6 +208,8 @@ Does this component have more than 2–3 optional sections/slots
 - [ ] Motion on state changes specified (or explicitly "none")
 - [ ] Accessibility: role, keyboard behavior, focus management documented
 - [ ] Responsive behavior defined across breakpoints
+- [ ] Button shape/fill/hover treatment checked against the product's
+      register, not left at the library default
 
 ---
 
@@ -186,6 +222,7 @@ Does this component have more than 2–3 optional sections/slots
 | Accessibility | Default/no focus styling, undefined keyboard behavior | Intentional focus states, full keyboard spec |
 | Composability | Deep configuration prop explosion | Composition used for multi-slot components |
 | Reusability | One-off, screen-specific component | Genuinely reusable across contexts |
+| Button register fit | Library-default radius/fill/hover regardless of product | Shape, fill, and hover motion trace to the product's stated register |
 
 ---
 
@@ -194,7 +231,14 @@ Does this component have more than 2–3 optional sections/slots
 - `30-accessibility-specialist` — the detailed keyboard/ARIA rules this
   skill's accessibility property must satisfy.
 - Radix UI / shadcn/ui component patterns — reference implementations of
-  composable, accessible component primitives.
+  composable, accessible component primitives (and the specific default
+  the Button Personality model warns against shipping unchanged).
+- `44-product-psychology`'s Shape Psychology model — the mechanism behind
+  why radius reads as approachable vs. authoritative.
+- `05-color-system` — the hue/saturation/ramp rules a gradient button
+  fill must still satisfy.
+- `19-motion-principles`' Damping Ceiling model — the register-driven
+  spring feel a button's hover/press motion should draw from.
 
 ---
 
