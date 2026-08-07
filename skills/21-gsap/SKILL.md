@@ -45,6 +45,18 @@ disciplined scoping (`gsap.context()` / `useGSAP()`) and cleanup on
 unmount, animations leak, target stale DOM nodes, or double-fire on
 re-render.
 
+**GSAP's "premium feel" lever is overshoot eases, not spring physics.**
+`19-motion-principles`' Spring vs. Duration+Easing model treats spring
+as the default for *interruptible* interaction feedback — GSAP tweens
+are duration-based and don't have Framer's continuous-velocity
+interruption handling. For orchestrated sequences (GSAP's actual job),
+the equivalent lever for a natural, non-mechanical settle is an
+overshoot ease — `back.out(1.7)` or `elastic.out(1, 0.3)` — instead of
+a plain `power2.out`. For anything that genuinely needs to be
+interrupted mid-animation by rapid user input (a hover state, a
+draggable), that's a sign the interaction belongs in Framer Motion or
+CSS, not a GSAP timeline (Decision Tree 6.1).
+
 ---
 
 ## 3. Mental Models
@@ -143,6 +155,11 @@ scroll-controlled narrative)?
 - Keep scroll-driven sections short and purposeful — `22-scroll-storytelling`
   governs how much scroll-hijacked content a page can carry before it
   becomes fatiguing rather than delightful.
+- For an entrance that should feel tasteful-bouncy rather than
+  mechanical (a hero element settling into place, a card landing at the
+  end of a sequence), reach for `back.out(1.7)` over the default
+  `power2.out` — a small, deliberate overshoot reads as considered the
+  same way a spring's natural overshoot does in Framer Motion.
 
 ---
 

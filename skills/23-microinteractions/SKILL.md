@@ -136,9 +136,13 @@ behavior (a toggle, a "saved" state, a rate-limited action)?
   press-state utility) referenced by every feature, rather than each
   feature inventing its own success/error visual treatment.
 - Default every button/interactive element's press state to a subtle
-  scale-down (e.g., 0.98) or color-shift using the token durations from
-  `motion-principles` §6.3 (`duration-instant`) — fast enough to feel
-  responsive, not sluggish.
+  scale-down (e.g., 0.98) driven by `design-tokens` §5.7's
+  `spring-snappy` preset, not a duration-based tween — per
+  `motion-principles`' Spring vs. Duration+Easing model, this is exactly
+  the interruptible-on-rapid-repeat case spring exists for (a fast
+  double-click shouldn't visibly snap). A plain color-shift can still
+  use a short token duration (`duration-instant`) since color has no
+  meaningful "interruption" to handle.
 - For actions with meaningfully delayed results (>1s), show a
   determinate progress indicator when possible, an indeterminate spinner
   otherwise — never leave a control simply frozen with no feedback at
@@ -178,6 +182,8 @@ behavior (a toggle, a "saved" state, a rate-limited action)?
       library, not reinvented per feature
 - [ ] Loop/mode (repeat behavior, persisted state) explicitly decided,
       not left undefined
+- [ ] Press/active state uses a spring preset, not a duration tween —
+      verified it doesn't snap under rapid repeated triggering
 - [ ] Tested at realistic (throttled) latency, not just local-fast
       conditions
 

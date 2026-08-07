@@ -44,6 +44,16 @@ immediately by default — without wrapping conditionally-rendered content
 in `AnimatePresence`, exit animations silently never fire. This is the
 most common Framer Motion bug in practice.
 
+**`whileHover`/`whileTap`/drag default to spring, not `duration`.**
+Framer Motion's default transition for value changes is already a
+spring — the common mistake is *overriding* it with an explicit
+`duration`/`ease` transition out of habit (carried over from CSS
+thinking) on exactly the interactions that most need spring's
+interruptibility. Per `19-motion-principles`' Spring vs. Duration+Easing
+model, leave `whileHover`/`whileTap`/drag-release transitions on spring
+— pull the specific preset (`design-tokens` §5.7) rather than the
+library default when you need it to match the rest of the product.
+
 ---
 
 ## 3. Mental Models
@@ -66,6 +76,22 @@ animations (a list of cards appearing in sequence), define stagger at the
 parent variant level rather than hand-calculating individual delays per
 child — keeps timing centralized and easy to tune.
 
+**Spring Presets as Reusable Transition Objects.** Define the three
+`design-tokens` §5.7 spring presets once, as plain transition objects,
+and reference them everywhere instead of inlining `{ type: "spring",
+stiffness: ..., damping: ... }` per component:
+
+```ts
+export const springs = {
+  snappy:  { type: "spring", stiffness: 500, damping: 30, mass: 1 },
+  default: { type: "spring", stiffness: 300, damping: 24, mass: 1 },
+  gentle:  { type: "spring", stiffness: 170, damping: 20, mass: 1 },
+} as const;
+
+// usage
+<motion.button whileTap={{ scale: 0.98 }} transition={springs.snappy} />
+```
+
 ---
 
 ## 4. Principles
@@ -77,9 +103,12 @@ child — keeps timing centralized and easy to tune.
    width/height/position.
 3. **Wrap conditionally-rendered exit animations in `AnimatePresence`**,
    always.
-4. **Centralize stagger/orchestration** at the parent level via
+4. **`whileHover`/`whileTap`/drag transitions use a shared spring
+   preset** (`design-tokens` §5.7 via the `springs` object), never an
+   inline duration override.
+5. **Centralize stagger/orchestration** at the parent level via
    `staggerChildren`.
-5. **Respect `prefers-reduced-motion`** via Framer's `useReducedMotion`
+6. **Respect `prefers-reduced-motion`** via Framer's `useReducedMotion`
    hook or a global `MotionConfig reducedMotion="user"`.
 
 ---
@@ -96,6 +125,11 @@ child — keeps timing centralized and easy to tune.
   animation or substitute an instant/opacity-only transition.
 - Never nest `AnimatePresence` unnecessarily or apply it to components
   that never unmount — it adds overhead with no exit-animation benefit.
+- Never override `whileHover`/`whileTap`/drag's transition with a
+  `duration`/`ease` object out of CSS-transition habit — leave it on
+  spring (`19-motion-principles`' Spring vs. Duration+Easing model).
+- Never inline `{ type: "spring", stiffness: N, damping: N }` with
+  hand-picked numbers — reference the shared `springs` preset object.
 
 ---
 
@@ -155,6 +189,10 @@ content or reflow (e.g., an accordion expanding, a list reordering)?
 - **Over-orchestrating simple cases.** Using complex `staggerChildren`
   configuration for a two-item list where a simple sequential delay would
   suffice.
+- **CSS-habit duration on interactive feedback.** `whileTap={{ scale:
+  0.98 }}` paired with `transition={{ duration: 0.15, ease: "easeOut" }}`
+  — works fine until the button is tapped rapidly, then visibly snaps
+  instead of continuing smoothly. Spring avoids this by construction.
 
 ---
 
@@ -167,6 +205,10 @@ content or reflow (e.g., an accordion expanding, a list reordering)?
 - [ ] Every exit animation wrapped in `AnimatePresence`
 - [ ] `useReducedMotion` / `MotionConfig` respected globally
 - [ ] Stagger/orchestration centralized at the parent variant level
+- [ ] `whileHover`/`whileTap`/drag use a shared spring preset, not an
+      inline duration/ease override
+- [ ] Rapid re-triggering (fast hover on/off, repeated taps) tested and
+      doesn't snap or restart visibly
 
 ---
 
@@ -178,6 +220,7 @@ content or reflow (e.g., an accordion expanding, a list reordering)?
 | Performance | Animating layout properties | Transform/opacity-only, or `layout` prop used correctly |
 | Correctness | Exit animations silently not firing | `AnimatePresence` correctly wraps all exit cases |
 | Accessibility | No reduced-motion handling | Global reduced-motion respected |
+| Interruptibility | Interactive feedback snaps/restarts on rapid re-trigger | Spring preset used, continues naturally |
 
 ---
 

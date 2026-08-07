@@ -249,8 +249,9 @@ border-width-focus    → 2px  (focus rings, active states only)
 
 ### 5.7 Motion
 
-Durations and easings — see `19-motion-principles` for usage rules, this
-is the token definition only:
+Durations, easings, and springs — see `19-motion-principles` for usage
+rules (including when to reach for a spring instead of a duration),
+this is the token definition only:
 
 ```
 duration-instant → 100ms  (micro feedback: hover, press)
@@ -262,7 +263,20 @@ duration-deliberate → 600ms (page-level, hero, scroll-triggered)
 easing-standard → cubic-bezier(0.4, 0, 0.2, 1)   — default, most transitions
 easing-decelerate → cubic-bezier(0, 0, 0.2, 1)   — entering elements
 easing-accelerate → cubic-bezier(0.4, 0, 1, 1)   — exiting elements
+
+spring-snappy  → stiffness 500, damping 30, mass 1   (press/active states,
+                  toggles — near-instant settle, minimal overshoot)
+spring-default → stiffness 300, damping 24, mass 1   (hover feedback,
+                  drag-release, small entrances — the house default for
+                  anything interactive)
+spring-gentle  → stiffness 170, damping 20, mass 1   (larger elements
+                  entering — a card, a panel — visible, tasteful overshoot)
 ```
+
+Springs are a closed set of three, the same discipline as the duration
+scale — never hand-tune stiffness/damping per instance. Which one to
+reach for, and why springs exist alongside durations at all, is
+`19-motion-principles`' Spring vs. Duration+Easing decision (§3).
 
 ### 5.8 Opacity
 
