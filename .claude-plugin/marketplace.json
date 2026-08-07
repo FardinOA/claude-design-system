@@ -1,13 +1,14 @@
 {
   "name": "claude-design-system-marketplace",
   "owner": {
-    "name": "your-name-here"
+    "name": "Fardin Omor Afnan",
+    "url": "https://github.com/FardinOA"
   },
   "plugins": [
     {
       "name": "sudo-designer",
       "source": "./",
-      "description": "48-skill design and frontend engineering framework: Product Strategist, UX Researcher, Content Research, Design Philosophy, Art Director, Design Tokens, Layout, Typography, Component Design, Motion, Staff Frontend Engineer, SEO, Asset Management, Accessibility, Design Review, Awwwards Judge, Apple Judge, Website Case Study, and more."
+      "description": "49-skill design and frontend engineering framework: Product Strategist, UX Researcher, Content Research, Design Philosophy, Art Director, Design Tokens, Layout, Typography, Component Design, Motion, Staff Frontend Engineer, SEO, Asset Management, Accessibility, Design Review, Awwwards Judge, Apple Judge, Website Case Study, and more."
     }
   ]
 }

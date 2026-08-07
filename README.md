@@ -196,7 +196,7 @@ sudo-designer/
 │   └── marketplace.json     # local marketplace catalog
 ├── CLAUDE.md                 # global operating rules + skill routing table
 ├── README.md                 # this file
-├── commands/                 # 8 guided slash commands
+├── commands/                 # 9 guided slash commands
 │   ├── landing-page.md
 │   ├── marketing-site.md
 │   ├── dashboard.md
@@ -269,7 +269,7 @@ sudo-designer/
   turned into a document you actually fill out and keep with the
   project, referenced during review).
 - **`checklists/award-winning-launch-checklist.md`** — the master gate,
-  synthesizing the hard bars from all 38 skills (tokens → hierarchy →
+  synthesizing the hard bars from all 49 skills (tokens → hierarchy →
   accessibility → code review → performance → the scored design-review
   rubric → the award-caliber bar for hero surfaces → final sign-off)
   into one sequence, so nothing gets skipped under deadline pressure.
@@ -386,3 +386,7 @@ Every `SKILL.md` follows the same spine:
 
 Each skill also names its dependencies and what it feeds into, so the
 routing in `CLAUDE.md` reflects a real dependency graph, not a flat list.
+
+## Author
+
+Built and maintained by [Fardin Omor Afnan](https://github.com/FardinOA).
