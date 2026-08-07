@@ -412,6 +412,13 @@ Examples:
 
 Do not add animation merely because it looks impressive.
 
+For any page routed through `scroll-storytelling` (Phase 4), that
+skill's Scroll Storyboard, Narrative Payload, and Asset Sufficiency
+Check (§7.1–§7.3) are produced before that page's implementation
+starts — this shared motion system doesn't substitute for the
+per-page storyboard, it's the site-wide vocabulary the storyboard then
+draws from.
+
 ---
 
 # PHASE 3 — PAGE STRATEGY
@@ -719,6 +726,8 @@ not already established in Phase 1/1D above)
 → `design-tokens`
 → `layout-system`
 → `landing-page-design`
+→ `scroll-storytelling` (if this page's scroll drives a sequence or
+story — typically Home or a case-study/product page, not FAQ/docs)
 → `typography`
 → `color-system`
 → `component-design`
@@ -959,12 +968,13 @@ proves a page done, not a single design-review pass. This subsumes
 versions of those here.
 
 On Home and the highest-intent conversion page, run the full loop
-including §23's Award-Caliber Review (both `awwwards-judge` and
-`apple-judge`, dispatched blind and reconciled).
+including §24's Award-Caliber Review (both `awwwards-judge` and
+`apple-judge`, dispatched blind and reconciled) and, if either page
+uses scroll storytelling, §23's Storytelling Surface Check.
 
-On every other page, `apple-judge`'s reduction pass (§23.1, §23.7)
+On every other page, `apple-judge`'s reduction pass (§24.1, §24.7)
 still applies — every page earns the "is everything here actually
-necessary" question, including About and Contact — but §23.2–§23.6's
+necessary" question, including About and Contact — but §24.2–§24.6's
 wow-moment/genre-comparison checks can be skipped; not every page
 needs to compete for a spectacle score, only the ones a stranger's
 first impression actually rides on.

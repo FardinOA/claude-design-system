@@ -158,6 +158,30 @@ craft investment has the greatest leverage, and why that point matters
 to the page's argument. Do not invent a wow moment the source doesn't
 support.
 
+## 4.5 Narrative Craft (scroll/story-driven surfaces only)
+
+If the surface uses scroll-driven storytelling (`22-scroll-storytelling`
+applies), run two checks against the shipped, rendered result — not the
+plan:
+
+- **Scroll Frame Test** (`22-scroll-storytelling` §7.7): mentally divide
+  the experience into frames. Are at least 4–6 meaningfully different
+  from their neighbors? A run of frames that repeat the same visual
+  state (title, title, same section, same section, empty, empty) fails
+  even if individual sections are well-built.
+- **Narrative Craft Test**: mentally strip every animation. Could the
+  user still understand the exact story from the sequence of static
+  visual states alone? If yes, the narrative structure exists
+  independent of motion — score on that structure plus how well motion
+  reinforces it. If removing the animation makes the section
+  meaningless, determine whether the motion itself *is* the storytelling
+  device (legitimate) or is compensating for a section with no real
+  Narrative Payload (`22-scroll-storytelling` §7.2) — the latter caps
+  this score regardless of production polish.
+
+If the surface isn't scroll/story-driven, state `N/A` for this category
+rather than leaving it blank.
+
 ## 5. Anti-pattern check
 
 Check explicitly against `references/anti-patterns.md`. Flag only
@@ -302,6 +326,7 @@ Genre comparison confidence:
 | Content | | |
 | Distinctiveness | | |
 | Craft | | |
+| Narrative Craft | | |
 | Overall | | |
 
 ## Genre Comparison
@@ -319,6 +344,12 @@ Genre comparison confidence:
 ## Wow Moment
 
 Present / absent. Evidence:
+
+## Narrative Craft
+
+N/A (not scroll/story-driven), or: Scroll Frame Test result, Narrative
+Craft Test result, and which of "motion carries the narrative" / "motion
+compensates for weak content" applies, with evidence.
 
 ## Anti-Patterns
 

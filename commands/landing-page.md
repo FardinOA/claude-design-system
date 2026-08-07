@@ -117,6 +117,27 @@ These components must earn their existence.
 
 ---
 
+## Rule 6 — Narrative Density, Not Section Count
+
+If the brief (or `$ARGUMENTS`) asks for "a lot," "a vast," "a rich," or
+"an immersive" experience, that is an instruction about narrative
+density, not an instruction to enumerate more sections.
+
+Read it as:
+
+> I need a vast narrative, not a vast number of sections.
+
+Producing Hero → About → Features → Process → Quality → Testimonials →
+FAQ → CTA → Footer in response to "make it richer" is the wrong
+answer — it satisfies the letter of "more" while adding no actual
+story. The right answer is deepening one continuous sequence: Sea →
+Catch → Boat → Handling → Cooling → Sorting → Packing → Journey →
+Arrival → Kitchen → Table → Purchase. See `22-scroll-storytelling` §7.6
+for the concrete test (Section Purpose Density) and §3's Narrative
+Density mental model.
+
+---
+
 # PHASE 1 — REQUIREMENTS
 
 Do not write markup, components, CSS, or final copy before this phase
@@ -259,6 +280,8 @@ already established this session)
 → design-tokens
 → layout-system
 → landing-page-design
+→ scroll-storytelling (if scroll drives a sequence or story, not just
+a normal scrolling page — see Phase 2J)
 → typography
 → color-system
 → component-design
@@ -565,12 +588,43 @@ specificity
 
 Cross-reference `patterns/motion`.
 
+## If scroll drives a sequence, reveal, or story
+
+`22-scroll-storytelling` is mandatory, not optional, and its output is
+required *before* any animation code is written — do not discover the
+pacing by building the sequence and seeing what happens. Produce, in
+order:
+
+1. **Scroll Storyboard** (§7.1) — narrative purpose, emotional
+   progression, and a beat-by-beat table of what changes at every
+   10–20% interval.
+2. **Narrative Payload** (§7.2) per section — what's communicated, what
+   changes, what the user discovers, what visual represents it, what
+   earns the next scroll. A heading + one sentence + animation is not a
+   finished section.
+3. **Asset Sufficiency Check** (§7.3) if the sequence is cinematic/
+   documentary-style — state explicitly if the story needs more visual
+   states than there are relevant assets, and choose deliberately
+   (illustrate, use photography, simplify the story, or request
+   assets) rather than pretending the assets cover it.
+
+If visual metaphor or imagery carries the sequence (not just text and
+layout), `45-art-director` runs alongside this, not after.
+
+## For every significant animation, scroll-driven or not
+
 Every animation must answer:
 
 1. What changed?
 2. Why did it change?
 3. What should the user understand?
 4. What triggered it?
+
+For scroll-driven sequences specifically, also fill in
+`22-scroll-storytelling` §7.4's **Before / During / After**: what the
+user sees before, what transforms during, what they've learned after.
+If these three can't be answered concretely, do not build the
+animation.
 
 Motion may communicate:
 
@@ -583,6 +637,17 @@ Motion may communicate:
 - transformation
 
 Do not add animation merely because the page should feel "premium."
+
+## Before moving to Phase 3
+
+If any section relies on scroll storytelling, run
+`22-scroll-storytelling` §7.5 (Boredom Test) and §7.6 (Section Purpose
+Density) against the storyboard — not the shipped page yet, that
+re-check happens at `/aesthetic-gate`'s Storytelling Surface Check in
+Phase 4. A section whose allocated scroll distance outruns its
+narrative gets fixed here, on paper, while it's still cheap: either
+shorten the distance or deepen the story — never fill the gap with
+decoration.
 
 ---
 
@@ -656,11 +721,14 @@ BROWSER VERIFICATION (§22 — actually scroll, click, hover, keyboard-
 navigate, resize to mobile/tablet, trigger animations, submit forms,
 hit loading/error/empty states)
    ↓
-PARALLEL REVIEW (design-review §24, awwwards-judge + apple-judge §23
+STORYTELLING SURFACE CHECK (§23 — scroll-driven pages only: Scroll
+Frame Test and Boredom Test against the shipped result, not the plan)
+   ↓
+PARALLEL REVIEW (design-review §25, awwwards-judge + apple-judge §24
 dispatched blind to each other, accessibility-specialist §15,
 performance-audit §18, code-review §16)
    ↓
-RECONCILE FINDINGS (§26, against CLAUDE.md §3's priority hierarchy —
+RECONCILE FINDINGS (§27, against CLAUDE.md §3's priority hierarchy —
 product correctness > usability/accessibility > performance >
 engineering correctness > aesthetic quality > spectacle)
    ↓
@@ -670,7 +738,7 @@ BROWSER VERIFICATION AGAIN
    ↓
 RE-REVIEW
    ↓
-FINAL SIGN-OFF (§29)
+FINAL SIGN-OFF (§30)
 ```
 
 This subsumes everything this command used to check inline:
@@ -724,6 +792,13 @@ List which patterns were actually used.
 
 Never invent pattern sources.
 
+## Story Architecture
+
+`N/A` if the page doesn't use scroll storytelling. Otherwise: the
+Scroll Storyboard's narrative purpose, and confirmation the Boredom
+Test and Section Purpose Density check (`22-scroll-storytelling` §7.5,
+§7.6) were run before implementation, not skipped.
+
 ## Key Design Decisions
 
 List the most important non-default decisions.
@@ -763,9 +838,14 @@ It is complete when:
 8. Patterns were adapted rather than blindly copied.
 9. No unsupported claims were fabricated.
 10. Responsive behavior is intentional.
-11. `/aesthetic-gate` has been run — not skipped, not replaced with a
-    lighter inline check — and returned `RELEASED`.
-12. The final result is specific to the product rather than merely
+11. If the page uses scroll storytelling, a Scroll Storyboard and
+    Narrative Payload existed *before* implementation — not
+    reconstructed afterward to justify what got built.
+12. `/aesthetic-gate` has been run — not skipped, not replaced with a
+    lighter inline check — and returned `RELEASED`. On a scroll-driven
+    page, that includes its Storytelling Surface Check specifically,
+    not just the general score.
+13. The final result is specific to the product rather than merely
     "premium-looking."
 
 The objective is not to make every landing page look award-winning.

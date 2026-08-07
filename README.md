@@ -75,13 +75,13 @@ impressive.
 
 | Command | For | Routes through |
 |---|---|---|
-| `/landing-page` | A single conversion-driven page | `(product-strategist → ux-researcher → information-architect) → design-philosophy → art-director → design-tokens → layout-system → landing-page-design → typography → color-system → component-design → copywriting → asset-management → staff-frontend-engineer → accessibility-specialist → seo → performance-engineer` → `/aesthetic-gate` (implement → browser-verify → parallel review → reconcile → fix → browser-verify again → re-review → sign-off) |
+| `/landing-page` | A single conversion-driven page | `(product-strategist → ux-researcher → information-architect) → design-philosophy → art-director → design-tokens → layout-system → landing-page-design → scroll-storytelling (if scroll drives a narrative) → typography → color-system → component-design → copywriting → asset-management → staff-frontend-engineer → accessibility-specialist → seo → performance-engineer` → `/aesthetic-gate` (implement → browser-verify → storytelling check → parallel review → reconcile → fix → browser-verify again → re-review → sign-off) |
 | `/marketing-site` | A multi-page site (home, pricing, about, blog, …) | Same chain as above, applied per page, register/tokens decided once site-wide → `/aesthetic-gate` per page (full Award-Caliber Review on Home + highest-intent page, `apple-judge`-only reduction pass elsewhere) → `ux-review` once across the cross-page path |
 | `/dashboard` | An internal tool, admin panel, or analytics view | `design-philosophy → design-tokens → layout-system → dashboard-design → data-visualization → component-design → react-architect/nextjs-architect → accessibility-specialist → performance-engineer` → `/aesthetic-gate` (`awwwards-judge` resolves `N/A` — not hero-driven) |
 | `/saas-product` | A full product: marketing + app + auth + billing | Scopes which surfaces are needed first, then composes the chains above per surface, each ending in its own `/aesthetic-gate` run, with `security-review` mandatory on any auth/billing surface and `ux-review` once across the cross-surface journey |
 | `/design-gate` | Is the underlying premise of a change correct — before implementation review | Dispatches `premise-critic` + `domain-invariant` + `architecture-critic` in parallel, reaches a consensus verdict (`broken`/`needs-refinement`/`sound`), hard-stops on `broken` |
 | `/review-branch` | Full branch review before opening a PR | Runs `/design-gate` as phase 0 (hard stop if the premise is broken), then dispatches `qa-regression` + `ui-ux-reviewer` + `cross-repo-consistency` + `code-quality` in parallel, reconciles one consensus list, applies approved fixes sequentially, verifies by actually running tests |
-| `/aesthetic-gate` | Full pre-release sign-off on any production surface, after `design-review` | Runs the 30-section launch gate — product correctness, navigation/footer decisions, section-by-section justification, anti-generic/anti-template checks, copy-integrity checks, component/hierarchy/typography/color/layout/motion/responsive/accessibility/engineering/security/performance/conversion/SEO checks, browser + interaction verification, award-caliber review (dispatching `apple-judge` + `awwwards-judge` in parallel, blind to each other), `design-review`, `ux-review`, and multi-judge reconciliation — each scored `PASS`/`FAIL`/`BLOCKED`/`N/A` with required evidence, iterated until every blocking gate clears |
+| `/aesthetic-gate` | Full pre-release sign-off on any production surface, after `design-review` | Runs the 31-section launch gate — product correctness, navigation/footer decisions, section-by-section justification, anti-generic/anti-template checks, copy-integrity checks, component/hierarchy/typography/color/layout/motion/responsive/accessibility/engineering/security/performance/conversion/SEO checks, browser + interaction verification, a storytelling surface check (scroll-driven pages: Scroll Frame Test, Boredom Test, narrative density), award-caliber review (dispatching `apple-judge` + `awwwards-judge` in parallel, blind to each other), `design-review`, `ux-review`, and multi-judge reconciliation — each scored `PASS`/`FAIL`/`BLOCKED`/`N/A` with required evidence, iterated until every blocking gate clears |
 | `/case-study` | A large/complex site, for `website-case-study` | Runs Phase 1/2 once, then parallelizes Phase 3's independent lenses (visual, motion, technical, narrative/psychology) across agents instead of one long serial pass |
 | `/reimagine` | Redesigning/rebuilding an existing product you own, for `reimagine` | Parallelizes the diagnosis phase's five independent lenses (design, code, accessibility, performance, SEO) across agents, reconciles into a Keep/Rebuild/Remove triage, then hands Rebuild items to the normal chain |
 
@@ -203,7 +203,7 @@ sudo-designer/
 │   ├── saas-product.md
 │   ├── design-gate.md        # orchestrates the 3 design-review agents
 │   ├── review-branch.md      # orchestrates all 4 code-review agents into one pipeline
-│   ├── aesthetic-gate.md     # 30-section pre-release launch gate (product → award-caliber review)
+│   ├── aesthetic-gate.md     # 31-section pre-release launch gate (product → award-caliber review)
 │   ├── case-study.md         # parallelizes website-case-study's Phase 3 lenses
 │   └── reimagine.md          # parallelizes reimagine's 5-lens diagnosis phase
 ├── agents/                   # 10 subagents (spec writer + design/code review + aesthetic judges)
@@ -338,7 +338,7 @@ runs *before* Foundation despite being numbered `41`–`44` and `47`.
 19. **Motion Principles** — every animation answers a "why"
 20. **Framer Motion** — variants, AnimatePresence, compositor-only properties
 21. **GSAP** — timelines, ScrollTrigger, React-safe scoping
-22. **Scroll Storytelling** — narrative budget, trigger-once vs. scroll-scrubbed
+22. **Scroll Storytelling** — mandatory Scroll Storyboard, Narrative Payload, and Asset Sufficiency Check before implementation; narrative budget, trigger-once vs. scroll-scrubbed
 23. **Microinteractions** — trigger/rules/feedback/loop for high-frequency moments
 
 ### Engineering — building it right

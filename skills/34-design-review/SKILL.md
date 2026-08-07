@@ -62,6 +62,16 @@ now."
 — it's fixed immediately, then the specific category (and any
 categories the fix could have affected) is re-scored before moving on.
 
+**Visual Density — Intentional vs. Unresolved.** A system this good at
+preventing clutter can accidentally reward "beautiful emptiness" —
+generous whitespace that looks clean but is actually unresolved space
+with nothing left to say. The fix is not "less whitespace"; it's
+classifying *why* the space exists before scoring it. For every major
+viewport, is the available space intentionally carrying hierarchy,
+atmosphere, product storytelling, visual metaphor, interaction, motion,
+content, or anticipation — or is it simply empty because the design ran
+out of things to say? See Decision Tree 6.3.
+
 ---
 
 ## 4. Principles
@@ -91,6 +101,10 @@ categories the fix could have affected) is re-scored before moving on.
 - Never let the original author's stated intent excuse a rubric
   violation — the rubric evaluates the shipped result, not the intent
   behind it.
+- Never score Layout or Distinctiveness 9+ on a surface where the
+  Visual Density Test (6.3) classifies any major viewport's space as
+  unresolved or decorative emptiness — clean-looking whitespace is not
+  automatically intentional whitespace.
 
 ---
 
@@ -115,6 +129,29 @@ Did every category in this review score 9 or above?
    ├─ Yes → Proceed to awwwards-judge for the subjective spectacle bar.
    └─ No, it's a utility/dashboard surface → Design review passing is
       sufficient; awwwards-judge doesn't apply.
+```
+
+### 6.3 "Is this space intentional, or unresolved?"
+```
+For each major viewport, is the available space actively carrying one
+of: hierarchy, atmosphere, product storytelling, visual metaphor,
+interaction, motion, content, or anticipation?
+├─ Yes, composed around a strong element → Intentional negative space.
+│  PASS.
+├─ Yes, a deliberate pause earning its place in a sequence's pacing
+│  (22-scroll-storytelling §6.3) → Narrative silence. PASS if the pause
+│  is emotionally justified — state why, don't assume it.
+├─ No, the space exists only because there was nothing else to put
+   there → Unresolved emptiness. FAIL.
+└─ No, the space exists purely to make an element "pop" with no
+   structural reason → Decorative emptiness. FAIL.
+
+A page is not "too much whitespace" in the abstract — it's too much
+whitespace *without enough narrative information or visual
+transformation to justify it*. Diagnose which of the four applies before
+prescribing a fix; the fix for unresolved/decorative emptiness is either
+adding real content/narrative or reducing the space claimed, never
+adding decoration to fill it.
 ```
 
 ---
@@ -162,6 +199,9 @@ Did every category in this review score 9 or above?
       re-checks
 - [ ] Reviewed with real content/data, not placeholders
 - [ ] Reviewed across relevant breakpoints for responsive surfaces
+- [ ] Visual Density Test (6.3) run on every major viewport — space
+      classified intentional negative space, narrative silence,
+      unresolved emptiness, or decorative emptiness, not assumed clean
 
 ---
 
@@ -170,7 +210,7 @@ Did every category in this review score 9 or above?
 | Category | 1 (fail) | 9+ (pass) | Traces to |
 |---|---|---|---|
 | Hierarchy | Multiple competing focal points | One clear ranked focal order, squint-tested | `08-visual-hierarchy` |
-| Layout | Generic template shape | Deliberate, argument-driven structure | `03-layout-system` |
+| Layout | Generic template shape, or unresolved/decorative emptiness (6.3) | Deliberate, argument-driven structure; every major viewport's space classified intentional | `03-layout-system` |
 | Typography | Size-only hierarchy, poor readability | Multi-lever hierarchy, comfortable reading | `04-typography` |
 | Color | Eyeballed, hue-only state signaling | Systematic, redundantly-signaled, accessible | `05-color-system` |
 | Spacing | Arbitrary, inconsistent gaps | Scale-driven, role-consistent rhythm | `06-spacing-system` |
@@ -188,6 +228,10 @@ Did every category in this review score 9 or above?
   skill is a synthesis checkpoint, not an independent rule source.
 - `36-product-review` — the broader review this design review feeds
   into for full product sign-off.
+- `22-scroll-storytelling` §6.3, §7.6 — the per-section origin of the
+  Visual Density Test applied here at the whole-page level, and the
+  Section Purpose Density rule that's the actual fix for a Layout
+  score capped by unresolved emptiness on a scroll-driven surface.
 
 ---
 

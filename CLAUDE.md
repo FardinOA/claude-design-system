@@ -13,13 +13,13 @@ Do not apply every skill to every task. Route by task shape.
 | Task shape | Consult (in order) |
 |---|---|
 | Brand new product, before any design work | product-strategist → ux-researcher → information-architect (if multi-page/multi-section) → content-research (if content-heavy) — then hand off to the row below |
-| New product / landing page / marketing site | (product-strategist → ux-researcher → information-architect → content-research, if not already done) → design-philosophy → art-director → design-tokens → layout-system → landing-page-design → typography → color-system → component-design → copywriting → asset-management → staff-frontend-engineer → accessibility-specialist → seo → performance-engineer → `/aesthetic-gate` |
+| New product / landing page / marketing site | (product-strategist → ux-researcher → information-architect → content-research, if not already done) → design-philosophy → art-director → design-tokens → layout-system → landing-page-design → scroll-storytelling (if scroll contributes to narrative — see §1.1) → typography → color-system → component-design → copywriting → asset-management → staff-frontend-engineer → accessibility-specialist → seo → performance-engineer → `/aesthetic-gate` |
 | Dashboard / internal tool / SaaS app | (product-strategist → ux-researcher, if not already done) → design-philosophy → design-tokens → layout-system → dashboard-design → data-visualization → component-design → react-architect / nextjs-architect → accessibility-specialist → performance-engineer → `/aesthetic-gate` |
 | Pricing, onboarding, checkout, or any conversion-relevant flow | product-psychology, alongside the row above — trust, urgency, and decision-load checks layer onto whichever chain applies |
 | Any page meant to be publicly discoverable/indexed | seo, before calling it done — crawlability and metadata are structural, not a post-launch pass |
 | Adding or organizing images, icons, fonts, or other assets | asset-management, alongside whichever chain applies — naming, optimization pipeline, and licensing are decided once, not per-asset |
 | Single component (button, card, modal, form field) | design-tokens → component-design → typography → color-system → accessibility-specialist → tailwind-expert |
-| Animation / transition / scroll effect | motion-principles → (framer-motion or gsap) → microinteractions → performance-engineer |
+| Animation / transition / scroll effect | motion-principles → scroll-storytelling (if scroll drives a sequence/narrative, not just a reveal — see §1.1) → art-director (if visual storytelling, metaphor, or imagery carries the sequence) → (framer-motion or gsap) → microinteractions → performance-engineer → accessibility-specialist |
 | Any React/Next.js code | staff-frontend-engineer → react-architect → (nextjs-architect if applicable) → typescript-expert → performance-engineer |
 | Styling with Tailwind | design-tokens → tailwind-expert |
 | Before calling anything "done" | `/aesthetic-gate` for any design-facing surface — it bundles design-review, code-review, accessibility-specialist, performance-audit, browser verification, and (where applicable) awwwards-judge + apple-judge into one closed loop, reconciled per §3's priority hierarchy, not a single pass-through checklist. `ux-review` on top for a cross-surface flow. |
@@ -36,6 +36,41 @@ the closed loop at the end, not a single pass-through checklist — see
 `commands/aesthetic-gate.md`'s own closing diagram for the full
 implement → browser-verify → parallel-review → reconcile → fix →
 browser-verify-again → re-review → sign-off sequence it runs.
+
+### 1.1 Scroll-driven storytelling is routed, not optional
+
+`22-scroll-storytelling` existed in this plugin but wasn't in either
+routing row above — motion could be implemented while never being
+forced to answer "what is the story being told during this scroll
+distance?" That's how a scroll experience ends up as *beautiful
+section → whitespace → next text → whitespace* instead of an actual
+sequence with visual states that transform. Both rows now route
+through it explicitly.
+
+**Trigger.** Does scroll position drive a sequence, reveal a
+transformation, or tell a story — not just trigger a single fade/slide
+reveal? If yes, `22-scroll-storytelling` is mandatory, not optional,
+and it runs *before* `19-motion-principles`' animation-by-animation
+rules and before implementation starts — it produces a Scroll
+Storyboard (skill §7) that `framer-motion`/`gsap` then implement
+against, not the other way around. If the page also uses visual
+metaphor, imagery, or illustration to carry that sequence (not just
+text and layout), `45-art-director` is mandatory alongside it, for the
+same reason — motion requirements can be technically satisfied with
+text-fade/image-fade/text-slide without ever becoming actual visual
+storytelling (water → fish → net → boat → ice → crate → route → home,
+not fade-in → fade-in → fade-in).
+
+**Narrative density, not section count.** When a brief asks for "a lot
+of sections" or "a rich experience," that is an instruction about
+narrative density, not an instruction to enumerate more sections
+(Hero/About/Features/Process/Quality/Testimonials/FAQ/CTA/Footer). A
+single story with real transformation at every interval —
+catch → boat → handling → cooling → packing → journey → arrival — is
+the correct reading, per `22-scroll-storytelling` §7's Section Purpose
+Density rule and `11-landing-page-design`'s Scope Challenge. Do not
+interpret "more" as "more sections" when the actual gap is "more
+story."
 
 ## 2. Non-negotiables
 
@@ -162,6 +197,16 @@ spectacle over speed for that surface.
   (fold into the headline, plain unboxed text, an inline accent,
   unboxed icon+label) — there's almost always one of these that carries
   the same information without the chip.
+- **Beautiful emptiness.** A page can pass every layout/spacing/motion
+  check individually and still fail because a large scroll distance
+  carries no narrative or visual change — whitespace that isn't
+  intentional negative space, atmosphere, or narrative silence, just
+  unresolved space with nothing left to say. `22-scroll-storytelling`
+  §7's Visual Density classification and Scroll Frame Test exist
+  specifically to catch this, and it's checked again at `34-design-review`
+  and `/aesthetic-gate` — passing every individual rule is not the same
+  as having enough story to fill the distance a scroll experience
+  claims.
 
 ## 5. Skill index
 

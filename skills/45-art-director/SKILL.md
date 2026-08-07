@@ -1,17 +1,22 @@
 ---
 name: art-director
-description: Use this skill whenever a product's visual mood, photography, illustration, texture, depth treatment, or visual metaphor needs to be decided — the layer between "what tokens exist" and "what does this actually look and feel like." Trigger on requests like "what should the photography style be," "should we use illustrations or photos," "pick a visual direction," "should this feel flat or dimensional" — even if the user doesn't name this skill directly. A palette is not a mood — correct tokens with generic imagery is still generic.
+description: Use this skill whenever a product's visual mood, photography, illustration, texture, depth treatment, or visual metaphor needs to be decided — the layer between "what tokens exist" and "what does this actually look and feel like." Trigger on requests like "what should the photography style be," "should we use illustrations or photos," "pick a visual direction," "should this feel flat or dimensional" — even if the user doesn't name this skill directly. Mandatory, not optional, whenever `22-scroll-storytelling` applies and imagery/metaphor carries the sequence — for visual storytelling, editorial sites, product journeys, brand stories, scroll experiences, immersive landing pages, and award-style sites, motion requirements alone can be technically satisfied with text-fade/image-fade and never become actual visual storytelling. A palette is not a mood — correct tokens with generic imagery is still generic.
 ---
 
 # Skill 45 — Art Director
 
 **Role modeled:** Art Director
 **Consulted:** alongside/after `01-design-philosophy`, before imagery,
-illustration, or depth-treatment decisions are made per-screen
+illustration, or depth-treatment decisions are made per-screen —
+mandatory (not optional) alongside `22-scroll-storytelling` whenever
+imagery or visual metaphor, not just text and layout, carries a scroll
+sequence
 **Depends on:** `01-design-philosophy` (register), `02-design-tokens`
 (the closed value set this skill directs the *use* of, not redefines)
 **Feeds into:** `11-landing-page-design` (hero visual decisions, its
-Decision Tree 6.3 and swapped-logo test), `09-component-design`
+Decision Tree 6.3 and swapped-logo test), `09-component-design`,
+`22-scroll-storytelling` (its Asset Sufficiency Check §7.3 checks
+coverage against this skill's Imagery Decision Stack)
 
 ---
 
@@ -158,6 +163,14 @@ on competes with it rather than setting a mood for it.
 - Never carry hero-level background richness into content-dense sections
   (pricing tables, dashboards, FAQs, docs) — atmosphere there competes
   with what the user is actually trying to read or decide on.
+- Never treat a scroll-driven storytelling surface (`22-scroll-storytelling`)
+  as covered by generic motion alone — if imagery or visual metaphor is
+  meant to carry the sequence (product journeys, brand stories,
+  editorial features, immersive landing pages), this skill's Imagery
+  Decision Stack (§3) runs alongside the storyboard, not after it. A
+  sequence built from text-fade/image-fade/text-slide with no actual
+  Imagery Decision Stack behind it has satisfied the motion requirement
+  without becoming visual storytelling.
 
 ---
 
@@ -345,6 +358,9 @@ sit on design-philosophy §3's axes?
 - `19-motion-principles` §5, `30-accessibility-specialist` —
   reduced-motion and contrast requirements a scroll-reactive or
   hover-reveal background layer must still satisfy.
+- `22-scroll-storytelling` §7.1, §7.3 — the Scroll Storyboard this
+  skill's Imagery Decision Stack supplies visuals for, and the Asset
+  Sufficiency Check this skill's imagery decisions are checked against.
 
 ---
 

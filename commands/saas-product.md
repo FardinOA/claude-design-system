@@ -433,6 +433,7 @@ design-philosophy
 → design-tokens
 → layout-system
 → landing-page-design
+→ scroll-storytelling (if scroll drives a narrative on this surface)
 → typography
 → color-system
 → component-design
@@ -442,8 +443,9 @@ design-philosophy
 → accessibility-specialist
 → seo
 → performance-engineer
-→ `/aesthetic-gate` (full loop, including Award-Caliber Review —
-awwwards-judge + apple-judge dispatched blind and reconciled)
+→ `/aesthetic-gate` (full loop, including the Storytelling Surface
+Check where applicable, and Award-Caliber Review — awwwards-judge +
+apple-judge dispatched blind and reconciled)
 
 Before implementation:
 

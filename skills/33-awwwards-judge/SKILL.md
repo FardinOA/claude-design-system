@@ -105,6 +105,20 @@ interaction and this skill's identification of that same interaction as
 the wow-moment are not automatically reconcilable by either skill alone
 — see §6.3.
 
+**The Narrative Craft Test.** Mentally strip every animation from a
+scroll-driven or story-carrying surface. If the user could still
+understand the exact story from the sequence of visual states alone,
+the narrative structure genuinely exists and the animation is
+reinforcing it. If removing the animation makes the section
+meaningless, determine which of two very different things is actually
+true: the animation is *carrying* the intended narrative (legitimate —
+motion can be the storytelling device itself), or the animation is
+*compensating for* weak content that was never given a real Narrative
+Payload (`22-scroll-storytelling` §7.2) — illegitimate, and a Narrative
+Craft score should reflect it. These read identically at a glance and
+require actually distinguishing one from the other, not defaulting to
+either answer.
+
 ---
 
 ## 4. Principles
@@ -138,6 +152,15 @@ the wow-moment are not automatically reconcilable by either skill alone
   contract) — cap the score if usability fails.
 - Never compare against a generic abstract "quality bar" — compare
   specifically against current genre-adjacent competitors.
+- Never score Narrative Craft well on a scroll/story-driven surface
+  without actually running the Scroll Frame Test
+  (`22-scroll-storytelling` §7.7) against the shipped, rendered result
+  — a storyboard that looked right on paper is not evidence the built
+  page passes.
+- Never let elaborate motion substitute for a real Narrative Craft
+  score — the Narrative Craft Test (§3) exists specifically to catch
+  animation compensating for a section with no actual Narrative
+  Payload.
 
 ---
 
@@ -175,6 +198,22 @@ element?
 │        layer (CLAUDE.md §3) — never silently override apple-judge's
 │        verdict, and never let this skill's verdict silently win.
 └─ No → No conflict to report; proceed normally.
+```
+
+### 6.4 "Is the animation carrying the narrative, or compensating for it?"
+```
+Mentally remove every animation from the section. Could the user still
+understand the exact story from the sequence of static visual states
+alone?
+├─ Yes → The narrative structure exists independent of motion; the
+│  animation is reinforcing it. Score Narrative Craft on the strength
+│  of that structure plus how well the motion reinforces it.
+└─ No, the section becomes meaningless → Determine which is true: does
+   the animation itself constitute the storytelling device (legitimate
+   — some narratives are told through motion, not static states), or
+   is elaborate motion covering for a section with no real Narrative
+   Payload (22-scroll-storytelling §7.2)? The first passes; the second
+   caps the Narrative Craft score regardless of production polish.
 ```
 
 ---
@@ -232,6 +271,9 @@ element?
 - [ ] Checked against `references/anti-patterns.md`
 - [ ] Any conflict with `40-apple-judge`'s reduction bar reported
       explicitly, not silently resolved either direction
+- [ ] On scroll/story-driven surfaces: Narrative Craft Test (6.4) and
+      Scroll Frame Test (`22-scroll-storytelling` §7.7) both run against
+      the shipped, rendered result
 - [ ] Re-reviewed from scratch after implementing fixes
 
 ---
@@ -244,6 +286,7 @@ element?
 | Usability | Any real friction/confusion present | Fully clear and frictionless |
 | Creativity | No identifiable wow-moment | Clear, specific, memorable standout moment |
 | Content | Generic, unremarkable copy | Sharp, specific, voice-driven copy |
+| Narrative Craft | Boredom/Scroll Frame Test fail (22-scroll-storytelling §7.5/§7.7); motion compensates for absent Narrative Payload | Frame Test passes; motion carries or reinforces a real, storyboarded narrative structure |
 | Overall | Competent but forgettable | Stands out against current genre competitors |
 
 ---
@@ -258,6 +301,10 @@ element?
   conflict with (§3, §6.3); neither skill resolves the conflict alone.
 - `references/anti-patterns.md` — the cross-cutting index this skill's
   anti-pattern check runs against.
+- `22-scroll-storytelling` §7.5, §7.7 — the Boredom Test and Scroll
+  Frame Test this skill's Narrative Craft category scores against, and
+  §7.2's Narrative Payload, the thing the Narrative Craft Test (6.4)
+  checks whether motion is carrying or compensating for.
 - Awwwards, Land-book, Godly — genre-comparison reference sources for
   the Genre Comparison Test.
 

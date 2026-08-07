@@ -933,7 +933,81 @@ impressive.
 
 ---
 
-# 23 — AWARD-CALIBER REVIEW
+# 23 — STORYTELLING SURFACE CHECK
+
+Applicable only where `22-scroll-storytelling` applies — scroll drives
+a sequence, reveal, or story, not just a normal scrolling page. `N/A`
+otherwise.
+
+This runs against the shipped, rendered result from §22 — not the
+storyboard on paper. A storyboard that looked right in planning can
+still fail here if beats got compressed, cut, or watered down between
+plan and build.
+
+## Narrative
+
+* [ ] Narrative arc documented (`22-scroll-storytelling` §7.1 Scroll
+  Storyboard actually exists, not reconstructed after the fact)
+* [ ] Beginning / transformation / resolution identifiable
+* [ ] Every major scroll interval introduces meaningful change
+* [ ] Scroll distance is justified by narrative progression (§7.6) —
+  no section is empty relative to the space it claims
+
+## Visual
+
+* [ ] Visual states are materially different, not the same composition
+  restated
+* [ ] Space is intentionally composed, not merely empty — classify per
+  `34-design-review` §6.3 (intentional negative space / narrative
+  silence / unresolved emptiness / decorative emptiness); only the
+  first two pass
+* [ ] Visual metaphor is product-specific (swapped-logo test, §5)
+* [ ] At least one transformation is memorable
+
+## Interaction
+
+* [ ] Scroll progress communicates progression
+* [ ] User remains in control — normal scroll/back behavior works
+* [ ] Fast scrolling remains understandable
+* [ ] Slow scrolling does not become tedious
+* [ ] Keyboard navigation remains functional
+
+## Content
+
+* [ ] Every major visual state has a Narrative Payload
+  (`22-scroll-storytelling` §7.2) — communication, discovery, visual,
+  motion, and next-scroll motivation all answered concretely
+* [ ] Text and visual reinforce each other
+* [ ] No section exists only because the template expects it (§4)
+
+## Frame Test
+
+Run `22-scroll-storytelling` §7.7's Scroll Frame Test against the
+actual rendered page: divide the experience into frames and record,
+for each — what's visible, what's changed, what did the user learn,
+why continue?
+
+At minimum, review frames at 0%, 20%, 40%, 60%, 80%, 100%. If two
+adjacent frames are visually and narratively equivalent, that interval
+fails — reduce the scroll distance or redesign the transition (§7.6),
+don't average it away as "probably fine."
+
+```text
+FAIL example:
+Frame 01 → title      Frame 04 → 02 Handling
+Frame 02 → title      Frame 05 → empty
+Frame 03 → 02 Handling  Frame 06 → empty
+```
+
+## Boredom Test
+
+Run `22-scroll-storytelling` §7.5 at 0/10/20/.../100% against the
+shipped result. An answer in the shape of "same background, different
+text" at any interval is a finding, not a pass with a note.
+
+---
+
+# 24 — AWARD-CALIBER REVIEW
 
 Only applicable to:
 
@@ -957,7 +1031,7 @@ must already PASS, and §22's browser pass must already be complete —
 this review depends on having actually seen the rendered surface, not
 just its source.
 
-## 23.1 Dispatch
+## 24.1 Dispatch
 
 Dispatch the `apple-judge` and `awwwards-judge` subagents in parallel,
 blind to each other's findings — neither bar should anchor the other.
@@ -966,10 +1040,10 @@ from §0, its scope from §2). If either returns `N/A` (out of scope —
 e.g. this is a dashboard), record that and skip the rest of this
 section for that judge.
 
-Their full reports feed §26 (Multi-Judge Reconciliation) directly; do
+Their full reports feed §27 (Multi-Judge Reconciliation) directly; do
 not summarize away disagreement between them here.
 
-## 23.2 Genre Comparison
+## 24.2 Genre Comparison
 
 Review 5–10 current relevant sites. Do not rely on memory alone — if
 current references genuinely aren't available, say so explicitly
@@ -993,7 +1067,7 @@ If there is no identifiable difference:
 
 `FAIL`
 
-## 23.3 Wow Moment
+## 24.3 Wow Moment
 
 There must be at least one memorable moment. It may be:
 
@@ -1009,7 +1083,7 @@ There must be at least one memorable moment. It may be:
 But it must reinforce the product — not decoration for decoration's
 sake.
 
-## 23.4 Screenshot Test
+## 24.4 Screenshot Test
 
 Ask:
 
@@ -1023,29 +1097,29 @@ If the answer is:
 that is insufficient. The moment must demonstrate craft or product
 specificity.
 
-## 23.5 Swapped-Logo Test
+## 24.5 Swapped-Logo Test
 
 Replace the brand mentally with a competitor. If the experience still
 makes equal sense:
 
 `FAIL`
 
-## 23.6 Mobile Award Test
+## 24.6 Mobile Award Test
 
 The award-worthy idea must survive mobile. A desktop-only spectacle
 does not qualify.
 
-## 23.7 Reduction Check
+## 24.7 Reduction Check
 
-From `apple-judge`'s dispatch in §23.1: is every element, screen, step,
+From `apple-judge`'s dispatch in §24.1: is every element, screen, step,
 and word in this experience actually necessary? A visually striking
 page that is also carrying unnecessary weight does not get a pass here
-merely because it's memorable — see §26 when this disagrees with
-§23.3's wow-moment finding.
+merely because it's memorable — see §27 when this disagrees with
+§24.3's wow-moment finding.
 
 ---
 
-# 24 — FINAL DESIGN REVIEW
+# 25 — FINAL DESIGN REVIEW
 
 Run:
 
@@ -1082,7 +1156,7 @@ No:
 
 ---
 
-# 25 — UX REVIEW
+# 26 — UX REVIEW
 
 Run:
 
@@ -1118,14 +1192,14 @@ Identify:
 
 ---
 
-# 26 — MULTI-JUDGE RECONCILIATION
+# 27 — MULTI-JUDGE RECONCILIATION
 
 Run the applicable judges independently — at minimum, for an
 award-driven surface:
 
-1. Design Review (§24)
-2. Apple Judge (§23.1, §23.7)
-3. Awwwards Judge (§23.1–§23.6)
+1. Design Review (§25)
+2. Apple Judge (§24.1, §24.7)
+3. Awwwards Judge (§24.1–§24.6)
 4. Accessibility (§15)
 5. Performance (§18)
 6. Code Review (§16)
@@ -1156,7 +1230,7 @@ decision, per `CLAUDE.md` §3.
 
 ---
 
-# 27 — FINAL CROSS-SYSTEM REVIEW
+# 28 — FINAL CROSS-SYSTEM REVIEW
 
 Check whether these layers agree:
 
@@ -1192,7 +1266,7 @@ The final experience must work as one system.
 
 ---
 
-# 28 — FIX → VERIFY → RE-REVIEW LOOP
+# 29 — FIX → VERIFY → RE-REVIEW LOOP
 
 A review is not complete when a problem is documented.
 
@@ -1231,7 +1305,7 @@ elsewhere:
 
 ---
 
-# 29 — FINAL SIGN-OFF
+# 30 — FINAL SIGN-OFF
 
 Before declaring the work complete, verify every applicable box below.
 This replaces a flat pass/fail with the actual shape of what "done"
@@ -1297,14 +1371,28 @@ unaudited.
 
 ## Award Quality
 
-* [ ] Genre comparison completed (§23.2).
-* [ ] Specific wow moment identified (§23.3).
+* [ ] Genre comparison completed (§24.2).
+* [ ] Specific wow moment identified (§24.3).
 * [ ] Wow moment is product-specific.
 * [ ] Usability floor passes.
-* [ ] Apple reduction test passes (§23.7).
-* [ ] Awwwards test passes (§23).
+* [ ] Apple reduction test passes (§24.7).
+* [ ] Awwwards test passes (§24).
 * [ ] Any conflict between the two was reconciled, not silently
-  dropped (§26).
+  dropped (§27).
+
+## Storytelling
+
+`N/A` if `22-scroll-storytelling` doesn't apply to this surface.
+Otherwise:
+
+* [ ] Scroll Storyboard existed before implementation, not
+  reconstructed after (§23, `22-scroll-storytelling` §7.1).
+* [ ] Every section's scroll distance matches its narrative density —
+  no unresolved emptiness (§23, `34-design-review` §6.3).
+* [ ] Scroll Frame Test passes against the shipped result (§23).
+* [ ] Boredom Test passes against the shipped result (§23).
+* [ ] Narrative Craft scored, not left blank, in the Awwwards review
+  (§24).
 
 ## Verification
 
@@ -1312,7 +1400,7 @@ unaudited.
 * [ ] Mobile browser verification completed (§22.1).
 * [ ] Primary user journey completed manually (§22.2).
 * [ ] Important interactions tested.
-* [ ] Final fixes re-reviewed (§28).
+* [ ] Final fixes re-reviewed (§29).
 * [ ] No known blocking issues remain.
 
 ---
@@ -1339,6 +1427,7 @@ Return:
 | Distinctiveness  | PASS   |   ... | ...      |
 | Apple Judge      | PASS   |   ... | ...      |
 | Awwwards Judge   | PASS   |   ... | ...      |
+| Storytelling     | PASS   |   ... | ...      |
 
 ## Blocking Issues
 
@@ -1379,7 +1468,14 @@ If applicable, report:
 * interaction quality
 * mobile quality
 * apple-judge's reduction findings
-* any judge conflict and how §26 resolved it
+* any judge conflict and how §27 resolved it
+
+## Storytelling Review
+
+`N/A` if not applicable. Otherwise report: the Scroll Storyboard's
+narrative purpose, Scroll Frame Test result, Boredom Test result, and
+Narrative Craft finding (motion carrying the narrative vs. compensating
+for a missing Narrative Payload) — see §23.
 
 ## Final Recommendation
 
