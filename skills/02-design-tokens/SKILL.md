@@ -264,19 +264,38 @@ easing-standard → cubic-bezier(0.4, 0, 0.2, 1)   — default, most transitions
 easing-decelerate → cubic-bezier(0, 0, 0.2, 1)   — entering elements
 easing-accelerate → cubic-bezier(0.4, 0, 1, 1)   — exiting elements
 
-spring-snappy  → stiffness 500, damping 30, mass 1   (press/active states,
-                  toggles — near-instant settle, minimal overshoot)
-spring-default → stiffness 300, damping 24, mass 1   (hover feedback,
-                  drag-release, small entrances — the house default for
-                  anything interactive)
-spring-gentle  → stiffness 170, damping 20, mass 1   (larger elements
-                  entering — a card, a panel — visible, tasteful overshoot)
+Springs are two independent decisions, not one fixed value each — a
+**size tier** (stiffness — how fast it moves, scales with element size,
+register-independent) and a **damping ceiling** (how much it overshoots
+before settling — register-driven, mirroring `color-system` §3's
+saturation-ceiling model exactly). Never hand-tune either per instance;
+both are closed sets.
+
+```
+Size tier (stiffness, mass 1 unless noted):
+spring-snappy  → stiffness 500   (press/active states, toggles)
+spring-default → stiffness 300   (hover feedback, drag-release, small entrances)
+spring-gentle  → stiffness 170   (larger elements entering — a card, a panel)
+
+Damping ceiling (ratio applied to whichever tier above; damping =
+ratio × 2 × √stiffness):
+controlled (ratio ≈0.85) → quiet/premium/clinical registers — minimal-
+  to-no visible overshoot, an Apple/SwiftUI-calibrated smooth settle
+energetic (ratio ≈0.6)   → loud/playful/accessible registers — a real,
+  visible bounce is part of the product's character, not a flaw
 ```
 
-Springs are a closed set of three, the same discipline as the duration
-scale — never hand-tune stiffness/damping per instance. Which one to
-reach for, and why springs exist alongside durations at all, is
-`19-motion-principles`' Spring vs. Duration+Easing decision (§3).
+Worked example: `spring-snappy` (stiffness 500) in a controlled register
+→ damping = 0.85 × 2 × √500 ≈ 38 → very little overshoot. The same
+`spring-snappy` tier in an energetic register → damping = 0.6 × 2 ×
+√500 ≈ 27 → the same speed, but a visibly livelier settle. Same
+mechanism, different personality — which ceiling to reach for is
+`19-motion-principles`' Damping Ceiling decision (§3), tied directly to
+`design-philosophy` §3's register axes. **Neither ceiling is the
+default for every product** — defaulting every product to the
+controlled/Apple-calibrated feel regardless of register is the exact
+genericism failure this token system exists to prevent everywhere else
+(§9).
 
 ### 5.8 Opacity
 
@@ -407,6 +426,13 @@ levels (none/sm/md/lg/xl)?
   UI first, then trying to retrofit dark values — produces contrast bugs
   and inconsistent token coverage. Both modes are defined together, token
   by token.
+- **A uniform "premium" spring feel regardless of register.** Applying
+  §5.7's controlled/Apple-calibrated damping ceiling to every product by
+  default — the same recolored-template failure `landing-page-design`
+  documents for hero/nav/footer/pricing, just expressed in motion
+  instead of layout. A loud, playful product should get a livelier,
+  more energetic settle; defaulting it to Apple's restraint isn't
+  "premium," it's generic.
 
 ---
 

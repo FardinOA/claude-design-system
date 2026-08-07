@@ -87,10 +87,11 @@ where a duration-based tween has to be re-started or hard-cut. This is
 the actual, mechanical reason products like Linear, Stripe, and Apple's
 own interfaces feel different from a generic tutorial site: interactive
 feedback defaults to spring there, almost without exception. Use
-`design-tokens` §5.7's three closed spring presets
+`design-tokens` §5.7's closed size tiers
 (`spring-snappy`/`spring-default`/`spring-gentle`) the same way the
 duration scale is used — picked from the set, never hand-tuned per
-instance.
+instance. Which *damping ceiling* to apply to that tier is a separate,
+register-driven decision — see below.
 
 **Interruptibility Is the Real Premium Tell.** Rapidly hover on and off,
 or spam-click a toggle, and watch what happens. An animation that snaps
@@ -101,6 +102,38 @@ why it's such a reliable signal when they don't. A spring-based
 animation handles this for free (it's already tracking current
 position/velocity); a duration-based tween needs the interruption case
 explicitly considered, or spring should be used instead.
+
+**The Damping Ceiling — "Apple-smooth" is a register, not a default.**
+`design-tokens` §5.7 defines two damping ceilings: **controlled**
+(ratio ≈0.85, minimal-to-no overshoot — Apple/SwiftUI's own default
+spring is calibrated almost exactly here) and **energetic** (ratio
+≈0.6, a real, visible bounce). Which one a product uses is a register
+decision, the same way `color-system` §3 gates saturation ceiling by
+register — **not a universal upgrade to apply everywhere.** A calm,
+premium, professional product (enterprise SaaS, a finance app) genuinely
+should reach for the controlled ceiling — that restraint *is* what
+reads as premium there. A loud, playful, physical product (a karaoke
+mic app, a fitness app, anything energetic by nature) should reach for
+the energetic ceiling instead — flattening its motion to Apple's
+restraint wouldn't make it feel more premium, it would make it feel
+like a mismatched, generic imitation of a different product's
+personality. This is exactly the failure this plugin has already
+caught for hero/nav/footer/pricing — the same recolored-template
+genericism, this time in how something *moves* instead of how it's
+*laid out*.
+
+**Gesture-Driven Interruption (Rubber-Band Resistance).** The single
+most recognizable "feels like a native app" technique, and it's
+under-used on the web: when a user drags something past its natural
+limit (an overscroll, a swipe-to-dismiss dragged too far, a pull-to-
+refresh), resist the drag progressively — the further past the limit,
+the more resistance — rather than either hard-stopping or allowing free
+movement. On release, hand the gesture's actual velocity into a spring
+that completes or reverses the action, rather than snapping to a fixed
+endpoint over a fixed duration. This is register-independent as a
+*mechanism* (any product benefits from it wherever it has draggable/
+dismissible content) even though the damping ceiling applied to the
+release spring still follows the register decision above.
 
 ---
 
@@ -140,12 +173,18 @@ explicitly considered, or spring should be used instead.
 - Never default interactive feedback (hover, press, drag, toggle) to a
   duration+easing tween when a spring token would serve it better — that
   default is backwards from how premium interfaces are actually built.
-- Never hand-tune spring stiffness/damping per instance — pick from
-  `design-tokens` §5.7's three closed presets, same discipline as the
-  duration scale.
+- Never hand-tune spring stiffness/damping per instance — pick the size
+  tier from `design-tokens` §5.7's three closed presets, same discipline
+  as the duration scale.
 - Never ship an interactive animation without checking what happens on
   interruption (rapid hover on/off, repeated toggling) — a visible snap
   or restart on re-trigger is a real defect, not a minor detail.
+- Never apply the controlled (Apple-calibrated) damping ceiling to a
+  product by default — it's the right choice for a quiet/premium/
+  clinical register, not a universal "more premium" setting. Check
+  `design-philosophy` §3's register before picking a ceiling, the same
+  way `color-system` §3 requires checking register before picking a
+  saturation ceiling.
 
 ---
 
@@ -183,15 +222,27 @@ Larger surface change (modal, drawer) → duration-slow
 Page-level/hero/scroll-triggered → duration-deliberate
 ```
 
-### 6.4 "Spring or duration+easing — and which spring preset?"
+### 6.4 "Spring or duration+easing — which size tier, which damping ceiling?"
 ```
 Does this need to be interrupted mid-animation by rapid re-triggering
 (hover on/off, repeated clicks/toggles, a drag gesture)?
-├─ Yes → Spring. Then, which preset (design-tokens §5.7)?
-│  ├─ Press/active/toggle state → spring-snappy (near-instant settle)
-│  ├─ Hover feedback, drag-release, small entrances → spring-default
-│  └─ A larger element entering (a card, a panel) → spring-gentle
-│     (visible, tasteful overshoot)
+├─ Yes → Spring. Two independent choices (design-tokens §5.7):
+│  │
+│  ├─ Size tier — what's moving?
+│  │  ├─ Press/active/toggle state → spring-snappy
+│  │  ├─ Hover feedback, drag-release, small entrances → spring-default
+│  │  └─ A larger element entering (a card, a panel) → spring-gentle
+│  │
+│  └─ Damping ceiling — what register is this product?
+│     ├─ Quiet / premium / clinical (enterprise SaaS, finance, health) →
+│     │  controlled (ratio ≈0.85, Apple/SwiftUI-calibrated, minimal
+│     │  overshoot)
+│     └─ Loud / playful / accessible / physical (consumer, fitness,
+│        entertainment, anything energetic by nature) → energetic
+│        (ratio ≈0.6, visible bounce is the point)
+│     Default to whichever register `design-philosophy` §3 already
+│     established for this product — never pick controlled by habit.
+│
 └─ No, the timing/endpoint itself needs to be predictable and
    orchestrated (a page transition, a staggered sequence, a
    scroll-triggered reveal) → duration+easing (6.3), not spring.
@@ -238,9 +289,16 @@ Does this need to be interrupted mid-animation by rapid re-triggering
   re-triggering, the exact interruptibility failure that reads as
   cheap.
 - **Hand-tuned spring physics.** A one-off `stiffness: 412, damping:
-  27` picked by eye per component instead of one of the three closed
-  presets — the spring equivalent of an arbitrary Tailwind bracket
+  27` picked by eye per component instead of one of the closed size
+  tiers — the spring equivalent of an arbitrary Tailwind bracket
   value (`design-tokens` §9).
+- **A uniform "premium" spring feel regardless of register.** Shipping
+  every product with the same controlled, minimal-overshoot damping
+  because it's calibrated to Apple's own default — the exact recolored-
+  template failure this plugin already caught for hero/nav/footer/
+  pricing, just expressed as motion instead of layout. A loud, playful
+  product flattened to Apple's restraint reads as a mismatched, generic
+  imitation, not as "more premium."
 
 ---
 
@@ -253,6 +311,8 @@ Does this need to be interrupted mid-animation by rapid re-triggering
       uses a spring, not a duration+easing tween
 - [ ] Interruption tested explicitly (rapid hover on/off, repeated
       toggling) — no visible snap or restart
+- [ ] Damping ceiling (controlled vs. energetic) checked against
+      `design-philosophy` §3's register, not defaulted to controlled
 - [ ] Entrance/exit consistent per component type across the product
 - [ ] `prefers-reduced-motion` fallback implemented and tested
 - [ ] No animation competes with content for attention
@@ -266,6 +326,7 @@ Does this need to be interrupted mid-animation by rapid re-triggering
 | Purposefulness | Decorative, unexplainable animation | Every animation answers a specific "why" |
 | Physical plausibility | Linear/robotic easing | Token-based, naturalistic easing curves |
 | Interruptibility | Interactive feedback snaps/restarts on rapid re-trigger | Spring-based, continues naturally from current state |
+| Register fit | Damping ceiling defaulted to Apple-smooth regardless of product | Controlled vs. energetic ceiling matches the product's actual register |
 | Consistency | Different motion per instance of same component | Consistent motion language per component type |
 | Accessibility | No reduced-motion support | Full reduced-motion fallback implemented |
 
@@ -274,7 +335,13 @@ Does this need to be interrupted mid-animation by rapid re-triggering
 ## 11. References
 
 - `02-design-tokens` §5.7 — the duration/easing/spring token scale this
-  skill applies.
+  skill applies, including the size-tier × damping-ceiling model.
+- `05-color-system` §3 — the saturation-ceiling model the damping-ceiling
+  concept is directly mirrored from; both gate a "how much" dial by
+  product register instead of a single universal default.
+- `01-design-philosophy` §3 — the register axes (serious↔playful,
+  quiet↔loud, premium↔accessible, warm↔clinical) that decide which
+  damping ceiling a product should use.
 - Material Design motion guidelines — origin/destination and duration
   principles.
 - Disney's 12 Principles of Animation — the classical basis for
@@ -283,6 +350,10 @@ Does this need to be interrupted mid-animation by rapid re-triggering
 - Framer Motion's spring model (stiffness/damping/mass) — the reference
   physics model `design-tokens` §5.7's spring presets and
   `20-framer-motion` §implementation are built on.
+- Apple/SwiftUI's default spring (`response: 0.3, dampingFraction:
+  0.825`) — the real-world calibration point for the *controlled*
+  damping ceiling specifically, not a universal target (`references/apple-hig.md`
+  Motion section).
 
 ---
 

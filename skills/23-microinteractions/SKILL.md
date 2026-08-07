@@ -137,10 +137,15 @@ behavior (a toggle, a "saved" state, a rate-limited action)?
   feature inventing its own success/error visual treatment.
 - Default every button/interactive element's press state to a subtle
   scale-down (e.g., 0.98) driven by `design-tokens` §5.7's
-  `spring-snappy` preset, not a duration-based tween — per
+  `spring-snappy` size tier, not a duration-based tween — per
   `motion-principles`' Spring vs. Duration+Easing model, this is exactly
   the interruptible-on-rapid-repeat case spring exists for (a fast
-  double-click shouldn't visibly snap). A plain color-shift can still
+  double-click shouldn't visibly snap). Which damping ceiling
+  `spring-snappy` settles with (controlled or energetic) follows the
+  product's register (`motion-principles`' Damping Ceiling model) — a
+  press state is exactly the kind of high-frequency moment where the
+  wrong ceiling is most noticeable, so don't default it to Apple's
+  restraint on a loud, playful product. A plain color-shift can still
   use a short token duration (`duration-instant`) since color has no
   meaningful "interruption" to handle.
 - For actions with meaningfully delayed results (>1s), show a

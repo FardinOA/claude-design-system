@@ -131,6 +131,15 @@ before executing destructive actions.
 - **Physically plausible motion** (natural acceleration/deceleration,
   momentum, consistent with how objects behave) reads as more polished
   than linear or mechanical timing.
+- **SwiftUI's default spring** (`response: 0.3, dampingFraction: 0.825`)
+  converts to a damping ratio of ζ≈0.825 — close to critically damped,
+  almost no visible overshoot. This is the real calibration point behind
+  `19-motion-principles`' *controlled* damping ceiling — but it's a
+  reference for Apple's own register (quiet, restrained, "it just
+  works"), not a universal spec every product should match. A louder,
+  more playful product has no obligation to converge on Apple's specific
+  number; matching it regardless of register is the same genericism
+  `apple-judge` and `awwwards-judge` both watch for elsewhere.
 
 ## Accessibility
 

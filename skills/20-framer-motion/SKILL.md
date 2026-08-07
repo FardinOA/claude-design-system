@@ -76,19 +76,32 @@ animations (a list of cards appearing in sequence), define stagger at the
 parent variant level rather than hand-calculating individual delays per
 child — keeps timing centralized and easy to tune.
 
-**Spring Presets as Reusable Transition Objects.** Define the three
-`design-tokens` §5.7 spring presets once, as plain transition objects,
-and reference them everywhere instead of inlining `{ type: "spring",
-stiffness: ..., damping: ... }` per component:
+**Spring Presets as Reusable Transition Objects, Parameterized by
+Register.** `design-tokens` §5.7 crosses a size tier (stiffness) with a
+register-driven damping ceiling (controlled vs. energetic) — build the
+transition objects the same way, as a small helper rather than one
+fixed table, and pick the product's ceiling once at the top of the
+shared file instead of re-deciding it per component:
 
 ```ts
-export const springs = {
-  snappy:  { type: "spring", stiffness: 500, damping: 30, mass: 1 },
-  default: { type: "spring", stiffness: 300, damping: 24, mass: 1 },
-  gentle:  { type: "spring", stiffness: 170, damping: 20, mass: 1 },
-} as const;
+const damping = (stiffness: number, ratio: number, mass = 1) =>
+  Math.round(ratio * 2 * Math.sqrt(stiffness * mass));
 
-// usage
+const tiers = { snappy: 500, default: 300, gentle: 170 } as const;
+
+// controlled ≈0.85 (quiet/premium/clinical) or energetic ≈0.6
+// (loud/playful/accessible) — set once for the product, per
+// design-philosophy §3's register, never mixed per-instance.
+const ratio = 0.85; // controlled — swap to 0.6 for an energetic register
+
+export const springs = Object.fromEntries(
+  Object.entries(tiers).map(([name, stiffness]) => [
+    name,
+    { type: "spring", stiffness, damping: damping(stiffness, ratio), mass: 1 },
+  ])
+) as Record<keyof typeof tiers, { type: "spring"; stiffness: number; damping: number; mass: number }>;
+
+// usage — same call site regardless of which ceiling the product picked
 <motion.button whileTap={{ scale: 0.98 }} transition={springs.snappy} />
 ```
 
@@ -130,6 +143,11 @@ export const springs = {
   spring (`19-motion-principles`' Spring vs. Duration+Easing model).
 - Never inline `{ type: "spring", stiffness: N, damping: N }` with
   hand-picked numbers — reference the shared `springs` preset object.
+- Never set the damping `ratio` in the shared `springs` helper to
+  "controlled" by default without checking the product's register
+  (`design-philosophy` §3) — a loud/playful product should set it to
+  the energetic ratio instead (`19-motion-principles`' Damping Ceiling
+  model).
 
 ---
 
