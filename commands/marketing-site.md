@@ -709,9 +709,13 @@ Do not ask for unnecessary information.
 
 # PHASE 4 — PAGE ROUTING
 
-Every selected marketing page uses:
+Every selected marketing page uses — per `CLAUDE.md` §1's "New
+product / landing page / marketing site" row:
 
-`design-philosophy`
+(`product-strategist` → `ux-researcher` → `information-architect`, if
+not already established in Phase 1/1D above)
+→ `design-philosophy`
+→ `art-director`
 → `design-tokens`
 → `layout-system`
 → `landing-page-design`
@@ -719,8 +723,16 @@ Every selected marketing page uses:
 → `color-system`
 → `component-design`
 → `copywriting`
+→ `asset-management` (if the page adds/reorganizes images, icons, or
+fonts)
 → `staff-frontend-engineer`
 → `accessibility-specialist`
+→ `seo`
+→ `performance-engineer`
+
+Not every step runs every time — the router determines applicability.
+Register and token decisions from Phase 2 are shared, not re-derived
+per page.
 
 Additional routing:
 
@@ -740,9 +752,8 @@ Technical documentation:
 
 → appropriate documentation / information-architecture skill
 
-SEO:
-
-→ `seo`
+Implementation, browser verification, and review are Phase 10 and
+Phase 11 below — not folded into this chain.
 
 ---
 
@@ -937,111 +948,40 @@ Do not implement every page independently.
 
 Run:
 
-`design-review`
+`/aesthetic-gate`
 
-on EVERY page.
+against EVERY page — its closed loop (browser verification → parallel
+review → reconcile per `CLAUDE.md` §3's priority hierarchy → fix →
+browser verification again → re-review → sign-off) is what actually
+proves a page done, not a single design-review pass. This subsumes
+`design-review`, `accessibility-specialist`, `performance-audit`,
+`seo`, and `code-review` per page — do not re-run lighter inline
+versions of those here.
 
-Run:
+On Home and the highest-intent conversion page, run the full loop
+including §23's Award-Caliber Review (both `awwwards-judge` and
+`apple-judge`, dispatched blind and reconciled).
 
-`awwwards-judge`
+On every other page, `apple-judge`'s reduction pass (§23.1, §23.7)
+still applies — every page earns the "is everything here actually
+necessary" question, including About and Contact — but §23.2–§23.6's
+wow-moment/genre-comparison checks can be skipped; not every page
+needs to compete for a spectacle score, only the ones a stranger's
+first impression actually rides on.
 
-at minimum on:
+Product correctness, accessibility, performance, and engineering
+correctness (`/aesthetic-gate` §1, §15, §16, §18) are never optional,
+on any page, regardless of that page's award-caliber scope — per
+`CLAUDE.md` §3's priority hierarchy, those tiers sit above aesthetic
+quality and spectacle on every single page.
 
-* Home
-* highest-intent conversion page
-
-Run:
-
-`apple-judge`
-
-on every page. Unlike `awwwards-judge`, this isn't limited to the
-highest-intent pages — reduction applies everywhere, including About
-and Contact.
-
-Run:
+Then, once every page individually passes, run:
 
 `ux-review`
 
-across the cross-page journey.
-
-Run:
-
-`accessibility-specialist`
-
-across the site.
-
-Run:
-
-`performance-audit`
-
-across representative pages.
-
-Run:
-
-`seo`
-
-across the site.
-
-Run:
-
-`code-review`
-
-on shipped code.
-
----
-
-# PHASE 11A — AWWWARDS REVIEW
-
-The Awwwards review is not:
-
-> Does this look pretty?
-
-Evaluate:
-
-* visual originality
-* composition
-* typography
-* interaction
-* motion
-* hierarchy
-* product specificity
-* consistency
-* craft
-* responsive quality
-
-Explicitly check for generic AI-generated patterns.
-
-Especially:
-
-* badge + giant headline
-* two-button hero
-* floating mockup
-* gradient blobs
-* excessive rounded cards
-* generic logo wall
-* repetitive feature grids
-* generic pricing cards
-* generic footer
-
-A page can be polished and still be generic.
-
----
-
-# PHASE 11A.5 — APPLE JUDGE REVIEW
-
-A distinct bar from Awwwards — reduction, not correctness or
-spectacle.
-
-Evaluate, per page:
-
-* whether every section, element, and word actually needs to exist
-* whether two things could become one
-* whether the result feels inevitable rather than accumulated
-
-`apple-judge` and `awwwards-judge` can genuinely conflict on the same
-page — one wants less, the other wants a bigger moment. Resolve per
-`CLAUDE.md` §3: favor whichever the site's register calls for, and
-state explicitly which bar won and why, per page where it comes up.
+once, across the cross-page journey — this is the one thing no
+single-page `/aesthetic-gate` run can catch, since it depends on more
+than one page.
 
 ---
 
@@ -1169,40 +1109,18 @@ Do not fabricate sources.
 
 List the major visitor paths.
 
-## Accessibility
+## Launch Gate
 
-Report actual findings.
-
-## Performance
-
-Report actual measurements where available.
-
-Do not invent metrics.
-
-## SEO
-
-Report actual findings.
-
-## Design Review
-
-Report actual scores for every page.
-
-## Awwwards Review
-
-Report actual scores for required pages.
-
-## Apple Judge Review
-
-Report actual scores for every page. Note any conflict with the
-Awwwards review and which bar won.
+Report `/aesthetic-gate`'s Release Status, score table, and any
+blocking/high-priority issues per page — this covers design review,
+accessibility, performance, SEO, code review, and (where run)
+Awwwards/Apple judge scores. Point to each page's actual report rather
+than restating it. If any page hasn't been through `/aesthetic-gate`
+yet, say so explicitly.
 
 ## UX Review
 
 Report cross-page findings.
-
-## Code Review
-
-Report engineering findings.
 
 ## Remaining Risks
 
@@ -1227,18 +1145,13 @@ The marketing site is complete when:
     never reproduced blindly — and no pattern source was fabricated.
 11. Copy terminology is consistent.
 12. Responsive behavior is intentional.
-13. Accessibility was reviewed.
-14. Performance was reviewed.
-15. SEO was reviewed.
-16. Code was reviewed.
-17. Every page received design review.
-18. Home received Awwwards review.
-19. Highest-intent conversion page received Awwwards review.
-20. Every page received Apple judge review, and any conflict with the
-    Awwwards review was resolved explicitly, not split down the
-    middle.
-21. Cross-page UX was reviewed.
-22. The complete site feels like one product, not a collection of
+13. Every page has been through `/aesthetic-gate`'s full closed loop
+    — not a lighter, hand-rolled substitute — and returned `RELEASED`.
+14. Home and the highest-intent conversion page's `/aesthetic-gate`
+    run included the full Award-Caliber Review; every other page's
+    run at minimum included the Apple judge reduction pass.
+15. Cross-page UX was reviewed.
+16. The complete site feels like one product, not a collection of
     unrelated generated pages.
 
 The objective is not:
