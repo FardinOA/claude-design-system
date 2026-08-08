@@ -1,10 +1,16 @@
 # Pattern Library
 
 The accumulating output of `39-website-case-study`. Every case study's
-Pattern Library section (report structure item 11) doesn't just live in
+Pattern Library section (report structure item 17) doesn't just live in
 that one report — each individual pattern also gets written here, as
 its own file, so the library grows across many research sessions
 instead of being rediscovered (or forgotten) every time.
+
+Before writing a new pattern, check here first per `39-website-case-
+study` Decision Tree 6.4 — a close match gets strengthened with the new
+source (and its variation noted) rather than duplicated, and a genuine
+conflict gets recorded as a contradiction in the new study's report,
+not silently resolved in either direction.
 
 This directory is empty of actual patterns until the first real
 `website-case-study` run populates it — nothing here is seeded with
@@ -47,6 +53,19 @@ The conditions under which this pattern is the right choice.
 Its boundary condition — per `39-website-case-study` Decision Tree 6.1,
 a pattern with no stated limit isn't reusable, it's a screenshot with
 commentary.
+
+## Failure modes
+What goes wrong when this pattern is used in the *right* context but
+executed poorly or pushed too far — not a repeat of "when not to use,"
+which is about context fit, not execution risk. E.g. large editorial
+typography's failure mode is slow scanning if overused, not "wrong for
+dense UI" (that's a when-not-to-use).
+
+## Confidence
+High / Medium / Low, reflecting the quality of evidence this pattern is
+based on — a single screenshot supports Medium at best; a live,
+interacted-with site with a clear repeated mechanism supports High.
+Never High by default.
 
 ## Implementation notes
 Concrete enough for `staff-frontend-engineer`/`component-design` to

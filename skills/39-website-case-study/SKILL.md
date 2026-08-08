@@ -1,6 +1,6 @@
 ---
 name: website-case-study
-description: Use this skill whenever a website, product, or interface needs to be reverse-engineered for reusable design and engineering lessons — a competitor site, an inspiration reference, an Awwwards/Land-book find, or any third-party product worth studying. Produces a comprehensive case study covering product strategy, information architecture, storytelling, visual design, typography, color, layout, motion, interactions, accessibility, performance, engineering inference, and a pattern library of transferable techniques — never a description of screenshots. Trigger on requests like "analyze this website," "what can we learn from this site," "study this competitor," "reverse-engineer this landing page," "write a case study on X" — even if the user doesn't name this skill directly. Never describe what something looks like without explaining why it works.
+description: Use this skill whenever a website, product, or interface needs to be reverse-engineered for reusable design and engineering lessons — a competitor site, an inspiration reference, an Awwwards/Land-book find, a screenshot, or any third-party product worth studying. Separates every observation into four levels (surface aesthetic → design pattern → design principle → product context) so a case study teaches transferable reasoning instead of visual imitation. Produces product/business context, emotional register, information architecture, visual/typographic/color/motion/psychology/conversion/storytelling analysis, accessibility and performance risk-flagging, decision rules, a context-suitability matrix, and a pattern library of transferable techniques with stated failure modes and confidence — never a description of screenshots. Checks new findings against existing patterns/principles before writing, and records contradictions explicitly rather than silently overwriting them. Trigger on requests like "analyze this website," "what can we learn from this site," "study this competitor," "reverse-engineer this landing page," "write a case study on X" — even if the user doesn't name this skill directly. Never describe what something looks like without explaining why it works, and never confuse "this looks good" with an analysis.
 ---
 
 # Skill 39 — Website Case Study
@@ -8,21 +8,21 @@ description: Use this skill whenever a website, product, or interface needs to b
 **Role modeled:** Design Intelligence Researcher — UX researcher, creative
 director, frontend architect, and Awwwards judge, applied outward at a
 product you didn't build, instead of your own
-**Consulted:** any time a third-party site needs to be studied for
-reusable lessons — before starting a new product (grounds
-`design-philosophy`'s register decisions in real references instead of
-guesswork), when a stakeholder says "make it feel like X," or standalone
-as research. Independent of build order — usable before `01` or after
-`38`.
+**Consulted:** any time a third-party site, screenshot, or interface
+needs to be studied for reusable lessons — before starting a new
+product (grounds `design-philosophy`'s register decisions in real
+references instead of guesswork), when a stakeholder says "make it
+feel like X," or standalone as research. Independent of build order —
+usable before `01` or after `38`.
 **Depends on:** applies the analytical lenses already defined by
 `03-layout-system`, `04-typography`, `05-color-system`,
 `08-visual-hierarchy`, `12-mobile-design`, `13-responsive-design`,
-`18-copywriting`, `19-motion-principles`, `23-microinteractions`,
-`29-performance-engineer`, `30-accessibility-specialist`,
-`33-awwwards-judge`, `43-information-architect` (site mapping),
-`44-product-psychology` (trust/conversion analysis) — outward, at a
-site you didn't build, rather than re-deriving each analysis from
-scratch
+`18-copywriting`, `19-motion-principles`, `22-scroll-storytelling`,
+`23-microinteractions`, `29-performance-engineer`,
+`30-accessibility-specialist`, `33-awwwards-judge`,
+`43-information-architect` (site mapping), `44-product-psychology`
+(trust/conversion analysis) — outward, at a site you didn't build,
+rather than re-deriving each analysis from scratch
 **Feeds into:** `01-design-philosophy` (register decisions grounded in
 real references), `11-landing-page-design` (a growing pattern library
 instead of re-deciding hero/nav/footer choices from zero every time),
@@ -35,11 +35,19 @@ across research sessions — see §7)
 
 The job is not to describe a website. It's to reverse-engineer *why* its
 product, design, engineering, and psychology decisions work together the
-way they do, and extract lessons a future, unrelated product could
+way they do, separate what's genuinely transferable from what's specific
+to this one brand, and extract lessons a future, unrelated product could
 actually reuse. A case study that ends in "it looks premium" taught
 nothing — a case study that ends in "restraint reads as trust because it
 removes every signal that would normally justify a price" taught
 something transferable.
+
+Over many studies, this accumulates into a *design decision system*:
+product context → emotional register → relevant principles → relevant
+patterns → tradeoffs → direction, not a mood board of things that
+looked nice once. The goal is never "make the new thing look like the
+references" — it's "use the accumulated evidence from excellent design
+to make a better decision on a product these references never saw."
 
 For a large or complex site, `/case-study` runs this same skill with
 Phase 3's analytical lenses (visual, motion, technical, narrative/
@@ -76,9 +84,49 @@ uniformly (`layout-system` §6.3), which is why the pricing section reads
 as the most consequential moment on the page" is a principle — restate
 it, and it applies to the next product too.
 
+**Reasoning over reproduction, always.** "Large serif heading = premium"
+is not a lesson — it's a correlation mistaken for a mechanism. The
+lesson is "large editorial typography can create a premium/editorial
+perception when the emotional register supports it, the message stays
+short enough to preserve hierarchy, and the surrounding UI stays
+restrained" — a rule that tells a future product *when* to reach for
+the technique and when not to, not a rule that says to copy the font
+size.
+
+**Do not flatter the reference.** Visually impressive is not the same
+as good UX. Minimal is not automatically premium. Animated is not
+automatically better storytelling. Whitespace is not automatically
+sophistication. Complexity is not automatically creativity. A popular
+pattern is not automatically appropriate for the next product. Every
+one of these has to be argued from the specific evidence in front of
+you, not assumed.
+
 ---
 
 ## 3. Mental Models
+
+**The Four Levels.** Every observation gets sorted, explicitly, into
+one of four levels — collapsing them is the single most common way a
+case study degrades into a mood board:
+
+1. **Surface / Aesthetic** — what literally appears (serif typography,
+   dark background, rounded cards, oversized image).
+2. **Design Pattern** — the reusable interaction or structural solution
+   the surface detail is an instance of (editorial hero, progressive
+   disclosure, scroll-driven storytelling, comparison cards).
+3. **Design Principle** — the underlying reasoning that makes the
+   pattern work (progressive disclosure reduces initial cognitive load;
+   motion should reinforce spatial continuity; whitespace can create
+   perceived importance *when the content justifies it*).
+4. **Product Context** — when and why the decision is actually
+   appropriate (luxury ecommerce vs. financial dashboard vs. developer
+   tool vs. editorial publication).
+
+A pattern-library entry lives at Level 2, grounded in a Level 3
+principle, scoped to Level 4 contexts. Never present a Level 1
+observation ("uses a lot of whitespace") as if it were a Level 3
+principle ("whitespace creates sophistication") — that's the exact
+collapse that turns research into cargo-culting.
 
 **The Screenshot Trap.** The most common failure mode in this kind of
 analysis: describing pixels instead of decisions. Every observation
@@ -87,7 +135,8 @@ or changed?" — if there's no answer, it wasn't an analysis yet.
 
 **Phase-Gated Exploration.** Understand the product → explore the
 complete surface → record observations without judging → apply the
-analytical lenses → extract patterns → critique → synthesize lessons.
+analytical lenses → extract patterns/principles → critique → check
+against existing knowledge → synthesize decision rules → write lessons.
 Skipping straight to the report from a first look at the hero collapses
 all of this into a first impression wearing the format of an analysis.
 
@@ -102,29 +151,46 @@ different information priority, different navigation pattern) or does
 it just resize the same structure smaller, and mobile-specific
 interaction through `12-mobile-design` (touch target sizing, thumb
 reach, what got deprioritized on the small screen and why). Accessibility
-through `30-accessibility-specialist`'s actual checklist. Spectacle
-through `33-awwwards-judge`'s Genre Comparison Test. Applying someone
-else's site to this plugin's own rubrics is what turns research into
-something the rest of the system can use.
+through `30-accessibility-specialist`'s actual checklist. Scroll-driven
+narrative through `22-scroll-storytelling`'s vocabulary (trigger-once
+vs. scroll-scrubbed, narrative budget). Spectacle through
+`33-awwwards-judge`'s Genre Comparison Test. Applying someone else's
+site to this plugin's own rubrics is what turns research into something
+the rest of the system can use.
 
 **The Narrative Arc.** Marketing pages tend to follow a
 hook → problem → agitation → solution → proof → objection-handling →
 CTA shape — the same underlying logic as `11-landing-page-design`'s
 Objection Mapping, run in reverse to infer what someone else decided to
-address, in what order, and what they chose to leave out.
+address, in what order, and what they chose to leave out. For scroll-
+driven surfaces specifically, classify what scrolling actually *does*:
+mere navigation, progressive content reveal, spatial storytelling,
+transformation, cinematic narrative, product demonstration, or some
+combination — and state which, with evidence, rather than assuming
+"there's scrolling" means "there's a story" (`22-scroll-storytelling`'s
+own distinction between a real sequential arc and effects applied to
+content with no story to tell).
 
 **Confidence-Scaled Inference.** Engineering stack, animation library,
 and framework guesses are never stated as fact from the outside — only
 as *likely*, *possibly*, or *cannot determine*, each tied to an actual
-observable signal.
+observable signal. The same discipline extends to every extracted
+pattern: state High/Medium/Low confidence based on how much evidence
+actually supports it, not how useful it would be if true.
+
+**Contradiction Is Data, Not an Error.** When a new reference's evidence
+conflicts with an already-recorded pattern or principle, that
+contradiction is itself valuable knowledge — it usually means the
+existing rule was under-scoped (missing a context boundary), not that
+one of the two studies is simply wrong. Silently overwriting the old
+entry destroys that signal; recording the contradiction preserves it.
 
 ---
 
 ## 4. Principles
 
-1. **Every observation ends in a mechanism, not an adjective** — "looks
-   premium" is not an analysis; the specific thing producing that
-   impression is.
+1. **Every observation is sorted into one of the Four Levels** (§3),
+   and Level 1 is never presented as if it were Level 3.
 2. **The complete experience is explored before any of it is judged** —
    hero, nav, scroll, hover, forms, pricing, footer, empty/error/loading
    states, 404, dark mode, responsive behavior, not just the first
@@ -132,12 +198,21 @@ observable signal.
 3. **This plugin's own lenses are applied outward, not re-derived** —
    cite the specific skill and rule being applied, every time.
 4. **Every extracted pattern states purpose, why it works, when to use
-   it, when *not* to, and how to implement it** — a pattern with no
-   boundary condition is a trend, not a lesson.
+   it, when *not* to, its failure modes, and a confidence rating** — a
+   pattern with no boundary condition is a trend, not a lesson, and a
+   pattern with no stated failure mode hasn't been stress-tested yet.
 5. **Technical inference is confidence-scaled, never asserted as fact.**
-6. **The output is teaching material for future products**, not a
+6. **Existing knowledge is checked before anything new is written** —
+   a close match gets strengthened with the new source, not duplicated;
+   a genuine conflict gets recorded as a contradiction, not silently
+   resolved in either direction.
+7. **The strongest findings get converted into decision rules**
+   (IF/AND/THEN) — the output should let a future session *choose* an
+   approach for an unrelated product, not just admire this one.
+8. **The output is teaching material for future products**, not a
    review of this one — every section should answer "so what do I do
-   differently next time."
+   differently next time," including an explicit "what should NOT be
+   learned from this" check.
 
 ---
 
@@ -151,14 +226,26 @@ observable signal.
   states, 404 page, and form validation are where genericism and
   craft-allocation choices are most revealing (`design-philosophy`
   §6.2's craft-allocation model is exactly what to check for there).
-- Never assert an engineering stack or library with false certainty —
-  state confidence explicitly per the Confidence-Scaled Inference model.
-- Never extract a "pattern" with no stated when-NOT-to-use boundary — a
-  technique with no limit isn't reusable, it's a screenshot with
-  commentary.
+- Never assert an engineering stack, library, or accessibility
+  compliance with false certainty — state confidence explicitly per the
+  Confidence-Scaled Inference model, and never claim WCAG compliance
+  from a screenshot alone.
+- Never extract a "pattern" with no stated when-NOT-to-use boundary and
+  no stated failure mode — a technique with no limit isn't reusable,
+  it's a screenshot with commentary; a technique with no failure mode
+  hasn't actually been tested against misuse.
 - Never re-derive an analysis this plugin's other skills already own —
   cite and apply them (§3, Borrowed Lens) instead of reinventing
   typography/color/motion/accessibility/performance rules from scratch.
+- Never assume a popular or widely-copied pattern is automatically
+  appropriate — popularity is evidence of frequency, not evidence of
+  fit for the next, unrelated product.
+- Never silently overwrite an existing pattern or principle that this
+  new reference's evidence contradicts — record it as a contradiction
+  (§6.4) so the context-dependency gets surfaced, not erased.
+- Never skip the "what NOT to learn" check (§7) — every reference
+  invites at least one superficial, wrong lesson, and naming it
+  explicitly is what stops it from being drawn later.
 
 ---
 
@@ -169,7 +256,8 @@ observable signal.
 Would this technique still make sense applied to a different product in
 a different register?
 ├─ Yes → It's a pattern. Extract it with purpose / why-it-works /
-│        when-to-use / when-not-to-use / implementation notes.
+│        when-to-use / when-not-to-use / failure modes / confidence /
+│        implementation notes.
 └─ No, it only works because of this specific brand/content/context →
    Note it as a context-specific choice, not a transferable pattern —
    forcing it into the pattern library teaches the wrong lesson.
@@ -196,15 +284,40 @@ effect that property has on trust/urgency/behavior?
    named → That's a genuine Product Psychology observation.
 ```
 
+### 6.4 "Does this contradict existing knowledge?"
+```
+Check patterns/<category>/ and this reference's closest analogues before
+writing anything new.
+├─ No close match exists → Write the new pattern/principle normally.
+├─ A close match exists and this evidence agrees/adds nuance → Strengthen
+│  the existing file: add this source, add the variation, note when the
+│  variation is useful — don't create a near-duplicate file.
+└─ A close match exists and this evidence conflicts with it → Do not
+   silently pick a winner. Record explicitly: the existing principle, the
+   new evidence, why they appear to differ, the likely context boundary
+   causing the difference, and whether the existing entry's when-to-use/
+   when-not-to-use needs to be narrowed as a result.
+```
+
 ---
 
 ## 7. Best Practices
 
+**Phase 0 — Identify the reference before analyzing it.** Reference
+name, type (screenshot / live site / product), product category,
+industry, primary surface, target audience (if observable), likely
+business model, primary user goal, primary business goal, emotional
+register, visual character, interaction intensity, information density,
+conversion intensity. Anything not establishable from the supplied
+material gets written as "Unknown from provided evidence," never
+invented.
+
 **Phase 1 — Understand the product before opening a second page.**
 Product, industry, business model, target audience, primary user, user
-goals, primary CTA, secondary CTA, brand positioning. Summarize this in
-a few sentences before continuing — everything downstream is judged
-against this, not against taste in the abstract.
+goals, primary CTA, secondary CTA, brand positioning, likely objections
+a user would have, required trust level. Summarize this in a few
+sentences before continuing — everything downstream is judged against
+this, not against taste in the abstract.
 
 **Phase 2 — Explore the complete surface before analyzing any of it.**
 Landing, navigation (all states), scroll behavior, hover states,
@@ -217,33 +330,67 @@ lenses in Phase 3.
 **Phase 3 — Apply each existing skill's lens to what was observed,**
 by name: navigation structure via `layout-system`'s Navigation Is Not
 Fixed framework; typography via `04-typography`; color via
-`05-color-system`; grid/rhythm via `03-layout-system`; responsive
-behavior via `13-responsive-design` (reflow vs. resize — did structure,
-column count, or information priority actually change at breakpoints,
-or did everything just scale down) and mobile-specific interaction via
-`12-mobile-design` (touch targets, thumb reach, what was cut for small
-screens and why); motion via `19-motion-principles` and
-`23-microinteractions`; narrative and copy via `18-copywriting` plus the
-hook→problem→agitation→solution→proof→CTA arc; accessibility via
-`30-accessibility-specialist`'s checklist; performance via
-`29-performance-engineer`; originality/spectacle via `33-awwwards-judge`'s
-Genre Comparison Test.
+`05-color-system`; grid/rhythm/spacing via `03-layout-system`;
+responsive behavior via `13-responsive-design` (reflow vs. resize) and
+mobile-specific interaction via `12-mobile-design`; motion via
+`19-motion-principles` and `23-microinteractions`, classifying each
+significant motion by trigger/what-changes/direction/purpose and
+whether it communicates something or is decorative; scroll-driven
+narrative via `22-scroll-storytelling`'s vocabulary; **emotional
+register** across nine axes — serious↔playful, quiet↔loud,
+premium↔accessible, warm↔clinical, editorial↔functional,
+traditional↔experimental, minimal↔expressive, trustworthy↔energetic,
+crafted↔technical — each with a stated *why*, never "premium" used as
+its own explanation; **psychology** — which of curiosity, anticipation,
+discovery, trust, scarcity, social proof, authority, familiarity,
+delight, perceived craftsmanship, reduced uncertainty, or momentum is
+actually being engineered, by what specific mechanism, and whether the
+technique tips into manipulative territory; **conversion strategy** —
+primary/secondary CTA, hierarchy, friction, objection-handling, and for
+every element the removal test ("if this were deleted, would the
+conversion argument get weaker?"); accessibility via `30-accessibility-
+specialist`'s checklist, every claim marked Observed / Potential risk /
+Requires code verification, never asserted as compliant from a static
+reference; performance via `29-performance-engineer`, every claim
+marked Measured / Observed / Inferred / Unknown; originality/spectacle
+via `33-awwwards-judge`'s Genre Comparison Test, plus an explicit
+**distinctive vs. generic** pass — what would survive the logo being
+removed (signature composition, interaction, typography, color,
+storytelling), and separately, which specific elements are recognizable
+genre conventions that should not be copied merely because this
+reference used them competently.
 
 - Map the full information architecture — every section, its purpose,
   its audience, its message, and why it sits where it does in the
-  sequence.
-- Extract patterns *during* Phase 2/3, not retroactively while writing
-  the report — the pattern library is the most valuable output, and
-  reconstructing it from memory afterward loses the specific detail that
-  made it worth extracting.
+  actual attention/argument sequence (not merely "Hero → Features →
+  Testimonials → CTA," but "first the design establishes X, then
+  resolves Y, then builds confidence through Z, then asks for action").
+- **Before writing any new pattern or principle, check existing
+  knowledge** (`patterns/<category>/`, and this skill's own prior case
+  studies under `references/inspiration/`) per Decision Tree 6.4 —
+  strengthen a close match with the new source rather than duplicating
+  it, and record genuine contradictions explicitly rather than
+  silently overwriting either version.
+- Extract patterns and principles *during* Phase 2/3, not retroactively
+  while writing the report — the pattern library is the most valuable
+  output, and reconstructing it from memory afterward loses the
+  specific detail that made it worth extracting. Only extract what has
+  genuine reuse potential — do not manufacture a pattern for every
+  visual detail merely to grow the library; quality of knowledge beats
+  quantity of knowledge.
+- For every extracted pattern, also work out its **failure modes**
+  (what goes wrong when the pattern is used in the right context but
+  poorly — e.g. large editorial typography → slow scanning if overused;
+  scroll storytelling → the user feels trapped in a long sequence;
+  generous whitespace → reads as unfinished if the content doesn't
+  justify the space) — this is mandatory, not optional detail.
 - **Write every extracted pattern to `patterns/<category>/<pattern-
-  name>.md`**, using the format in `patterns/README.md`, in addition to
+  name>.md`**, using the format in `patterns/README.md` (purpose, why
+  it works, when to use, when not to, failure modes, confidence,
+  implementation notes, accessibility considerations), in addition to
   including it in this report's Pattern Library section. `patterns/` is
   what makes the library accumulate across research sessions instead of
-  starting over every time — this is not optional. Check
-  `patterns/<category>/` for existing entries before writing a new one
-  — if a close match already exists, refine it (note the new source)
-  rather than duplicating it.
+  starting over every time — this is not optional.
 - **When the reference itself is worth keeping** (not just the patterns
   extracted from it — e.g. it's a rich, multi-lens study someone will
   want to re-read later), save it under
@@ -251,36 +398,97 @@ Genre Comparison Test.
   itself where a file/URL is actually available (`reference.md` noting
   it otherwise, with an honest note if the binary couldn't be saved —
   never fabricate having archived something that wasn't accessible),
-  plus a full `analysis.md` covering every lens in this skill's report
-  structure below. This is a persisted, optional step beyond the
+  plus a full `analysis.md` covering every section in this skill's
+  report structure below. This is a persisted, optional step beyond the
   always-required pattern-writing above — a quick case study run purely
   to extract one or two patterns doesn't need its own reference folder;
-  a deep study worth returning to does.
+  a deep study worth returning to does. Case studies and their
+  Principles/Decision-Rules sections live inside this one `analysis.md`
+  — there is no separate `case-studies/` or `principles/` directory;
+  splitting a single study's findings across multiple top-level
+  directories fragments a story that's meant to be read as one document.
 - Research 5-10 genre-adjacent sites when judging originality, the same
   discipline `33-awwwards-judge` requires for your own work.
+- Convert the strongest findings into **decision rules** — IF this
+  product context AND this constraint THEN this design direction — so
+  a future session can choose an approach, not just admire this one.
+  Example: *IF the product requires high trust AND the user needs to
+  understand complex information quickly, THEN prioritize clear
+  hierarchy and progressive disclosure over decorative motion.*
+- Build a **context-suitability matrix** for the reference's important
+  patterns — Best Context / Good / Neutral / Avoid across the product
+  categories this plugin actually builds for (ecommerce, SaaS,
+  portfolio, editorial, dashboard, marketplace, mobile app,
+  storytelling site, and so on) — leaving a cell blank rather than
+  guessing when there's insufficient evidence to rate it.
+- Explicitly state **what should NOT be learned** from this reference —
+  the superficial, wrong conclusion someone might draw (`"dark
+  background = premium"`) paired with the corrected lesson
+  (`"controlled contrast, restrained typography, and deliberate
+  composition can create a premium perception under the right product
+  context"`). This section is mandatory, not optional, for the same
+  reason `references/anti-patterns.md` exists — the wrong lesson is
+  exactly as durable as the right one if it isn't named.
 
 **Report structure** (once exploration and analysis are complete):
 
 1. Executive Summary
-2. Product & Business Context (Phase 1's findings)
-3. Information Architecture (full section map, purpose/audience/message/order)
-4. Storytelling & Narrative Arc
-5. Visual Design — typography, color, layout, spacing (cite `04`/`05`/`03`/`06`)
-6. Motion & Interaction (cite `19`/`23`)
-7. **Responsive & Mobile Behavior** — does structure genuinely reflow at
-   breakpoints or just resize (cite `13-responsive-design`'s Reflow
-   Point); touch targets, thumb reach, and what got cut for small
-   screens and why (cite `12-mobile-design`)
-8. Accessibility (cite `30`)
-9. Performance & Engineering Inference — confidence-scaled (cite `29`)
-10. Product Psychology & Conversion Strategy (cite `44-product-psychology`)
-11. **Pattern Library** — the core deliverable; every entry has purpose,
-    why it works, when to use it, when not to, implementation notes —
-    and is also written to `patterns/` (see §7)
-12. Weaknesses & Critique — honest, specific, what an Awwwards judge
+2. Reference Identification (Phase 0's fields)
+3. Product & Business Context (Phase 1's findings)
+4. Emotional Register — the nine axes, each with a stated *why*
+5. Information Architecture (full section map, purpose/audience/
+   message/order, and the actual attention/argument sequence)
+6. Storytelling & Narrative Arc — including the scroll-behavior
+   classification (mere navigation / progressive reveal / spatial
+   storytelling / transformation / cinematic narrative / product
+   demonstration / combination), cite `22-scroll-storytelling`
+7. Visual Design — typography, color, layout, spacing (cite `04`/`05`/
+   `03`/`06`)
+8. Components — for each significant reusable component: purpose,
+   primary variant, states, interaction, responsive behavior,
+   accessibility considerations, why it exists, when an alternative
+   would be better
+9. Motion & Interaction (cite `19`/`23`) — trigger, what changes,
+   direction, purpose, and whether it communicates something or is
+   decorative, for every significant pattern; anything not verifiable
+   from the supplied material marked "Requires rendered verification"
+10. **Responsive & Mobile Behavior** — does structure genuinely reflow at
+    breakpoints or just resize (cite `13-responsive-design`'s Reflow
+    Point); touch targets, thumb reach, and what got cut for small
+    screens and why (cite `12-mobile-design`); if no mobile evidence
+    exists, say so explicitly rather than assuming desktop translates
+11. Accessibility (cite `30`) — Observed / Potential risk / Requires
+    code verification, never asserted as compliant from a screenshot
+12. Performance & Engineering Inference — Measured / Observed /
+    Inferred / Unknown (cite `29`)
+13. Psychology — mechanism-by-mechanism (§ Phase 3), each with how the
+    design creates it, why it may work, when appropriate, when not
+14. Conversion Strategy (cite `44-product-psychology`) — CTA hierarchy,
+    friction, objection-handling, the removal test per element
+15. Distinctive vs. Generic — what survives the logo-removal test, and
+    separately, which conventions here should not be copied merely
+    because they look good, with evidence for each
+16. **Principles (Level 3)** — the underlying reasoning extracted
+    independent of this reference's specific visual style, each with
+    evidence, when it works, when it fails, and relevant contexts
+17. **Pattern Library (Level 2)** — the core deliverable; every entry
+    has purpose, why it works, when to use, when not to, failure modes,
+    confidence, implementation notes — and is also written to
+    `patterns/` (see §7)
+18. Failure Modes — for every major pattern extracted, what goes wrong
+    when it's used in the right context but poorly
+19. Contradictions Found, if any (Decision Tree 6.4)
+20. Decision Rules — IF/AND/THEN, synthesizing the strongest findings
+21. Context-Suitability Matrix
+22. What Should NOT Be Learned — mandatory, per reference
+23. Weaknesses & Critique — honest, specific, what an Awwwards judge
     (`33-awwwards-judge`) would flag
-13. 10 Reusable Lessons — non-site-specific, transferable
-14. Scores — Originality, Storytelling, Hierarchy, Typography, Motion,
+24. Final Design Intelligence Summary — what should be remembered
+    (5–15 lessons), what should not be copied (5–15 items), most
+    reusable patterns, most reusable principles, important constraints,
+    and one paragraph naming the single deepest lesson this reference
+    actually taught
+25. Scores — Originality, Storytelling, Hierarchy, Typography, Motion,
     Responsive Craft, Accessibility, Performance, Conversion, Overall
     (1-10 each, every score with stated reasoning, not a bare number)
 
@@ -291,15 +499,29 @@ Genre Comparison Test.
 - **Screenshot narration.** "The hero has a large headline and a
   button" — no mechanism, no lesson, could have been written from a
   still image.
+- **Level 1 masquerading as Level 3.** "Uses a lot of whitespace" (a
+  Level 1 surface observation) presented as if it were the principle
+  ("whitespace creates sophistication") without ever establishing the
+  mechanism connecting them (§3's Four Levels).
 - **Judging before exploring.** Critiquing the hero before ever reaching
   the pricing page, the empty state, or the 404.
 - **Adjective-only scoring.** "Feels premium: 9/10" with no stated
   reasoning behind the number.
-- **False-certainty tech claims.** "This is built with Next.js and
-  Framer Motion" with no signal cited for either claim.
+- **False-certainty tech or accessibility claims.** "This is built with
+  Next.js and Framer Motion" or "this is WCAG AA compliant" with no
+  signal cited, or asserted from a screenshot alone.
 - **Boundary-less patterns.** A pattern-library entry with no
-  when-NOT-to-use — teaches the technique without teaching its limits,
-  which is exactly how it gets misapplied on the next project.
+  when-NOT-to-use and no stated failure mode — teaches the technique
+  without teaching its limits, which is exactly how it gets misapplied
+  on the next project.
+- **Flattery scoring.** Treating "this is visually impressive" as
+  sufficient evidence of good UX, or assuming a popular/widely-copied
+  pattern is automatically the right choice for the next, unrelated
+  product.
+- **Silent contradiction overwrite.** Discovering this reference
+  conflicts with an already-recorded pattern or principle and quietly
+  editing one of them to match, instead of recording the contradiction
+  and the likely context boundary causing it (Decision Tree 6.4).
 - **Reinventing what this plugin already owns.** Deriving accessibility,
   typography, color, or motion rules from scratch instead of citing and
   applying `30-accessibility-specialist`, `04-typography`,
@@ -309,30 +531,36 @@ Genre Comparison Test.
   anything actually *reflowed* (`13-responsive-design`'s core question)
   — a different column count, a different nav pattern, reprioritized
   content — versus everything just scaling down proportionally.
+- **Skipping "what NOT to learn."** Ending the study without naming the
+  superficial, wrong lesson someone might otherwise draw — leaves the
+  wrong takeaway just as available as the right one.
 
 ---
 
 ## 9. Examples
 
-**Weak (screenshot narration):**
+**Weak (screenshot narration, Level 1 presented as Level 3):**
 > The pricing page has a clean layout and nice typography. It feels
 > premium and trustworthy.
 
-**Strong (mechanism-first, cites the lenses, reusable):**
-> The pricing page uses exactly two font weights and three sizes
-> (`04-typography`'s two-weight discipline) — no bold-vs-regular
-> competition, so the eye lands on the price with nothing to fight it
-> for attention. No gradient, no shadow depth beyond a 1px border;
-> restraint is doing the "trustworthy" work, not decoration. Swapped-
-> price test (adapting `landing-page-design` 6.3's swapped-logo test):
-> change only the number, and this layout would look identical on a
-> $9/mo and a $900/mo tier — which is the actual point. The page isn't
-> trying to visually justify the price; it's making the three tiers
-> effortless to compare against each other. **Reusable pattern**: for a
-> pricing surface, spend the design budget on comparability between
-> tiers, not on justifying any single number — works when tiers are
-> genuinely comparable; breaks down for a single-price product, where
-> justifying the one number *is* the actual job.
+**Strong (mechanism-first, cites the lenses, sorted by level, reusable):**
+> **Level 1 (surface):** exactly two font weights and three sizes on the
+> pricing page. **Level 2 (pattern):** minimal-hierarchy comparison
+> layout. **Level 3 (principle):** removing weight-vs-weight competition
+> lets the eye land on the price with nothing to fight it for attention
+> (`04-typography`'s two-weight discipline); no gradient, no shadow
+> depth beyond a 1px border — restraint is doing the "trustworthy" work,
+> not decoration. Swapped-price test (adapting `landing-page-design`
+> 6.3's swapped-logo test): change only the number, and this layout
+> would look identical on a $9/mo and a $900/mo tier — which is the
+> actual point; the page isn't trying to visually justify the price,
+> it's making the three tiers effortless to compare. **Level 4
+> (context):** works when tiers are genuinely comparable (SaaS,
+> subscription); breaks down for a single-price product, where
+> justifying the one number *is* the actual job. **Failure mode:** at
+> more than ~4 tiers, the same minimal treatment stops scanning well and
+> needs a stronger visual anchor on the recommended tier. **Confidence:**
+> High — directly observable, mechanism clearly traceable.
 
 ---
 
@@ -356,18 +584,38 @@ Genre Comparison Test.
 - [ ] Auth flow, if reachable without an account
 - [ ] Search, if present
 
-**Before presenting the case study as finished:**
-- [ ] Product understanding (Phase 1) summarized before exploration began
-- [ ] Full surface explored before any judgment was written
-- [ ] Every visual observation ends in a stated mechanism, not an adjective
-- [ ] Every pattern has purpose + why-it-works + when-to-use +
-      when-not-to-use + implementation notes
-- [ ] Technical inferences are confidence-scaled (likely/possibly/cannot
-      determine), each tied to a stated signal
-- [ ] At least 10 reusable, non-site-specific lessons extracted
-- [ ] Weaknesses/critique section is honest, not just praise
-- [ ] Every relevant existing skill (`04`, `05`, `19`, `30`, `33`, etc.)
-      was cited and applied, not re-derived
+**Before presenting the case study as finished** (the 20-question gate
+— if the last one is "no," the study is incomplete):
+- [ ] Product analyzed before visual style (Phase 0/1 before Phase 3)
+- [ ] Every observation sorted into the Four Levels (§3), Level 1 never
+      presented as Level 3
+- [ ] Every important decision explained as *why it works*, not just
+      described
+- [ ] When-NOT-to-use identified for every pattern
+- [ ] Failure modes identified for every major pattern (mandatory)
+- [ ] Observation kept separate from inference throughout
+- [ ] No information invented — "Unknown from provided evidence" used
+      where warranted
+- [ ] Accessibility risks identified, never asserted as compliance
+- [ ] Performance implications classified Measured/Observed/Inferred/
+      Unknown, never invented
+- [ ] Generic patterns explicitly identified, with evidence, not
+      personal taste
+- [ ] Genuinely distinctive elements identified (logo-removal test)
+- [ ] Reusable patterns extracted — quality over quantity
+- [ ] Deeper principles extracted separately from patterns (Level 3,
+      not tied unnecessarily to this reference's specific visual style)
+- [ ] Useful anti-patterns/failure modes extracted
+- [ ] Existing knowledge checked for duplicates before writing new
+      patterns (Decision Tree 6.4)
+- [ ] Contradictions with existing knowledge recorded explicitly, not
+      silently resolved
+- [ ] Patterns connected to product contexts (context-suitability
+      matrix)
+- [ ] Strongest findings converted into IF/AND/THEN decision rules
+- [ ] "What should NOT be learned" explicitly stated
+- [ ] A designer could use this to make a better decision on a
+      *completely different* product — if not, the study isn't done
 
 ---
 
@@ -376,11 +624,13 @@ Genre Comparison Test.
 | Category | 1 (fail) | 5 (pass) |
 |---|---|---|
 | Depth of exploration | Judged from the hero alone | Full surface explored (forms, footer, empty/error states, responsive) before any judgment |
+| Level discipline | Level 1 surface details presented as Level 3 principles | Every observation correctly sorted; principles stated independent of this reference's specific style |
 | Explanatory rigor | Adjective-only observations ("looks premium") | Every observation states the specific mechanism |
-| Pattern reusability | Patterns with no boundary condition | Every pattern has purpose, when-to-use, when-not-to-use, implementation notes |
-| Confidence calibration | Technical claims stated as fact | Every inference confidence-scaled and tied to a signal |
+| Pattern reusability | Patterns with no boundary condition or failure mode | Every pattern has purpose, when-to-use, when-not-to-use, failure modes, confidence rating |
+| Confidence calibration | Technical/accessibility claims stated as fact | Every inference confidence-scaled and tied to a signal |
 | Compositional integrity | Re-derives typography/color/motion/accessibility from scratch | Applies this plugin's existing skill lenses, cited by name |
-| Actionability | Generic praise/criticism | 10+ specific, transferable lessons a future product could apply |
+| Knowledge integrity | New patterns duplicate or silently overwrite existing ones | Existing knowledge checked first; contradictions recorded explicitly |
+| Actionability | Generic praise/criticism, no synthesis | Decision rules + context matrix let a future session choose an approach for an unrelated product |
 
 ---
 
@@ -389,15 +639,22 @@ Genre Comparison Test.
 - `01-design-philosophy`, `03-layout-system`, `04-typography`,
   `05-color-system`, `08-visual-hierarchy`, `11-landing-page-design`,
   `12-mobile-design`, `13-responsive-design`, `18-copywriting`,
-  `19-motion-principles`, `23-microinteractions`, `29-performance-engineer`,
+  `19-motion-principles`, `22-scroll-storytelling`,
+  `23-microinteractions`, `29-performance-engineer`,
   `30-accessibility-specialist`, `33-awwwards-judge`,
   `43-information-architect`, `44-product-psychology` — the lenses this
   skill applies outward.
 - `patterns/README.md` — the format every extracted pattern is written
   to, so the library accumulates across research sessions.
 - `references/inspiration/` — where the source reference and full
-  analysis persist for a deep study worth keeping (§7); kept distinct
-  from `patterns/`, which holds only the interpreted, reusable output.
+  analysis persist for a deep study worth keeping (§7), including its
+  Principles/Decision-Rules/Context-Matrix sections — kept as one
+  document per reference rather than fragmented across separate
+  top-level directories.
+- `references/anti-patterns.md` — the single curated cross-cutting
+  anti-pattern index; a genuinely new, recurring anti-pattern this
+  study surfaces is proposed there, not filed as its own new top-level
+  file per instance.
 - Awwwards, Land-book, Godly, Site of the Day archives — primary source
   material for what's worth studying.
 - AIDA / PAS direct-response copywriting frameworks — the narrative-arc
