@@ -1,12 +1,12 @@
 # sudo-designer
 
-![skills](https://img.shields.io/badge/skills-49-6366f1)
+![skills](https://img.shields.io/badge/skills-56-6366f1)
 ![status](https://img.shields.io/badge/status-complete-22c55e)
 ![claude code](https://img.shields.io/badge/claude%20code-plugin-111827)
 
 > Elevated privileges for design taste.
 
-A production-grade Claude Code plugin: 49 skills, each a standalone
+A production-grade Claude Code plugin: 56 skills, each a standalone
 internal-handbook-style document that encodes the mindset, rules, and
 review bar of a real specialist — a Design Director, a Staff Frontend
 Engineer, a Motion Director, an Awwwards jury member. Not prompts —
@@ -23,9 +23,9 @@ assistant.
 |---|---|---|
 | **Product Intelligence** | 5 | What are we building, for whom, and why would they care — before any pixel? |
 | **Foundation** | 9 | What are the tokens and visual mood, and what's the taste filter everything else passes through? |
-| **Design** | 10 | How does that foundation become a real screen — dashboard, landing page, form, empty state? |
-| **Motion** | 5 | Does this animation earn its place, and how is it actually implemented? |
-| **Engineering** | 11 | Is the code itself correct — architecture, types, performance, security, accessibility, SEO, assets? |
+| **Design** | 11 | How does that foundation become a real screen — dashboard, landing page, form, empty state? |
+| **Motion** | 10 | Does this animation earn its place, and how is it actually implemented? |
+| **Engineering** | 12 | Is the code itself correct — architecture, types, performance, security, accessibility, SEO, assets? |
 | **Review** | 7 | Is this actually done, by whose bar, and could it be simpler? |
 | **Research** | 2 | What can be reverse-engineered from a site you didn't build — and how do you rethink and rebuild one you already own? |
 
@@ -53,10 +53,12 @@ review skill; tokens before raw values; Server Components first, etc.).
 
 ## Commands
 
-Nine guided slash commands. The first four are requirements interviews
+Ten guided slash commands. The first four are requirements interviews
 that route through a skill chain; the rest orchestrate parallel agents
 or lenses into review/diagnosis pipelines. None of them writes a line
-of code (or a review verdict) until their interview/gate is answered.
+of code (or a review verdict) until their interview/gate is answered —
+the one exception is `/improve-animations`' optional `execute` step,
+which writes to an isolated worktree, never the checkout under review.
 
 The first four don't each carry their own review logic — they all end
 by handing off to `/aesthetic-gate`, the one closed loop: implement →
@@ -84,6 +86,7 @@ impressive.
 | `/aesthetic-gate` | Full pre-release sign-off on any production surface, after `design-review` | Runs the 31-section launch gate — product correctness, navigation/footer decisions, section-by-section justification, anti-generic/anti-template checks, copy-integrity checks, component/hierarchy/typography/color/layout/motion/responsive/accessibility/engineering/security/performance/conversion/SEO checks, browser + interaction verification, a storytelling surface check (scroll-driven pages: Scroll Frame Test, Boredom Test, narrative density), award-caliber review (dispatching `apple-judge` + `awwwards-judge` in parallel, blind to each other), `design-review`, `ux-review`, and multi-judge reconciliation — each scored `PASS`/`FAIL`/`BLOCKED`/`N/A` with required evidence, iterated until every blocking gate clears |
 | `/case-study` | A large/complex site, for `website-case-study` | Runs Phase 1/2 once, then parallelizes Phase 3's independent lenses (visual, motion, technical, narrative/psychology) across agents instead of one long serial pass |
 | `/reimagine` | Redesigning/rebuilding an existing product you own, for `reimagine` | Parallelizes the diagnosis phase's five independent lenses (design, code, accessibility, performance, SEO) across agents, reconciles into a Keep/Rebuild/Remove triage, then hands Rebuild items to the normal chain |
+| `/improve-animations` | Auditing existing motion code across a codebase and turning findings into executable fix plans | Recon once → fans out up to 8 category audits (citing `motion-craft`/`apple-fluid-motion`/`motion-opportunity-audit` for values rather than re-deriving them) → vets every finding at its real `file:line` → user selects which become plans → writes self-contained `plans/NNN-slug.md` files a separate, weaker executor can run; optional `execute`/`reconcile` sub-commands |
 
 Each of the first four opens by asking what it actually needs to know —
 the argument a landing page has to win, who uses a dashboard and how
@@ -192,11 +195,11 @@ task routes through:
 ```
 sudo-designer/
 ├── .claude-plugin/
-│   ├── plugin.json          # plugin manifest — 49 skills + 9 commands + 10 agents registered
+│   ├── plugin.json          # plugin manifest — 56 skills + 10 commands + 10 agents registered
 │   └── marketplace.json     # local marketplace catalog
 ├── CLAUDE.md                 # global operating rules + skill routing table
 ├── README.md                 # this file
-├── commands/                 # 9 guided slash commands
+├── commands/                 # 10 guided slash commands
 │   ├── landing-page.md
 │   ├── marketing-site.md
 │   ├── dashboard.md
@@ -205,7 +208,8 @@ sudo-designer/
 │   ├── review-branch.md      # orchestrates all 4 code-review agents into one pipeline
 │   ├── aesthetic-gate.md     # 31-section pre-release launch gate (product → award-caliber review)
 │   ├── case-study.md         # parallelizes website-case-study's Phase 3 lenses
-│   └── reimagine.md          # parallelizes reimagine's 5-lens diagnosis phase
+│   ├── reimagine.md          # parallelizes reimagine's 5-lens diagnosis phase
+│   └── improve-animations.md # audits motion code, writes executable fix plans to plans/
 ├── agents/                   # 10 subagents (spec writer + design/code review + aesthetic judges)
 │   ├── architect.md
 │   ├── architecture-critic.md
@@ -234,7 +238,7 @@ sudo-designer/
 │   ├── apple-hig.md
 │   ├── material3.md
 │   ├── nng.md
-│   ├── anti-patterns.md      # cross-cutting index of all 49 skills' §8 sections
+│   ├── anti-patterns.md      # cross-cutting index of all 56 skills' §8 sections
 │   └── inspiration/          # raw references studied by website-case-study
 │       └── <reference-name>/
 │           ├── reference.md  # (or the source asset itself, when saveable)
@@ -253,7 +257,7 @@ sudo-designer/
 │   ├── buttons/               # component-level, sourced from real shipped code
 │   ├── layout/                # cross-section composition techniques
 │   └── commerce/              # product cards, catalog rows, promo treatments
-└── skills/                   # all 49 skills, each with SKILL.md
+└── skills/                   # all 56 skills, each with SKILL.md
     ├── 01-design-philosophy/
     ├── 02-design-tokens/
     ├── ...
@@ -267,7 +271,14 @@ sudo-designer/
     ├── 46-seo/
     ├── 47-content-research/
     ├── 48-asset-management/
-    └── 49-reimagine/
+    ├── 49-reimagine/
+    ├── 50-motion-craft/
+    ├── 51-motion-implementation/
+    ├── 52-motion-vocabulary/
+    ├── 53-apple-fluid-motion/
+    ├── 54-motion-opportunity-audit/
+    ├── 55-frontend-library-picks/
+    └── 56-variant-prototyping/
 ```
 
 - **`templates/`** — fill-in-the-blank briefs, not code scaffolding.
@@ -276,7 +287,7 @@ sudo-designer/
   turned into a document you actually fill out and keep with the
   project, referenced during review).
 - **`checklists/award-winning-launch-checklist.md`** — the master gate,
-  synthesizing the hard bars from all 49 skills (tokens → hierarchy →
+  synthesizing the hard bars from all 56 skills (tokens → hierarchy →
   accessibility → code review → performance → the scored design-review
   rubric → the award-caliber bar for hero surfaces → final sign-off)
   into one sequence, so nothing gets skipped under deadline pressure.
@@ -309,7 +320,7 @@ sudo-designer/
   commerce), each with a `README.md` explaining what belongs there and
   cross-referencing the skill that governs it.
 
-## The 49 skills
+## The 56 skills
 
 Numbered by the order they were added to the plugin, not by consultation
 order — the phase groupings below (and `CLAUDE.md`'s routing table) are
@@ -345,6 +356,7 @@ runs *before* Foundation despite being numbered `41`–`44` and `47`.
 16. **Empty States** — first-use / zero-results / cleared, each designed distinctly
 17. **Forms** — field-necessity audits, validation timing, actionable errors
 18. **Copywriting** — clarity over cleverness, one voice, contextual tone
+56. **Variant Prototyping** — build several genuinely different, fully-working versions of one UI piece behind a fixed visual picker, judged live instead of debated in the abstract; explicit-invocation only
 
 ### Motion — movement with a reason
 19. **Motion Principles** — every animation answers a "why"
@@ -352,6 +364,11 @@ runs *before* Foundation despite being numbered `41`–`44` and `47`.
 21. **GSAP** — timelines, ScrollTrigger, React-safe scoping
 22. **Scroll Storytelling** — mandatory Scroll Storyboard, Narrative Payload, and Asset Sufficiency Check before implementation; narrative budget, trigger-once vs. scroll-scrubbed
 23. **Microinteractions** — trigger/rules/feedback/loop for high-frequency moments
+50. **Motion Craft** — the implementation-level layer beneath Motion Principles: exact duration/easing/spring values, transform-origin, clip-path techniques, gesture physics
+51. **Motion Implementation** — the construction skill that actually writes the animation: a strict build sequence (should this animate → purpose → cheapest tool → ingredients → exit) plus a ready-recipe library for the most common cases
+52. **Motion Vocabulary** — reverse-lookup glossary turning a vague description ("the bouncy thing when a popover opens") into its exact term (Pop in), for naming an effect rather than designing or building one
+53. **Apple Fluid Motion** — gesture-driven spring physics (interruptibility, velocity handoff, momentum projection, rubber-banding) for drag/swipe/sheet UI, plus the translucent-materials system that goes with it
+54. **Motion Opportunity Audit** — read-only sweep for missing (or excessive) animation, gating every candidate against the frequency/purpose/speed/function test and reporting rejected candidates with equal rigor to survivors
 
 ### Engineering — building it right
 24. **Staff Frontend Engineer** — architecture, derived state, effects-synchronize
@@ -365,6 +382,7 @@ runs *before* Foundation despite being numbered `41`–`44` and `47`.
 32. **Testing** — behavior over implementation, the testing pyramid
 46. **SEO** — crawlability as a prerequisite, metadata specific per page, never a post-launch pass
 48. **Asset Management** — naming conventions, an automated optimization pipeline, licensing tracked
+55. **Frontend Library Picks** — a curated, opinionated pick per common task (toasts, OTP inputs, charts, drag and drop, state, styling); explicit-invocation only, the one skill in this plugin that doesn't auto-trigger
 
 ### Review — the mandatory gates before anything ships
 33. **Awwwards Judge** — the subjective spectacle bar for hero surfaces

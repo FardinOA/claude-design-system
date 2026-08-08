@@ -1,10 +1,10 @@
 # Reference — Consolidated Anti-Patterns
 
-Every one of the 49 skills already has its own §8 Anti-patterns section
+Every one of the 56 skills already has its own §8 Anti-patterns section
 — this document doesn't replace those. It's a cross-cutting index of
 the anti-patterns that recur most often, organized by category instead
 of by skill, so "does this fall into a known trap" can be checked in
-one pass instead of hunting across 49 files. Each entry links to the
+one pass instead of hunting across 56 files. Each entry links to the
 skill with the full explanation, rules, and fix.
 
 Not exhaustive by design — see the source skill's own §8 for its

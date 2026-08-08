@@ -2,7 +2,7 @@
 
 The single master gate before calling anything genuinely done. Every
 item here traces to a specific skill's rule — this document doesn't
-introduce new taste, it synthesizes the hard bars from across all 49
+introduce new taste, it synthesizes the hard bars from across all 56
 skills into one sequence so nothing gets skipped under deadline
 pressure.
 

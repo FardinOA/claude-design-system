@@ -19,7 +19,10 @@ Do not apply every skill to every task. Route by task shape.
 | Any page meant to be publicly discoverable/indexed | seo, before calling it done — crawlability and metadata are structural, not a post-launch pass |
 | Adding or organizing images, icons, fonts, or other assets | asset-management, alongside whichever chain applies — naming, optimization pipeline, and licensing are decided once, not per-asset |
 | Single component (button, card, modal, form field) | design-tokens → component-design → typography → color-system → accessibility-specialist → tailwind-expert |
-| Animation / transition / scroll effect | motion-principles → scroll-storytelling (if scroll drives a sequence/narrative, not just a reveal — see §1.1) → art-director (if visual storytelling, metaphor, or imagery carries the sequence) → (framer-motion or gsap) → microinteractions → performance-engineer → accessibility-specialist |
+| Animation / transition / scroll effect | motion-principles → scroll-storytelling (if scroll drives a sequence/narrative, not just a reveal — see §1.1) → art-director (if visual storytelling, metaphor, or imagery carries the sequence) → motion-craft (duration/easing/spring reference values) → motion-implementation (runs the build sequence and writes the code; routes to framer-motion or gsap for React/complex-timeline cases) → microinteractions → performance-engineer → accessibility-specialist |
+| Gesture-driven UI (drag, swipe, sheet, pull-to-refresh — anything grabbable mid-motion) | apple-fluid-motion (springs/interruptibility/velocity handoff/momentum projection replace motion-craft's fixed-duration approach here) → framer-motion (spring implementation) → performance-engineer → accessibility-specialist |
+| Auditing an existing UI for missing or excessive animation ("what could be animated here," "does this need more motion") | motion-opportunity-audit, standalone, read-only — gates every candidate against motion-craft's frequency table, reports rejected candidates with equal rigor, hands surviving suggestions to motion-implementation to actually build |
+| Auditing an existing codebase's already-shipped animation and motion for correctness/quality issues, with a roadmap to fix them | `/improve-animations` — the deeper, 8-category counterpart to motion-opportunity-audit's gap-finding; writes self-contained plans to `plans/` other agents can execute, rather than reporting findings alone |
 | Any React/Next.js code | staff-frontend-engineer → react-architect → (nextjs-architect if applicable) → typescript-expert → performance-engineer |
 | Styling with Tailwind | design-tokens → tailwind-expert |
 | Before calling anything "done" | `/aesthetic-gate` for any design-facing surface — it bundles design-review, code-review, accessibility-specialist, performance-audit, browser verification, and (where applicable) awwwards-judge + apple-judge into one closed loop, reconciled per §3's priority hierarchy, not a single pass-through checklist. `ux-review` on top for a cross-surface flow. |
@@ -210,7 +213,7 @@ spectacle over speed for that surface.
 
 ## 5. Skill index
 
-All 49 skills are built. See `README.md` for the full list grouped by
+All 56 skills are built. See `README.md` for the full list grouped by
 phase (Product Intelligence, Foundation, Design, Motion, Engineering,
 Review, Research) and a one-line description of each.
-`.claude-plugin/plugin.json` registers all 49 for plugin installation.
+`.claude-plugin/plugin.json` registers all 56 for plugin installation.
