@@ -4,7 +4,7 @@ A lighter, single-shot version of the full `33-awwwards-judge` skill —
 use this for a fast gut-check mid-build on a hero-driven page, before
 running the full skill (with its genre research and iterate-until-pass
 loop) as part of `checklists/award-winning-launch-checklist.md`'s
-Section 8.
+§24 (mirrored from `/aesthetic-gate` §24).
 
 **Only use this on landing pages, marketing pages, portfolios, or other
 first-impression surfaces** — never on a dashboard or utility UI; see

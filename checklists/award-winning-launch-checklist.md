@@ -2,9 +2,19 @@
 
 The single master gate before calling anything genuinely done. Every
 item here traces to a specific skill's rule — this document doesn't
-introduce new taste, it synthesizes the hard bars from across all 38
+introduce new taste, it synthesizes the hard bars from across all 49
 skills into one sequence so nothing gets skipped under deadline
 pressure.
+
+**This is the condensed, quick-scan version of `/aesthetic-gate`**
+(`commands/aesthetic-gate.md`), section-numbered to match it exactly —
+§0 here is §0 there, §23 here is §23 there. For the full procedure,
+evidence requirements, `PASS`/`FAIL`/`BLOCKED`/`N/A` discipline, and the
+actual apple-judge/awwwards-judge dispatch, run `/aesthetic-gate`
+directly; use this file for a fast read under deadline pressure, or as
+a printable reference — not as a lighter substitute for actually
+running the gate. If a section is added or renumbered in
+`/aesthetic-gate`, mirror the change here too.
 
 Run top to bottom. Don't skip a section because "this is a small
 change" — `34-design-review` and `35-code-review` both explicitly
@@ -13,112 +23,270 @@ moving to the next section, not noted and deferred.
 
 ---
 
-## 0. Before any pixel — foundation
+## 0. Foundation
 
-From `01-design-philosophy` §10 and `02-design-tokens` §11:
+From `/aesthetic-gate` §0, `01-design-philosophy` §10, `02-design-tokens` §11:
 
 - [ ] Emotional register written down explicitly: serious↔playful,
       quiet↔loud, premium↔accessible, warm↔clinical
-- [ ] Key "moments" (first 5 seconds, core loop, high-stakes flows,
-      edge cases) ranked by attention and stakes, craft budget assigned
-      accordingly
+- [ ] Key moments (first 5 seconds, core loop, high-stakes flows, edge
+      cases) ranked by attention and stakes; craft budget assigned
+      accordingly — not spent equally across every moment
 - [ ] One sentence written: what should this feel like compared to its
       closest competitor
 - [ ] Every token this build needs already exists in the closed set, or
-      a new one was added to the token doc with a documented reason —
-      nothing gets inlined ad hoc
+      was added with a documented reason — nothing inlined ad hoc
 
-## 1. Structure — before components or copy
+## 1. Product correctness
 
-From `03-layout-system` §10 and, for conversion pages, `11-landing-page-design` §9:
+From `/aesthetic-gate` §1:
+
+- [ ] Primary user, primary problem, and primary action all clearly
+      defined and functional end-to-end
+- [ ] No fabricated claims, metrics, testimonials, logos, or results
+- [ ] Placeholder content removed or explicitly marked
+
+## 2. Structure — before components or copy
+
+From `/aesthetic-gate` §2, `03-layout-system` §10, and for conversion
+pages `11-landing-page-design` §9:
 
 - [ ] Content's argument order outlined and understood — not the
       generic template order
 - [ ] Primary focal point identified per view; attention flow sketched
       1, 2, 3…
-- [ ] Centered-vs-asymmetric decision made deliberately, tied to the
-      register from §0, not defaulted
 - [ ] *(Conversion pages)* Objection Map written; every section traces
       to a real objection or a step toward the one primary CTA
 - [ ] *(Conversion pages)* Above-the-fold answers what / who / what's-next
       within one viewport
 
-## 2. Components
+## 3. Navigation & footer
 
-From `09-component-design` §9 — a component missing any of these is not
-done regardless of how it looks:
+From `/aesthetic-gate` §3:
+
+- [ ] Nav and footer decided deliberately against the register — not
+      defaulted to "logo left, links centered, CTA right" or a generic
+      multi-column sitemap
+- [ ] Footer passes the swapped-logo test
+
+## 4. Section-by-section justification
+
+From `/aesthetic-gate` §4:
+
+- [ ] Every section has a stated purpose, user question it answers,
+      and objection it addresses — "competitors have this section" is
+      not a justification
+- [ ] Logo clouds, feature grids, testimonials, pricing, FAQ,
+      newsletter, and repeated CTA blocks each specifically challenged,
+      not defaulted in
+
+## 5. Product-specificity gate
+
+From `/aesthetic-gate` §5:
+
+- [ ] Hero, typography, imagery, navigation, feature presentation,
+      pricing, and footer all fail the "could a competitor swap the
+      logo and it still make sense?" test
+- [ ] A palette change alone does not count as product specificity
+
+## 6. Anti-AI / anti-template gate
+
+From `/aesthetic-gate` §6, `references/anti-patterns.md`:
+
+- [ ] Checked against the known-saturated pattern set (badge + giant
+      headline + two buttons + floating card, generic logo wall,
+      repetitive feature grid, generic pricing/testimonial/footer,
+      excessive scroll-fade-ins) — each pattern present was a
+      deliberate choice, not a default
+
+## 7. Content & copy integrity
+
+From `/aesthetic-gate` §7:
+
+- [ ] No invented customer logos, names, testimonials, stats, awards,
+      certifications, or integrations
+- [ ] Copy states what/who/why-different/what's-next, not generic
+      AI/SaaS language chosen because it "sounds premium"
+
+## 8. Components
+
+From `/aesthetic-gate` §8, `09-component-design` §9 — a component
+missing any of these is not done regardless of how it looks:
 
 - [ ] Purpose documented — what it's for, when to use an alternative
 - [ ] Variant matrix defined and closed, no speculative variants
-- [ ] All states designed: default, hover, focus, active, disabled,
-      loading, error
-- [ ] Motion on state changes specified, or explicitly "none"
-- [ ] Accessibility (role, keyboard behavior, focus management)
-      documented as part of the spec, not left for engineering to guess
+- [ ] Every applicable state (default/hover/focus/active/disabled/
+      loading/success/error/empty/selected) has visual, interaction,
+      accessibility, and motion behavior specified — not left to
+      accidental browser defaults
 - [ ] Responsive behavior defined across breakpoints
 
-## 3. Hierarchy — synthesis check
+## 9. Visual hierarchy
 
-From `08-visual-hierarchy` §9, run with real content, not placeholder:
+From `/aesthetic-gate` §9, `08-visual-hierarchy` §9, run with real
+content, not placeholder:
 
 - [ ] Squint test passed — the largest, highest-contrast blob is the
       actually most important element
 - [ ] Five-second test passed — a first-time viewer names the correct
       primary action
-- [ ] No two elements tied for most important
 - [ ] Re-verified at the mobile breakpoint, not just desktop
 
-## 4. Accessibility — non-negotiable, not a final pass
+## 10–12. Typography, color, spacing & layout
 
-From `30-accessibility-specialist` §9. If any of these fail, treat it
-with the same severity as a crash — it is one, for the users it affects:
+From `/aesthetic-gate` §10–§12, `04-typography`, `05-color-system`,
+`03-layout-system`, `06-spacing-system`:
+
+- [ ] Hierarchy built from weight/contrast/spacing, not font-size alone;
+      rendered line breaks checked at desktop/tablet/mobile
+- [ ] Color roles semantic (primary/secondary/state), not decorative;
+      dark/light behavior verified where applicable
+- [ ] Spacing traces to the scale, section rhythm is intentional — not
+      every section solved with the same centered-container-plus-padding
+
+## 13. Motion & interaction
+
+From `/aesthetic-gate` §13, `19-motion-principles`:
+
+- [ ] Every significant animation answers state-change, spatial
+      relationship, attention-direction, or feedback — never present
+      merely because it "looks impressive"
+- [ ] Trigger, duration, easing, and reduced-motion behavior defined
+      per animation, not assumed
+
+## 14. Responsive composition
+
+From `/aesthetic-gate` §14:
+
+- [ ] Desktop/tablet/mobile composition decided per major section, not
+      "desktop layout + smaller widths" — reordering or dropping an
+      element on mobile is a stated decision, not an accident
+
+## 15. Accessibility — non-negotiable, not a final pass
+
+From `/aesthetic-gate` §15, `30-accessibility-specialist` §9. If any of
+these fail, treat it with the same severity as a crash — it is one, for
+the users it affects:
 
 - [ ] Full flow completable via keyboard only, with visible focus at
       every step
-- [ ] Native semantic elements used wherever available
-- [ ] Every icon-only control has an accessible label
-- [ ] No information conveyed by color alone anywhere in the flow
-- [ ] Custom widgets follow WAI-ARIA Authoring Practices keyboard
-      patterns
-- [ ] All text/background pairs meet WCAG AA contrast minimums
+- [ ] Native semantic elements used wherever available; icon-only
+      controls have accessible names
+- [ ] No information conveyed by color alone; all text/background pairs
+      meet WCAG AA
 - [ ] `prefers-reduced-motion` respected for all non-trivial animation
 - [ ] Automated (axe/Lighthouse) **and** manual keyboard/screen-reader
       testing both performed
 
-## 5. Engineering — code review sweep
+## 16. Engineering
 
-From `35-code-review` §9:
+From `/aesthetic-gate` §16, `35-code-review` §9:
 
-- [ ] Architecture reviewed against `24-staff-frontend-engineer` /
-      `26-react-architect`
-- [ ] Types reviewed against `27-typescript-expert`
-- [ ] Styling reviewed against `28-tailwind-expert`, if applicable
-- [ ] Performance-sensitive changes checked against
-      `29-performance-engineer`
-- [ ] Security sweep run (`31-security-review`) if this touches auth,
-      payments, user input, or file handling — non-negotiable regardless
-      of how small the change looks
-- [ ] Every review comment labeled with a clear severity
-      (blocking/should-fix/suggestion)
-- [ ] All blocking issues resolved and **re-verified**, not trusted on
-      the author's word
+- [ ] Architecture, types, styling, and performance-sensitive code
+      reviewed against the matching specialist skill
+- [ ] All blocking review comments resolved and **re-verified**, not
+      trusted on the author's word
 
-## 6. Performance — measured, not assumed
+## 17. Security
 
-From `38-performance-audit` §9. "Feels fast" is not a pass criterion:
+From `/aesthetic-gate` §17:
 
-- [ ] LCP, INP, and CLS each measured individually against this
-      project's defined budgets
-- [ ] Tested under realistic throttled/mid-tier conditions, not just a
-      fast local connection
-- [ ] Bundle size checked against budget for the affected route(s)
-- [ ] Any over-budget metric traced to a specific cause and fixed, then
+- [ ] `31-security-review` run if this touches auth, payments, user
+      input, or file handling — non-negotiable regardless of how small
+      the change looks
+
+## 18. Performance — measured, not assumed
+
+From `/aesthetic-gate` §18, `38-performance-audit` §9. "Feels fast" is
+not a pass criterion:
+
+- [ ] LCP, INP, and CLS each measured against this project's budgets,
+      under realistic (not fast-local) conditions
+- [ ] Every finding classified Measured / Observed / Potential risk —
+      never reported as measured when it wasn't
+- [ ] Any over-budget metric traced to a specific cause, fixed, and
       re-measured
 
-## 7. Design review — the scored gate
+## 19. Conversion quality
 
-From `34-design-review` §9. **Every category below 9/10 blocks
-completion** — fix and re-review, don't ship with a caveat:
+From `/aesthetic-gate` §19, for marketing/landing/conversion surfaces:
+
+- [ ] Primary CTA obvious and unambiguous; unnecessary CTAs removed
+- [ ] Forms ask only necessary information; post-action state is clear
+
+## 20. SEO
+
+From `/aesthetic-gate` §20, `46-seo`, for public indexable pages only:
+
+- [ ] Title, meta description, canonical URL, heading hierarchy, and
+      structured data present and page-specific, not templated
+
+## 21. Empty / loading / error states
+
+From `/aesthetic-gate` §21:
+
+- [ ] First-use, zero-results, loading, error, and retry states each
+      received real design attention — "we'll add a spinner" is not a
+      loading-state strategy
+- [ ] Error copy states what the user should do next, not just that
+      something went wrong
+
+## 22. Browser & interaction verification
+
+From `/aesthetic-gate` §22 — do not call this done from source reading
+alone:
+
+- [ ] Actually rendered and checked at desktop (1440/1280) and mobile
+      (390/375): first paint, headline wrapping, CTA visibility, hover/
+      focus states, forms, animations, footer, overflow
+- [ ] Primary journey walked manually — arrive, understand, explore,
+      interact, decide, convert — with attention to whether each
+      interaction communicates what just happened
+
+## 23. Storytelling surface check
+
+From `/aesthetic-gate` §23, `22-scroll-storytelling` §7 — applicable
+only where scroll drives a sequence, reveal, or story, `N/A` otherwise:
+
+- [ ] Scroll Storyboard existed *before* implementation, not
+      reconstructed after the fact
+- [ ] Every section's scroll distance matches its narrative density —
+      no unresolved emptiness (`34-design-review` §6.3)
+- [ ] Scroll Frame Test passes against the shipped result: at least
+      4–6 of the mentally-screenshotted frames are meaningfully
+      different from their neighbors
+- [ ] Boredom Test passes at 0/10/20/…/100% against the shipped result
+- [ ] Every major visual state has a Narrative Payload — heading + one
+      sentence + animation is not a finished section
+
+## 24. Award-caliber review — hero-driven surfaces only
+
+From `/aesthetic-gate` §24, `33-awwwards-judge` §9, `40-apple-judge`.
+**Skip entirely for dashboards, internal tools, and utility UI** —
+applying a spectacle bar there is itself a failure
+(`design-philosophy` §6.2):
+
+- [ ] §25 (design review) passed first — this bar layers on top, it
+      never substitutes for correctness
+- [ ] `awwwards-judge` and `apple-judge` both run — spectacle
+      (wow-moment, genre comparison, usability floor) and reduction
+      (is every element/screen/word actually necessary) are two
+      distinct bars, neither optional
+- [ ] 5–10 current genre-adjacent competitor sites actually reviewed
+      before judging originality
+- [ ] A specific, identifiable wow-moment exists
+- [ ] Any conflict between the two judges reported explicitly and
+      resolved per `CLAUDE.md` §3 — never silently split down the
+      middle
+- [ ] *(Scroll/story-driven surfaces)* Narrative Craft scored — strip
+      the animation; does the story still read, or was motion
+      compensating for a section with no real content?
+
+## 25. Final design review — the scored gate
+
+From `/aesthetic-gate` §25, `34-design-review` §9. **Every category
+below 9/10 blocks completion** — fix and re-review, don't ship with a
+caveat:
 
 | Category | Traces to |
 |---|---|
@@ -133,46 +301,63 @@ completion** — fix and re-review, don't ship with a caveat:
 | Content/copy | `18-copywriting` |
 | Distinctiveness | `01-design-philosophy` |
 
-- [ ] All ten categories scored explicitly, each ≥9
-- [ ] Reviewed with real content/data, not placeholder copy
-- [ ] Re-reviewed after every fix, including adjacent-category re-checks
+- [ ] All ten categories scored explicitly, each ≥9, with real
+      content/data, not placeholder copy
+- [ ] Re-reviewed after every fix, including adjacent-category checks
 
-## 8. The award-caliber bar — hero-driven surfaces only
+## 26. UX review
 
-From `33-awwwards-judge` §9. **Skip this section entirely for
-dashboards, internal tools, and utility UI** — applying a spectacle bar
-there is itself a failure (`design-philosophy` §6.2). Only run this for
-landing pages, marketing sites, portfolios, and other first-impression
-surfaces where standing out is the actual job:
+From `/aesthetic-gate` §26, `37-ux-review`:
 
-- [ ] Section 7 (design review) passed first — this bar layers on top,
-      it never substitutes for correctness
-- [ ] 5–10 current genre-adjacent competitor sites actually reviewed
-      (recent, not from memory) before judging originality
-- [ ] A specific, identifiable wow-moment exists — the point a jaded
-      viewer would screenshot or mention unprompted
-- [ ] Usability floor verified as a hard pass, independent of the
-      spectacle score — no visual excuse for a broken CTA or confusing
-      flow
-- [ ] Re-reviewed from scratch after implementing fixes, not just the
-      specific points originally raised
+- [ ] End-to-end flow walked, not just individual screens — dead ends,
+      expectation gaps, and inconsistent terminology surfaced
 
-## 9. Final sign-off
+## 27–29. Reconciliation, cross-system review, fix loop
 
-From `36-product-review` — the highest-level gate, after everything
-above has passed:
+From `/aesthetic-gate` §27–§29:
+
+- [ ] Every judge/reviewer's findings collected into one table; no
+      finding silently overwritten by another
+- [ ] Product → strategy → visual → engineering → accessibility →
+      performance all checked as one system, not scored in isolation
+- [ ] Every blocking issue fixed, browser-verified again, and adjacent
+      categories re-checked (a typography fix re-checks hierarchy and
+      responsive wrapping; a layout fix re-checks mobile; and so on)
+
+## 30. Final sign-off
+
+From `/aesthetic-gate` §30, `36-product-review`:
 
 - [ ] This actually solves the problem it was meant to solve, not just
       "is well-designed and well-built" in the abstract
-- [ ] Empty, loading, and error states received real design attention
-      (`design-philosophy` §5) — not "we'll add a spinner"
-- [ ] If this is a first launch of a new surface, `37-ux-review` has
-      walked the end-to-end flow, not just individual screens
+- [ ] `/aesthetic-gate` has been run in full and returned `RELEASED` —
+      not skipped, not replaced with a lighter inline check
 
 ---
 
-**If any section above is failing and the deadline is real:** ship
-section 4 (accessibility) and section 6/9's data-loss and security
-items regardless — those are the categories every skill in this system
-treats as non-negotiable, not negotiable-under-pressure. Everything
-else can be sequenced, but should be tracked, not silently dropped.
+## If the deadline is real
+
+Ship §15 (accessibility) and §17/§18's data-loss, security, and
+critical-performance items regardless — those are the categories every
+skill in this system treats as non-negotiable, not
+negotiable-under-pressure. Everything else can be sequenced, but should
+be tracked, not silently dropped.
+
+---
+
+## Final report shape
+
+When this checklist (or `/aesthetic-gate`) completes, report:
+
+**A.** What was audited **B.** What changed **C.** What was
+deliberately left unchanged, and why **D.** Section-by-section findings
+for anything that failed **E.** Motion/animation changes **F.**
+Accessibility fixes **G.** Performance findings (Measured/Observed/
+Potential risk) **H.** Conversion findings **I.** Final score table
+(§25's ten categories, plus Apple Judge / Awwwards Judge / Storytelling
+/ Performance where applicable) **J.** Remaining issues, with severity
+**K.** Anything marked `NEEDS HUMAN / BROWSER VERIFICATION` rather than
+asserted from source alone **L.** Final verdict — `RELEASED` or
+`BLOCKED`, matching `/aesthetic-gate`'s own terms.
+
+Never report `RELEASED` while a blocking issue remains.
