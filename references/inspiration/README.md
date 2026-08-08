@@ -125,3 +125,321 @@ flagged as things to avoid on a real product, not to emulate (see
 Full study: `aceternity-schedule-marketing-template/analysis.md`.
 Extracted patterns: `patterns/layout/component-showcase-bento-grid.md`,
 `patterns/hero/widget-style-product-preview.md`.
+
+---
+
+## Aceternity "Proactiv Marketing Template"
+
+**Directory:** `aceternity-proactiv-marketing-template/`
+**Category:** dev tooling / UI component-and-template marketplace
+(primary); simulated content layer — B2B SaaS / marketing automation,
+social-media management
+**Studied:** 2026-08-08
+
+**Important:** another purchasable UI **template**, reskinned with
+fictional placeholder branding ("Proactiv") — not a real company. Its
+metadata (title/meta description) *is* properly customized, unlike the
+Schedule Marketing Template study — a useful contrast case. Its main
+value to this library is as a **content-QA cautionary reference**: a
+competently executed dark, glassy visual system paired with several
+concrete, checkable content errors (a repeated product-name typo
+across every FAQ question, two internally inconsistent unsourced user-
+count stats, an image `alt` attribute mismatched to what it actually
+shows, an off-vertical HIPAA compliance claim) — see
+`aceternity-proactiv-marketing-template/reference.md`'s framing note.
+
+**Best references for:**
+- a glassy inset-highlight dark-card shadow treatment (a reusable
+  "premium" dark-surface recipe)
+- a concrete content-QA checklist derived directly from this
+  template's own gaps: cross-page stat consistency, product-name
+  accuracy in generated/bulk content, alt-text accuracy after an asset
+  swap, and compliance-claim vertical-applicability
+- a second, independent (unadmitted, more realistic) instance of the
+  hollow/synthetic-testimonial anti-pattern first found in the
+  Schedule Marketing Template study — see
+  `aceternity-proactiv-marketing-template/analysis.md` §30 for the
+  cross-study connection
+
+**Use when building:** a dark-themed, premium-register B2B SaaS
+product (for the shadow technique); or run through this study's
+content-QA checklist as part of any launch's pre-ship review,
+regardless of category.
+
+**Do NOT use as:** a real-product positioning, trust-strategy, or
+proof-content reference — the testimonials, stats, and compliance
+claims are all flagged as unverified/inconsistent, not validated copy
+to reuse (see
+`aceternity-proactiv-marketing-template/analysis.md` §28, §37).
+
+Full study: `aceternity-proactiv-marketing-template/analysis.md`.
+Extracted patterns: `patterns/layout/
+glassy-inset-highlight-dark-card.md`.
+
+---
+
+## Aceternity "Startup Landing Page Template"
+
+**Directory:** `aceternity-startup-landing-page-template/`
+**Category:** dev tooling / UI component-and-template marketplace
+(primary); simulated content layer — dev tooling / hosting &
+deployment infrastructure
+**Studied:** 2026-08-08
+
+**Important:** the third Aceternity template studied here — same
+template-not-real-product framing as the other two. This one directly
+confirms (word-for-word) that the Schedule Marketing Template study's
+leftover metadata came from this exact template, and — combined with
+an identical "27,000+" placeholder stat also found in the Proactiv
+study — establishes, at three data points, that this vendor reuses
+literal placeholder content (not just structural boilerplate) across
+its template family. See `aceternity-startup-landing-page-template/
+analysis.md` §30 for the full synthesis, and a recommendation (not yet
+actioned) to promote "unaudited templated/bulk content" as a new
+`references/anti-patterns.md` entry.
+
+**Best references for:**
+- a rotated (diagonal) grid hero background built from a parametric,
+  CSS-custom-property-driven dashed/faded line technique, with small
+  traveling gradient-spark accents — reconstructed in unusual depth
+  (this session confirmed, via the compiled stylesheet, that the
+  accent motion is very likely JS-driven rather than CSS-driven)
+- a literal CLI-command visual as a category-honest proof device for
+  genuinely CLI-driven developer products
+- a method for confirming an animation's CSS-vs-JS mechanism without a
+  renderer (checking the compiled stylesheet directly for
+  `@keyframes`)
+
+**Use when building:** a technical/developer-facing hero needing a
+distinctive-but-legible background treatment (feeds directly into
+`45-art-director`'s Background Decision Stack, §3, as a concrete,
+sourced implementation of its existing "a beam" motion-element option)
+— never for content-dense sections or non-technical registers.
+
+**Do NOT use as:** a real-product positioning or copy-voice reference
+— the specific pricing numbers, the meme-literate copy voice, and the
+exact rotation/color values are all explicitly flagged as not-for-
+reuse (see `aceternity-startup-landing-page-template/analysis.md`
+§37).
+
+Full study: `aceternity-startup-landing-page-template/analysis.md`.
+Extracted patterns: `patterns/backgrounds/
+rotated-grid-traveling-beam.md`.
+
+---
+
+## Aceternity "Nodus Agent Template" (branded "Notus")
+
+**Directory:** `aceternity-notus-agent-template/`
+**Category:** dev tooling / UI component-and-template marketplace,
+Pro tier (primary); simulated content layer — AI/developer tooling,
+agentic workflow orchestration
+**Studied:** 2026-08-08
+
+**Important:** the fourth Aceternity template studied here, and the
+first at the vendor's Pro tier. The marketplace listing calls it
+"Nodus"; the live deployment brands the product "Notus" — itself the
+first finding of this study. Directly answers a specific question
+this study was commissioned to check: **does this template reuse the
+Startup Landing Page Template's rotated-grid-plus-beam hero
+background? No** — this hero has no grid/beam/particle layer at all;
+this template's background/motion craft goes into three different,
+purpose-matched techniques instead (a canvas-rendered pixelated
+texture, a likely-Framer-Motion-driven text shimmer, and CSS-keyframe-
+confirmed orbiting icons) — see `aceternity-notus-agent-template/
+analysis.md` §13/§16 for the full comparison. This study also pushes
+this vendor's shared-placeholder-content finding to a fourth
+independent data point (the "69,420" placeholder number recurs here
+verbatim; a running "Fight Club" in-joke connects directly to the
+Proactiv study's "Tyler Durden" placeholder name) and surfaces this
+library's most consequential content-QA finding yet across any
+Aceternity study — an implied Gartner (the real analyst firm)
+endorsement with no basis, and a testimonial attributed to
+"Aceternity" (the vendor) rather than the simulated product.
+
+**Best references for:**
+- a low-opacity, canvas-rendered pixelated texture (`image-rendering:
+  pixelated`) as a Reveal-layer background for a multi-step "how it
+  works" explainer, paired with an auto-advance progress-bar
+- direct, source-level confirmation that different animated effects on
+  one page can and should use different underlying mechanisms (CSS
+  keyframes confirmed for one effect, JS/Framer Motion inferred with
+  unusually high confidence for another, via a component literally
+  named `MotionComponent`)
+- independent confirmation that `45-art-director`'s Background
+  Decision Stack layers are genuinely separable choices — this
+  template invests in the Reveal layer where the Startup template
+  invested in the Motion-element layer
+
+**Use when building:** any product needing a multi-step process
+explainer (feeds directly into `45-art-director`'s Background
+Decision Stack, §3, as a concrete implementation of its existing
+Reveal-layer option) — never for a section whose actual job is proving
+product legitimacy, where a real screenshot or `patterns/hero/
+widget-style-product-preview.md` does more credibility work.
+
+**Do NOT use as:** a trust-signal reference — the implied Gartner
+endorsement and the misattributed testimonial are both explicitly
+flagged as anti-patterns, not techniques to emulate (see
+`aceternity-notus-agent-template/analysis.md` §28); nor as a copy-
+voice or branding reference (the Fight Club injokes, the specific
+pricing numbers).
+
+Full study: `aceternity-notus-agent-template/analysis.md`. Extracted
+patterns: `patterns/backgrounds/pixelated-canvas-reveal.md`.
+
+---
+
+## Aceternity "Productized Agency Template"
+
+**Directory:** `aceternity-productized-agency-template/`
+**Category:** dev tooling / template marketplace (as sold); design-
+and-development agency services (as content — see the framing note
+below)
+**Studied:** 2026-08-08
+
+**Important — this study differs from this library's other four
+Aceternity studies:** its content (a first-person founder bio from
+"Manu," Aceternity's real founder; a real footer company name and
+contact email; testimonials naming Cal.com, Google, Raycast,
+Microsoft, and Adobe) is strong evidence this is Aceternity's own real
+agency-services page, not a fictional demo product — the first such
+case in this library. See `aceternity-productized-agency-template/
+reference.md` and `analysis.md` §3 for the full reasoning and the
+caveats this session's static-source evidence can't resolve
+(individual testimonial authenticity specifically).
+
+**Best references for:**
+- a layered, additively-blended SVG "glow" hero background (three
+  overlapping shapes at independently-tuned Gaussian-blur radii,
+  composited with `mix-blend-mode: plus-lighter`, warm orange/yellow/
+  amber) — a third, distinct Aceternity hero-background technique,
+  directly compared in `analysis.md` §13 against the Startup Landing
+  Page Template's rotated grid and the Nodus/Notus Agent Template's
+  pixelated canvas / no-hero-layer approach
+- an "Us vs. Them" comparison table for services/agency
+  differentiation against generic incumbent behavior, distinct from
+  Huly's named-competitor mapping
+- this library's clearest single content-bleed finding yet: verbatim
+  FAQ questions leaked from the unrelated Nodus/Notus Agent Template
+
+**Use when building:** a creative/design agency, consultancy, or
+premium consumer product needing a warm, organic hero atmosphere
+(feeds directly into `45-art-director`'s Background Decision Stack,
+§3, as a third concrete Motion-element implementation, this time of
+its "an ambient gradient blob" option); or any services business
+wanting an honest, non-named-competitor differentiation table.
+
+**Do NOT use as:** a source for the specific SVG color values, case-
+study content, founder biography, or comparison-table wording — all
+explicitly flagged as not-for-reuse (see `aceternity-productized-
+agency-template/analysis.md` §37); nor as evidence that Aceternity
+templates are generally fictional — this one is the exception.
+
+Full study: `aceternity-productized-agency-template/analysis.md`.
+Extracted patterns: `patterns/backgrounds/
+layered-additive-blend-glow.md`, `patterns/conversion/
+us-vs-them-comparison-table.md`.
+
+---
+
+## Lusion
+
+**Directory:** `lusion/`
+**Category:** creative/digital agency, 3D & WebGL specialization
+(portfolio/showcase, awards-circuit register)
+**Studied:** 2026-08-08
+
+**Important:** the most capability-constrained study in this library.
+Lusion is a real, WebGL/Three.js-driven creative studio site (confirmed
+directly via compiled shader code in its JS bundle) — meaning most of
+what makes it distinctive (the 3D scenes, scroll-driven choreography,
+any WebGL-rendered button effects) is rendered at runtime inside a
+`<canvas>` and could not be observed with this session's tools. See
+`lusion/reference.md` and `analysis.md` §13/§16 for exactly what could
+and couldn't be confirmed — technology stack: high confidence; visual/
+behavioral execution: almost entirely `Unknown`, reported honestly
+rather than guessed at.
+
+**Best references for:**
+- a persistent, full-page WebGL canvas architecture (one canvas for
+  the whole site, not per-section) for products needing 3D content
+  continuity across scroll/navigation
+- background-color section alternation (black/white) as a robust,
+  content-independent narrative "chapter" signal
+- a scoped custom-cursor swap for a specific interactive context
+  (video-overlay dismissal), rather than a site-wide cursor replacement
+- a rare, well-evidenced example of a category (portfolio-as-proof)
+  where minimizing conventional trust signals is the *right* call —
+  contrast directly with this library's SaaS studies, where the same
+  omission was flagged as a weakness
+
+**Use when building:** a creative/3D-forward studio or portfolio site
+(for the canvas architecture); any narrative/storytelling page needing
+a clear chapter-signal device (for the background alternation,
+independent of whether WebGL is involved at all).
+
+**Do NOT use as:** evidence of what Lusion's actual 3D scenes or
+animations look like — none of that was observed, and `analysis.md`
+is explicit throughout about the difference between confirming a
+technology and confirming its behavior; nor as a trust-signal-
+minimization reference for SaaS or regulated products, where the same
+omission is a liability, not a strength (see `lusion/analysis.md` §27
+False Friend).
+
+Full study: `lusion/analysis.md`. Extracted patterns: `patterns/
+backgrounds/persistent-full-page-canvas.md`, `patterns/storytelling/
+background-color-section-alternation.md`, `patterns/motion/
+custom-cursor-contextual-swap.md`.
+
+---
+
+## MANA Yerba Maté
+
+**Directory:** `mana-yerba-mate/`
+**Category:** D2C functional/energy beverage, e-commerce (Shopify);
+storytelling-driven brand site
+**Studied:** 2026-08-08
+
+**Important:** a direct counterpoint to the Lusion study — this site's
+scroll-storytelling and micro-interaction layer is confirmed built on
+a standard, fingerprint-able stack (GSAP + ScrollTrigger + Lenis, all
+found directly in the compiled JS), making it meaningfully more
+reconstructible from static source than Lusion's WebGL/shader
+approach. The richest Motion Intelligence reconstruction in this
+library to date. See `mana-yerba-mate/reference.md` and `analysis.md`
+§13/§16 for the full detail, including a confirmed horizontal-scroll
+"steps" sequence and a bespoke per-card SVG-mask hover-reveal system.
+
+**Best references for:**
+- a bounded horizontal-scroll "steps" narrative interlude within an
+  otherwise vertically-scrolling page (GSAP ScrollTrigger horizontal-
+  pin technique, STRONG INFERENCE from confirmed library presence +
+  matching CSS structure)
+- a bespoke, per-card SVG clip-path mask hover reveal (a uniquely-
+  shaped mask per product, not one shape reused) paired with an
+  overshoot-eased (`cubic-bezier(.65,0,.09,1.38)`) dual-CTA reveal —
+  exactly the "card hover" technique this study was asked to check
+- a calibrated overshoot-bounce button micro-interaction (two
+  confirmed intensity variants via distinct CSS keyframes)
+- a footer mini-game Easter egg, with a confirmed separate mobile
+  trigger alongside the keyboard-dependent desktop one
+
+**Use when building:** a D2C/consumer brand wanting warm, craft-
+conscious scroll storytelling; a small curated product catalog needing
+distinctive card-hover treatment; any product wanting a validated,
+reconstructible example of a GSAP/ScrollTrigger/Lenis scroll-
+storytelling stack.
+
+**Do NOT use as:** a source for this brand's specific copy voice,
+color values, SVG mask shapes, or footer-game mechanics — all
+explicitly flagged as not-for-reuse; nor should the bespoke-per-card-
+mask technique be applied to a large e-commerce catalog (see
+`mana-yerba-mate/analysis.md` §27 False Friend — it doesn't scale
+past a small, curated catalog).
+
+Full study: `mana-yerba-mate/analysis.md`. Extracted patterns:
+`patterns/storytelling/horizontal-scroll-steps-sequence.md`,
+`patterns/hero/bespoke-card-svg-mask-hover-reveal.md`, `patterns/
+buttons/overshoot-bounce-microinteraction.md`, `patterns/footer/
+footer-delight-easter-egg.md`.

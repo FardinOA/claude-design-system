@@ -96,14 +96,61 @@ available.
    scroll-reactive. This is `19-motion-principles`' "why" gate applied
    to atmosphere: a moving background element still needs a reason
    (reinforcing scroll position, hinting at depth) beyond "it looks
-   alive."
+   alive." **A sourced, concrete implementation of "a beam"** — a
+   rotated (diagonal) grid built from a parametric, CSS-custom-
+   property-driven dashed-and-faded line, with small traveling
+   gradient-spark accents aligned to the rotation angle — is
+   documented at `patterns/backgrounds/rotated-grid-traveling-beam.md`
+   (from `39-website-case-study`'s Aceternity "Startup Landing Page
+   Template" study): the grid rotation keeps the base "structured/
+   technical" convention (this section's item 2) legible while
+   varying its execution, and the beam elements are, per that study's
+   source-level reconstruction, very likely JS-driven (a `ref`
+   imperatively updating `transform`) rather than CSS-keyframe-driven
+   — the right default whenever continuous motion shouldn't trigger a
+   React re-render every frame. Use this as the concrete recipe for
+   "a beam" on a technical/developer-facing register; it is one
+   implementation of this layer, not the only one — an ambient
+   gradient blob or a particle field remain equally valid choices for
+   other registers per Decision Tree 6.3. **A sourced, concrete
+   implementation of "an ambient gradient blob"** — 2-3 overlapping
+   SVG shapes, each with its own independently-tuned Gaussian blur
+   radius (soft/wide, medium, tight/bright), composited with an
+   *additive* blend mode (`mix-blend-mode: plus-lighter`) rather than
+   normal layering, in warm or otherwise register-appropriate adjacent
+   hues — is documented at `patterns/backgrounds/layered-additive-
+   blend-glow.md` (from `39-website-case-study`'s Aceternity
+   "Productized Agency Template" study). The additive blend is the
+   detail that makes this read as a genuine glowing light source
+   rather than a flat blurred shape — a single blurred gradient blob
+   with normal blending doesn't produce the same light-falloff effect.
+   Confirmed, alongside the beam and Reveal-layer contributions above,
+   across three independent products from the same vendor, each
+   investing in a different Background Decision Stack layer/technique
+   matched to its own register (technical grid, process-explainer
+   texture, organic glow) — real-world confirmation that these layers
+   are genuinely separable, register-driven choices, not a package
+   deal or a single "correct" technique.
 4. **Reveal layer** — none, or a product screenshot/UI fragment
    surfaced at low opacity (roughly 10-20%) on hover or scroll
    position. The mechanism is credibility, not decoration: it signals
    "there's a real product behind this marketing section" without the
    full commitment of showing the whole interface upfront — which is
    why it belongs on a feature-highlight or transition moment, not
-   smeared across every section as ambient wallpaper.
+   smeared across every section as ambient wallpaper. **A sourced,
+   concrete implementation for a process-explainer context
+   specifically** — a low-opacity, canvas-rendered pixelated texture
+   (`image-rendering: pixelated`, masked-fade at one edge) behind an
+   auto-advancing multi-step tab sequence, paired with a progress-bar
+   pacing indicator — is documented at `patterns/backgrounds/
+   pixelated-canvas-reveal.md` (from `39-website-case-study`'s
+   Aceternity "Nodus Agent Template" study). This variant substitutes
+   an abstract generated texture for literal product imagery, which
+   only works because the section's actual job is explaining a
+   *sequence*, not proving the product's literal appearance — for a
+   feature-highlight or proof moment where legitimacy itself is the
+   point, real product imagery still does more credibility work than
+   an abstract texture can (see that pattern's own False Friend entry).
 
 Which layers a product actually uses, and how much, is a register
 decision (Decision Tree 6.3) — but regardless of register, **richness
@@ -218,10 +265,17 @@ sit on design-philosophy §3's axes?
 │  the premium signal here, not richness.
 ├─ Technical / developer-facing → A grid or dot-grid texture is a real,
 │  earned convention (signals "structured, systematic"), not decoration
-│  — still just one texture layer, not stacked with motion/reveal.
+│  — still just one texture layer, not stacked with motion/reveal. A
+│  rotated variant of the same grid, paired with small traveling beam
+│  accents, is a documented, higher-craft option here — see §3's
+│  Motion element entry and `patterns/backgrounds/
+│  rotated-grid-traveling-beam.md`.
 ├─ Loud / playful / warm / consumer → Gradient blobs, warmer color
 │  washes, and a hover-reveal product shot on feature sections are
 │  appropriate — still one motion layer at a time (Rule: never stack).
+│  A documented, sourced gradient-blob recipe — layered, additively-
+│  blended SVG shapes — lives at `patterns/backgrounds/
+│  layered-additive-blend-glow.md`; see §3's Motion element entry.
 └─ Portfolio / agency / storytelling → The richest tier: scroll-reactive
    beams/particles are an established, expected pattern here — pair
    with `19-motion-principles`' Damping Ceiling for the settle physics
@@ -361,6 +415,17 @@ sit on design-philosophy §3's axes?
 - `22-scroll-storytelling` §7.1, §7.3 — the Scroll Storyboard this
   skill's Imagery Decision Stack supplies visuals for, and the Asset
   Sufficiency Check this skill's imagery decisions are checked against.
+- `patterns/backgrounds/` — sourced, concrete implementations of this
+  skill's Background Decision Stack layers, accumulated by
+  `39-website-case-study`; `rotated-grid-traveling-beam.md` and
+  `layered-additive-blend-glow.md` document two different Motion
+  element options ("a beam" and "an ambient gradient blob"
+  respectively), `pixelated-canvas-reveal.md` documents the Reveal
+  layer for a process-explainer context (§3) — three different
+  products from the same vendor independently confirming the Stack's
+  four layers, and even multiple options within one layer, are
+  separately choosable, not a package deal or a single "correct"
+  technique.
 
 ---
 

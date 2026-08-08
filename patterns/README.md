@@ -137,6 +137,16 @@ reused without care.
   (product cards, catalog rows, promo treatments) distinct from
   `pricing/`'s plan/tier-comparison focus — see
   `patterns/commerce/README.md`.
+- **`conversion/`** — CTA, trust-signal, and conversion-mechanism
+  patterns distinct from `pricing/`'s plan/tier focus — cross-
+  references `44-product-psychology`.
+- **`backgrounds/`** — base/texture/motion/reveal background-layer
+  techniques — cross-references `45-art-director`'s Background
+  Decision Stack (§3), which every pattern here should be read
+  alongside, not as a replacement for.
+- **`storytelling/`** — narrative pacing, chapter/transition signals,
+  and scroll-driven sequencing techniques — cross-references
+  `22-scroll-storytelling`.
 
 ### Allowed, not-yet-created categories
 
@@ -147,13 +157,12 @@ when a real finding needs it, never speculatively seeded ahead of
 actual research):
 
 `typography` (`04-typography`), `color` (`05-color-system`), `spacing`
-(`06-spacing-system`), `backgrounds`/`cursor` (`45-art-director`,
-`23-microinteractions`), `interaction` (`23-microinteractions`),
-`storytelling` (`22-scroll-storytelling`), `information-architecture`
-(`43-information-architect`), `conversion`/`product-psychology`
-(`44-product-psychology`), `responsive` (`13-responsive-design`),
-`accessibility` (`30-accessibility-specialist`), `performance`
-(`29-performance-engineer`).
+(`06-spacing-system`), `cursor` (`23-microinteractions`), `interaction`
+(`23-microinteractions`),
+`information-architecture` (`43-information-architect`),
+`product-psychology` (`44-product-psychology`), `responsive`
+(`13-responsive-design`), `accessibility` (`30-accessibility-
+specialist`), `performance` (`29-performance-engineer`).
 
 If a finding doesn't fit any existing or listed category, that's the
 one case where creating a genuinely new category is warranted — per
