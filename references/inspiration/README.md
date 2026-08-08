@@ -443,3 +443,106 @@ Full study: `mana-yerba-mate/analysis.md`. Extracted patterns:
 `patterns/hero/bespoke-card-svg-mask-hover-reveal.md`, `patterns/
 buttons/overshoot-bounce-microinteraction.md`, `patterns/footer/
 footer-delight-easter-egg.md`.
+
+---
+
+## Noomo "The Future of Extended Reality"
+
+**Directory:** `noomo-xr/`
+**Category:** creative-agency showcase, editorial scroll-narrative
+microsite (XR/immersive-tech thought-leadership content)
+**Studied:** 2026-08-08
+
+**Important:** a real agency showcase piece (Noomo), not a client
+product or template. This study benefited from an unusually strong
+evidence source — Webflow's native Interactions system exposes every
+animated element's exact pre-animation state as fallback CSS, and
+several bespoke, non-minified inline scripts were readable directly —
+producing one of the richest Motion Intelligence reconstructions in
+this library despite no confirmed third-party scroll-animation
+library. See `noomo-xr/reference.md` and `analysis.md` §13/§16.
+
+**Best references for:**
+- a numbered-sequence narrative device (scroll stages explicitly
+  labeled `2sec` through `10sec`, directly mirroring the piece's own
+  subject matter — time, immediacy, presence) — a stronger, more
+  literal alternative to MANA Yerba Maté's horizontal-scroll-steps
+  device for the same general narrative need
+- a bespoke, hand-written JavaScript technique for keeping a CSS mask
+  synced to a separate, independently-moving/resizing reference
+  element's live bounding box (no animation library required)
+- a short, deliberately-scoped forced intro scroll lock, with its
+  real tradeoff (visitor-control friction vs. guaranteed intro
+  exposure) named explicitly
+- a third independent confirmation (after Lusion and, more loosely,
+  this library's other portfolio-adjacent studies) that a well-
+  evidenced Webflow IX2 fallback-CSS block can substitute for
+  component metadata as a static-analysis evidence source
+
+**Use when building:** a creative-agency showcase or editorial scroll-
+narrative (for the numbered-sequence device); any product needing a
+reveal effect that tracks a moving/resizing element (for the mask-sync
+technique); a single-visit portfolio/campaign page considering a
+brief intro scroll lock.
+
+**Do NOT use as:** a source for this piece's specific vignette copy,
+typeface choices, or the mask/reveal's exact visual content (never
+observed); nor should the forced-scroll-lock technique be applied to
+a frequently-revisited product (see `noomo-xr/analysis.md` §27 False
+Friend).
+
+Full study: `noomo-xr/analysis.md`. Extracted patterns: `patterns/
+storytelling/numbered-sequence-narrative-device.md`, `patterns/motion/
+live-synced-css-mask-bounding-box.md`, `patterns/motion/
+forced-intro-scroll-lock.md`.
+
+---
+
+## Pioneer "Corn Revolution" (built by Resn)
+
+**Directory:** `pioneer-corn-revolution/`
+**Category:** agricultural biotechnology / seed science brand
+campaign (built by Resn, a real WebGL production studio)
+**Studied:** 2026-08-08
+
+**Important:** the most capability-constrained study in this
+library's entire research so far — this site has **no non-WebGL
+fallback content at all** (contrast directly with the Lusion study,
+which degrades to a full DOM site). The initial HTML is ~15KB with
+zero page content; everything was reconstructed from string literals
+and code patterns inside the compiled JS bundle. See
+`pioneer-corn-revolution/reference.md` for the full methodology and
+`analysis.md` §13 for the specific, direct answer this study reached
+on the requested "text hover effect" question: not confirmed as CSS
+(only 2 unrelated `:hover` rules exist in the whole bundle), but
+strong code evidence (`Raycast` + `setColor`) points to a WebGL/
+JavaScript-driven mechanism instead — a real, honest technical answer,
+not a visual recipe.
+
+**Best references for:**
+- a process-demonstration narrative arc — structuring a marketing
+  narrative around a product's actual real-world multi-stage process
+  (genetic screening → refinement → field testing), reconstructed
+  from UI-copy strings recovered directly from the JS bundle
+- a personalized condition/scenario proof selector (choose a relevant
+  scenario, see real sourced data for it) as a stronger alternative to
+  one aggregate performance claim
+- a direct, informative architectural contrast against the Lusion
+  study: a hard WebGL gate with zero fallback vs. Lusion's full-DOM-
+  with-WebGL-enhancement approach — worth reading together when
+  deciding how to build any WebGL-forward experience
+
+**Use when building:** a science/process-driven B2B product needing a
+credible, interactive proof strategy; any team weighing a hard-
+technology-gate architectural decision (read alongside the Lusion
+study's opposite choice before deciding).
+
+**Do NOT use as:** a source for this campaign's specific statistics,
+color values, or any assumed (never observed) visual/animation
+behavior; nor as validation that a hard WebGL gate with no fallback is
+a safe default — see `pioneer-corn-revolution/analysis.md` §27 False
+Friend and §18/§22's accessibility-risk discussion.
+
+Full study: `pioneer-corn-revolution/analysis.md`. Extracted patterns:
+`patterns/storytelling/process-demonstration-narrative-arc.md`,
+`patterns/conversion/personalized-scenario-proof-selector.md`.
