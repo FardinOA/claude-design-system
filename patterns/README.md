@@ -1,16 +1,22 @@
 # Pattern Library
 
 The accumulating output of `39-website-case-study`. Every case study's
-Pattern Library section (report structure item 17) doesn't just live in
+Pattern Library section (report structure item 20) doesn't just live in
 that one report — each individual pattern also gets written here, as
 its own file, so the library grows across many research sessions
 instead of being rediscovered (or forgotten) every time.
 
 Before writing a new pattern, check here first per `39-website-case-
 study` Decision Tree 6.4 — a close match gets strengthened with the new
-source (and its variation noted) rather than duplicated, and a genuine
-conflict gets recorded as a contradiction in the new study's report,
-not silently resolved in either direction.
+source (and its variation noted) rather than duplicated, a genuine
+conflict gets recorded as a contradiction in the new study's report
+rather than silently resolved, and a *third* reference on the same
+underlying problem gets written up as a synthesis entry instead of a
+fourth near-duplicate file. Decision Tree 6.5 governs the adjacent
+question — whether a finding is a reusable pattern, a false friend
+(looks reusable, has a hidden dependency — recorded in the case study
+itself, not filed here), or an anti-pattern (`references/
+anti-patterns.md`).
 
 This directory is empty of actual patterns until the first real
 `website-case-study` run populates it — nothing here is seeded with
@@ -61,11 +67,29 @@ which is about context fit, not execution risk. E.g. large editorial
 typography's failure mode is slow scanning if overused, not "wrong for
 dense UI" (that's a when-not-to-use).
 
+## Transferability
+★★★★★ Highly reusable / ★★★★☆ Reusable with adaptation / ★★★☆☆ Context
+dependent / ★★☆☆☆ Mostly product-specific / ★☆☆☆☆ Do not generalize —
+per `39-website-case-study` §7. Never rated highly because the pattern
+looks good; the rating reflects how many contexts the underlying
+mechanism actually survives. Add "Works especially well for" /
+"Requires" / "Does not work well for" / "Why" beneath the rating.
+
 ## Confidence
-High / Medium / Low, reflecting the quality of evidence this pattern is
-based on — a single screenshot supports Medium at best; a live,
-interacted-with site with a clear repeated mechanism supports High.
-Never High by default.
+One of the Five-Level Evidence Scale values (`39-website-case-study`
+§3): OBSERVED / SOURCE-SUPPORTED / STRONG INFERENCE / WEAK INFERENCE /
+UNKNOWN, reflecting the quality of evidence this pattern is based on —
+a single screenshot supports STRONG INFERENCE at best; a live,
+interacted-with site with a clear repeated mechanism supports OBSERVED.
+Never OBSERVED by default.
+
+## Retrieval metadata
+Product category, subcategory, audience, business model, register,
+primary UX problem, surface, interaction type, complexity, density,
+motion intensity, keywords — whatever subset is actually known (per
+`39-website-case-study` §7's Retrieval Metadata block). This is what
+lets a future search find "premium SaaS patterns for explaining complex
+capabilities" instead of requiring the site's name.
 
 ## Implementation notes
 Concrete enough for `staff-frontend-engineer`/`component-design` to
@@ -101,6 +125,28 @@ reused without care.
   (product cards, catalog rows, promo treatments) distinct from
   `pricing/`'s plan/tier-comparison focus — see
   `patterns/commerce/README.md`.
+
+### Allowed, not-yet-created categories
+
+The following are valid categories a `39-website-case-study` run may
+use, cross-referencing the matching skill — but none has a directory
+yet, per this file's own non-fabrication rule (a category gets created
+when a real finding needs it, never speculatively seeded ahead of
+actual research):
+
+`typography` (`04-typography`), `color` (`05-color-system`), `spacing`
+(`06-spacing-system`), `backgrounds`/`cursor` (`45-art-director`,
+`23-microinteractions`), `interaction` (`23-microinteractions`),
+`storytelling` (`22-scroll-storytelling`), `information-architecture`
+(`43-information-architect`), `conversion`/`product-psychology`
+(`44-product-psychology`), `responsive` (`13-responsive-design`),
+`accessibility` (`30-accessibility-specialist`), `performance`
+(`29-performance-engineer`).
+
+If a finding doesn't fit any existing or listed category, that's the
+one case where creating a genuinely new category is warranted — per
+`39-website-case-study`'s own rule against forcing a finding into a
+category it doesn't belong in.
 
 ## Using this library
 
