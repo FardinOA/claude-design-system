@@ -1,6 +1,6 @@
 ---
 name: website-case-study
-description: Use this skill whenever a website, product, or interface needs to be reverse-engineered for reusable design and engineering lessons — a competitor site, an inspiration reference, an Awwwards/Land-book find, a screenshot, or any third-party product worth studying. Runs every finding through the full extraction chain (product/business context → user + job-to-be-done → design problem → constraints → design decision → why it works → tradeoff → observed outcome → transferability → reusable principle → pattern/anti-pattern) and separates every observation into four levels (surface aesthetic → design pattern → design principle → product context) so a case study teaches transferable reasoning, never visual imitation. Produces product/business context, an experience map, emotional register, information/visual/motion/psychology/conversion analysis, Design DNA, a rated pattern library with false friends flagged separately from anti-patterns, decision rules, a Design Decision Graph, and retrieval metadata for future reuse — never a description of screenshots. Checks new findings against existing patterns/principles before writing, and records contradictions explicitly rather than silently overwriting them. Trigger on requests like "analyze this website," "what can we learn from this site," "study this competitor," "reverse-engineer this landing page," "write a case study on X" — even if the user doesn't name this skill directly. Never describe what something looks like without explaining why it works, never memorize pixels over principles, and never confuse "this looks good" with an analysis.
+description: Use this skill whenever a website, product, or interface needs to be reverse-engineered for reusable design and engineering lessons — a competitor site, an inspiration reference, an Awwwards/Land-book find, a screenshot, or any third-party product worth studying. Runs every finding through the full extraction chain (product/business context → user + job-to-be-done → design problem → constraints → design decision → why it works → tradeoff → observed outcome → transferability → reusable principle → pattern/anti-pattern) and separates every observation into four levels (surface aesthetic → design pattern → design principle → product context) so a case study teaches transferable reasoning, never visual imitation. Opens with an Observation Capability Check (what the current session can actually inspect — screenshots, source/DOM, live interaction, scrolling, animation, responsive states, performance) and never claims scrolling, hovering, clicking, dragging, live animation, transition timing, responsive reflow, interaction states, loading states, cursor effects, sticky behavior, or video behavior was observed unless that capability actually exists this session — every finding carries a Finding/Evidence/Evidence type/Confidence/Why-it-matters record instead. Produces two outputs: a human-readable case study (product/business context, Product DNA, Category Context, experience map and arc, section-by-section anatomy, transition intelligence, information/visual/motion/responsive/psychology/conversion analysis, Design DNA, a rated pattern library with false friends and anti-patterns flagged separately, decision rules, a Design Decision Graph) and a condensed, machine-reusable Design Intelligence Record (reuse matrix, retrieval tags, source-traceable patterns) a future session can consult when building an unrelated product in the same category — never a template to clone. Checks new findings against existing patterns/principles before writing, and records contradictions explicitly rather than silently overwriting them. Trigger on requests like "analyze this website," "what can we learn from this site," "study this competitor," "reverse-engineer this landing page," "write a case study on X" — even if the user doesn't name this skill directly. Never describe what something looks like without explaining why it works, never memorize pixels over principles, never assert an interaction or animation that wasn't actually observed, and never confuse "this looks good" with an analysis.
 ---
 
 # Skill 39 — Website Case Study
@@ -63,6 +63,28 @@ serial pass — the lenses don't depend on each other's findings, so they
 parallelize cleanly. For a smaller site, running this skill directly in
 one pass is simpler and sufficient.
 
+**This is not necessarily a browser.** The agent running this skill may
+only have `WebFetch`, source/DOM inspection, or supplied screenshots and
+images — no interactive browser automation. That constraint doesn't
+lower the bar for a case study; it changes what's allowed to be claimed
+as fact. Phase 0's Observation Capability Check (§7) exists specifically
+to state, up front, what this session can and can't actually inspect —
+and nothing later in the study is allowed to claim more than that check
+supports. A case study that never scrolled the page does not get to
+describe how a scroll animation feels.
+
+**The output is not a website, it's design intelligence.** A case study
+that could be regenerated from memory as "here's what site X looks
+like" hasn't done its job. The job is to leave behind two things a
+future, unrelated project can actually use: a human-readable case study
+(the full reasoning, in narrative form) and a condensed, machine-
+reusable **Design Intelligence Record** (§7, end) — decisions,
+patterns, relationships, constraints, and the reasons behind them,
+tagged for retrieval by product category. Never store the website
+itself as a template to be cloned; store why its decisions worked, so a
+future session can decide whether the same reasoning applies to a
+product this reference never saw (§7's Non-Copying Rule).
+
 ---
 
 ## 2. Philosophy
@@ -117,6 +139,25 @@ sophistication. Complexity is not automatically creativity. A popular
 pattern is not automatically appropriate for the next product. Every
 one of these has to be argued from the specific evidence in front of
 you, not assumed.
+
+**Never claim what wasn't observed.** "Feels smooth," "animates
+elegantly on scroll," "reflows gracefully on mobile," "the hover state
+is delightful" — every one of these is an interaction or motion claim,
+and every one requires the capability to actually see it happen, not
+just to read that it's implemented. If the tooling available this
+session can only fetch static source, the honest finding is "an
+animation/transition implementation exists in source; live behavior
+could not be verified" — not a smoothed-over guess dressed as
+observation. Guessing plausible-sounding motion/interaction detail is a
+worse failure than leaving it blank, because it teaches a future
+session to trust a claim nobody actually checked.
+
+**Store decisions, not templates.** The reusable unit leaving this
+skill is never "here's the layout" — it's the problem, the constraint,
+the decision, why it worked, the tradeoff, the register it depends on,
+and when to reuse or avoid it. A future session should be able to make
+a *better* decision for an unrelated product because of this study,
+never simply *copy* this product's decision.
 
 ---
 
@@ -180,16 +221,37 @@ observation ("uses a lot of whitespace") as if it were a Level 3
 principle ("whitespace creates sophistication") — that's the exact
 collapse that turns research into cargo-culting.
 
+**The Observation Capability Boundary.** Before any finding can be
+evidence-scaled, the session has to know what it's actually capable of
+inspecting — a screenshot-only session and a live-browser session don't
+earn the same claims. §7's Phase 0 (Observation Capability Check) makes
+this explicit at the start of every study: what tool(s) are available,
+whether screenshots/DOM/source can be obtained, and whether scrolling,
+hover, click, drag, live animation, or responsive states can actually
+be triggered and seen. Every later section is read against this
+boundary — a claim the boundary doesn't support isn't a weaker version
+of the finding, it's not a finding at all, and gets written as
+`UNKNOWN` / "could not be verified" instead.
+
 **The Five-Level Evidence Scale.** Every finding states exactly one:
 
-- **OBSERVED** — directly visible or directly experienced.
-- **SOURCE-SUPPORTED** — explicitly documented by the company, design
+- **OBSERVED** — directly visible or directly experienced (includes
+  **DIRECTLY OBSERVED** cases — e.g. a screenshot actually captured
+  mid-interaction or mid-animation, not just the resting state).
+- **SOURCE-SUPPORTED** (also called **SOURCE-DERIVED** when the
+  evidence specifically comes from reading DOM/CSS/JS/markup rather
+  than a rendered view) — explicitly documented by the company, design
   team, code, an article, documentation, or another authoritative
-  source.
+  source. Source-derived evidence establishes that something is
+  *implemented*, not that it *renders or behaves* a given way — those
+  are separate claims (§7's Motion Intelligence and Evidence Model make
+  this split explicit).
 - **STRONG INFERENCE** — not explicitly documented, but strongly
   supported by repeated evidence in the experience.
 - **WEAK INFERENCE** — a plausible explanation that cannot be
-  confidently established.
+  confidently established. (STRONG and WEAK INFERENCE are jointly
+  **INFERRED** wherever a single, coarser label is more useful than the
+  two-way split.)
 - **UNKNOWN** — cannot be verified. Never invent an explanation to fill
   this in; say so instead.
 
@@ -199,8 +261,28 @@ performance claim's **Measured** is OBSERVED with an instrumented
 number attached, its **Observed** (uninstrumented) is still OBSERVED,
 its **Inferred** is STRONG or WEAK INFERENCE depending on signal
 strength, and its **Unknown** maps directly. Same for accessibility's
-Observed / Potential risk / Requires code verification. Never turn an
-inference into a stated fact regardless of which label set is in use.
+Observed / Potential risk / Requires code verification, and for the
+Observation Capability Check's own OBSERVED / DIRECTLY OBSERVED /
+SOURCE-DERIVED / INFERRED / UNKNOWN classification (§7, Phase 0). Never
+turn an inference into a stated fact regardless of which label set is
+in use.
+
+**Evidence Type, alongside Evidence Level.** The Five-Level scale says
+*how confident* a finding is; it doesn't say *what kind* of evidence
+produced that confidence — two OBSERVED findings from a screenshot and
+from reading the DOM rest on different signals, and a future reader
+benefits from knowing which. §7's Evidence Model attaches an explicit
+**Evidence type** to every finding not already carried by a Design
+Problem/Decision/Pattern block: Visual observation, DOM/source
+evidence, Screenshot evidence, Interaction observation, Animation
+observation, Responsive observation, Copy/content evidence,
+IA/navigation evidence, Performance measurement, Accessibility
+evidence, Inference, or Unknown. Alongside it, a coarser **Confidence**
+band (HIGH / MEDIUM / LOW) is used wherever a quick, scannable read
+matters more than the fine five-level gradient — HIGH maps to OBSERVED
+or a clear, repeated SOURCE-SUPPORTED signal, MEDIUM to STRONG
+INFERENCE, LOW to WEAK INFERENCE. `UNKNOWN` is never a confidence
+level — it means no finding gets asserted at all.
 
 **False Friends Are Not Anti-Patterns.** An anti-pattern is a decision
 that's simply wrong. A false friend is worse to miss, because it looks
@@ -224,6 +306,30 @@ explains this). Skipping this classification is how a system
 incorrectly learns "all SaaS websites should look like this" instead of
 "these are common SaaS conventions; this product deliberately diverges
 here, because of this constraint."
+
+**Product DNA vs. Design DNA — different altitudes, both required.**
+These are easy to collapse into one thing; they aren't. **Product DNA**
+(§7, Phase 1.5) is business/positioning identity — category, audience,
+business model, conversion goal, emotional register, trust and
+differentiation strategy — extracted early, largely from what the site
+says about itself and how it's structured, before the visual lenses run.
+**Design DNA** (§7) is the whole-site visual-and-interaction-system
+synthesis, written last, after typography/color/layout/motion have all
+been analyzed. They should agree; when they don't (a product that
+positions itself as premium but executes as generic SaaS, say), that
+disagreement is itself a finding worth recording, not a contradiction to
+quietly resolve in either direction.
+
+**Category Context is a whole-site rollup, not a per-decision label.**
+The Category Convention vs. Product-Specific classification above
+answers "what is this *one* decision doing." Category Context (§7,
+Phase 1.5) asks the aggregate question: primary/secondary category, what
+the site follows as pure category convention, what it deliberately
+deviates from, and what a *different* product in the same category could
+learn from the deviation without copying it outright. This is the single
+biggest lever for future retrieval — a pattern library searchable by
+category answers "what should I consider for another fintech onboarding
+flow," not just "what did this one site do."
 
 **The Screenshot Trap.** The most common failure mode in this kind of
 analysis: describing pixels instead of decisions. Every observation
@@ -325,6 +431,21 @@ explains why the implementations differ (Decision Tree 6.4).
     review of this one — every section should answer "so what do I do
     differently next time," including an explicit "what should NOT be
     learned from this" check.
+12. **Nothing is claimed beyond what the Observation Capability Check
+    supports** — scrolling, hovering, clicking, dragging, live
+    animation, transition timing, responsive reflow, interaction
+    states, loading states, cursor effects, sticky behavior, and video
+    behavior are never asserted as observed unless the tooling actually
+    performed or captured them, or they were explicitly supplied as
+    evidence (§3, §7 Phase 0).
+13. **Every study produces two outputs** — a human-readable case study
+    and a condensed, machine-reusable Design Intelligence Record (§7,
+    end) — and the second is judged by whether it changes a future
+    decision, not by how long it is.
+14. **Store decisions, not templates** (§2) — the reusable unit is
+    always the reasoning (problem, constraint, decision, tradeoff,
+    register, reuse/avoid conditions), never the layout, copy, brand
+    asset, or proprietary interaction itself (§7's Non-Copying Rule).
 
 ---
 
@@ -366,6 +487,20 @@ explains why the implementations differ (Decision Tree 6.4).
 - Never fold a false friend into the generic anti-patterns list — flag
   it with its own hidden-dependency structure (§7) so a future reader
   understands *why* it looks safe to copy and isn't.
+- Never state that scrolling, hovering, clicking, dragging, a live
+  animation, transition timing, a responsive reflow, an interaction
+  state, a loading state, a cursor effect, sticky behavior, or video
+  behavior was observed unless the Observation Capability Check (§7,
+  Phase 0) confirms the tooling actually performed or captured it, or
+  it was explicitly supplied as evidence — write "could not be
+  verified" and still analyze the static structure instead.
+- Never promote a finding to `patterns/` without full source
+  traceability — source site, page/section, evidence type, date
+  studied, confidence (§7, §20-equivalent Pattern Storage rules) — an
+  orphan pattern with no provenance doesn't get written.
+- Never leave a "Confidence: HIGH/MEDIUM/LOW" or Five-Level Evidence
+  label standing without the paired Evidence type naming what
+  specifically produced it (§3, §7's Evidence Model).
 
 ---
 
@@ -386,6 +521,14 @@ a different register?
 
 ### 6.2 "What evidence level applies to this finding?"
 ```
+Does the Observation Capability Check (§7, Phase 0) confirm this
+session can actually see/verify this kind of thing at all?
+├─ No → UNKNOWN. Stop here — do not proceed to infer a specific
+│       behavior (timing, easing, hover feel, reflow) the tooling
+│       structurally cannot confirm; source-derived implementation
+│       evidence, if any, is still fine to report as SOURCE-SUPPORTED.
+└─ Yes → continue:
+
 Directly visible or directly experienced?
 ├─ Yes → OBSERVED.
 └─ No →
@@ -447,11 +590,78 @@ Does the technique, applied elsewhere, produce a good result?
    measurable consequence must be named; personal taste isn't enough.
 ```
 
+### 6.6 "Does this observation get promoted to `patterns/`, or stay in the case study only?"
+```
+Does it represent a meaningful, reusable design decision — not just an
+attractive detail (a nice photo, a pleasant color someone happened to
+pick)?
+├─ No → Keep it in the case study only.
+└─ Yes →
+   Is there sufficient evidence — a stated Evidence type and Confidence
+   (§3, §7)?
+   ├─ No → Keep it in the case study only, flagged for re-study if a
+   │       stronger source turns up later.
+   └─ Yes →
+      Is it reusable outside this specific site, with context, register,
+      and limitations documented (6.1)?
+      ├─ No → Keep it in the case study only — it's a context-specific
+      │       choice, not a transferable pattern.
+      └─ Yes → Promote to `patterns/<category>/`, with full source
+              traceability attached: source site, page/section,
+              evidence type, date studied, confidence. No pattern file
+              is written without all five.
+```
+
 ---
 
 ## 7. Best Practices
 
-**Phase 0 — Identify the reference before analyzing it.** Reference
+**Phase 0 — Observation Capability Check.** Before identifying the
+reference or forming any impression, record what this session can
+actually inspect. This gates every claim made downstream — it is not a
+formality to skip past:
+
+```text
+## Observation Capability
+
+URL / source:
+Tool(s) available this session: (WebFetch / source-DOM inspection /
+  supplied screenshots or images / live browser automation, if any)
+Screenshots obtainable: Yes / No / Only what was supplied
+DOM or page source inspectable: Yes / No
+Live interaction possible (click / hover / drag / type): Yes / No
+Scrolling performable: Yes / No
+Animation observable in motion (not just present in source): Yes / No
+Responsive / breakpoint states observable: Yes / No
+Network or performance data available: Yes / No
+Authenticated / gated areas reachable: Yes / No
+```
+
+Every finding in the study is then classified as one of:
+
+- **OBSERVED** / **DIRECTLY OBSERVED** — actually seen through an
+  available tool this session (a rendered screenshot, a fetched and
+  rendered page, a supplied image) — DIRECTLY OBSERVED specifically
+  when the behavior itself was captured (mid-hover, mid-animation), not
+  just the resting state.
+- **SOURCE-DERIVED** — established by reading DOM/CSS/JS/markup, not by
+  seeing the rendered behavior. Establishes that something is
+  *implemented*; whether it *renders or behaves* a given way is a
+  separate, unconfirmed claim.
+- **INFERRED** — not directly seen or sourced, but a reasonable
+  conclusion from repeated, consistent evidence elsewhere in the study
+  (spans STRONG/WEAK INFERENCE, §3, depending on signal strength).
+- **UNKNOWN** — no signal this session can produce. Never converted
+  into an assertion — state it as unknown and move on.
+
+This is the Five-Level Evidence Scale (§3) applied specifically to what
+the *tooling* can confirm. If live browser interaction, scrolling,
+hover/click, or rendered animation is unavailable, say so explicitly
+here, once, so every later "could not be verified" note in the report
+is a restatement of a known constraint rather than a surprise excuse
+invented mid-section.
+
+**Phase 0.5 — Identify the reference before analyzing it.** Reference
 name, type (screenshot / live site / product), product category,
 industry, primary surface, target audience (if observable), likely
 business model, primary user goal, primary business goal, emotional
@@ -459,6 +669,52 @@ register, visual character, interaction intensity, information density,
 conversion intensity. Anything not establishable from the supplied
 material gets written as "Unknown from provided evidence," never
 invented.
+
+**The Evidence Model — attach this to every significant finding not
+already carried by a Design Problem/Decision/Pattern/Transferability
+block below.** A section-anatomy observation, a transition, a motion
+claim, a responsive claim, a design-system value — anything not already
+wrapped in one of this skill's other structured blocks — gets written
+in this explicit form, never as a bare sentence with an implied,
+unstated evidence level:
+
+```text
+## Finding
+
+Finding:
+Evidence:
+Evidence type: (Visual observation / DOM-source evidence / Screenshot
+  evidence / Interaction observation / Animation observation /
+  Responsive observation / Copy-content evidence / IA-navigation
+  evidence / Performance measurement / Accessibility evidence /
+  Inference / Unknown)
+Confidence: HIGH / MEDIUM / LOW (crosswalks to §3's Five-Level scale:
+  HIGH = OBSERVED or a clear, repeated SOURCE-SUPPORTED signal;
+  MEDIUM = STRONG INFERENCE; LOW = WEAK INFERENCE. UNKNOWN is not a
+  confidence level — it means no Finding gets written, or the Finding
+  explicitly states nothing could be established.)
+Why it matters:
+```
+
+Example:
+
+```text
+Finding: Hero uses a split visual/editorial composition.
+Evidence: Desktop screenshot plus DOM structure showing a two-column
+  grid — copy on one side, imagery on the other.
+Evidence type: Visual observation + DOM-source evidence.
+Confidence: HIGH.
+Why it matters: splits attention between message and proof in the
+  first viewport instead of asking either to carry the argument alone —
+  relevant to any product where the value prop needs both a claim and a
+  credibility signal up front.
+```
+
+Never write "the hero smoothly animates into view" from source code
+alone. Write: "the source contains an animation implementation on the
+hero; live motion — timing, easing, whether it actually plays smoothly
+— could not be verified this session" (§9 has the full weak/strong
+example pair).
 
 **Phase 1 — Understand the product before opening a second page.**
 
@@ -485,18 +741,85 @@ Confidence: (Five-Level Evidence Scale, §3)
 Everything downstream is judged against this, not against taste in the
 abstract. Mark anything unknown as `Unknown` — never fabricate.
 
-**Phase 2 — Explore the complete surface before analyzing any of it.**
-Landing, navigation (all states, dropdowns, mega-menus), scroll
-behavior, hover and focus states, animations, forms and validation,
-pricing interactions, product demonstrations, footer interactions,
-modal/drawer behavior, cursor interactions, video behavior, progressive
-disclosure, sticky/fixed elements, responsive behavior, dark mode if
-present, loading/empty/error states, 404, auth flow if reachable,
-dashboard preview, search. Record what's there without judgment yet —
-judgment comes after the lenses in Phase 3. Never claim an interaction
-exists unless it was actually observed or is source-supported — if
-browser interaction is unavailable, record explicitly under `Needs
-human/browser verification`.
+**Phase 1.5 — Extract Product DNA and Category Context.** Sharpen
+Phase 1's Product Context into two outputs reused verbatim in the final
+Design Intelligence Record (§7, end):
+
+```text
+## Product DNA
+
+Product category:
+Audience:
+Business model: (if discoverable)
+Primary conversion goal:
+User intent:
+Emotional register:
+Brand personality:
+Trust strategy:
+Differentiation strategy:
+Information density:
+Content strategy:
+Visual personality:
+Motion personality: (source-derived/implemented only at this stage —
+  verified motion is established later in Motion Intelligence)
+Interaction personality:
+Conversion strategy:
+Evidence:
+Confidence:
+```
+
+Then answer explicitly: **what makes this website feel like *this*
+product rather than a generic website in its category?** A Product DNA
+block that could describe three competitors equally well hasn't found
+the actual signature yet — keep pressing until swapping in a
+competitor's name would make the answer read false.
+
+Product DNA is not the same artifact as the whole-site **Design DNA**
+synthesized later (§7) — see §3's Product DNA vs. Design DNA mental
+model for why both are required and what it means if they disagree.
+
+```text
+## Category Context
+
+Primary category:
+Secondary category:
+(closest fit from: project management SaaS, developer tools, AI SaaS,
+fintech, ecommerce, consumer productivity, enterprise software,
+creative software, healthcare, education, marketplace, or another
+category the evidence actually supports — never a forced match)
+
+## Category conventions
+What this site follows that's standard for its category — cite the
+convention, not just "this is common."
+
+## Category deviations
+What it deliberately does differently, and why that appears deliberate
+rather than an oversight (§3's Category Convention vs. Product-Specific
+Decision model, applied here at the whole-site level).
+
+## Differentiation opportunities
+What a *different* product in the same category could learn from this
+site's approach — the mechanism, not the surface — without copying it
+outright (§7's Non-Copying Rule applies directly here).
+```
+
+**Phase 2 — Explore the complete surface before analyzing any of it,
+strictly within what Phase 0 confirmed is inspectable.** Landing,
+navigation (all states, dropdowns, mega-menus), scroll behavior, hover
+and focus states, animations, forms and validation, pricing
+interactions, product demonstrations, footer interactions, modal/drawer
+behavior, cursor interactions, video behavior, progressive disclosure,
+sticky/fixed elements, responsive behavior, dark mode if present,
+loading/empty/error states, 404, auth flow if reachable, dashboard
+preview, search. Record what's there without judgment yet — judgment
+comes after the lenses in Phase 3. **Never claim scrolling, hovering,
+clicking, dragging, a live animation, transition timing, a responsive
+reflow, an interaction state, a loading state, a cursor effect, sticky
+behavior, or video behavior was observed unless Phase 0 confirmed the
+tooling can actually perform or capture it, or it was explicitly
+supplied as evidence** — if it's unavailable, record explicitly under
+`Needs human/browser verification` and still describe what the static
+source/markup shows, per the Evidence Model above.
 
 **Build the Experience Map before writing the report** — this is more
 important than listing sections:
@@ -509,6 +832,28 @@ handling → Product understanding → Conversion → Post-click experience
 For each stage: the user's question at that moment, the website's
 response, the visual mechanism, the interaction mechanism, the
 emotional effect, any friction, and the evidence level.
+
+**Overlay the Experience Arc on top of the Experience Map.** The
+Experience Map is functional — stages of the actual page journey. The
+Experience Arc is the emotional throughline across those same stages,
+and is written as its own pass because the two don't always line up
+one-to-one (a single page section can carry more than one emotional
+beat, or one arc stage can span several sections):
+
+```text
+## Experience Arc
+
+Arrival → Orientation → Curiosity → Understanding → Proof → Desire →
+Confidence → Action
+```
+
+Map the site's actual sections onto these stages — but don't force a
+site into this exact sequence if its evidence shows a different
+narrative structure (a documentation-first developer tool, for
+instance, may run Arrival → Understanding → Proof → Action with no real
+"Desire" beat at all). If the shape differs, document the *actual*
+structure instead of bending the site to fit this default one, and
+state why the substitution happened.
 
 **Phase 3 — Apply each existing skill's lens to what was observed,**
 by name: navigation structure via `layout-system`'s Navigation Is Not
@@ -537,6 +882,166 @@ Scale, never asserted as compliant from a static reference; performance
 via `29-performance-engineer`, every claim classified Measured /
 Observed / Inferred / Unknown (§3's cross-walk to the Evidence Scale);
 originality/spectacle via `33-awwwards-judge`'s Genre Comparison Test.
+
+**Walk the page as a sequence and document Section-by-Section Design
+Anatomy** — this is more structured than, and complements, the
+Information Architecture map: the IA map gives the order and purpose at
+a glance, this gives the per-section deep-dive.
+
+```text
+1. Navigation
+2. Hero
+3. Section 2
+4. Section 3
+...
+N. Footer
+
+For each section:
+
+Purpose:
+User question answered:
+Content:
+Visual strategy:
+Layout strategy:
+Typography strategy:
+Color strategy:
+Interaction: (Evidence type + Confidence per the Evidence Model — never
+  asserted beyond Phase 0's capability)
+Motion: (same — see Motion Intelligence below)
+Transition from previous section:
+Transition into next section:
+Primary focal point:
+Why this section exists:
+Evidence:
+Confidence:
+```
+
+Don't assume every section is a conversion section — classify each as
+one (or more) of: orientation, education, proof, differentiation,
+objection handling, demonstration, emotional reinforcement, conversion,
+navigation, trust, or retention. A site with six sections and only one
+real conversion beat still taught something; forcing "conversion" onto
+all six manufactures a lesson that isn't there.
+
+**Analyze Transition Intelligence at every section boundary** —
+especially important for premium sites, where the transition often
+carries as much of the argument as the sections themselves:
+
+```text
+Section A → Section B
+
+visual continuity:
+background transition:
+spacing transition:
+typography transition:
+image transition:
+narrative transition:
+motion transition:
+density transition:
+emotional transition:
+```
+
+If live transition behavior (how it actually plays while scrolling)
+can't be verified per Phase 0, say so explicitly — "transition behavior
+could not be verified this session" — but still analyze the *static*
+structural relationship (do the backgrounds/colors/type change abruptly
+or gradually at the boundary, does density step up or down, does the
+image treatment shift). A strong, well-evidenced transition is worth
+promoting to `patterns/` in its own right (§6.6).
+
+**Separate Motion Intelligence into what was actually confirmed, not
+just what's plausible.** This applies stricter discipline than Phase
+3's brief motion pass above — every significant motion gets its own
+record, sorted into exactly one of four states:
+
+```text
+IMPLEMENTED MOTION — an animation/transition exists in source (CSS,
+  JS, a library reference) but live playback wasn't seen this session.
+OBSERVED MOTION — actually seen playing (a captured mid-animation
+  screenshot, or live interaction Phase 0 confirmed is available).
+INFERRED MOTION — not directly sourced or seen, but a reasonable
+  conclusion from a strong, repeated signal (e.g. a design system known
+  to use consistent motion timing across every other verified instance).
+UNKNOWN MOTION — no signal. Never asserted.
+```
+
+For every motion in the OBSERVED or IMPLEMENTED state:
+
+```text
+Purpose:
+Trigger:
+Element:
+Movement:
+Timing: (only if actually measured/observed — otherwise `Unknown`)
+Easing: (same caveat)
+Relationship to scroll:
+User communication:
+Performance implication:
+Accessibility / reduced-motion behavior:
+Evidence:
+Confidence:
+```
+
+The question that matters is **why the animation exists** — what it
+communicates, and whether it would be missed if removed — not whether
+it "looks cool." Never write "the animation feels smooth" from source
+alone; write "an animation implementation is present in source; live
+timing and easing could not be verified this session" instead (§9's
+example pair shows the exact phrasing).
+
+**Separate Responsive Intelligence the same way** — only claim
+responsive behavior where evidence actually exists, and check for real
+*reflow* (`13-responsive-design`'s Reflow Point — different column
+counts, different navigation pattern, reprioritized content), not
+just proportional resizing:
+
+```text
+Desktop:
+Tablet:
+Mobile:
+
+For each (where evidence exists):
+- layout changes
+- typography changes
+- navigation changes
+- content priority changes
+- image treatment
+- spacing changes
+- interaction changes
+```
+
+If mobile/tablet states can't be observed per Phase 0, write "mobile
+behavior not verified this session" — never invent plausible-sounding
+responsive behavior to fill the gap.
+
+**Extract a Design System sheet, gated by evidence** — this is the
+token-level companion to the Visual Design analysis above, not a
+duplicate of it; include only values actually supported by evidence,
+never filled in by convention or guess:
+
+```text
+## Typography
+font family / hierarchy / scale / weight / line-height / measure /
+casing / deliberate line breaks
+
+## Color
+primary / secondary / background / surface / accent / semantic colors /
+contrast strategy
+
+## Shape
+radius / borders / shadows / containers / cards
+
+## Spacing
+rhythm / section spacing / density
+
+## Components
+buttons / inputs / cards / nav / tabs / badges / tooltips / modals
+
+## Motion
+reveal / hover / transition / scroll / cursor / parallax — cross-
+reference Motion Intelligence above; never restate an unverified motion
+claim here just because this section asks for one
+```
 
 **For every major design decision, extract the problem and the
 decision separately:**
@@ -680,8 +1185,37 @@ This is what lets a future project ask "show me references for premium
 SaaS products that need to explain complex capabilities" instead of
 "show me Huly."
 
+**Flatten the strongest patterns into a Reuse Matrix** — a quick-scan
+companion to the Context-Suitability Matrix below (that one is a full
+grid per pattern; this is one row per pattern, for a fast read):
+
+```text
+## Reuse Matrix
+
+| Pattern | Category | Register | Reuse | Avoid | Confidence |
+|---|---|---|---|---|---|
+```
+
+Example row: `Editorial Hero | SaaS | Premium | High | Utility UI |
+High`.
+
+**Attach flat Retrieval Tags** alongside the structured Retrieval
+Metadata above — a simple keyword list, for the cases where a fast tag
+match is more useful than querying structured fields:
+
+```text
+## Similar Product Retrieval Tags
+
+saas, productivity, collaboration, premium, editorial, dark-ui, b2b,
+modern, motion-heavy, conversion-focused
+```
+
+(Illustrative only — the actual tag list is derived from this specific
+study's Retrieval Metadata, never copied from an example.)
+
 **When a past case study is applied to a new project later, use the
-Future Recommendation Protocol** — never say "use Huly's hero":
+Future Reference / Future Recommendation Protocol** — never say "use
+Huly's hero":
 
 ```text
 Relevant reference:
@@ -735,7 +1269,15 @@ impressive; prefer references that solved a similar problem.
   information-architecture, conversion, product-psychology, responsive,
   accessibility, performance, alongside the existing categories); a new
   category directory gets created only when a real finding needs it,
-  never speculatively.
+  never speculatively. **A pattern only earns promotion to this
+  directory once it clears Decision Tree 6.6's gate** — meaningful
+  decision, sufficient evidence, reusable outside the original site,
+  context/register/limitations documented — never written just because
+  an observation exists. **Every promoted pattern carries full source
+  traceability**: source website, page/section studied, evidence type,
+  date studied, confidence — an orphan pattern with no provenance back
+  to real research doesn't get written (`patterns/README.md`'s format
+  now includes these fields explicitly).
 - **When the reference itself is worth keeping** (not just the patterns
   extracted from it — e.g. it's a rich, multi-lens study someone will
   want to re-read later), save it under
@@ -774,73 +1316,159 @@ impressive; prefer references that solved a similar problem.
   reason `references/anti-patterns.md` exists — the wrong lesson is
   exactly as durable as the right one if it isn't named.
 
+**The Non-Copying Rule — state explicitly, every study.** Everything
+this skill produces is reasoning, never a clone kit. The stored
+intelligence must never encourage: copying exact layouts, copying exact
+copy/microcopy, copying branding, copying illustrations or distinctive
+proprietary visual assets, or reproducing a proprietary interaction
+wholesale. This isn't a new constraint — it's what §2's "do not
+memorize pixels" principle and the "what should NOT be learned" section
+above have already been protecting against — but it's restated here as
+its own explicit rule because it's the one most easily lost once a
+study starts accumulating detailed, specific observations. The purpose
+of every pattern, principle, and Design Decision block in this report
+is to extract the transferable *reasoning*, never to hand the next
+project a copyable asset.
+
 **Report structure** (once exploration and analysis are complete):
 
 1. Executive Summary
-2. Reference Identification (Phase 0's fields)
-3. Product & Business Context (Phase 1's Product Context block)
-4. Experience Map — stage-by-stage, per §7
-5. Emotional Register — the nine axes, each with a stated *why*
-6. Information Architecture (full section map, purpose/audience/
-   message/order, and the actual attention/argument sequence)
-7. Storytelling & Narrative Arc — including the scroll-behavior
-   classification, cite `22-scroll-storytelling`
-8. Visual Design — typography, color, layout, spacing (cite `04`/`05`/
-   `03`/`06`)
-9. Components — for each significant reusable component: purpose,
-   primary variant, states, interaction, responsive behavior,
-   accessibility considerations, why it exists, when an alternative
-   would be better
-10. Motion & Interaction (cite `19`/`23`) — trigger, what changes,
-    direction, purpose, and whether it communicates something or is
-    decorative, for every significant pattern; anything not verifiable
-    from the supplied material marked "Requires rendered verification"
-11. **Responsive & Mobile Behavior** — does structure genuinely reflow
-    at breakpoints or just resize (cite `13-responsive-design`'s Reflow
-    Point); touch targets, thumb reach, and what got cut for small
-    screens and why (cite `12-mobile-design`)
-12. Accessibility (cite `30`) — per the Five-Level Evidence Scale, never
+2. **Observation Capability** — what this session could and couldn't
+   inspect, stated up front so every later claim is read against it
+   (§7, Phase 0)
+3. Reference Identification (Phase 0.5's fields)
+4. Product & Business Context (Phase 1's Product Context block)
+5. **Product DNA** (§7, Phase 1.5) — ending in the explicit answer to
+   "what makes this feel like *this* product, not a generic one in its
+   category?"
+6. **Category Context** (§7, Phase 1.5) — primary/secondary category,
+   conventions, deviations, differentiation opportunities
+7. Experience Map — stage-by-stage, per §7
+8. **Experience Arc** — the emotional throughline overlaid on the
+   Experience Map's stages, or the site's actual narrative structure if
+   it diverges from Arrival→...→Action
+9. Emotional Register — the nine axes, each with a stated *why*
+10. Information Architecture (full section map, purpose/audience/
+    message/order, and the actual attention/argument sequence)
+11. **Section-by-Section Design Anatomy** — the per-section deep-dive
+    (purpose, strategy per lens, role classification, transitions in/
+    out, focal point, why it exists) that the IA map above summarizes
+12. **Transition Intelligence** — every section boundary's visual,
+    spacing, typography, narrative, motion, density, and emotional
+    continuity; static structural relationship even where live
+    transition behavior couldn't be verified
+13. Storytelling & Narrative Arc — including the scroll-behavior
+    classification, cite `22-scroll-storytelling`
+14. **Visual Design & Design System Extraction** — typography, color,
+    layout, spacing narrative (cite `04`/`05`/`03`/`06`), plus the
+    evidence-gated token sheet (typography/color/shape/spacing/
+    components/motion) from §7 — never filled in by convention where
+    evidence doesn't support a value
+15. Components — for each significant reusable component: purpose,
+    primary variant, states, interaction, responsive behavior,
+    accessibility considerations, why it exists, when an alternative
+    would be better
+16. **Motion Intelligence** (cite `19`/`23`) — IMPLEMENTED / OBSERVED /
+    INFERRED / UNKNOWN MOTION, per §7's per-animation template; never a
+    smoothed-over description of unverified live playback
+17. **Responsive & Mobile Intelligence** — Desktop/Tablet/Mobile
+    breakdown per §7, does structure genuinely reflow at breakpoints or
+    just resize (cite `13-responsive-design`'s Reflow Point); touch
+    targets, thumb reach, and what got cut for small screens and why
+    (cite `12-mobile-design`); "not verified this session" wherever
+    breakpoints couldn't actually be checked
+18. Accessibility (cite `30`) — per the Five-Level Evidence Scale, never
     asserted as compliant from a screenshot
-13. Performance & Engineering Inference — Measured/Observed/Inferred/
+19. Performance & Engineering Inference — Measured/Observed/Inferred/
     Unknown (cite `29`)
-14. Psychology — mechanism-by-mechanism, each with how the design
+20. Psychology — mechanism-by-mechanism, each with how the design
     creates it, why it may work, when appropriate, when not
-15. Conversion Strategy (cite `44-product-psychology`) — CTA hierarchy,
+21. Conversion Strategy (cite `44-product-psychology`) — CTA hierarchy,
     friction, objection-handling, the removal test per element
-16. Distinctive vs. Generic, and Category-Convention Classification
+22. Distinctive vs. Generic, and Category-Convention Classification
     (§3) — what survives the logo-removal test, and which of the five
     classifications applies to each major decision
-17. **Design DNA** — the whole-site synthesis, ending in the
-    Product-Specific Signature
-18. **Design Problems & Decisions** — the Extraction Chain written out
+23. **Design DNA** — the whole-site synthesis, ending in the
+    Product-Specific Signature; cross-check against item 5's Product
+    DNA and record any disagreement (§3)
+24. **Design Problems & Decisions** — the Extraction Chain written out
     explicitly for every major decision (§7)
-19. **Principles (Level 3)** — the underlying reasoning extracted
+25. **Principles (Level 3)** — the underlying reasoning extracted
     independent of this reference's specific visual style
-20. **Pattern Library (Level 2)** — the core deliverable; every entry
+26. **Pattern Library (Level 2)** — the core deliverable; every entry
     has purpose, why it works, when to use, when not to, failure modes,
     transferability rating, confidence, retrieval metadata,
-    implementation notes — and is also written to `patterns/` (§7)
-21. **False Friends** — patterns that look reusable but carry a hidden
+    implementation notes — and is also written to `patterns/`, gated by
+    Decision Tree 6.6, with full source traceability (§7)
+27. **False Friends** — patterns that look reusable but carry a hidden
     dependency, flagged separately from anti-patterns (§3, §6.5)
-22. Failure Modes — for every major pattern extracted, what goes wrong
+28. **Design Anti-Patterns** — the site's own meaningful weak decisions,
+    each recording what happens, why it hurts, where it's appropriate/
+    not, evidence, confidence, and a better alternative; distinct from
+    this skill's own methodology anti-patterns in §8 below, and from
+    item 29's Failure Modes, which covers otherwise-good patterns
+    misused elsewhere, not the site's own bad decisions
+29. Failure Modes — for every major pattern extracted, what goes wrong
     when it's used in the right context but poorly
-23. Contradictions Found / Pattern Comparison-Synthesis, if any
+30. Contradictions Found / Pattern Comparison-Synthesis, if any
     (Decision Tree 6.4)
-24. Decision Rules — IF/AND/THEN, synthesizing the strongest findings
-25. **Design Decision Graph** — the end-to-end trace per major decision
-26. Context-Suitability Matrix, plus Context Adaptation notes for
+31. Decision Rules — IF/AND/THEN, synthesizing the strongest findings
+32. **Design Decision Graph** — the end-to-end trace per major decision
+33. **Reuse Matrix** — the flattened Pattern/Category/Register/Reuse/
+    Avoid/Confidence table (§7)
+34. Context-Suitability Matrix, plus Context Adaptation notes for
     high-value patterns
-27. What Should NOT Be Learned — mandatory, per reference
-28. Weaknesses & Critique — honest, specific, what an Awwwards judge
+35. **Similar Product Retrieval Tags** — the flat keyword list
+    companion to Retrieval Metadata (§7)
+36. What Should NOT Be Learned, and What Must Not Be Copied — mandatory,
+    per reference; the second half is the Non-Copying Rule (§7) applied
+    to this specific study, not a generic restatement
+37. Weaknesses & Critique — honest, specific, what an Awwwards judge
     (`33-awwwards-judge`) would flag
-29. Final Design Intelligence Summary — what should be remembered
+38. Final Design Intelligence Summary — what should be remembered
     (5–15 lessons), what should not be copied (5–15 items), most
     reusable patterns, most reusable principles, important constraints,
     and one paragraph naming the single deepest lesson this reference
     actually taught
-30. Scores — Originality, Storytelling, Hierarchy, Typography, Motion,
+39. Scores — Originality, Storytelling, Hierarchy, Typography, Motion,
     Responsive Craft, Accessibility, Performance, Conversion, Overall
     (1-10 each, every score with stated reasoning, not a bare number)
+40. **Design Intelligence Record** — the condensed, machine-reusable
+    Output B (§7, below); written last, from what items 1–39 already
+    established, never as a shortcut around them
+
+Items 1–39 are the human-readable case study (Output A, §1). Item 40 is
+the second, machine-reusable output — see below for its required shape.
+
+**The Design Intelligence Record (Output B).** A future session should
+be able to read *only* this section — not the full 39-item report — and
+still make a better decision for an unrelated product in the same
+category. It consolidates, without re-deriving:
+
+```text
+## Design Intelligence Record
+
+Source: (site, URL if applicable, date studied)
+Category: (primary/secondary, from item 6)
+Product DNA summary: (the one-paragraph signature from item 5)
+Category conventions followed / deviated from: (from item 6)
+Differentiation opportunities: (from item 6)
+Reuse Matrix: (from item 33)
+Retrieval tags: (from item 35)
+Patterns promoted to patterns/: (list with file path + confidence)
+False friends: (name + hidden dependency, one line each)
+Anti-patterns to avoid: (name + why, one line each)
+What NOT to copy: (the Non-Copying Rule's specific list for this study)
+Future Reference guidance: (per the Future Reference / Future
+  Recommendation Protocol above — framed as "consider this," never
+  "build the same thing")
+```
+
+This record lives inside the same `analysis.md` as the rest of the
+study (§7's non-fragmentation rule still applies — it is a clearly
+demarcated final section, not a separate file), and every field in it
+must trace back to a numbered item above — nothing gets introduced here
+for the first time.
 
 ---
 
@@ -896,6 +1524,27 @@ impressive; prefer references that solved a similar problem.
 - **Skipping "what NOT to learn."** Ending the study without naming the
   superficial, wrong lesson someone might otherwise draw — leaves the
   wrong takeaway just as available as the right one.
+- **Claiming an unobserved interaction.** Writing that a hero "smoothly
+  animates in," a card "lifts nicely on hover," or a layout "reflows
+  gracefully on mobile" when the Observation Capability Check (§7,
+  Phase 0) never confirmed scrolling, hover, click, drag, live
+  animation, or responsive states were actually inspectable this
+  session — a source-derived implementation detail is not a rendered
+  observation, and the two must never be blurred together.
+- **Skipping the Observation Capability Check.** Starting Phase 0.5 or
+  Phase 1 without first stating what this session can and can't
+  actually inspect — every "could not be verified" note later in the
+  report needs this stated once, up front, or it reads as an ad hoc
+  excuse rather than a known constraint.
+- **The website as template.** Producing a case study detailed enough
+  to be regenerated as a clone — exact layout, exact copy, exact
+  proprietary interaction — instead of the decisions, patterns,
+  relationships, constraints, and reasons behind them (§2, §7's
+  Non-Copying Rule).
+- **The orphan pattern.** Writing a file to `patterns/` with no source
+  website, no page/section, no evidence type, no date studied, and no
+  confidence attached — a pattern's whole value is that it traces to
+  real, cited research (Decision Tree 6.6, §7).
 
 ---
 
@@ -940,11 +1589,29 @@ impressive; prefer references that solved a similar problem.
 > **Avoid when:** the product's interface requires context to be
 > meaningful.
 
+**Observation-honesty example (the exact failure this update exists to
+prevent):**
+
+Weak — asserts unverified live behavior:
+> The hero smoothly animates into view, and the layout reflows
+> elegantly on mobile.
+
+Strong — states exactly what was and wasn't confirmed:
+> The source contains an animation implementation on the hero (a CSS
+> transition on the headline and image), but live motion — whether it
+> actually plays smoothly, its timing, and its easing — could not be
+> verified this session (Evidence type: DOM/source evidence.
+> Confidence: MEDIUM — implementation is confirmed, rendered behavior
+> is not). Mobile layout behavior was not observed this session and is
+> marked `Unknown` rather than assumed from the desktop structure.
+
 ---
 
 ## 10. Checklists
 
 **Exploration checklist (before any analysis begins):**
+- [ ] Observation Capability Check completed and stated (§7, Phase 0) —
+      before anything else
 - [ ] Landing/hero
 - [ ] Navigation, all states (scrolled, mobile, dropdown/mega-menu)
 - [ ] Scroll behavior and animations
@@ -1010,6 +1677,44 @@ last item is "no," the study is incomplete:
 - [ ] Does it explain how the decision should change for another
       product (Context Adaptation, Future Recommendation Protocol)?
 - [ ] "What should NOT be learned" explicitly stated?
+- [ ] Non-Copying Rule applied — no encouragement to copy exact
+      layouts, copy/microcopy, branding, illustrations, or proprietary
+      interactions (§7)?
+
+*Evidence discipline*
+- [ ] Observation Capability Check completed and stated up front (§7,
+      Phase 0)?
+- [ ] No scrolling/hovering/clicking/dragging/live-animation/
+      transition-timing/responsive-reflow/interaction-state/loading-
+      state/cursor-effect/sticky-behavior/video-behavior claimed as
+      observed unless Phase 0 confirmed it was actually inspectable?
+- [ ] Every Finding not already carried by a Design Problem/Decision/
+      Pattern block states Evidence, Evidence type, Confidence, and Why
+      it matters (§7's Evidence Model)?
+- [ ] Motion separated into IMPLEMENTED / OBSERVED / INFERRED / UNKNOWN,
+      never asserted as smoothly playing from source alone?
+- [ ] Responsive behavior separated from inference, marked "not
+      verified this session" wherever breakpoints couldn't be checked?
+
+*Design Intelligence completeness*
+- [ ] Product understood, category identified, visitor intent
+      identified?
+- [ ] Product DNA extracted, ending in the "what makes this feel like
+      THIS product" answer?
+- [ ] Category conventions, deviations, and differentiation
+      opportunities documented?
+- [ ] Section-by-Section Design Anatomy documented, with role
+      classification per section?
+- [ ] Experience Arc documented (or its actual substitute structure, if
+      different)?
+- [ ] Design system extracted where evidence exists, with no invented
+      values?
+- [ ] Reuse Matrix and Similar Product Retrieval Tags created?
+- [ ] Source traceability preserved on every pattern promoted to
+      `patterns/` (site, page/section, evidence type, date, confidence)?
+- [ ] Design Intelligence Record (Output B) written, and every field in
+      it traces back to a numbered report item rather than introducing
+      something new?
 
 ---
 
@@ -1027,6 +1732,8 @@ last item is "no," the study is incomplete:
 | Compositional integrity | Re-derives typography/color/motion/accessibility from scratch | Applies this plugin's existing skill lenses, cited by name |
 | Knowledge integrity | New patterns duplicate or silently overwrite existing ones | Existing knowledge checked first; contradictions recorded; synthesis written at 3+ references |
 | Actionability | Generic praise/criticism, no synthesis | Decision rules + Design Decision Graph + context matrix let a future session choose an approach for an unrelated product |
+| Observation honesty | Interaction/animation/responsive states asserted with no capability to have seen them | Every such claim checked against the Observation Capability Check; unverifiable claims stated as "could not be verified," not smoothed over |
+| Design Intelligence usability | Only the full narrative teaches anything; nothing is retrievable without rereading it | The Design Intelligence Record alone lets a future session make a better decision for an unrelated product in the same category, without rereading the full report |
 
 ---
 
@@ -1041,9 +1748,10 @@ last item is "no," the study is incomplete:
   `43-information-architect`, `44-product-psychology` — the lenses this
   skill applies outward.
 - `patterns/README.md` — the format every extracted pattern is written
-  to (including Transferability and Retrieval Metadata fields), so the
-  library accumulates across research sessions, and the full allowed
-  category taxonomy.
+  to (including Transferability, Retrieval Metadata, and source
+  traceability — source site, page/section, evidence type, date
+  studied, confidence), so the library accumulates across research
+  sessions, and the full allowed category taxonomy.
 - `references/inspiration/` — where the source reference and full
   analysis persist for a deep study worth keeping (§7), including its
   Principles/Decision-Rules/Design-DNA/Design-Decision-Graph sections —

@@ -43,6 +43,18 @@ One file per pattern: `patterns/<category>/<kebab-case-pattern-name>.md`
 | onboarding | empty-states | motion | search | buttons | layout
 | commerce>
 **Source:** <site studied>, case study dated <YYYY-MM-DD>
+**Page/section studied:** <where on the site this pattern was found —
+e.g. "pricing page, tier-comparison table" — not just the site name>
+**Evidence type:** <Visual observation / DOM-source evidence /
+Screenshot evidence / Interaction observation / Animation observation /
+Responsive observation / Copy-content evidence / IA-navigation evidence
+/ Performance measurement / Accessibility evidence / Inference — per
+`39-website-case-study` §7's Evidence Model>
+
+No pattern file is written without all four of Source, Page/section,
+Evidence type, and Confidence (below) — an entry missing any of these
+has no provenance back to real research and doesn't get promoted here
+(`39-website-case-study` Decision Tree 6.6).
 
 ## Purpose
 What problem this pattern solves.
