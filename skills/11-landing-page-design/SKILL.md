@@ -348,6 +348,14 @@ abstract/systemic (data, integrations, orchestration)?
   bottom.
 - Use specific, checkable proof (real numbers, named customers, real
   screenshots) over generic superlatives.
+- Before designing hero, navigation, footer, or pricing from scratch,
+  run Design Precedent Review (`01-design-philosophy` §3): check
+  `patterns/hero/`, `patterns/navigation/`, `patterns/footer/`, and
+  `patterns/pricing/` for relevant precedent, filter candidates through
+  a Context Transfer Analysis (`patterns/README.md`), and transform
+  whatever survives rather than executing it as found. This is what
+  keeps §3's recurring-section discipline grounded in real research
+  instead of default template shapes.
 
 ---
 

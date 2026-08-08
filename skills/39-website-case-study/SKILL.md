@@ -501,6 +501,11 @@ explains why the implementations differ (Decision Tree 6.4).
 - Never leave a "Confidence: HIGH/MEDIUM/LOW" or Five-Level Evidence
   label standing without the paired Evidence type naming what
   specifically produced it (§3, §7's Evidence Model).
+- Never promote a Category H finding (Decision Tree 6.7 — a generic
+  template convention with no deviation, no unusual execution, and no
+  decision behind it) to `patterns/`, no matter how strong its
+  evidence or confidence rating — good sourcing on a non-decision still
+  produces a non-pattern.
 
 ---
 
@@ -610,6 +615,76 @@ pick)?
               traceability attached: source site, page/section,
               evidence type, date studied, confidence. No pattern file
               is written without all five.
+```
+
+### 6.7 "Pattern, or generic template convention?" (the A–H classifier)
+
+Run this on anything that survives 6.6, before writing the file — 6.6
+gates *whether* something is well-evidenced and reusable in principle;
+this gates whether it's actually a **decision** worth teaching, versus
+merely what every site in the category does with no decision behind
+it. A finding can pass 6.6 (well-evidenced, technically transferable)
+and still be Category H — evidence and genericism are independent
+axes. Classify into exactly one of eight categories:
+
+```
+A — Product-specific mechanism. Solves a problem unique to this
+    product's actual constraints (not just its brand). Highest pattern
+    value — extract in full.
+B — Category-defining convention, executed with unusual craft. It's
+    the standard move for this category, but the execution reveals a
+    real, statable technique (a specific mechanism, not just "did it
+    well"). Extract it, but label it explicitly as convention-plus-
+    craft, not invention — the reusable lesson is the execution
+    technique, not "have this section at all."
+C — Brand-specific variation on a category convention. Diverges from
+    the norm for identity reasons, not a functional constraint.
+    Extract as a documented variation, with the brand-specific
+    reasoning stated so it doesn't get mistaken for a universal
+    upgrade.
+D — Category evolution / emerging convention. The genre is visibly
+    shifting and this is an early, still-uncommon instance. Extract
+    and timestamp it explicitly as early-stage — its transferability
+    may look different in two years.
+E — Cross-category transferable principle. The underlying mechanism
+    generalizes past this product's own category entirely. Rare;
+    when genuinely found, this is the highest-value output the whole
+    skill produces.
+F — Execution-quality signal only. Proof of baseline competence
+    (consistent spacing, correct contrast, no layout bugs) with no
+    distinct decision behind it. Worth noting as evidence the site is
+    well-built; not a pattern-library entry — competence isn't a
+    technique.
+G — Aesthetic preference with no stated mechanism. "This color looks
+    nice," "this photo is appealing" — no causal link to a user
+    problem or design decision. Not a pattern. If a mechanism can be
+    named, it isn't actually Category G — reclassify.
+H — Generic template convention. This is simply how every site in the
+    category does it, full stop — no deviation, no unusual execution,
+    no craft signal, no decision to point to. Carries no design
+    intelligence.
+```
+
+```
+Does the finding show evidence of an actual decision (a constraint it
+solves, a deliberate deviation, or an unusually well-executed
+mechanism) — or would literally any competent site in this category
+have produced the same thing by default?
+├─ Shows a real decision or a distinct mechanism → Classify A–E per
+│  the branches above; promote per 6.6's evidence/reusability gates.
+├─ Shows competence but no distinct decision (consistent, correct,
+│  unremarkable) → F. Note in the case study as evidence of quality;
+│  do not promote to `patterns/`.
+├─ Shows appeal but no stated mechanism connecting it to a user
+│  problem → G. Do not promote; if a mechanism later becomes statable,
+│  reclassify and reconsider.
+└─ No deviation, no craft signal, no decision at all — pure category
+   default → H. Never promote to `patterns/`, regardless of how well
+   the evidence is sourced or how confidently it was observed. Note it
+   in the case study only, if at all, as "category convention, not a
+   design decision" — this is the specific case the Category
+   Convention vs. Product-Specific classifier (§3) exists to catch
+   before it gets mistaken for a lesson.
 ```
 
 ---
@@ -1545,6 +1620,12 @@ for the first time.
   website, no page/section, no evidence type, no date studied, and no
   confidence attached — a pattern's whole value is that it traces to
   real, cited research (Decision Tree 6.6, §7).
+- **Promoting Category H as if it were a lesson.** Extracting "has a
+  hero, has three feature cards, has a footer with link columns" as a
+  reusable pattern because it was well-sourced and confidently
+  observed — well-evidenced is not the same test as non-generic
+  (Decision Tree 6.7). A finding needs a decision behind it, not just
+  a citation.
 
 ---
 
@@ -1669,6 +1750,9 @@ last item is "no," the study is incomplete:
       potentially produce a bad result — and did we say so?
 - [ ] Existing knowledge checked for duplicates/contradictions/
       synthesis opportunities (Decision Tree 6.4)?
+- [ ] Every pattern proposed for promotion classified A–H (Decision
+      Tree 6.7), with no Category H (generic template convention)
+      promoted regardless of evidence strength?
 
 *Anti-copying*
 - [ ] Does the study teach the underlying problem, not just the

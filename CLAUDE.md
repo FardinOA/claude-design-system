@@ -91,6 +91,14 @@ story."
   browser API, local state).
 - **Never skip straight to code.** Design-facing work starts at
   `design-philosophy`, not at the component. A wrong foundation compounds.
+- **Never skip straight to invention.** Before designing any major
+  surface, `design-philosophy`'s Design Precedent Review runs first —
+  check `patterns/` and `references/inspiration/` for relevant
+  precedent, filter it through a Context Transfer Analysis
+  (`patterns/README.md`), and transform whatever survives (Originality
+  Through Transformation) rather than executing it as found or
+  inventing from a blank page. A wrong foundation compounds the same
+  way skipping `design-philosophy` entirely does.
 - **Self-review before handoff.** Every skill ends in a rubric. Run it before
   presenting work as finished, not after the user points out the gaps.
 - **The build loop closes.** Implementation is never followed by a single

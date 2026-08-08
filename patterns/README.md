@@ -56,6 +56,22 @@ Evidence type, and Confidence (below) — an entry missing any of these
 has no provenance back to real research and doesn't get promoted here
 (`39-website-case-study` Decision Tree 6.6).
 
+## At a glance
+**Classification (A–E):** <per `39-website-case-study` Decision Tree
+6.7 — one of Product-specific mechanism / Category-defining convention
+executed with unusual craft / Brand-specific variation / Category
+evolution / Cross-category transferable principle. A file only exists
+here because it cleared 6.7 — F/G/H (execution-quality-only, aesthetic-
+preference-only, and generic template convention) never get a pattern
+file, no matter how well-evidenced.>
+**Why this works, in one sentence:** <the mechanism, compressed —
+the full reasoning still belongs in "Why it works" below; this line
+exists so a scan of the library surfaces the right candidate before
+reading any file in full>
+**Reuse this when:** <the single strongest condition that has to be
+true of the new product for this to be worth reaching for — the
+short version of "When to use," for the same scanning purpose>
+
 ## Purpose
 What problem this pattern solves.
 
@@ -175,8 +191,83 @@ Before designing any of the above surfaces, check whether a relevant
 pattern already exists here — reusing a documented pattern (with its
 when-NOT-to-use boundary respected) is faster and more grounded than
 re-deriving a decision from nothing. This is what makes the plugin
-improve over repeated use instead of starting fresh every project — but
-per `11-landing-page-design` and `03-layout-system`'s recurring-section
-discipline, a pattern from here still needs to be checked against *this*
-product's actual register (`01-design-philosophy` §3), not applied by
-default just because it worked somewhere else.
+improve over repeated use instead of starting fresh every project. This
+is the consumption-side half of Design Precedent Review
+(`01-design-philosophy` §3 and Decision Tree 6.4) — that skill is the
+design-time entry point that sends someone here; this section is what
+they do once they've arrived with candidates in hand.
+
+But a pattern that worked somewhere else is not automatically right
+here. Per `11-landing-page-design` and `03-layout-system`'s recurring-
+section discipline, every candidate pulled from this library needs to
+survive a **Context Transfer Analysis** before it gets reused — checked
+against the new product on all ten axes below, not applied by default
+just because it worked somewhere else:
+
+1. **Product category** — same category, adjacent category, or
+   unrelated? A pattern built for fintech onboarding transfers
+   differently to a game than to a different fintech product.
+2. **User intent** — is the person arriving to evaluate, to complete a
+   task, to browse, to be persuaded? A pattern built for "convince a
+   skeptical buyer" doesn't automatically transfer to "help a returning
+   user finish a task fast."
+3. **Emotional register** (`01-design-philosophy` §3) — serious↔playful,
+   quiet↔loud, premium↔accessible, warm↔clinical. The single most common
+   place a transfer silently fails: the mechanism survives, the register
+   doesn't match, and the result feels like it belongs to someone else's
+   product.
+4. **Information density** — does the new surface carry a comparable
+   amount of content/complexity, or is it much sparser/denser than
+   where the pattern was observed?
+5. **Business model** — subscription, one-time purchase, marketplace,
+   internal tool, lead-gen — a pattern tuned for one conversion
+   mechanism can be actively wrong for another.
+6. **Conversion goal** — sign up, buy, book a call, retain, activate a
+   feature. Even within the same business model, a different goal can
+   invalidate the reasoning behind a pattern's layout.
+7. **Surface type** — marketing page, in-product dashboard, onboarding
+   flow, transactional email, mobile app. A pattern's evidence almost
+   always comes from one specific surface type; carrying it to another
+   is exactly where the "why it works" needs re-checking, not just the
+   "what it looks like."
+8. **Interaction model** — scroll-driven, click-driven, form-driven,
+   gesture-driven, voice/no-screen. A pattern reliant on scroll-scrubbed
+   reveal has no meaning on a surface without meaningful scroll.
+9. **Brand personality** — distinct from register (axis 3): register is
+   the emotional temperature, brand personality is the specific voice
+   (playful-quirky vs. playful-confident are both "playful" but not
+   interchangeable).
+10. **Technical constraints** — does the new product actually have the
+    asset, performance budget, or platform capability the pattern
+    depends on (a WebGL background, a large product screenshot, a
+    real-time data feed)? A pattern can be a perfect conceptual fit and
+    still be untransferable for purely technical reasons.
+
+**Output the result as one of four verdicts, not a vague "seems
+relevant":**
+
+- **HIGH** — most axes match, especially register (3) and information
+  density (4). Reuse the underlying mechanism directly, then still run
+  it through Originality Through Transformation
+  (`01-design-philosophy` §3) before executing it — high transferability
+  licenses reusing the *reasoning*, never the exact layout, copy, or
+  asset.
+- **MEDIUM** — most axes match, but at least one major one (register,
+  business model, or conversion goal) diverges. The underlying
+  principle likely still applies; the execution needs real adaptation,
+  not a light reskin.
+- **LOW** — only surface-level similarity; the pattern "looks like" it
+  fits this product's category but the underlying job is different.
+  Borrow the general idea at most, and state explicitly what's being
+  left behind and why.
+- **DO NOT TRANSFER** — the pattern's own Transferability rating is
+  already ★★☆☆☆ or lower, or a core axis is directly contradictory (a
+  premium-register pattern for a budget/high-volume product, a
+  scroll-driven pattern for a form-driven surface). Note why it was
+  rejected in the design record — a documented rejection is real
+  reasoning, not wasted research.
+
+This is the same ten-axis check `01-design-philosophy`'s Decision Tree
+6.4 runs at design time — reproduced here in full because this is where
+someone actually holds a shortlist of candidate patterns in hand and
+needs to filter it, not just know the check exists.

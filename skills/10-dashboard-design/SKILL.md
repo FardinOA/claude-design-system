@@ -136,6 +136,11 @@ exact counts for compliance)?
 - Test the dashboard's default view against the "most common question"
   it needs to answer — if it takes more than a glance, redesign the
   default, not just the styling.
+- Before designing a dashboard layout from scratch, run Design
+  Precedent Review (`01-design-philosophy` §3): check `patterns/
+  dashboard/` for relevant precedent, filter candidates through a
+  Context Transfer Analysis (`patterns/README.md`), and transform
+  whatever survives rather than executing it as found.
 
 ---
 

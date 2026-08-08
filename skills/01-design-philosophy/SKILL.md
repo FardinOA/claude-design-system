@@ -96,6 +96,47 @@ recovery, settings) each with its own craft budget. Rank them. Spend
 accordingly. A beautifully designed 404 page next to a broken checkout flow
 is a craft-allocation failure, not a design win.
 
+**Design Precedent Before Invention.** Before designing a major surface
+from a blank page, search accumulated evidence first —
+`patterns/<category>/` and `references/inspiration/` (built by
+`39-website-case-study`) — rather than inventing from taste alone.
+Concretely: find 3-7 patterns plausibly relevant to the surface, name
+the specific problem each one actually solved (not just what it looked
+like), sort them into appropriate and inappropriate for *this* product
+using Decision Tree 6.4, decide explicitly what gets borrowed and what
+must be original, and be able to state why in one sentence per
+decision. A design produced without this step isn't wrong for lacking
+precedent — it's wrong for not knowing whether precedent existed and
+skipping the check anyway. This is not "look at inspiration for a
+vibe" — inspiration-browsing produces mood boards; this produces a
+reasoned decision about what to reuse and what to reject, per pattern.
+
+**Originality Through Transformation.** A reference is evidence of a
+*principle*, never a template to reskin. When a precedent from the
+review above is genuinely relevant, don't copy its execution — trace it
+down to the underlying principle, then re-derive a new execution from
+that principle against *this* product's actual problem:
+
+```
+REFERENCE (a specific pattern that worked somewhere else)
+  ↓
+UNDERLYING PRINCIPLE (why it worked — the mechanism, not the pixels)
+  ↓
+USER PROBLEM (what this product's user actually needs solved)
+  ↓
+NEW PRODUCT CONTEXT (this product's register, constraints, content)
+  ↓
+TRANSFORMED SOLUTION (a new execution of the principle, not the
+  reference's execution with the logo swapped)
+```
+
+Run the result through `11-landing-page-design` §6.3's swapped-logo
+test as the check: if the transformed solution would look just as at
+home on the original reference's product, the transformation didn't
+actually happen — only the surface was redecorated. A transformed
+solution should be traceable back to the principle it came from, and
+unrecognizable as the reference's specific execution.
+
 ---
 
 ## 4. Principles
@@ -154,6 +195,11 @@ is a craft-allocation failure, not a design win.
 - Never let brand/marketing polish stop at the landing page while the
   actual product experience is left generic — the product *is* the brand
   for retained users.
+- Never design a major surface from a blank page when relevant precedent
+  exists in `patterns/` or `references/inspiration/`. Run Design
+  Precedent Review (§3) first — inventing without checking what's
+  already been extracted and rated is how the system re-discovers
+  problems it already has documented answers for.
 
 ---
 
@@ -210,6 +256,46 @@ Does it communicate state, hierarchy, or affordance
          vocabulary. If no clear answer, cut it.
 ```
 
+### 6.4 "Is this reference precedent appropriate to borrow from?"
+
+Run every candidate pattern found during Design Precedent Review (§3)
+through this before deciding to borrow from it. Check the candidate
+against this product on all ten axes — product category, user intent,
+emotional register, information density, business model, conversion
+goal, surface type, interaction model, brand personality, technical
+constraints (the full checklist, with worked examples, lives in
+`patterns/README.md`'s Context Transfer Analysis section, which this
+tree is the design-time entry point for):
+
+```
+How many of the ten axes above genuinely match this product, not just
+superficially resemble it?
+├─ Most axes match, especially register and information density →
+│  HIGH transferability. Borrow the underlying mechanism directly, then
+│  still run it through Originality Through Transformation (§3) before
+│  execution — high transferability licenses reusing the *reasoning*,
+│  never the pixels.
+├─ Some axes match, but at least one major one (register, business
+│  model, or conversion goal) diverges → MEDIUM transferability. The
+│  principle may still apply, but the execution needs real adaptation,
+│  not a light reskin — treat the mismatch as the specific thing
+│  Originality Through Transformation has to resolve.
+├─ Only surface-level similarity (it "looks like" this product's
+│  category but the underlying job is different) → LOW transferability.
+│  Note it as a candidate that's easy to reach for wrongly; borrow
+│  the general idea at most, and say explicitly what's being left
+│  behind and why.
+└─ The pattern's transferability rating is already ★★☆☆☆ or lower in
+   its own `patterns/` file, or a core axis (business model, register)
+   is directly contradictory → DO NOT TRANSFER. Record why it was
+   rejected — that's real design reasoning, not wasted research.
+```
+
+Never skip straight from "I found a pattern that looks relevant" to
+using it — the whole point of Design Precedent Review is that the
+search surfaces candidates, and this tree is what actually decides
+which ones earn a place in the new design.
+
 ---
 
 ## 7. Best Practices
@@ -221,8 +307,14 @@ Does it communicate state, hierarchy, or affordance
 - Rank the product's key "moments" by attention and stakes before starting,
   so craft budget is allocated on purpose, not by whoever designed that
   screen last.
-- Prefer editing an existing pattern to inventing a new one. A new pattern
-  has to earn its place; reuse is free trust.
+- Run Design Precedent Review (§3) before designing any major surface:
+  pull 3-7 candidates from `patterns/<category>/` and
+  `references/inspiration/`, filter them through Decision Tree 6.4, then
+  transform whatever survives through Originality Through Transformation
+  (§3) rather than executing it as found. Prefer editing an existing,
+  appropriately-transferable pattern to inventing a new one from
+  scratch — a new pattern has to earn its place; reuse of a *principle*
+  (never a reused execution) is free trust.
 - Look at the product with color and imagery temporarily stripped
   (grayscale, no icons). If the hierarchy still reads clearly from type
   size/weight and spacing alone, the structure is sound. If it collapses,
@@ -265,6 +357,12 @@ Does it communicate state, hierarchy, or affordance
   product (e.g., a glassmorphic card) without understanding what problem it
   solved there, then applying it somewhere the underlying problem doesn't
   exist.
+- **Inventing without checking precedent.** The mirror image of copying
+  without understanding: designing a surface from scratch without first
+  running Design Precedent Review (§3), and so re-solving a problem
+  `patterns/` already has a rated answer for — or worse, landing on the
+  same generic template shape (§8, "Template shape by default") that
+  precedent review would have surfaced and ruled out on purpose.
 - **Treating polish as the last 10%.** Leaving accessibility, empty states,
   loading states, and error states unstyled until "later," which
   communicates — accurately — that they were an afterthought.
@@ -307,6 +405,9 @@ Does it communicate state, hierarchy, or affordance
 - [ ] Key "moments" ranked by attention and stakes
 - [ ] One sentence written describing what the product should feel like
       compared to its closest competitor
+- [ ] Design Precedent Review run: 3-7 candidates pulled from
+      `patterns/` and `references/inspiration/`, each filtered through
+      Decision Tree 6.4, before any original design work begins
 
 **Before calling a screen/component done:**
 - [ ] Every element on screen can be justified in one sentence
@@ -333,6 +434,7 @@ Score each 1–5. Anything below 4 needs another pass before handoff to
 | Craft allocation | Effort spread evenly regardless of stakes | Effort concentrated on high-attention, high-stakes moments |
 | Distinctiveness | Indistinguishable from a generic template | Recognizably *this* product from structure alone, grayscale |
 | Consistency | One-off flourishes with no recurrence | Character expressed through repeated, systematic choices |
+| Precedent grounding | Designed from scratch with no check against `patterns/` or `references/inspiration/` | Precedent reviewed (§3), transferability rated (Decision Tree 6.4), and any borrowed principle transformed, not copied |
 
 ---
 
