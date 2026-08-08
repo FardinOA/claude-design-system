@@ -238,12 +238,24 @@ Genre Comparison Test.
   made it worth extracting.
 - **Write every extracted pattern to `patterns/<category>/<pattern-
   name>.md`**, using the format in `patterns/README.md`, in addition to
-  including it in this report's Pattern Library section. The report is
-  ephemeral; the file in `patterns/` is what makes the library
-  accumulate across research sessions instead of starting over every
-  time. Check `patterns/<category>/` for existing entries before
-  writing a new one — if a close match already exists, refine it (note
-  the new source) rather than duplicating it.
+  including it in this report's Pattern Library section. `patterns/` is
+  what makes the library accumulate across research sessions instead of
+  starting over every time — this is not optional. Check
+  `patterns/<category>/` for existing entries before writing a new one
+  — if a close match already exists, refine it (note the new source)
+  rather than duplicating it.
+- **When the reference itself is worth keeping** (not just the patterns
+  extracted from it — e.g. it's a rich, multi-lens study someone will
+  want to re-read later), save it under
+  `references/inspiration/<descriptive-name>/`: the source asset
+  itself where a file/URL is actually available (`reference.md` noting
+  it otherwise, with an honest note if the binary couldn't be saved —
+  never fabricate having archived something that wasn't accessible),
+  plus a full `analysis.md` covering every lens in this skill's report
+  structure below. This is a persisted, optional step beyond the
+  always-required pattern-writing above — a quick case study run purely
+  to extract one or two patterns doesn't need its own reference folder;
+  a deep study worth returning to does.
 - Research 5-10 genre-adjacent sites when judging originality, the same
   discipline `33-awwwards-judge` requires for your own work.
 
@@ -383,6 +395,9 @@ Genre Comparison Test.
   skill applies outward.
 - `patterns/README.md` — the format every extracted pattern is written
   to, so the library accumulates across research sessions.
+- `references/inspiration/` — where the source reference and full
+  analysis persist for a deep study worth keeping (§7); kept distinct
+  from `patterns/`, which holds only the interpreted, reusable output.
 - Awwwards, Land-book, Godly, Site of the Day archives — primary source
   material for what's worth studying.
 - AIDA / PAS direct-response copywriting frameworks — the narrative-arc

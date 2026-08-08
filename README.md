@@ -234,7 +234,11 @@ sudo-designer/
 │   ├── apple-hig.md
 │   ├── material3.md
 │   ├── nng.md
-│   └── anti-patterns.md      # cross-cutting index of all 49 skills' §8 sections
+│   ├── anti-patterns.md      # cross-cutting index of all 49 skills' §8 sections
+│   └── inspiration/          # raw references studied by website-case-study
+│       └── <reference-name>/
+│           ├── reference.md  # (or the source asset itself, when saveable)
+│           └── analysis.md
 ├── patterns/                  # accumulating library, populated by website-case-study
 │   ├── hero/
 │   ├── navigation/
@@ -245,7 +249,10 @@ sudo-designer/
 │   ├── onboarding/
 │   ├── empty-states/
 │   ├── motion/
-│   └── search/
+│   ├── search/
+│   ├── buttons/               # component-level, sourced from real shipped code
+│   ├── layout/                # cross-section composition techniques
+│   └── commerce/              # product cards, catalog rows, promo treatments
 └── skills/                   # all 49 skills, each with SKILL.md
     ├── 01-design-philosophy/
     ├── 02-design-tokens/
@@ -287,15 +294,20 @@ sudo-designer/
   `anti-patterns.md` is different in kind — a cross-cutting index of
   every skill's own §8 Anti-patterns section, organized by category
   (decoration, layout, motion, trust, accessibility, ...) instead of by
-  skill, for a fast last-pass check.
+  skill, for a fast last-pass check. `references/inspiration/` is a
+  third kind again — the original, uninterpreted reference material
+  (a screenshot, a site, a provided asset) that a `39-website-case-
+  study` run studied, one subdirectory per reference, kept separate
+  from the *interpreted* output in `patterns/` (§5 of the skill's own
+  process: reference → observation → principle → pattern).
 - **`patterns/`** — an accumulating pattern library, not seeded with
   invented examples. `39-website-case-study` writes every pattern it
   extracts here (in addition to that run's report), so real research
   compounds across sessions instead of starting from zero each time.
-  Ten categories (hero, navigation, footer, pricing, dashboard, forms,
-  onboarding, empty-states, motion, search), each with a `README.md`
-  explaining what belongs there and cross-referencing the skill that
-  governs it.
+  Thirteen categories (hero, navigation, footer, pricing, dashboard,
+  forms, onboarding, empty-states, motion, search, buttons, layout,
+  commerce), each with a `README.md` explaining what belongs there and
+  cross-referencing the skill that governs it.
 
 ## The 49 skills
 

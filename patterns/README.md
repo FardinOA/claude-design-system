@@ -28,7 +28,8 @@ One file per pattern: `patterns/<category>/<kebab-case-pattern-name>.md`
 # <Pattern Name>
 
 **Category:** <hero | navigation | footer | pricing | dashboard | forms
-| onboarding | empty-states | motion | search>
+| onboarding | empty-states | motion | search | buttons | layout
+| commerce>
 **Source:** <site studied>, case study dated <YYYY-MM-DD>
 
 ## Purpose
@@ -74,6 +75,13 @@ reused without care.
   `patterns/buttons/README.md` for its different sourcing rule.
   Cross-references `09-component-design`'s Button Personality Is Not
   Fixed model.
+- **`layout/`** — cross-page/cross-section composition techniques
+  (section-boundary treatments, grid/whitespace strategy) rather than
+  a single component's anatomy — see `patterns/layout/README.md`.
+- **`commerce/`** — product-catalog and transaction-adjacent patterns
+  (product cards, catalog rows, promo treatments) distinct from
+  `pricing/`'s plan/tier-comparison focus — see
+  `patterns/commerce/README.md`.
 
 ## Using this library
 
