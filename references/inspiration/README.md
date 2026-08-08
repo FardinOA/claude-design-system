@@ -546,3 +546,103 @@ Friend and §18/§22's accessibility-risk discussion.
 Full study: `pioneer-corn-revolution/analysis.md`. Extracted patterns:
 `patterns/storytelling/process-demonstration-narrative-arc.md`,
 `patterns/conversion/personalized-scenario-proof-selector.md`.
+
+---
+
+## Nicolai's Template Club
+
+**Directory:** `nicolai-palmkvist-template-club/`
+**Category:** creator/design-tool commerce (Elementor template
+marketplace)
+**Studied:** 2026-08-08
+
+**Important:** the domain currently hosts a template-selling business
+(50+ Elementor templates), not a minimal personal portfolio — flagged
+explicitly in case an earlier version of the site was the reference in
+mind. This study was scoped specifically to color, typography, and
+background/foreground color ratio, per request, and benefited from an
+unusually direct evidence source: Elementor (the WordPress page
+builder) compiles each page's exact colors and fonts into dedicated,
+inspectable CSS files, which this session fetched in full (all six
+referenced on the homepage) and quantitatively analyzed.
+
+**Best references for:**
+- a small, systematic color palette (a blue family + a green family)
+  reused consistently across text, border, and — less often —
+  background roles at a 50+-item catalog scale, rather than one-off
+  colors per item
+- a precise, quantitative answer to "background vs. foreground color
+  ratio": text-color CSS rules outnumber background-color rules
+  roughly 4:1, and — the more interesting nuance — white text is the
+  single most common text color despite the page's dominant canvas
+  being light, because many small saturated micro-surfaces (buttons,
+  badges, cards) each pair a colored background with white text
+  against that light macro-canvas
+- a real, documented case of a page-builder's "official" global design
+  tokens (colors and fonts) being left at factory defaults while a
+  separate, real custom system does the actual work — a concrete
+  design-token-hygiene anti-pattern worth checking for in any
+  page-builder-based audit
+- a restrained, DM-Sans-dominant, medium/semibold-weight type system
+  topping out at 44px — a deliberately non-maximalist scale
+
+**Use when building:** any large, visually-varied product catalog
+needing color-system coherence at scale; any page-builder-based site
+being audited for design-token hygiene.
+
+**Do NOT use as:** a source for this business's specific hex values,
+typeface choices, or catalog content/copy — all explicitly flagged as
+not-for-reuse; nor should the "leave default tokens unused" pattern be
+read as a harmless shortcut — see
+`nicolai-palmkvist-template-club/analysis.md` §27/§28.
+
+Full study: `nicolai-palmkvist-template-club/analysis.md`. Extracted
+patterns: `patterns/layout/small-systematic-catalog-palette.md`.
+
+---
+
+## Nicolai Palmkvist's Portfolio (Live Demo)
+
+**Directory:** `nicolai-palmkvist-portfolio/`
+**Category:** personal/professional design-and-development portfolio
+(dual-purposed as the Template Club's own "Portfolio" template demo)
+**Studied:** 2026-08-08
+
+**Important:** this is a companion study to `nicolai-palmkvist-
+template-club/` — same designer, confirmed *identical* underlying
+Elementor Kit (the same design-token source file), studied specifically
+to compare against the marketplace homepage's color/typography system.
+This resolves the ambiguity flagged in that sibling study: this page,
+not the marketplace homepage, is the personal-portfolio-register
+reference most likely intended if an earlier version of the site was
+in mind.
+
+**Best references for:**
+- a direct, quantitatively-confirmed **register-matching** finding:
+  the same brand's core values (DM Sans, a specific blue `#2F7FFE`, a
+  warm-peach accent `#FFBC7D`) reused across both pages, while scale,
+  weight, and light/dark canvas balance shift deliberately — large
+  (up to 84px), regular-weight, near-evenly-split light/dark here vs.
+  restrained (max 44px), medium/semibold, light-canvas-dominant on the
+  sibling marketplace page
+- an opacity-graded monochrome text hierarchy (white at ~6 distinct
+  opacity levels building primary → secondary → muted → ghost text
+  roles) — a genuinely distinct technique from the sibling study's
+  separate-named-hex-values approach
+- a worked example of comparing two pages sharing *confirmed identical*
+  design tokens as an analytical method, isolating deliberate register
+  choices with unusual confidence
+
+**Use when building:** a personal/professional portfolio needing a
+dark-capable, expressive type system; any multi-product brand deciding
+how much visual consistency vs. per-context adaptation to apply across
+its pages (read alongside the sibling Template Club study for the
+direct comparison).
+
+**Do NOT use as:** a source for this designer's specific hex values,
+exact type scale, or project case-study content; personal/contact
+information encountered during research is deliberately not reproduced
+anywhere in this study.
+
+Full study: `nicolai-palmkvist-portfolio/analysis.md`. Extracted
+patterns: `patterns/layout/opacity-graded-monochrome-text-hierarchy.md`.
