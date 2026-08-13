@@ -305,9 +305,7 @@ Route:
 first if `experience-model.md` doesn't exist yet: site-wide journey,
 category experience model, cross-page section-job map — decided once,
 shared the same way tokens are, not re-derived per page)
-→ `design-territories` (§1.4 — ≥3 divergent directions capable of
-carrying that journey, scored, selected → `design-dna.md`, binding for
-every page below)
+→ `design-territories` (§1.4 — see the four required steps below)
 → `design-tokens`
 → `layout-system`
 → `typography`
@@ -317,6 +315,57 @@ every page below)
 These decisions are shared by every marketing page.
 
 Do not redefine them per page.
+
+## The `design-territories` stage, in full
+
+Site-wide, decided once, and binding on every page below. Four steps,
+in order — none optional:
+
+**1. Category Default Analysis** (`63-design-territories` §5.3), run
+*before* any territory exists. Name the product's real category and
+list the 5 most common visual strategies currently used in it.
+Territories get generated knowing the genre's median, not audited
+against it afterward. Slop is genre-dependent — escaping the AI-SaaS
+defaults (dark, gradient, glow) by landing on the luxury-goods ones
+(beige, serif, oversized whitespace) is the same failure in different
+clothes.
+
+**2. Generate ≥3 territories, divergent on two independent measures.**
+The aesthetic axes (§6.1's ≥3-axis rule) **and** the thesis (§3) — no
+two territories may make the same argument about what the product wins
+on. Three territories that look entirely different while all arguing
+"this product wins on proof" are one territory rendered three times,
+and the axis count cannot detect it.
+
+**3. Score and select**, running the Anti-Bias Check (§6.3). If the
+whole set converged on one lightness strategy — all dark *or* all
+light, flagged on identical terms — state why (§6.1).
+
+**4. Write `design-dna.md` with its Evidence Binding table filled
+FIRST** (§5.2), before the philosophy sections rather than back-filled
+to explain them. Every major decision — base surface, accent,
+typeface, composition, imagery, motion — cites an input that existed
+*before* the decision: `business-context.md`, `product-spec.md`,
+`experience-model.md`, user research, a brand asset, a documented
+behavior. Citing `design-dna.md`, `design-territories.md`, "the
+register," or "best practice" is circular and rejected.
+
+This is the difference between claimed and evidenced specificity. "The
+asymmetric layout reflects the product's non-linear workflow" satisfies
+every prose rule in this command and is worth nothing if no such
+workflow exists — and a sentence like that can be generated for any
+decision, after the fact. A citation either resolves against a file
+already on disk or it doesn't; `validators/specificity-scan.sh`
+resolves them automatically on write.
+
+Then run `64-ai-aesthetic-detector` §4/§5 against the *selected*
+territory before building anything on it. A genericness verdict reopens
+selection — it is never resolved by adjusting a gradient, radius, or
+font on the same structure (`CLAUDE.md` §1.4).
+
+A multi-page site raises the stakes on all of this rather than
+lowering them: a weak direction chosen once is then repeated across
+every page in the sitemap.
 
 ---
 

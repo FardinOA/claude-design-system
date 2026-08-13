@@ -29,6 +29,10 @@ isn't decided yet.
      Level 0-1  → /landing-page or /marketing-site or /dashboard,
                   run exactly as those commands already specify
      Level 2+   → same command, PLUS the immersive routing below
+   Either way that command's design-territories stage (its Phase
+   2A-prime) runs in full — the Immersion Level changes how much
+   visual surface a territory has to carry, never whether one gets
+   chosen. See Step 5.
 5. (Level 2+ only) Immersive routing layered onto that command's
    normal design-system chain — see below
 6. Implementation
@@ -55,7 +59,22 @@ command's own normal chain — not a replacement for it:
 (41-product-strategist → 42-ux-researcher → 43-information-architect
  → 44-product-psychology, if not already done)
         ↓
-45-art-director
+01-design-philosophy      (register + Product Argument — §3)
+        ↓
+63-design-territories     MANDATORY, and BEFORE art-director:
+  §5.3 Category Default Analysis (this product's real category and its
+       5 stock visual strategies, named before any territory exists)
+        ↓
+  ≥3 territories, divergent on BOTH the aesthetic axes (§6.1) and the
+       thesis (§3) — no two arguing the same thing about the product
+        ↓
+  selection + Anti-Bias Check (§6.3) → design-direction.md
+        ↓
+  design-dna.md, Evidence Binding table filled FIRST (§5.2) — every
+       decision citing an input that predates it
+        ↓
+45-art-director           (operationalizes the SELECTED territory;
+                           it does not choose one)
         ↓
 57-immersive-experience   (Experience Map — experience-architecture.md)
         ↓
@@ -87,6 +106,33 @@ Not every step fires at every level — `58-webgl-3d` only at Level 5,
 `22-scroll-storytelling` only at Level 3+, `61-localization-stress-test`
 only if multi-locale. Use conditional routing, never activate every
 skill blindly regardless of the selected level.
+
+**Territories are not optional at any Immersion Level, and they come
+before art direction, not after.** This chain previously opened at
+`45-art-director`, which inverted `CLAUDE.md` §1.4's mandatory
+ordering: art direction *operationalizes* a selected visual direction,
+it does not choose one. Starting there means the direction gets decided
+implicitly, by whatever the art-direction pass reaches for — and what
+it reaches for, unconstrained, is the trained-in median for
+"immersive," which is precisely the dark/cinematic/glow cluster
+`64-ai-aesthetic-detector` exists to reject.
+
+A high Immersion Level makes this *more* important, not less. Level 3-5
+surfaces carry more visual surface area, more motion, and more
+atmosphere — every one of which is somewhere a default can hide. An
+immersive build with no territory stage is not a bolder design; it is
+the genre median with a scroll sequence attached.
+
+For agency, studio, and portfolio surfaces specifically, run
+`63-design-territories` §5.3's Category Default Analysis with real
+rigor: this is the most converged category on the web, and its stock
+answers (oversized display type, custom cursor, horizontal scroll,
+project thumbnail grid, vast whitespace, reveal-on-scroll) are
+well-established enough that assembling them reads as ambition rather
+than as the median. See `65-experience-strategist` §6's Agency/Studio
+model — *"a services page that could belong to any competitor with the
+logo swapped has failed this model regardless of how polished it
+looks."*
 
 ## Step 7 — Gate
 

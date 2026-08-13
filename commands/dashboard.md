@@ -225,9 +225,22 @@ still applies: naming each view's actual task, per this skill's §5
 Section Job Model scoped to task jobs — orient, explain, enable,
 confirm, recover — not persuasion jobs)
 → `design-territories` (§1.4 — ≥3 divergent directions scored and
-selected before tokens; a dashboard's "premium" answer is rarely the
-same territory as a marketing site's, and defaulting it to one anyway
-is the same genericism failure)
+selected before tokens; the answer for a dashboard is rarely the same
+territory as a marketing site's, and defaulting it to one anyway is
+the same genericism failure). Four required steps, per
+`63-design-territories`: **§5.3 Category Default Analysis first**
+(name the real category and its 5 stock strategies before any
+territory exists — for internal tools these are near-black chrome,
+monospace numerics, dense tables, sidebar-plus-topbar, and a blue
+accent), then ≥3 territories divergent on **both** the aesthetic axes
+(§6.1) **and** the thesis (§3), then selection with the Anti-Bias
+Check (§6.3), then `design-dna.md` with its **Evidence Binding table
+filled first** (§5.2 — every decision citing an input that predates
+it; circular citations to `design-territories.md` or "the register"
+are rejected). A dashboard's evidence is unusually concrete: real
+data shapes, actual row counts, observed session length, the tasks
+in `experience-model.md`. There is little excuse for an unbound
+decision here.
 → `design-tokens`
 → `layout-system`
 → `dashboard-design`
