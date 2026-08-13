@@ -109,8 +109,22 @@ Before touching implementation, verify:
 
 * [ ] Serious ↔ playful explicitly defined
 * [ ] Quiet ↔ loud explicitly defined
-* [ ] Premium ↔ accessible explicitly defined
+* [ ] Understated ↔ expressive explicitly defined
 * [ ] Warm ↔ clinical explicitly defined
+
+Note there is deliberately no "premium ↔ accessible" axis — see
+`01-design-philosophy` §3. Premium names an evaluation of finished
+work, not a direction, and having it on an axis pointed every ambitious
+product at the same trained-in median before any product fact was
+consulted.
+
+### Product Argument
+
+* [ ] What the product *wins on* is stated (evidence / instrument /
+  expertise / craft / something specific to it), not an aesthetic
+  adjective — `01-design-philosophy` §3's Product Argument.
+* [ ] The selected territory's thesis matches that argument, and no two
+  explored territories shared a thesis (`63-design-territories` §3).
 
 ### Product Position
 
@@ -378,9 +392,12 @@ journey, not the palette.
 Run `65-experience-strategist` §9 in full against the shipped, rendered
 surface:
 
-* [ ] The ten-lens critique table (Product/UX/Narrative/Brand/Visual/
-  Originality/Premium/Motion/Accessibility/Performance) run with
-  evidence, not impression.
+* [ ] The eleven-lens critique table (Product/UX/Narrative/Brand/Visual/
+  Originality/Specificity/Craft/Motion/Accessibility/Performance) run
+  with evidence, not impression. The Specificity lens runs the
+  Swappable Design Test against the *journey*; the lens formerly named
+  "Premium" is now "Craft," since its question was always craft-to-
+  positioning fit.
 * [ ] The Final Quality Test's six questions answered explicitly against
   the shipped result, not the plan.
 * [ ] If question 6 ("does this feel like the same AI-generated premium

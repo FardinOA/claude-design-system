@@ -439,7 +439,8 @@ Run every dimension; do not accept the first design:
 | Brand | Does it communicate the intended positioning? |
 | Visual | Does it have a coherent visual language (feeds `64-ai-aesthetic-detector`)? |
 | Originality | Does the *journey* feel generic, independent of how the palette looks? |
-| Premium | Does the craft justify the positioning this specific product claims (`63-design-territories` §1's core question)? |
+| Specificity | Could this experience only have been designed for this product? Run the Swappable Design Test (`34-design-review` §3) against the journey, not just the visuals: strip the branding — would a competitor's site have this same sequence of sections doing these same jobs? Then cross-category — hand the structure to a law firm, a sneaker brand, a medical device, a developer tool, a restaurant; if it survives all five, it is a genre's journey, not this product's. |
+| Craft | Does the execution justify the positioning this specific product claims (`63-design-territories` §1's core question)? Note this lens was previously named "Premium" — the question was always about craft-to-positioning fit, and the old label invited scoring the aspiration instead of the fit. |
 | Motion | Does motion add meaning, or decorate (`19-motion-principles`)? |
 | Accessibility | Can people actually use it? |
 | Performance | Is the experience technically responsible? |
@@ -623,7 +624,7 @@ conversion mechanics — never visual identity itself.
       template.md`)
 
 **Before implementation:**
-- [ ] §9's full critique run across all ten lenses
+- [ ] §9's full critique run across all eleven lenses
 - [ ] Final Quality Test's six questions answered explicitly
 - [ ] Any REJECT routed through §9.1's patch-vs-re-imagine tree, not
       patched blind

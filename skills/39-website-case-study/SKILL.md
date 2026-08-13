@@ -941,7 +941,7 @@ significant motion by trigger/what-changes/direction/purpose and
 whether it communicates something or is decorative; scroll-driven
 narrative via `22-scroll-storytelling`'s vocabulary; **emotional
 register** across nine axes — serious↔playful, quiet↔loud,
-premium↔accessible, warm↔clinical, editorial↔functional,
+understated↔expressive, warm↔clinical, editorial↔functional,
 traditional↔experimental, minimal↔expressive, trustworthy↔energetic,
 crafted↔technical — each with a stated *why*, never "premium" used as
 its own explanation; **psychology** — which of curiosity, anticipation,

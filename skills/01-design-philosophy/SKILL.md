@@ -79,10 +79,31 @@ that already says the same thing).
 
 **The Emotional Register.** Before any pixel, decide what the product should
 *feel* like on a small set of axes: serious ↔ playful, quiet ↔ loud,
-premium ↔ accessible, warm ↔ clinical. A fintech dashboard and a kids'
+understated ↔ expressive, warm ↔ clinical. A fintech dashboard and a kids'
 learning app should never converge on the same type scale, motion timing, or
 color saturation even if both are "well designed." Write the register down.
 Refer back to it when a decision feels arbitrary.
+
+Note what is deliberately *not* an axis here: **premium ↔ accessible**,
+which this model used to include. "Premium" is an evaluation someone
+makes about finished work, not a direction you can point at — putting
+it on an axis meant every product aiming high got pointed at the same
+trained-in median (dark, gradient, glass, oversized type) before a
+single product fact was consulted. Loudness, warmth, and restraint are
+real, choosable feelings; price positioning is a business fact that
+belongs in `business-context.md`, and it constrains *material and
+content* decisions, never a palette directly.
+
+**The Product Argument.** Register says how it should feel. This says
+what it has to *prove*, and it is the more load-bearing of the two —
+a design can hit the right feeling and still be interchangeable with
+any competitor's. Name what the product actually wins on: **evidence**
+(proof, data, track record), **instrument** (its own behavior, watched
+working), **expertise** (judgment only this team has), **craft** (how
+it's made — materials, process, provenance), or something else
+specific to it. This is what `63-design-territories` diverges on;
+territories that share an argument are one territory with a palette
+slider, however different they look.
 
 **Signal vs. Noise.** Every pixel is either signal (communicates something
 the user needs) or noise (everything else, including most decoration).
@@ -405,7 +426,7 @@ which ones earn a place in the new design.
 
 **Before any visual work starts:**
 - [ ] Emotional register written down (serious↔playful,
-      quiet↔loud, premium↔accessible, warm↔clinical)
+      quiet↔loud, understated↔expressive, warm↔clinical)
 - [ ] Key "moments" ranked by attention and stakes
 - [ ] One sentence written describing what the product should feel like
       compared to its closest competitor

@@ -266,14 +266,45 @@ Options:
 - Purchase directly
 - Join a waitlist
 
-### Register
+### Product Argument
+
+The load-bearing question of this phase. What does this product
+actually win on — what does the design have to *prove*?
 
 Options:
 
-- Serious & premium
-- Playful & accessible
-- Clinical & trustworthy
-- Bold & loud
+- Evidence — proof, data, benchmarks, track record
+- Instrument — its own behavior, shown working
+- Expertise — judgment or knowledge only this team has
+- Craft — how it's made: materials, process, provenance
+
+Not a closed set. If the real argument is access, relief, speed, or
+something else specific to this product, name that instead.
+
+An aesthetic answer — "premium," "modern," "clean," "high-end" — is
+**not acceptable here**. Per `CLAUDE.md` §2 those name evaluations of
+finished work, not directions to work toward, and accepting one at
+this step is exactly how every later decision defaults to the
+trained-in median. `63-design-territories` diverges on this answer, so
+a vague one produces vague territories.
+
+---
+
+### Register
+
+How it should *feel*, on `01-design-philosophy` §3's axes. Secondary to
+the argument above — a design can land the right feeling and still be
+interchangeable with any competitor's.
+
+Options:
+
+- Serious & restrained
+- Bold & expressive
+- Clinical & precise
+- Warm & informal
+
+"Premium" is deliberately not an option here. It names an outcome, not
+a feeling that can be designed toward.
 
 ### Brand Assets
 

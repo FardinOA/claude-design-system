@@ -59,7 +59,7 @@ can all be premium — and should not converge on the same palette,
 composition, or material language to get there.
 
 `01-design-philosophy` sets the emotional register (serious↔playful,
-quiet↔loud, premium↔accessible, warm↔clinical) and the moments worth
+quiet↔loud, understated↔expressive, warm↔clinical) and the moments worth
 craft. It does not yet answer what *visual world* expresses that
 register for this specific product — and skipping straight from
 register to tokens is exactly how the register gets satisfied only in
@@ -139,6 +139,38 @@ means at least 3 axes flip between any pair of surviving territories —
 this is the concrete, checkable version of Non-Negotiable Rule #2's
 "substantially different" requirement (Decision Tree 6.1).
 
+**Divergent Theses, Not Divergent Moodboards.** Axis independence is
+necessary but *not sufficient*, and this is the failure mode that
+survives every other check in this skill. All ten axes above are
+aesthetic. Three territories can flip light/dark, warm/cool, and
+geometric/organic — clearing the ≥3-axis bar cleanly — and still be
+three moodboards for the same unexamined argument, because nothing so
+far has asked what each territory is *claiming about the product*.
+
+Every territory's `thesis` field must therefore state a different
+**argument the design makes on the product's behalf**, derived from
+`01-design-philosophy` §3's Product Argument. Not a mood. A claim:
+
+| Territory | Thesis (the argument) | Wins if the product's edge is |
+|---|---|---|
+| Evidence | Composition is information-led and dense; the design's job is to let a skeptic verify | proof, data, track record |
+| Instrument | The product's own interface *is* the visual language; the design gets out of its way and shows it working | behavior, capability |
+| Editorial | Content and narrative lead; typography and rhythm carry authority | knowledge, judgment, taste |
+| Provenance | Material, process, and origin are shown; texture and photography do the arguing | craft, sourcing, making |
+
+These four are illustrative, not a menu to pick from — a product whose
+edge is *relief* or *access* deserves a thesis named for that. What is
+required is that no two surviving territories share a thesis. Two
+territories arguing "this product wins on proof," one dark and one
+light, are one territory rendered twice.
+
+**Why this ordering matters:** a thesis constrains the aesthetics
+(Evidence pushes toward density and tabular clarity; Provenance pushes
+toward photography and texture), but aesthetics never constrain a
+thesis. Generating moodboards first and retrofitting theses onto them
+produces exactly the fake diversity §6.1 exists to catch, one level
+deeper where the axis count can't see it.
+
 **The Swapped-Product Test.** Extend `design-philosophy`'s swapped-logo
 test one level up: would this territory's central idea make just as
 much sense for a *different* product that happens to share the same
@@ -177,14 +209,23 @@ and narrative fit — not "which mockup do I personally like more."
    same way `product-spec.md` is binding per `CLAUDE.md` §1.2.
    Downstream work that contradicts it raises a **DESIGN DNA CONFLICT**
    (§6.4), never a silent reinterpretation.
-5. **A light interface is never scored as inherently less premium than
-   a dark one.** If dark mode wins, it wins on stated product reasons,
-   not by default advantage.
+5. **Neither lightness strategy carries a default advantage.** A light
+   interface is never scored as inherently less accomplished than a
+   dark one, and dark is never penalized as trying too hard. Whichever
+   wins, wins on stated product reasons (§6.1's lightness-strategy
+   diversity rule; §6.3's Anti-Bias Check).
 6. **Every design decision traces to product + audience + positioning +
    psychology + usability + narrative.** "Because it looks premium" is
    not a sufficient reason for any individual decision, and is
    rejected the same way an unjustified visual element is rejected in
    `01-design-philosophy` §5.
+7. **No two surviving territories share a thesis** (§3's Divergent
+   Theses; §6.1's second check). Divergent aesthetics carrying one
+   unexamined argument is fake diversity that the axis count cannot
+   detect.
+8. **An adjective is not a reason** (§5.1). Every visual decision pairs
+   its description with a mechanism traceable to something concrete
+   about this product.
 
 ---
 
@@ -216,6 +257,59 @@ developer-tools product with a genuinely technical, night-shift-coder
 audience may earn dark mode; a data-forward analytics product may earn
 a controlled gradient as a semantic data-viz device. The rule is the
 burden of proof, run through Decision Tree 6.2, not a blacklist.
+
+### 5.1 No Moodboard Reasoning
+
+The list above bans default *elements*. This bans the default *reason*,
+which is the more load-bearing half — a banned element is easy to swap,
+but reasoning-by-adjective regenerates the whole aesthetic from
+scratch every time it's allowed through.
+
+These words carry no design information on their own and may never
+stand as the justification for a decision:
+
+```
+premium        sophisticated   elegant       modern
+sleek          luxurious       high-end      polished
+clean          refined         striking      stunning
+futuristic     cutting-edge    immersive     cinematic
+beautiful      impressive      professional  award-worthy
+```
+
+They are not banned from the vocabulary — they are banned from the
+*because* position. Each must be followed by a mechanism that traces
+to something concrete and checkable about this product: its actual
+behavior, its real content structure, its audience's documented
+context, brand history, a physical metaphor the product genuinely
+involves, an industry convention being deliberately broken, an
+existing brand asset, a real data shape, or a specific competitive
+distinction.
+
+The test is substitution: **if the sentence would still be true after
+swapping in a different product in the same category, it is a
+moodboard sentence, not a reason.**
+
+> ❌ "Warm ivory creates a sophisticated editorial feel."
+>
+> True of any editorial product. Says nothing. Rejected.
+
+> ✅ "The primary surface is warm ivory rather than white because this
+> is a research workspace used for hour-long reading sessions, and the
+> paper association pulls it away from the dashboard category its
+> users are actively trying to escape."
+>
+> Traces to product behavior (long reading sessions), audience context
+> (escaping dashboards), and a physical metaphor (paper). Swapping in
+> a different product breaks the sentence. Accepted.
+
+Note the second example still contains no banned adjective at all —
+that is typical. Reasoning that starts from the product rarely needs
+the words in the first place; reaching for them is usually the signal
+that the product wasn't consulted.
+
+This rule is enforced mechanically by `validators/specificity-scan.sh`
+against `design-dna.md`, per `CLAUDE.md` §6 — it is not left to
+whether a generation pass remembers to be rigorous.
 
 - Never let two territories in the same set differ on fewer than 3 of
   §3's axes — that's a palette swap, not a territory (Decision Tree 6.1).
@@ -255,7 +349,8 @@ human/technological, architectural/expressive, tactile/digital,
 monochrome/chromatic, plus any product-specific axis introduced).
 
 Axes differing ≥ 3
-├─ Yes → Genuinely distinct territories. Proceed.
+├─ Yes → Necessary bar cleared. Continue to the thesis check below —
+│        do NOT stop here.
 └─ No, 0-2 axes differ →
    FAKE DIVERSITY. This is one territory with a color/type slider.
    Example of exactly this failure:
@@ -268,6 +363,42 @@ Axes differing ≥ 3
    light/dark AND editorial/technical AND photographic/interface-led
    simultaneously), and re-run this check.
 ```
+
+**Then, the check the axis count cannot make** (§3's Divergent Theses):
+
+```
+Do any two surviving territories share a THESIS — the same argument
+about what the product wins on?
+
+├─ No, every thesis is a different argument → Genuinely distinct
+│  territories. Proceed to scoring (6.3).
+└─ Yes →
+   DEEPER FAKE DIVERSITY — the kind that clears the axis count.
+   Example of exactly this failure:
+     Territory A: dark, technical, dense    → "wins on proof"
+     Territory B: light, editorial, spacious → "wins on proof"
+     Territory C: warm, organic, photographic → "wins on proof"
+   Nine axes moved. All three make the same argument, so all three
+   are the same territory wearing different clothes, and whichever
+   wins will produce a design interchangeable with the other two.
+   Keep the strongest one, and generate replacements arguing something
+   genuinely different about the product (§3's table for the shape of
+   a real alternative).
+```
+
+**Lightness-strategy diversity.** If two or more surviving territories
+share the same lightness strategy (all dark, or all light), that set
+requires an explicit stated reason before selection proceeds — the
+convergence is evidence of a reach for a default until shown otherwise.
+
+This rule is deliberately **symmetric and is not a quota.** It does not
+require that a light territory exist before a dark one may be selected;
+such a rule would mandate a visual outcome and privilege light, which
+is the same error as the dark-is-premium bias, merely inverted, and it
+contradicts §6.3's Anti-Bias Check. What is required is that
+convergence — in either direction — be *noticed and justified* rather
+than absorbed silently. Three light territories are exactly as
+suspicious as three dark ones.
 
 ### 6.2 The 15-Field Territory Template
 

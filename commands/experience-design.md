@@ -165,7 +165,7 @@ shown → how, in `templates/experience-model-template.md` §8.
 
 # PHASE 7 — EXPERIENCE CRITIQUE
 
-Run `65-experience-strategist` §9 in full — the ten-lens table, then
+Run `65-experience-strategist` §9 in full — the eleven-lens table, then
 the Final Quality Test's six questions, in order. This is independent
 of, and runs before, `64-ai-aesthetic-detector`'s visual-pattern
 critique (which hasn't got anything to check yet — no territory has
