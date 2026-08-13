@@ -341,6 +341,31 @@ design-philosophy
 → color-system
 → component-design
 
+## The `design-territories` stage, in full
+
+Decided once here and binding on every surface below — marketing, app,
+and admin alike. Four steps, per `63-design-territories`:
+
+1. **§5.3 Category Default Analysis, before any territory exists** —
+   name the product's real category and its 5 most common visual
+   strategies. Slop is genre-dependent, so escaping one genre's stock
+   answers by landing on another's is not originality.
+2. **≥3 territories divergent on two independent measures** — the
+   aesthetic axes (§6.1's ≥3-axis rule) *and* the thesis (§3). No two
+   may make the same argument about what the product wins on.
+3. **Score and select** with the Anti-Bias Check (§6.3); if the set
+   converged on one lightness strategy in either direction, say why.
+4. **`design-dna.md`, Evidence Binding table filled first** (§5.2) —
+   every major decision citing an input that existed *before* it.
+   Circular citations (`design-territories.md`, "the register", "best
+   practice") are rejected, and
+   `validators/specificity-scan.sh` resolves the rest automatically.
+
+A product spanning marketing, app, and admin surfaces makes this more
+load-bearing than a single page does: one weak direction chosen here
+propagates to every surface, and the marketing site is where it will
+be judged.
+
 ---
 
 ## Design Philosophy
