@@ -655,3 +655,37 @@ generic default:
 They're wired into §1's routing table, `commands/experience-design.md`,
 and `commands/aesthetic-gate.md` §6 directly, not left as
 reference-only documentation.
+
+## 6. Enforcement — the rules that are not advisory
+
+Everything above this section is instruction: it works only when it's
+read and followed. Three checks are not, because they execute. They are
+registered in `hooks/hooks.json` and run whether or not any skill was
+consulted, which is the point — a generation pass can narrate
+compliance ("selected Territory B") and still emit the trained-in
+default. A hook cannot be narrated past.
+
+| Check | Fires | Effect |
+|---|---|---|
+| `validators/design-dna-gate.sh` | `PreToolUse` on `Write` of a design surface (`.tsx/.jsx/.vue/.svelte/.astro/.css/.scss`) | **Blocks** the write if no `design-dna.md` exists — §1.4's "no UI before Visual Territories," made non-optional. `Edit` is exempt; tests/configs/`globals.css` are exempt. |
+| `validators/slop-scan.sh` | `PostToolUse` on `Write`/`Edit` | **Reports back** to the agent when ≥3 generic-aesthetic clusters co-occur (dark surface, cool/violet gradient, glow, glassmorphism, pill badge, giant centered hero, fade-up-only motion) — `64-ai-aesthetic-detector`'s combination rule, executable. |
+| `validators/token-scan.sh` | Manual / CI | Raw hex and px leaks (§2's "tokens before values"). |
+
+Both hooks **fail open** on infrastructure problems (no `jq`, unparseable
+payload) and closed on design violations — a hook that blocks work for
+its own reasons gets disabled, and a disabled hook enforces nothing.
+
+Deliberate waivers, for work that genuinely isn't design-led:
+
+```sh
+touch .no-design-dna                    # per project: skip the DNA gate
+export SUDO_DESIGNER_SKIP_DNA_GATE=1    # per session
+export SUDO_DESIGNER_SKIP_SLOP_SCAN=1   # per session
+export SUDO_DESIGNER_SLOP_THRESHOLD=4   # default 3 clusters
+```
+
+A waiver is a stated decision, not a workaround. Per §1.4, the response
+to a slop-scan finding is never a hue/radius/font patch on the same
+structure — it's either pointing at the `design-dna.md` clause that made
+each cluster a product-specific decision, or returning to
+`63-design-territories`.
