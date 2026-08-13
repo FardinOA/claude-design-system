@@ -340,7 +340,7 @@ Does this need to be interrupted mid-animation by rapid re-triggering
   concept is directly mirrored from; both gate a "how much" dial by
   product register instead of a single universal default.
 - `01-design-philosophy` §3 — the register axes (serious↔playful,
-  quiet↔loud, premium↔accessible, warm↔clinical) that decide which
+  quiet↔loud, understated↔expressive, warm↔clinical) that decide which
   damping ceiling a product should use.
 - Material Design motion guidelines — origin/destination and duration
   principles.

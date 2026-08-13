@@ -438,6 +438,23 @@ a REJECT verdict on a surface-only fix.
 
 ## 2. Non-negotiables
 
+- **Do not optimize for "premium," "beautiful," "modern," or
+  "immersive." Optimize for a design that could only have been made
+  for this product.** This is the first non-negotiable because it
+  reframes every other one. Dark mode, gradients, glass, oversized
+  type, cinematic motion, asymmetry, editorial layout, minimalism, and
+  whitespace are all *neutral tools* — none is evidence of quality or
+  of premium positioning by itself. A design that could be convincingly
+  reused for another product without changing its structural logic is
+  generic no matter how polished it is, and polish is not a defense
+  (§3's hierarchy puts specificity above aesthetic quality for exactly
+  this reason). When a visual decision cannot be traced to product
+  behavior, audience, content, brand, business objective, or a specific
+  user problem, remove it. When a design feels premium but not
+  product-specific, reject it. "Premium" is an evaluation someone makes
+  of finished work — never a direction to work toward, never an
+  acceptable answer to "what should this look like," and, per
+  `63-design-territories` §5.1, never a reason in its own right.
 - **Nothing ships without its review skill.** A landing page is not done
   after `design-review`; it needs `awwwards-judge` if it's meant to stand
   out, and `apple-judge` as a third, distinct bar — reduction, not
@@ -546,10 +563,23 @@ Performance
         >
 Engineering correctness
         >
+Product specificity (the Swappable Design Test — 34-design-review §3,
+awwwards-judge §3.4)
+        >
 Aesthetic quality (apple-judge, design-review distinctiveness)
         >
 Spectacle (awwwards-judge)
 ```
+
+**Product specificity is a separate tier from product correctness, and
+sits above aesthetic quality on purpose.** Correctness asks "does this
+work"; specificity asks "could this only have been made for this
+product." A surface can be entirely correct — accurate copy, working
+flows, real data — and still be a design borrowed wholesale from a
+genre. Placing specificity above aesthetic quality is what makes
+**a beautiful generic design a failing result rather than a passing
+one**; without that ordering, polish reliably argues its way past
+interchangeability, because polish is the easier thing to see.
 
 The higher tier wins by default. An exception requires the user to
 explicitly prioritize the lower tier for that surface (e.g. "this is
@@ -669,7 +699,21 @@ default. A hook cannot be narrated past.
 |---|---|---|
 | `validators/design-dna-gate.sh` | `PreToolUse` on `Write` of a design surface (`.tsx/.jsx/.vue/.svelte/.astro/.css/.scss`) | **Blocks** the write if no `design-dna.md` exists — §1.4's "no UI before Visual Territories," made non-optional. `Edit` is exempt; tests/configs/`globals.css` are exempt. |
 | `validators/slop-scan.sh` | `PostToolUse` on `Write`/`Edit` | **Reports back** to the agent when ≥3 generic-aesthetic clusters co-occur (dark surface, cool/violet gradient, glow, glassmorphism, pill badge, giant centered hero, fade-up-only motion) — `64-ai-aesthetic-detector`'s combination rule, executable. |
+| `validators/specificity-scan.sh` | `PostToolUse` on `design-dna.md` / `design-territories.md` | **Reports back** on reasoning-by-adjective (`63-design-territories` §5.1's No Moodboard Reasoning), lightness-strategy convergence in either direction (§6.1), and fewer than 3 stated theses (§3). Runs at authoring time, when a fix costs three lines of prose. |
 | `validators/token-scan.sh` | Manual / CI | Raw hex and px leaks (§2's "tokens before values"). |
+
+**What is deliberately not automated.** `slop-scan.sh` enumerates known
+clusters, so it catches the current generation of defaults and will
+decay as those shift. The durable check is the **Swappable Design
+Test** (`34-design-review` §3, `awwwards-judge` §3.4): strip the
+branding and ask whether the design could belong to a competitor, then
+whether its logic would survive being handed to a law firm, a sneaker
+brand, a medical device, a developer tool, and a restaurant. That
+requires judgment and lives in the judges, not in a grep. Likewise,
+`specificity-scan.sh` can tell that a sentence never claimed a
+mechanism; it cannot tell whether a claimed mechanism is true of the
+product. Both scanners narrow the gap. Neither closes it, and neither
+is a substitute for `/aesthetic-gate` actually running.
 
 Both hooks **fail open** on infrastructure problems (no `jq`, unparseable
 payload) and closed on design violations — a hook that blocks work for

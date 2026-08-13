@@ -72,6 +72,37 @@ atmosphere, product storytelling, visual metaphor, interaction, motion,
 content, or anticipation — or is it simply empty because the design ran
 out of things to say? See Decision Tree 6.3.
 
+**The Swappable Design Test.** The Distinctiveness category is scored
+against this, and it is the one check in this skill that a design can
+fail while passing every other category at 9+. Two stages:
+
+1. *Same category.* Remove the logo, product name, copy, imagery, and
+   brand colors. Could this exact layout plausibly belong to another
+   company in the same category? If yes → Distinctiveness fails,
+   regardless of how well-crafted the result is.
+2. *Cross category.* Substitute a completely unrelated product — a law
+   firm, a sneaker brand, a medical device, a developer tool, a
+   restaurant — and ask whether the design *logic* still makes equal
+   sense. If it works for all five, the composition expresses a genre,
+   not this product.
+
+Stage 2 is what makes this durable. Checking a design against a list of
+known-generic patterns only ever catches the previous generation's
+defaults; a design can avoid every one of them and still be a stock
+answer borrowed from a different genre. Asking "could this have been
+made for anything else" doesn't go out of date.
+
+**Remove the Decoration.** Before scoring Distinctiveness, mentally
+strip gradients, shadows, blur, glow, animation, imagery, and
+decorative shapes. Evaluate what remains: typography, composition,
+spacing, hierarchy, information architecture, interaction model. If the
+design becomes ordinary once the effects are gone, the effects *were*
+the design — decoration standing in for design thinking. Craft that
+survives this strip is real; craft that doesn't was a finish applied to
+a generic structure. This is the cheapest available test for the
+difference, and it is why Distinctiveness is scored after it rather
+than before.
+
 ---
 
 ## 4. Principles

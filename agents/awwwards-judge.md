@@ -127,10 +127,33 @@ restated impression:
 3. **Interaction** — does scroll choreography, spatial transition,
    interactive storytelling, or state transition contribute to identity
    — or is animation present merely because animation is easy to add?
-4. **Product specificity — swapped-logo test.** If a competitor replaced
-   the logo and product name, would the design still make identical
-   sense? If yes, the page lacks sufficient product-specific visual
-   identity.
+4. **Product specificity — the Swappable Design Test, both stages.**
+   Run stage 1 always; run stage 2 whenever stage 1 passes, because
+   stage 1 alone has a known blind spot (see below).
+
+   *Stage 1 — same category.* Strip the logo, product name, copy,
+   imagery, and brand colors. Could this exact layout plausibly belong
+   to another company in the same category? If yes → fail.
+
+   *Stage 2 — cross category.* Substitute a completely different
+   product and ask whether the **design logic** still makes equal
+   sense. Name five deliberately unrelated ones — e.g. a law firm, a
+   sneaker brand, a medical device, a developer tool, a restaurant. If
+   the composition works equally well for all five, it is not
+   expressing this product; it is expressing a genre.
+
+   Stage 2 exists because stage 1 can be passed by a design that is
+   merely *unusual for its category* while still being a stock answer
+   somewhere else. A cream-and-serif editorial composition is unusual
+   for enterprise SaaS and completely generic in publishing — it
+   escapes stage 1 and fails stage 2. Judging only against known
+   generic patterns catches last year's defaults; asking whether the
+   design could have been made for anything else does not decay.
+
+   Report the stage 2 result as a sentence naming which substitutions
+   still work, not as a verdict word: "works unchanged for the law firm
+   and the developer tool; breaks for the restaurant" is a finding.
+   "Passes" is not.
 5. **Craft investment** — identify the one area (hero, product
    demonstration, scroll sequence, typography, interaction, transition,
    visualization) that clearly received disproportionate craft

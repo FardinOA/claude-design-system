@@ -142,7 +142,7 @@ as confidence; dilution reads as decoration.
 
 ```
 Where does the product's register sit (design-philosophy §3) on
-quiet↔loud and premium↔accessible?
+quiet↔loud and understated↔expressive?
 ├─ Quiet / premium / clinical → Cap saturation lower (muted, desaturated
 │  brand tones); reserve any high-saturation moment for a single
 │  critical CTA only.
