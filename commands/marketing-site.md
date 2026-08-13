@@ -270,6 +270,13 @@ Decide the following ONCE:
 Route:
 
 `design-philosophy`
+→ `experience-strategist` (`CLAUDE.md` §0 — run `/experience-design`
+first if `experience-model.md` doesn't exist yet: site-wide journey,
+category experience model, cross-page section-job map — decided once,
+shared the same way tokens are, not re-derived per page)
+→ `design-territories` (§1.4 — ≥3 divergent directions capable of
+carrying that journey, scored, selected → `design-dna.md`, binding for
+every page below)
 → `design-tokens`
 → `layout-system`
 → `typography`
@@ -722,6 +729,11 @@ product / landing page / marketing site" row:
 (`product-strategist` → `ux-researcher` → `information-architect`, if
 not already established in Phase 1/1D above)
 → `design-philosophy`
+→ `experience-strategist` (already run once in Phase 2 above — reuse
+the same `experience-model.md`'s site-wide journey and per-page section
+jobs, do not re-derive per page)
+→ `design-territories` (already run once in Phase 2 above — reuse the
+same `design-dna.md`, do not re-select per page)
 → `art-director`
 → `design-tokens`
 → `layout-system`

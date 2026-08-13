@@ -8,8 +8,12 @@ description: Use this skill first, before any other design or UI work, whenever 
 **Role modeled:** Design Director
 **Consulted:** first, always, before any token, layout, or component decision
 **Depends on:** nothing — this is the root
-**Feeds into:** every other skill in `design/`, `motion/`, and the visual
-half of `engineering/`
+**Feeds into:** `65-experience-strategist` (the register and moments
+established here are what the journey and category experience model
+get designed against) and, through it, `63-design-territories` (whose
+territory generation and selection are scored against both this
+skill's register and `65`'s journey), and through both, every other
+skill in `design/`, `motion/`, and the visual half of `engineering/`
 
 ---
 
@@ -453,7 +457,12 @@ Score each 1–5. Anything below 4 needs another pass before handoff to
 
 ---
 
-**Next skill in build order:** `02-design-tokens` — translates the register
-and hierarchy decisions made here into the concrete, closed set of values
-(color, type, spacing, radius, shadow, motion) that every later skill must
-draw from.
+**Next skill in build order:** `65-experience-strategist` — takes the
+register and hierarchy decisions made here and turns them into a user
+journey, a category-aware experience model, and a section-job map
+(`experience-model.md`) *before* `63-design-territories` generates and
+scores at least 3 genuinely divergent visual directions capable of
+carrying that journey. That territory's output (`design-dna.md`) is
+what `02-design-tokens` then translates into the concrete, closed set
+of values (color, type, spacing, radius, shadow, motion) every later
+skill must draw from. See `CLAUDE.md` §0 for the full sequence.

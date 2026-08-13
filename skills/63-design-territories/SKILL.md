@@ -1,0 +1,551 @@
+---
+name: design-territories
+description: Mandatory stage between experience-strategist and art-director/design-tokens, whenever a product's visual direction hasn't been chosen yet. Generates at least 3 genuinely different visual territories (diverging on light/dark, warm/cool, editorial/technical, dense/spacious, geometric/organic, and more — not just hue), critiques each against the product AND against the journey experience-strategist defined, selects one with stated reasons, and produces the binding Design DNA contract every downstream skill must build from. Trigger before any token, layout, or component decision on a new product, landing page, marketing site, or dashboard — even when the request just says "make this look premium." This is the stage that stops "premium" from silently meaning "dark navy with a blue gradient" on every project.
+---
+
+# Skill 63 — Design Territories
+
+**Role modeled:** Design Director running a divergent concepting phase —
+the way an agency produces three real concept boards before a client
+picks one, not the way a single designer free-associates to their
+first idea and polishes it.
+
+**Consulted:** immediately after `65-experience-strategist` has
+produced `experience-model.md` (journey, category experience model,
+section-job map — itself built on `01-design-philosophy`'s emotional
+register and psychology), before `45-art-director` or
+`02-design-tokens` touch anything — this is the gap in the pipeline
+where the generic aesthetic used to enter by default.
+
+**Depends on:** `01-design-philosophy` (register, ranked moments,
+principles), `65-experience-strategist` (`experience-model.md` — the
+journey and narrative every territory must be capable of carrying;
+see §7's note on this), `business-context.md` / `product-spec.md` if
+they exist (`templates/business-context-template.md`,
+`templates/product-spec-template.md`), `44-product-psychology` if a
+conversion flow is involved (the anxiety/mechanism this skill's
+territories must each be able to resolve).
+
+**Feeds into:** `45-art-director` (imagery/material operationalization
+of the selected territory — not a second, competing mood-board
+process), `02-design-tokens` (the closed token set is *derived from*
+the winning territory, not invented independently),
+`64-ai-aesthetic-detector` (checks the selected territory, and later
+the shipped build, against this record), every other Design/Motion
+skill downstream (`03-layout-system` through `23-microinteractions` all
+inherit the Design DNA this skill produces).
+
+---
+
+## 1. Purpose
+
+Ask an unconstrained system to make something "premium," "modern," or
+"high-end" enough times and it converges on the same answer: dark
+background, navy/black surfaces, a blue-to-purple gradient, a giant
+centered hero, a glowing orb, a floating dashboard mockup, glass cards,
+pill badges. Not because that combination is actually premium — because
+it's the median of what "premium tech product" looks like in the
+training distribution, and nothing in the pipeline ever asked whether
+*this* product should look like the median.
+
+**Premium is not a design style. It is a perception outcome.** The
+question this skill exists to force is not "what does premium look
+like" — it's "what would make *this* audience, evaluating *this*
+product, in *this* context, perceive it as premium, trustworthy,
+serious, delightful, or whatever the register actually calls for." The
+answer changes per product. A children's literacy app, a surgical
+device dashboard, a bespoke furniture maker, and a developer-tools CLI
+can all be premium — and should not converge on the same palette,
+composition, or material language to get there.
+
+`01-design-philosophy` sets the emotional register (serious↔playful,
+quiet↔loud, premium↔accessible, warm↔clinical) and the moments worth
+craft. It does not yet answer what *visual world* expresses that
+register for this specific product — and skipping straight from
+register to tokens is exactly how the register gets satisfied only in
+the abstract (a "serious, premium" product can validly be a warm-cream
+editorial site with serif type, or a high-contrast monochrome
+technical interface, or a dozen other things — and the pipeline was
+picking whichever one came to mind first, unchallenged). This skill is
+the missing stage: generate genuine alternatives, critique them against
+the product, and select — instead of writing down a register and
+walking straight into the first visual idea that satisfies it.
+
+---
+
+## 2. Philosophy
+
+**Premium is not a palette.** State it as the litmus test this whole
+skill exists to enforce: premium ≠ dark, premium ≠ gradient, premium ≠
+glass, premium ≠ huge display type, premium ≠ minimalism, premium ≠
+blue, premium ≠ black, premium ≠ "Apple-like." Each of these can be the
+*right answer for a specific product* — none of them is the *default
+answer for every product*. The burden of proof sits on the choice, not
+on its absence (§5).
+
+**Divergence before convergence.** If the "exploration" produces one
+territory that gets fully developed and two throwaway strawmen, no real
+choice happened. Real divergence means at least two of the territories
+could plausibly ship — each is developed seriously enough that killing
+it is a decision, not a formality.
+
+**The obvious direction is a hypothesis, not a default.** It is
+completely fine for the most conventional-seeming territory to win —
+sometimes the audience and content genuinely call for it. What's not
+fine is that direction winning *by default*, because it's the only one
+that got built out. It has to survive being compared against at least
+two territories that are structurally, not just chromatically,
+different.
+
+**Constraints come from the product, not from genre osmosis.**
+"Fintech is navy," "developer tools are dark mode," "wellness apps are
+sage green and rounded" are patterns *observed* in a genre, not laws
+*derived* from what that genre's users need. Genre convention is a
+candidate territory to test against this specific product — never an
+inherited default.
+
+**A light interface is never the "less premium" option.** Restraint,
+craft, and typographic discipline read as premium in daylight just as
+well as in a dark room. If every territory generated defaults to dark
+mode, that's a signal the generation process is reaching for the
+trained-in association instead of actually diverging (§6.1).
+
+---
+
+## 3. Mental Models
+
+**The Territory, Not the Palette.** A territory is a full stance across
+many independent dimensions — not a hue swap. At minimum, state where
+it sits on each of these axes, and *why*:
+
+```
+Light vs. Dark              Warm vs. Cool
+Editorial vs. Technical     Dense vs. Spacious
+Geometric vs. Organic       Photographic vs. Interface-led
+Human vs. Technological     Architectural vs. Expressive
+Tactile vs. Digital         Monochrome vs. Chromatic
+```
+
+This list is a starting vocabulary, not a closed set — a territory is
+free to introduce an axis specific to the product (e.g. "handmade vs.
+manufactured" for a craft goods brand, "clinical vs. bedside" for a
+health product) when one of the ten doesn't capture what actually
+distinguishes it.
+
+**Axis Independence Is What Makes Diversity Real.** Two territories
+that differ only on "warm vs. cool" (dark blue vs. dark purple) are one
+territory with a hue slider, not two territories. Genuine divergence
+means at least 3 axes flip between any pair of surviving territories —
+this is the concrete, checkable version of Non-Negotiable Rule #2's
+"substantially different" requirement (Decision Tree 6.1).
+
+**The Swapped-Product Test.** Extend `design-philosophy`'s swapped-logo
+test one level up: would this territory's central idea make just as
+much sense for a *different* product that happens to share the same
+register bucket ("enterprise SaaS," "consumer fintech," "developer
+tool")? If yes, the territory has found the register's stock answer,
+not this product's specific answer — it needs another pass before it's
+a real option, not just a placeholder waiting to win by elimination.
+
+**Burden of Proof, Not Prohibition.** The banned-defaults list in §5 is
+not a list of things that may never ship. It's a list of things that
+may never ship *for free* — each one requires a stated reason that
+traces to this specific product's audience, content, or psychology
+before it earns a place in a territory. "It looks premium" is not that
+reason (§4, Principle 6; mirrors `product-psychology`'s requirement
+that every persuasion technique trace to a named mechanism, not "this
+pattern usually converts").
+
+**Selection Is Scored, Not Vibed.** The winning territory is chosen by
+running every surviving territory through Decision Tree 6.3 — a table
+scored against product, audience, positioning, psychology, usability,
+and narrative fit — not "which mockup do I personally like more."
+
+---
+
+## 4. Principles
+
+1. **Generate at least 3 territories, genuinely divergent** — flipping
+   3+ axes (§3) between any pair, not a single-axis palette swap
+   wearing three names.
+2. **Every territory gets the full treatment** (§6.2's 15 fields) — a
+   one-line mood adjective ("modern and clean") is not a territory.
+3. **No default aesthetic ships without a stated, product-specific
+   reason** — the banned-defaults list in §5 requires proof, not
+   prohibition.
+4. **The selected territory becomes `design-dna.md` — binding**, the
+   same way `product-spec.md` is binding per `CLAUDE.md` §1.2.
+   Downstream work that contradicts it raises a **DESIGN DNA CONFLICT**
+   (§6.4), never a silent reinterpretation.
+5. **A light interface is never scored as inherently less premium than
+   a dark one.** If dark mode wins, it wins on stated product reasons,
+   not by default advantage.
+6. **Every design decision traces to product + audience + positioning +
+   psychology + usability + narrative.** "Because it looks premium" is
+   not a sufficient reason for any individual decision, and is
+   rejected the same way an unjustified visual element is rejected in
+   `01-design-philosophy` §5.
+
+---
+
+## 5. Rules — No Default Aesthetic
+
+None of the following may enter a territory, or survive into
+`design-dna.md`, without a stated reason that connects to *this*
+product's audience, content, psychology, or usability — genre
+convention or "it looks premium" alone does not clear the bar. This
+mirrors how `landing-page-design` already treats the eyebrow pill
+("defaults to off, not depends on register") — extended here to the
+whole aesthetic surface, before a single component exists:
+
+- Dark background / navy or black surfaces as the assumed base
+- Blue-to-purple (or any) gradient as the assumed accent treatment
+- Glassmorphism / frosted blur as the assumed surface material
+- A glowing ambient orb or blob as the assumed background element
+- A floating dashboard/product mockup as the assumed hero visual
+- Giant centered hero composition as the assumed layout
+- Pill-shaped badges as the assumed label/eyebrow treatment
+- Heavily rounded corners as the assumed shape language
+- Fade-up-on-scroll as the assumed (or only) motion vocabulary
+- A generic 3-card feature grid as the assumed content composition
+- A generic testimonial-carousel/logo-strip pairing as assumed proof
+- Huge oversized display type as the assumed typographic signature
+
+Each is a legitimate choice **when the product earns it** — a
+developer-tools product with a genuinely technical, night-shift-coder
+audience may earn dark mode; a data-forward analytics product may earn
+a controlled gradient as a semantic data-viz device. The rule is the
+burden of proof, run through Decision Tree 6.2, not a blacklist.
+
+- Never let two territories in the same set differ on fewer than 3 of
+  §3's axes — that's a palette swap, not a territory (Decision Tree 6.1).
+- Never advance a territory to selection (§6.3) without the full
+  15-field treatment (§6.2) filled out — a mood board is not a
+  territory.
+- Never select a territory before at least one other has been
+  developed far enough to plausibly ship — a strawman that was never a
+  real option isn't real divergence.
+- Never let a territory pass the Swapped-Product Test's failure
+  condition (§3) into the final selection without another pass.
+- Never treat "dark mode" as free — it costs the same burden-of-proof
+  as every item in this list, in both directions (a product doesn't
+  default to light either — see the Anti-Bias Check in §6.3).
+- Never finalize `design-dna.md` without every section of
+  `templates/design-dna-template.md` filled with reasoning, not
+  adjectives.
+- Never let downstream work (art-director, design-tokens, component
+  design, motion) silently redefine a decision `design-dna.md` already
+  made — that's a DESIGN DNA CONFLICT (§6.4), resolved by the user, not
+  by whichever skill hit it first.
+
+---
+
+## 6. Decision Trees
+
+### 6.1 "Are these territories genuinely different, or fake diversity?"
+
+Run this pairwise across every pair of candidate territories before
+spending further effort on any of them.
+
+```
+For each pair of territories, count how many of §3's axes have a
+different stance (light/dark, warm/cool, editorial/technical,
+dense/spacious, geometric/organic, photographic/interface-led,
+human/technological, architectural/expressive, tactile/digital,
+monochrome/chromatic, plus any product-specific axis introduced).
+
+Axes differing ≥ 3
+├─ Yes → Genuinely distinct territories. Proceed.
+└─ No, 0-2 axes differ →
+   FAKE DIVERSITY. This is one territory with a color/type slider.
+   Example of exactly this failure:
+     Direction A: dark blue
+     Direction B: dark purple
+     Direction C: dark black
+   All three share: dark, cool, technological, digital, geometric,
+   interface-led — only "warm vs. cool" hue moved. Discard two of the
+   three, generate a genuinely different replacement (e.g. flip
+   light/dark AND editorial/technical AND photographic/interface-led
+   simultaneously), and re-run this check.
+```
+
+### 6.2 The 15-Field Territory Template
+
+Every territory that survives 6.1 gets all 15 fields filled — this is
+the difference between a mood board and a territory a product can
+actually be scored against (§6.3). See
+`templates/design-territories-template.md` for the fillable version;
+the fields, and what each is actually asking:
+
+| # | Field | What it actually answers |
+|---|---|---|
+| 1 | Name | A short, memorable handle for this territory — not a color name. |
+| 2 | Design thesis | One paragraph: the central visual idea this territory is built around. |
+| 3 | Emotional goal | What should the visitor *feel*, in `design-philosophy` §3 register terms? |
+| 4 | Brand relationship | How does this territory relate to any existing brand assets — extends, reframes, or replaces them, and why? |
+| 5 | Color philosophy | *Why* this color strategy — not a hex list. What does restraint, saturation, or contrast communicate here? |
+| 6 | Typography philosophy | *Why* type behaves this way — pairing logic, scale logic, voice. |
+| 7 | Composition philosophy | How layouts behave: centered vs. asymmetric, grid discipline, rhythm. |
+| 8 | Surface/material language | What visual materials belong here — flat, layered, tactile, glass, paper, metal, none. |
+| 9 | Image/art direction | Photography, illustration, abstract, product-led, or none — and the Imagery Decision Stack implications (`45-art-director` §3) this territory sets up. |
+| 10 | Motion philosophy | What motion is *for* in this territory — not yet timing values, the register of movement (calm/settled vs. energetic/springy). |
+| 11 | Interaction philosophy | How the interface responds to touch/cursor — reserved, tactile, playful, precise. |
+| 12 | Strengths | What this territory does better than the alternatives, concretely. |
+| 13 | Risks | Where this territory could fail — genericness risk, execution risk, audience mismatch risk. |
+| 14 | Why it fits the product | Traced to product + audience + positioning + psychology + usability + narrative (§4, Principle 6). |
+| 15 | Why it does NOT fit the product | State the honest counter-case — every territory has one; naming it is what makes the eventual selection defensible. |
+
+### 6.3 "Which territory wins?"
+
+Score every surviving territory (post-6.1) against the product. Do not
+average — identify which criterion actually matters most for *this*
+product (usually traceable to `product-psychology`'s named anxiety/
+mechanism, or `business-context.md`'s stated goal) and weight toward
+it explicitly, stating the weighting as a reason.
+
+| Criterion | Territory A | Territory B | Territory C |
+|---|---|---|---|
+| Fits audience's actual expectations/context | | | |
+| Communicates positioning (vs. closest competitor) | | | |
+| Resolves the primary anxiety (`product-psychology`) | | | |
+| Usability — does it serve or compete with hierarchy | | | |
+| Narrative capacity — can it carry the content honestly | | | |
+| Distinctiveness — passes Swapped-Product Test (§3) | | | |
+| Execution risk — buildable at the required quality/budget | | | |
+
+**Anti-Bias Check** (mandatory, run once against whichever territory
+is winning before finalizing): if the winning territory is dark, ask
+explicitly whether a light territory in the set was scored down for
+"feeling less premium" rather than on the criteria above — if so,
+re-score honestly. The same check runs in reverse if the winner is
+light and a dark territory was dismissed as "trying too hard." Neither
+direction gets a scoring advantage that isn't backed by a row above.
+
+The winner is documented in `design-direction.md` — a short, decisive
+memo: which territory won, the criterion that mattered most, and the
+one or two sentences that would explain the choice to a new team
+member. This is not a fourth territory description; it's the
+selection's rationale, kept separate from `design-territories.md` so
+the exploration record and the decision record don't blur together.
+
+### 6.4 "Does a downstream discovery contradict the Design DNA?"
+
+```
+Does `art-director`, `design-tokens`, `component-design`, or any later
+skill discover that what it's building contradicts design-dna.md — a
+material/imagery direction that doesn't fit the actual content, a
+motion register the DNA didn't anticipate, a constraint that makes a
+requested feature impossible as specified?
+├─ Yes → Do not silently pick a side. Raise:
+│   "DESIGN DNA CONFLICT — design-dna.md §[section] says X. [The
+│   specific thing encountered] requires Y. These conflict because
+│   [reason]. Which should win?"
+│   The user resolves it. Append the resolution to design-dna.md's
+│   Amendment Log (add one if the document doesn't have one yet,
+│   mirroring product-spec-template.md §6) — never overwrite the
+│   original section silently.
+└─ No → Proceed; design-dna.md governs.
+```
+
+---
+
+## 7. Best Practices
+
+- Do the axis-stance pass (§3) for every territory *before* writing
+  full prose for any of them — deciding all ten stances first prevents
+  a territory from drifting back toward the default mid-write.
+- Write the honest "why it does NOT fit" field (§6.2, field 15) before
+  the "why it fits" field — it's easier to be honest about the
+  weaknesses first, before getting attached to a direction.
+- When stuck generating a genuinely different third territory, pick
+  two axes the first two territories agree on and deliberately flip
+  both — that guarantees at least one structurally different option
+  exists to score against.
+- Pull 1-2 territory-relevant candidates from `patterns/` and
+  `references/inspiration/` per `design-philosophy`'s Design Precedent
+  Review, but keep territories as *original combinations of principles*,
+  not reskins of a single reference — see `design-philosophy` §3's
+  Originality Through Transformation.
+- Keep `design-territories.md` even after selection — the rejected
+  territories are the evidence `64-ai-aesthetic-detector` uses later to
+  check that the shipped result didn't quietly regress into the
+  generic option that lost fairly.
+- Re-run the Anti-Bias Check (§6.3) out loud, not silently — state the
+  answer explicitly in the selection memo, even when the answer is
+  "no bias found."
+
+---
+
+## 8. Anti-patterns
+
+- **Fake diversity.** Three territories that are the same dark
+  interface wearing a different accent hue — see Decision Tree 6.1's
+  worked failure example.
+- **The strawman territory.** Two throwaway one-paragraph options next
+  to one fully-developed favorite — no real choice happened, only a
+  formality.
+- **Adjective-only territories.** "Modern," "clean," "bold" standing in
+  for the 15-field treatment (§6.2) — not enough to score, not enough
+  to build from.
+- **Winning by elimination instead of merit.** Selecting a territory
+  because the other two were obviously bad, rather than because it
+  scored highest on the criteria that matter for this product (§6.3).
+- **Genre inheritance disguised as reasoning.** "Fintech products use
+  navy" stated as if it were a product-specific reason — it's an
+  observation about a genre, not evidence about this audience.
+- **Silent default advantage for dark mode** — or, just as much a
+  failure, automatic penalty for it. Both directions must clear the
+  Anti-Bias Check (§6.3) on stated criteria.
+- **Skipping straight to `design-dna.md`** without `design-territories.md`
+  existing first — the DNA without the rejected alternatives on record
+  reads as confident but is actually unverifiable; nobody downstream
+  can tell whether real divergence happened.
+- **Treating the banned-defaults list (§5) as permission** to reach for
+  those elements once one reason is stated, rather than as a genuine
+  burden of proof scored per Decision Tree 6.2's spirit — a token
+  one-line justification ("this feels techy") is not a product-specific
+  reason.
+
+---
+
+## 9. Examples
+
+**Weak (fake diversity, would fail 6.1):**
+> Territory A: "Nightfall" — deep navy background, blue gradient
+> accents, glassmorphic cards.
+> Territory B: "Aurora" — deep charcoal background, purple gradient
+> accents, glassmorphic cards.
+> Territory C: "Eclipse" — near-black background, teal gradient
+> accents, glassmorphic cards.
+
+Every axis but hue is identical across all three. This is one
+territory, not three — it fails Decision Tree 6.1 before it ever
+reaches selection.
+
+**Strong (genuine divergence, for a bespoke furniture maker):**
+> **Territory A — "Workshop Ledger":** Warm off-white paper surface,
+> a single accent of oxidized-copper ink, editorial serif type at
+> generous measure, dense annotated product photography (grain visible,
+> tools and offcuts left in frame), minimal chrome, motion limited to
+> deliberate, slow crossfades between photographs — evokes a
+> craftsman's own record book. *Fits:* an audience buying something
+> expensive and permanent wants evidence of hand-craft, not a slick
+> interface. *Risk:* could read as a blog rather than a commerce
+> surface if hierarchy isn't disciplined.
+>
+> **Territory B — "Showroom Concrete":** Cool gray concrete-textured
+> surface, geometric sans display type, architectural full-bleed
+> photography shot in real interiors, spacious grid, motion reserved
+> for a single signature parallax as the visitor scrolls past a hero
+> piece — evokes a design gallery. *Fits:* signals design credibility
+> to an audience comparing this maker against established design
+> brands. *Risk:* colder register could undersell the handmade story
+> that's the actual differentiator.
+>
+> **Territory C — "Timber & Ink":** Near-black walnut-toned dark
+> surface, warm brass accent (not gradient — a single flat metallic
+> tone), condensed serif headlines, macro texture photography (grain,
+> joinery detail), tactile hover states that reveal construction
+> detail on interaction — evokes handling the wood itself in low
+> gallery light. *Fits:* dark here is materially motivated (the
+> product's actual wood tones), not a default; the tactile interaction
+> mirrors physically examining furniture. *Risk:* dark mode
+> accessibility/contrast discipline required throughout, and it's the
+> territory most likely to be picked "because dark feels premium" —
+> the Anti-Bias Check (§6.3) must confirm the material reason still
+> holds independent of that instinct.
+
+Three territories that diverge on light/dark, warm/cool,
+editorial/architectural/tactile, photographic treatment, and motion
+register — genuinely different structural bets, each defensible, each
+with a named risk, ready to be scored against the actual audience
+(§6.3) rather than picked on instinct.
+
+---
+
+## 10. Checklists
+
+**Before generating territories:**
+- [ ] `design-philosophy`'s register (§3) and ranked moments are
+      written down and available
+- [ ] `product-psychology`'s named anxiety/mechanism is available, if
+      this is a conversion-relevant surface
+- [ ] `business-context.md` / `product-spec.md` read, if they exist
+
+**Before selecting a territory:**
+- [ ] At least 3 territories generated, each with all 15 fields (§6.2)
+- [ ] Every pair checked against Decision Tree 6.1 — genuine divergence
+      confirmed, not fake diversity
+- [ ] Every banned-default element (§5) present in any territory has a
+      stated, product-specific reason
+- [ ] Scoring table (§6.3) completed against product/audience/
+      positioning/psychology/usability/narrative
+- [ ] Anti-Bias Check run explicitly, in either direction
+- [ ] `design-territories.md` written (all territories, kept even
+      after selection) and `design-direction.md` written (the
+      selection + rationale)
+
+**Before handing off to `art-director`/`design-tokens`:**
+- [ ] `design-dna.md` completed using
+      `templates/design-dna-template.md`, every section reasoned, not
+      adjective-only
+- [ ] Anti-patterns (§8) rechecked against the finished document
+
+---
+
+## 11. Self-Review Rubric
+
+Score each 1–5. Anything below 4 needs another pass before handoff to
+`45-art-director` / `02-design-tokens`.
+
+| Category | 1 (fail) | 5 (pass) |
+|---|---|---|
+| Divergence | Territories differ only in hue/accent | Territories diverge on 3+ structural axes each pair |
+| Completeness | Territories are mood adjectives | Full 15-field treatment per territory |
+| Justification | "Looks premium" as the stated reason | Every decision traces to product/audience/positioning/psychology/usability/narrative |
+| Anti-default discipline | Banned-default elements present with no stated reason | Every banned-default element earns its place with a product-specific reason |
+| Selection rigor | Winner picked by elimination or instinct | Winner scored against explicit criteria, weighted to what matters for this product |
+| Bias check | Dark/light scored on genre instinct | Anti-Bias Check run and stated explicitly, either direction |
+| Bindingness | DNA treated as a suggestion, quietly overridden downstream | DNA treated as binding; contradictions raise DESIGN DNA CONFLICT (§6.4) |
+
+---
+
+## 12. References
+
+- `01-design-philosophy` — the register and moments this skill's
+  territories are built to express.
+- `65-experience-strategist` — produces `experience-model.md`: the
+  journey, category experience model, and section-job map every
+  territory generated here must be capable of carrying. This skill's
+  Narrative capacity scoring row (§6.3) is checked directly against
+  that document, not against the product in the abstract.
+- `44-product-psychology` — the named anxiety/mechanism a territory's
+  narrative capacity (§6.3) is scored against.
+- `45-art-director` — takes the winning territory's Image/Art
+  Direction field (§6.2, field 9) and operationalizes it into the full
+  Imagery Decision Stack and Background Decision Stack; does not
+  re-run a competing mood-board process once `design-dna.md` exists.
+- `02-design-tokens` — derives the closed token set from `design-dna.md`
+  rather than inventing it independently; see that skill's updated §2.
+- `64-ai-aesthetic-detector` — checks the selected territory (before
+  build) and the shipped result (after build) against
+  `design-territories.md`'s record of what was rejected and why.
+- `templates/design-territories-template.md`,
+  `templates/design-dna-template.md` — the fillable artifacts this
+  skill produces.
+- `templates/product-spec-template.md` §5 — the SPEC CONFLICT protocol
+  this skill's DESIGN DNA CONFLICT (§6.4) is modeled on.
+- `CLAUDE.md` §1.2 — the binding-artifact pattern (`business-context.md`
+  / `product-spec.md`) this skill's `design-dna.md` extends into the
+  visual-direction layer.
+
+---
+
+**Previous skill:** `65-experience-strategist` — produces the journey,
+category experience model, and section-job map this skill's territories
+must be capable of carrying (built, in turn, on `01-design-philosophy`'s
+register and psychology).
+**Next skill in build order:** `45-art-director` (imagery/material
+operationalization) and `02-design-tokens` (token derivation) — both
+now build from `design-dna.md` rather than deciding mood or values
+independently.

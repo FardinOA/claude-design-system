@@ -100,7 +100,12 @@ Do NOT automatically produce:
 * generic empty states
 * dense tables with no scanability strategy
 
-These structures must earn their existence.
+These structures must earn their existence — per `63-design-territories`
+§5, with a stated product-specific reason, not genre convention.
+`64-ai-aesthetic-detector` checks the selected territory before build
+and the shipped dashboard after, scoring these as combinations rather
+than individual flags; a genericness verdict returns to the territory
+stage, not a surface patch.
 
 ---
 
@@ -211,6 +216,18 @@ Once requirements are complete, route through — per `CLAUDE.md` §1's
 "Dashboard / internal tool / SaaS app" row:
 
 `design-philosophy`
+→ `experience-strategist` (`CLAUDE.md` §0/§4 — the marketing-vs-utility
+gate. A dashboard is the canonical utility surface: confirm that
+explicitly, then skip the journey/category-experience-model/hero
+apparatus entirely — applying the immersive, story-driven quality bar
+here is exactly as wrong as flat generic chrome on a launch page. What
+still applies: naming each view's actual task, per this skill's §5
+Section Job Model scoped to task jobs — orient, explain, enable,
+confirm, recover — not persuasion jobs)
+→ `design-territories` (§1.4 — ≥3 divergent directions scored and
+selected before tokens; a dashboard's "premium" answer is rarely the
+same territory as a marketing site's, and defaulting it to one anyway
+is the same genericism failure)
 → `design-tokens`
 → `layout-system`
 → `dashboard-design`

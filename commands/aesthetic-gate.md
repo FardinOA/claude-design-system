@@ -144,6 +144,35 @@ product experience remains generic.
   `prompts/token-leak-audit.md`'s check 4 (swap in an existing token,
   or propose a new one) before this section passes.
 
+### Experience Model
+
+* [ ] `experience-model.md` exists (`65-experience-strategist`) for
+  any marketing-facing surface `CLAUDE.md` §0.1 names — if it doesn't,
+  that's `BLOCKED`, not `N/A`. For a confirmed utility surface
+  (`65-experience-strategist` §4), record that gate's answer instead —
+  `N/A` is correct there, but only after the gate was actually run and
+  stated, not assumed.
+* [ ] The journey, category experience model (and its stated
+  adaptations — kept/cut/reordered), and Section Job Model table all
+  exist as real documents, not reconstructed from the shipped page
+  after the fact.
+* [ ] Every shipped section traces to a row in that table with a named
+  job — any section that doesn't is a §2 (Structure & IA) finding.
+
+### Design Territories / Design DNA
+
+* [ ] `design-territories.md` exists and records at least 3 genuinely
+  divergent territories (`63-design-territories` §6.1), not one
+  direction with two strawmen — each capable of carrying the journey
+  `experience-model.md` defines.
+* [ ] `design-dna.md` exists, every section reasoned (not
+  adjective-only), and has governed the tokens/components above —
+  if it doesn't exist for this surface, that's `BLOCKED`, not `N/A`,
+  for any surface `CLAUDE.md` §1's routing table sends through
+  `design-territories`.
+* [ ] No unresolved `DESIGN DNA CONFLICT` (`63-design-territories`
+  §6.4) between what was built and what the DNA specifies.
+
 ---
 
 # 1 — PRODUCT CORRECTNESS
@@ -314,36 +343,53 @@ A palette change does NOT count as product specificity.
 
 # 6 — ANTI-AI / ANTI-TEMPLATE GATE
 
-Check for unnecessary use of familiar generated patterns.
+Run `64-ai-aesthetic-detector` in full against the shipped, rendered
+surface — this section does not keep its own copy of the pattern list;
+that skill is the canonical detection logic, and its cluster
+definitions (§4) are updated in one place instead of drifting across
+every command that references genericism.
 
-Flag:
+* [ ] Section A (Combination Signature) run — scored per cluster, not
+  as isolated element flags. The presence of one pattern (a dark
+  surface, a gradient, a rounded card) is never automatically a
+  failure; the combination is.
+* [ ] Section B (Visual Diversity Evaluation) run — all 8 questions
+  answered with an actual comparison (§7's evidence sources:
+  `design-territories.md`'s rejected alternatives, genre comparison,
+  session cross-check), not asserted from impression.
+* [ ] Verdict recorded in `design-critique.md`, per that skill's §6.3.
 
-* badge + giant headline + two buttons
-* floating dashboard mockup
-* gradient blobs
-* glassmorphism without purpose
-* excessive rounded cards
-* generic logo wall
-* repetitive 3-column feature grid
-* generic testimonial cards
-* generic pricing cards
-* oversized decorative typography without meaning
-* generic "trusted by" sections
-* generic footer
-* identical section rhythm throughout
-* excessive scroll-triggered fade-ins
-* animation added without communication purpose
-* interchangeable SaaS imagery
+If the combined verdict (`64-ai-aesthetic-detector` §6.1) is REJECT:
 
-The presence of one pattern is not automatically a failure.
+`FAIL` — and do not resolve it here. Go to §29's Fix loop, which routes
+a genericness `FAIL` specifically through Decision Tree 6.2 (structure
+vs. surface) rather than the generic fix-and-rebuild sequence — see
+that skill's §6.2 for the patch-vs-reimagine test and its worked
+BAD/GOOD example (changing a gradient's hue vs. actually rebuilding
+against a different territory).
 
-The question is:
+### Experience-Layer Check (independent of the above)
 
-> Was the pattern deliberately selected for this product?
+Per `CLAUDE.md` §0.2, this is a *separate* check from everything above
+in this section — a surface can pass the visual-pattern combination
+check completely and still fail here, because the failure is in the
+journey, not the palette.
 
-If not:
+Run `65-experience-strategist` §9 in full against the shipped, rendered
+surface:
 
-`FAIL`
+* [ ] The ten-lens critique table (Product/UX/Narrative/Brand/Visual/
+  Originality/Premium/Motion/Accessibility/Performance) run with
+  evidence, not impression.
+* [ ] The Final Quality Test's six questions answered explicitly against
+  the shipped result, not the plan.
+* [ ] If question 6 ("does this feel like the same AI-generated premium
+  site seen hundreds of times") is `yes`, or any other question fails:
+  `FAIL`, and `65-experience-strategist` §9.1 (patch-vs-re-imagine at
+  the experience layer) is run before returning to §29 — a
+  journey/structure-level finding here goes back to that skill's §5-§6,
+  never to `63-design-territories` (that's the wrong layer for this
+  specific failure, even though both ultimately route through §29).
 
 ---
 
@@ -1330,6 +1376,35 @@ Never simply record:
 
 > Known issue — ship anyway.
 
+**Exception to the FIND → DIAGNOSE → FIX shape above:** if the failing
+gate is §6's visual-pattern check (Anti-AI/Anti-Template) with a REJECT
+verdict, DIAGNOSE means running `64-ai-aesthetic-detector` §6.2
+specifically — is the finding structural or surface-only? A structural
+finding does not go to FIX in place. It goes to `63-design-territories`:
+select a different territory already on record in
+`design-territories.md`, or generate a genuinely new one, then rebuild
+the affected sections against the (re)selected `design-dna.md` before
+returning to BROWSER VERIFY. Only a genuinely surface-only finding
+(§6.2's second branch — one component used a raw value inconsistent
+with an otherwise-sound, already-distinct structure) follows the
+normal FIX-in-place loop below.
+
+If instead the failing gate is §6's Experience-Layer Check, DIAGNOSE
+means running `65-experience-strategist` §9.1 — is the finding in a
+section's execution, or in the journey/structure itself? An
+execution-level finding follows the normal FIX-in-place loop. A
+journey/structure-level finding does not go to FIX in place either — it
+returns to `65-experience-strategist` §5-§6 (rebuild the journey and
+section-job map, not just a section's copy or visuals) before returning
+to BROWSER VERIFY. This is upstream of, and independent from, the
+territory-level exception above — per `CLAUDE.md` §0.2, a structural
+experience failure can exist even when the selected territory is
+genuinely original, and re-selecting a territory will not fix it.
+
+Both exceptions above are hard stops, not severities to negotiate
+down — treat them the same as a `SPEC CONFLICT` or `DESIGN DNA
+CONFLICT`.
+
 Blocking issues must be fixed before completion. After every fix,
 re-check adjacent areas — changing one system can create new problems
 elsewhere:
@@ -1366,6 +1441,17 @@ unaudited.
 * [ ] Footer passes the swapped-logo test (§3).
 * [ ] Navigation was deliberately designed (§3).
 * [ ] Footer was deliberately designed (§3).
+* [ ] At least 3 divergent territories were generated and scored
+  before this direction was selected (`design-territories.md` exists
+  and is not a single direction with strawmen).
+* [ ] `64-ai-aesthetic-detector`'s combined verdict (§6) is PASS, and
+  if it was ever REJECT during this build, the resolution was a
+  return to `63-design-territories` — not a surface-value patch.
+* [ ] `experience-model.md` exists (or the utility gate's `N/A` was
+  explicitly recorded) and `65-experience-strategist`'s Experience-
+  Layer Check (§6) is PASS — if it was ever REJECT, the resolution
+  traced correctly to either execution-level fix-in-place or a return
+  to that skill's §5-§6, per §9.1.
 
 ## Content
 
@@ -1463,6 +1549,7 @@ Return:
 | SEO              | PASS   |   ... | ...      |
 | Engineering      | PASS   |   ... | ...      |
 | Distinctiveness  | PASS   |   ... | ...      |
+| Experience Layer | PASS   |   ... | ...      |
 | Apple Judge      | PASS   |   ... | ...      |
 | Awwwards Judge   | PASS   |   ... | ...      |
 | Storytelling     | PASS   |   ... | ...      |

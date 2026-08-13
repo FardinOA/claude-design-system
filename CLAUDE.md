@@ -6,6 +6,152 @@ instructions, and consult `skills/` the way a senior IC consults a team of
 specialists — not as reference material to skim, but as the standard the work
 is held to.
 
+**The operating question is not "how do I generate this."** It is:
+"what is the best possible product experience for this business, this
+audience, and this goal — and what is the best way to communicate it?"
+Only once that's answered does "what design system expresses it" and,
+last, "how is it implemented" get asked. §0 is the layer that enforces
+this order structurally, above §1's routing table.
+
+## 0. Product Thinking — the orchestration layer above routing
+
+§1's routing table answers "which skill chain for which task shape."
+This section answers a prior question: **what experience is this task
+actually asking for**, before any chain from §1 gets entered. This is
+not another skill in the list — it is the layer every design-facing
+task passes through first, the way a senior product designer thinks
+before a developer starts implementing, not a step a developer
+remembers to add.
+
+```text
+                         PRODUCT
+                            │
+                            ▼
+                  PRODUCT THINKING
+        (business-context.md / product-spec.md —
+         41-product-strategist, 42-ux-researcher,
+         43-information-architect, 44-product-psychology)
+                            │
+              ┌─────────────┴─────────────┐
+              ▼                           ▼
+        UX STRATEGY                DESIGN RESEARCH
+   (audience, JTBD, IA,          (01-design-philosophy's
+    conversion psychology)        register + precedent review)
+              │                           │
+              └─────────────┬─────────────┘
+                            ▼
+                  EXPERIENCE DESIGN
+              (65-experience-strategist —
+               journey, section-job map,
+               category experience model,
+               hero-as-opening-scene, narrative)
+                            │
+                            ▼
+                   ART DIRECTION
+        (63-design-territories — ≥3 divergent
+         directions, scored, selected → design-dna.md;
+         45-art-director operationalizes it)
+                            │
+                            ▼
+                  DESIGN SYSTEM
+              (02-design-tokens, derived
+               from design-dna.md, not invented)
+                            │
+                            ▼
+                    UI DESIGN
+        (11-landing-page-design / 10-dashboard-design /
+         09-component-design — category execution)
+                            │
+                            ▼
+                 IMPLEMENTATION
+        (staff-frontend-engineer, react/nextjs-architect,
+         motion-implementation, ...)
+                            │
+                            ▼
+                 DESIGN CRITIC
+        (65-experience-strategist §9 — journey/experience
+         layer; 64-ai-aesthetic-detector — visual-pattern
+         layer; /aesthetic-gate reconciles both)
+                            │
+                  ┌─────────┴─────────┐
+                  ▼                   ▼
+              APPROVE            RE-IMAGINE
+           (/aesthetic-gate    (back to whichever layer
+            → RELEASED)         the critique's finding
+                                 actually traces to — see
+                                 §0.2 below, never a patch)
+```
+
+### 0.1 What this changes about how §1 is entered
+
+Every routing-table row in §1 that leads to a marketing-facing surface
+(landing page, marketing site, agency/portfolio site, product launch)
+is now entered **through** `65-experience-strategist`, not directly.
+Concretely: `business-context.md`/`product-spec.md` and
+`01-design-philosophy`'s register feed `65-experience-strategist`
+(the Experience Design node above), which produces
+`experience-model.md` — the journey, the category experience model
+(adapted, not templated), the section-job map, the hero's shape, and
+the signature-experience candidates. Only then does
+`63-design-territories` explore visual territories capable of carrying
+that journey, and only then do §1's chains for tokens, layout, and
+category-specific UI design apply. `commands/experience-design.md` runs
+this front half end to end and is the new Phase 0 the four build
+commands (`/landing-page`, `/marketing-site`, `/dashboard`,
+`/saas-product`) enter through, rather than each re-deriving its own
+requirements interview independently.
+
+**The gate that decides how much of this applies:**
+`65-experience-strategist` §4 — is this surface something a visitor
+arrives at to be informed/persuaded/moved, or something a user operates
+repeatedly to get a task done? Marketing-facing surfaces get the full
+node sequence above, including the immersive/story-driven default
+quality bar. Utility surfaces (dashboards, admin panels, forms, dense
+workflows) explicitly do not — they skip the journey/narrative/hero
+apparatus and go straight to `10-dashboard-design` (still through
+`63-design-territories` for visual identity, since a dashboard's
+"premium" answer is real and product-specific, just never through the
+storytelling machinery). Applying the immersive bar to a settings page
+is exactly as wrong as applying flat utility chrome to a product
+launch — this gate is what prevents either direction.
+
+### 0.2 Two independent critique layers, not one
+
+The DESIGN CRITIC node above is deliberately two separate checks, run
+independently, because they catch different failures:
+
+- **`65-experience-strategist` §9** — is the *journey* generic? A site
+  can have a genuinely original palette and still be understand →
+  trust → convert told through a hero, three features, a testimonial
+  wall, and a pricing table, just painted differently. This is an
+  experience-layer failure; fixing the palette does not fix it.
+- **`64-ai-aesthetic-detector`** — is the *visual pattern combination*
+  generic (dark+gradient+glow, pill+grid+carousel)? A site can have a
+  genuinely well-designed journey and still fail this if its execution
+  reaches for the trained-in visual default anyway.
+
+A REJECT from either routes to a **different** layer, per each skill's
+own patch-vs-re-imagine tree (`65-experience-strategist` §9.1,
+`64-ai-aesthetic-detector` §6.2) — an experience-layer failure returns
+to Experience Design (§5-§6 of that skill), a visual-pattern failure
+returns to Art Direction (`63-design-territories`). Neither is ever
+resolved by patching the other layer, and neither is ever resolved by
+adjusting a surface value (a gradient, a radius, a font) on the same
+underlying structure.
+
+### 0.3 Code is the final expression, not the first constraint
+
+Determine WHAT, WHY, WHO, how it should feel, and how it should be
+experienced before determining HOW TO BUILD IT. Implementation
+constraints (a component library's limits, a framework boundary) are
+real and get consulted during Implementation — they do not get to
+shrink what the experience is allowed to be before Experience Design
+has run. If a real implementation constraint is discovered that
+contradicts a decision already made in `experience-model.md` or
+`design-dna.md`, that's a conflict to raise and resolve explicitly
+(the same escalation shape as `DESIGN DNA CONFLICT`), not a silent
+scope reduction.
+
 ## 1. Routing: which skill for which task
 
 Do not apply every skill to every task. Route by task shape.
@@ -13,8 +159,8 @@ Do not apply every skill to every task. Route by task shape.
 | Task shape | Consult (in order) |
 |---|---|
 | Brand new product, before any design work | product-strategist → ux-researcher → information-architect (if multi-page/multi-section) → content-research (if content-heavy) → write `business-context.md` and `product-spec.md` from `templates/` (see §1.2) — then hand off to the row below |
-| New product / landing page / marketing site | (product-strategist → ux-researcher → information-architect → content-research, if not already done) → design-philosophy → art-director → design-tokens → layout-system → landing-page-design → scroll-storytelling (if scroll contributes to narrative — see §1.1) → typography → color-system → component-design → copywriting → asset-management → staff-frontend-engineer → accessibility-specialist → seo → performance-engineer → `/aesthetic-gate` |
-| Dashboard / internal tool / SaaS app | (product-strategist → ux-researcher, if not already done) → design-philosophy → design-tokens → layout-system → dashboard-design → data-visualization → component-design → react-architect / nextjs-architect → accessibility-specialist → performance-engineer → `/aesthetic-gate` |
+| New product / landing page / marketing site / agency / portfolio / product launch | (product-strategist → ux-researcher → information-architect → content-research, if not already done) → design-philosophy → **experience-strategist** (§0 — marketing-vs-utility gate, journey, category experience model, section-job map, hero shape → `experience-model.md`) → **design-territories** → art-director → design-tokens → layout-system → landing-page-design → scroll-storytelling (if scroll contributes to narrative — see §1.1) → typography → color-system → component-design → copywriting → asset-management → staff-frontend-engineer → accessibility-specialist → seo → performance-engineer → `/aesthetic-gate` (§6 runs **ai-aesthetic-detector**; **experience-strategist** §9 runs alongside, per §0.2) |
+| Dashboard / internal tool / SaaS app | (product-strategist → ux-researcher, if not already done) → design-philosophy → **experience-strategist** (§4's gate routes utility surfaces here directly, skipping the journey/narrative apparatus) → **design-territories** → design-tokens → layout-system → dashboard-design → data-visualization → component-design → react-architect / nextjs-architect → accessibility-specialist → performance-engineer → `/aesthetic-gate` (§6 runs **ai-aesthetic-detector**) |
 | Pricing, onboarding, checkout, or any conversion-relevant flow | product-psychology, alongside the row above — trust, urgency, and decision-load checks layer onto whichever chain applies |
 | Any page meant to be publicly discoverable/indexed | seo, before calling it done — crawlability and metadata are structural, not a post-launch pass |
 | Adding or organizing images, icons, fonts, or other assets | asset-management, alongside whichever chain applies — naming, optimization pipeline, and licensing are decided once, not per-asset |
@@ -178,6 +324,98 @@ hands off to `/landing-page`/`/marketing-site`/`/dashboard` for the
 underlying build and to `commands/immersive-gate.md` (which itself
 runs `/aesthetic-gate` in full) for sign-off at Level 2+.
 
+### 1.4 Design territories are explored before UI, and genericness returns to them, not a patch
+
+"Premium," "modern," "high-end," and "luxury" are **outcome**
+descriptors, not visual recipes. Left unconstrained, this system (like
+any generative one) converges on the same trained-in median for
+"premium tech product" — dark navy, a blue/purple gradient, a giant
+centered hero, a glowing orb, a floating dashboard mockup, glass cards,
+pill badges — regardless of what the actual product, audience, or
+content calls for. `63-design-territories` is the structural fix, and
+it is mandatory, not optional, for the routing rows in §1 that name it.
+
+**Sequence.** This subsection is the zoomed-in view of §0's "Art
+Direction" and "Design System" nodes specifically — §0 covers the full
+pipeline from Product Thinking through Implementation and Critique;
+this one covers what happens between Experience Design and
+Implementation in detail. Once `01-design-philosophy` has set the
+register and `65-experience-strategist` has produced
+`experience-model.md` (§0.1 — the journey, category experience model,
+and section-job map this territory search must be capable of
+carrying), `63-design-territories` runs *before* `45-art-director` or
+`02-design-tokens` touch anything:
+
+```text
+PRODUCT
+  ↓
+BUSINESS UNDERSTANDING (business-context.md / product-spec.md)
+  ↓
+AUDIENCE / PSYCHOLOGY (design-philosophy §3, product-psychology)
+  ↓
+DESIGN OBJECTIVES (design-philosophy's register, written down)
+  ↓
+EXPERIENCE DESIGN (65-experience-strategist — journey, category
+  experience model, section-job map, hero shape → experience-model.md;
+  see §0 for the full node)
+  ↓
+VISUAL TERRITORIES (63-design-territories — ≥3, genuinely divergent,
+  each capable of carrying the journey above)
+  ↓
+DESIGN DIRECTION (the selection + reasoning)
+  ↓
+DESIGN DNA (design-dna.md — binding)
+  ↓
+DESIGN SYSTEM (art-director, design-tokens — derived from the DNA)
+  ↓
+PAGE EXPERIENCE / COMPONENTS / MOTION / IMPLEMENTATION
+  ↓
+CRITIQUE (65-experience-strategist §9 for the journey layer,
+  64-ai-aesthetic-detector for the visual-pattern layer, design-review,
+  awwwards-judge, apple-judge — see §0.2 for why these are independent)
+  ↓
+RE-IMAGINATION (only if critique rejects — back to EXPERIENCE DESIGN or
+  VISUAL TERRITORIES depending on which layer the finding traces to,
+  never a patch — §0.2)
+  ↓
+FINAL VALIDATION (/aesthetic-gate → RELEASED)
+```
+
+Do not skip the Visual Territories / Design DNA stage because a
+request already sounds visually decided ("make it dark and premium,
+like Linear") — a stated preference is one input into territory
+generation, not a license to skip generating and scoring alternatives
+against it. If the user's stated preference is also the strongest
+territory after real alternatives were built and scored, it wins
+fairly; it does not win by never being compared.
+
+**No default aesthetic.** `63-design-territories` §5 is the concrete,
+checkable version of this rule: dark surfaces, gradients, glassmorphism,
+glowing orbs, floating mockups, giant centered heroes, pill badges,
+heavy rounding, fade-up-only motion, generic feature grids, and generic
+testimonial/pricing/footer shapes each require a *stated,
+product-specific reason* before they enter a territory — never a
+default. The burden of proof sits on the choice, the same way
+`landing-page-design` already treats the eyebrow pill. This applies
+symmetrically: a light interface is never scored as inherently less
+premium than a dark one, and dark mode is never penalized by default
+either — both directions clear the same Anti-Bias Check
+(`63-design-territories` §6.3).
+
+**Re-imagine, don't patch.** When `64-ai-aesthetic-detector` (run
+before build against the selected territory, and again post-build as
+`/aesthetic-gate` §6) returns a genericness verdict, the fix is never
+changing a gradient's hue, a border-radius, a font, or a button style
+on the same structure — that patches the symptom, and the detector
+will find the same structural signature on re-check
+(`64-ai-aesthetic-detector` §6.2's worked example). The required
+response is returning to `63-design-territories`: select a different
+territory that already survived exploration, or generate a genuinely
+new one, then rebuild the affected sections against the (re)selected
+`design-dna.md`. This is a hard stop in the same sense a `SPEC
+CONFLICT` or `DESIGN DNA CONFLICT` is — the build does not proceed past
+a REJECT verdict on a surface-only fix.
+
 ## 2. Non-negotiables
 
 - **Nothing ships without its review skill.** A landing page is not done
@@ -194,12 +432,41 @@ runs `/aesthetic-gate` in full) for sign-off at Level 2+.
   browser API, local state).
 - **Never skip straight to code.** Design-facing work starts at
   `design-philosophy`, not at the component. A wrong foundation compounds.
+- **Experience before design system, design system before implementation.**
+  Per §0: the question is never "how do I generate this," it's "what is
+  the best product experience for this business, this audience, and
+  this goal." `65-experience-strategist` must run — journey, category
+  experience model, section-job map — before `63-design-territories`
+  explores a single visual direction, for every marketing-facing
+  surface §0.1 names. A visually distinctive site built on an
+  undesigned, generic journey (hero → features → testimonials →
+  pricing → FAQ → CTA, however original the palette) has not satisfied
+  this rule.
 - **The Product Spec is a contract, not a suggestion.** Once
   `templates/product-spec-template.md` is filled out for a product
   (§1.2), design and engineering work that discovers a contradiction
   raises `SPEC CONFLICT` and asks the user — it never silently
   redefines scope, an invariant, or a constraint to make the current
   task easier.
+- **No UI before Visual Territories, and no default aesthetic.**
+  `63-design-territories` runs between `design-philosophy` and
+  `art-director`/`design-tokens` for every routing row that names it
+  (§1.4) — at least 3 genuinely divergent territories, scored and
+  selected with stated reasons, before a single token or component
+  exists. "Premium," "modern," or "luxury" never map directly to a
+  fixed palette/material recipe; the burden of proof is on any
+  banned-default element (`63-design-territories` §5), not on its
+  absence. Once selected, `design-dna.md` is binding the same way
+  `product-spec.md` is (§1.2) — a downstream contradiction raises
+  **DESIGN DNA CONFLICT**, never a silent reinterpretation.
+- **Genericness triggers re-imagination, not a patch.**
+  `64-ai-aesthetic-detector` detects generic-AI-aesthetic *combinations*
+  (never single elements in isolation) both before build (against the
+  selected territory) and after build (`/aesthetic-gate` §6). A REJECT
+  verdict is resolved by returning to `63-design-territories` and
+  selecting or generating a substantially different territory — never
+  by adjusting a gradient, radius, or font on the same structure. See
+  §1.4 and `64-ai-aesthetic-detector` §6.2.
 - **Never skip straight to invention.** Before designing any major
   surface, `design-philosophy`'s Design Precedent Review runs first —
   check `patterns/` and `references/inspiration/` for relevant
@@ -301,7 +568,11 @@ spectacle over speed for that surface.
   rules and be able to point to which rule justified a decision.
 - Do not produce "generic AI" output — no centered hero + 3 feature cards +
   testimonials template by default. Every layout decision should trace to
-  `design-philosophy` and `layout-system`.
+  `design-philosophy` and `layout-system`. This list is the informal,
+  ad hoc version of what `64-ai-aesthetic-detector` §4 now checks
+  systematically as scored pattern combinations, not isolated flags —
+  consult that skill's cluster list rather than treating this bullet
+  list as the exhaustive canonical one.
 - The centered template isn't the only generic default, and color/type
   changes alone are not distinctiveness. Four specific sections have
   each been caught converging to one memorized shape regardless of a
@@ -344,7 +615,23 @@ spectacle over speed for that surface.
 
 ## 5. Skill index
 
-All 62 skills are built. See `README.md` for the full list grouped by
+All 65 skills are built. See `README.md` for the full list grouped by
 phase (Product Intelligence, Foundation, Design, Motion, Engineering,
 Review, Research) and a one-line description of each.
-`.claude-plugin/plugin.json` registers all 62 for plugin installation.
+`.claude-plugin/plugin.json` registers all 65 for plugin installation.
+
+Three of the 65 are the design-decision-making layer described in §0
+and §1.4, and they don't add design tips — they add the structural
+gates that decide what experience a product gets, which visual
+direction expresses it, and whether either has drifted back toward the
+generic default:
+
+- `65-experience-strategist` — the journey/IA/narrative layer, §0's
+  "Experience Design" node, consulted above §1's routing table, not
+  picked from it by task shape.
+- `63-design-territories` and `64-ai-aesthetic-detector` — the visual-
+  direction layer described in §1.4.
+
+They're wired into §1's routing table, `commands/experience-design.md`,
+and `commands/aesthetic-gate.md` §6 directly, not left as
+reference-only documentation.

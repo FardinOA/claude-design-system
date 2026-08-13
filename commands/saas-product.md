@@ -135,6 +135,14 @@ Every major pattern must be justified by:
 
 Product → User → Task → Context
 
+`63-design-territories` §5 is the systematic version of this rule
+(burden of proof on each banned-default element), and
+`64-ai-aesthetic-detector` checks the combination of choices — not each
+one individually — before build and again per-surface at
+`/aesthetic-gate` §6. A genericness verdict on any surface returns that
+surface to the territory stage; it does not get patched with a
+different gradient or radius.
+
 ---
 
 ## Rule 5 — No Fabrication
@@ -294,6 +302,8 @@ Before building surfaces, establish the shared system.
 Route through:
 
 design-philosophy
+→ experience-strategist
+→ design-territories
 → design-tokens
 → layout-system
 → typography
@@ -420,7 +430,16 @@ For every candidate pattern:
 
 # PHASE 2B — SURFACE ROUTING
 
-Route ONLY the selected surfaces.
+Route ONLY the selected surfaces. Every route below now includes
+`experience-strategist` immediately after `design-philosophy` —
+per `CLAUDE.md` §0/§4, its marketing-vs-utility gate is what actually
+determines how much of it applies *per surface*: MARKETING / LANDING
+gets the full journey/category-experience-model/hero apparatus; APP
+DASHBOARD and any authenticated/operational surface confirm the
+utility branch explicitly and skip straight to task-scoped section
+jobs (orient/explain/enable/confirm/recover) — see `commands/
+dashboard.md`'s own routing note for the exact framing. Run this gate
+once per surface, not once for the whole product.
 
 ---
 
@@ -429,6 +448,8 @@ Route ONLY the selected surfaces.
 Route:
 
 design-philosophy
+→ experience-strategist
+→ design-territories
 → art-director
 → design-tokens
 → layout-system
@@ -466,6 +487,8 @@ Do not automatically create a conventional SaaS landing page.
 Route:
 
 design-philosophy
+→ experience-strategist
+→ design-territories
 → design-tokens
 → layout-system
 → dashboard-design
@@ -499,6 +522,8 @@ sidebar + topbar + cards + chart grid.
 Route:
 
 design-philosophy
+→ experience-strategist
+→ design-territories
 → design-tokens
 → layout-system
 → forms
@@ -535,6 +560,8 @@ Never weaken security for visual simplicity.
 Route:
 
 design-philosophy
+→ experience-strategist
+→ design-territories
 → design-tokens
 → layout-system
 → onboarding
@@ -569,6 +596,8 @@ Remove unnecessary onboarding steps.
 Route:
 
 design-philosophy
+→ experience-strategist
+→ design-territories
 → design-tokens
 → layout-system
 → pricing
@@ -606,6 +635,8 @@ pricing cards + Recommended pill + checkmarks.
 Route:
 
 design-philosophy
+→ experience-strategist
+→ design-territories
 → design-tokens
 → layout-system
 → information-architecture

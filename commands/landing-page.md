@@ -9,12 +9,21 @@ Your job is to:
 
 1. Understand the product.
 2. Establish the emotional/design register.
-3. Select the appropriate design system decisions.
-4. Select patterns based on context rather than defaults.
-5. Build the page.
-6. Test the implementation.
-7. Critically review the result.
-8. Iterate until it passes the review gates.
+3. Design the experience — the journey, the category-appropriate
+   experience model, the section-by-section job map — before any
+   section gets named (per `CLAUDE.md` §0; see Phase 0 below).
+4. Select the appropriate design system decisions.
+5. Select patterns based on context rather than defaults.
+6. Build the page.
+7. Test the implementation.
+8. Critically review the result — at both the experience layer and the
+   visual-pattern layer (`CLAUDE.md` §0.2).
+9. Iterate until it passes the review gates.
+
+The operating question at every step is not "how do I generate this
+page" — it's "what is the best possible experience for this business,
+this audience, and this goal," and only once that's answered, "what
+design system expresses it."
 
 Do not optimize for "more design."
 
@@ -113,7 +122,15 @@ Do NOT automatically produce:
 - generic FAQ
 - generic footer
 
-These components must earn their existence.
+These components must earn their existence — per `63-design-territories`
+§5, each requires a stated, product-specific reason before it enters
+the design, not a genre-convention default. `64-ai-aesthetic-detector`
+is the systematic version of this rule, run at Phase 2A-prime (against
+the selected territory) and again inside `/aesthetic-gate` §6 (against
+the shipped page) — it scores these as *combinations*, not individual
+flags, and a genericness verdict sends the build back to Phase 2A-prime
+for a substantially different territory, never a palette/radius patch
+on the same one.
 
 ---
 
@@ -135,6 +152,25 @@ Catch → Boat → Handling → Cooling → Sorting → Packing → Journey →
 Arrival → Kitchen → Table → Purchase. See `22-scroll-storytelling` §7.6
 for the concrete test (Section Purpose Density) and §3's Narrative
 Density mental model.
+
+---
+
+# PHASE 0 — EXPERIENCE DESIGN
+
+Before Phase 1's requirements interview, run `/experience-design`
+(`65-experience-strategist`) if `experience-model.md` doesn't already
+exist for this product — or reuse it if it does. This is the layer
+`CLAUDE.md` §0 puts above this entire command: the marketing-vs-utility
+gate, the journey, the category-appropriate experience model (Landing
+Page, per that skill's §6, unless this page actually belongs to a
+different category — an agency's single lead-gen page, for instance,
+still uses the Agency model), and the section-job map all get decided
+there, not re-derived here from scratch.
+
+Phase 1B below (Scope Challenge) is the landing-page-specific execution
+of that skill's §5 Section Job Model — read `experience-model.md` §4
+first and treat its table as the starting point, not a document to
+re-litigate from zero.
 
 ---
 
@@ -307,6 +343,10 @@ qualifies):
 already established this session)
 → product-psychology (the mechanism named in Phase 1 §4)
 → design-philosophy
+→ experience-strategist (Phase 0, above — journey, category experience
+model, section-job map → experience-model.md, if not already produced)
+→ design-territories (Phase 2A-prime, below — ≥3 divergent directions
+capable of carrying that journey, scored, selected → design-dna.md)
 → art-director
 → design-tokens
 → layout-system
@@ -365,6 +405,35 @@ techniques (e.g. `organic-blob-section-bridge.md`,
 `component-showcase-bento-grid.md`) — per Rule 2 above, adapt the
 underlying principle behind whichever pattern actually fits this
 product's register, don't reproduce it as found.
+
+---
+
+# PHASE 2A-PRIME — DESIGN TERRITORIES
+
+Per `CLAUDE.md` §1.4 and `63-design-territories`, do not go from the
+register above directly to tokens or components. Generate at least 3
+territories that genuinely diverge — not palette variations of one
+idea (`63-design-territories` §6.1's fake-diversity check).
+
+For each territory, work through the full 15-field treatment (name,
+thesis, emotional goal, brand relationship, color/typography/
+composition/spatial philosophy, shape language, surface/material
+language, image direction, motion/interaction philosophy, strengths,
+risks, why it fits, why it does NOT fit) — see
+`templates/design-territories-template.md`.
+
+Score every surviving territory against product/audience/positioning/
+psychology/usability/narrative (Decision Tree 6.3), run the Anti-Bias
+Check (dark is not free, light is not penalized), and select. Record
+the winner and rationale in `design-direction.md`, then produce the
+binding `design-dna.md` (`templates/design-dna-template.md`) — this
+governs every visual decision from Phase 2B onward.
+
+Before proceeding: run `64-ai-aesthetic-detector` §4/§5 against the
+*selected* territory itself. If it scores as a reconstruction of a
+generic-AI cluster, that's a signal the selection reached for the
+trained-in default rather than a genuinely earned choice — reopen
+selection (Decision Tree 6.3) before building anything on top of it.
 
 ---
 
@@ -824,9 +893,24 @@ The final register.
 The anxiety named in Phase 1 §4 and the specific mechanism used to
 resolve it — two sentences, not a restatement of the whole page.
 
+## Experience Model
+
+The marketing-vs-utility gate's answer, the journey (adapted from which
+category experience model, and how), and a one-line summary of the
+hero's shape (`65-experience-strategist` §7) and its reason. Link to
+`experience-model.md`.
+
 ## Section Architecture
 
-List only sections that survived the scope challenge.
+List only sections that survived the scope challenge — per
+`experience-model.md`'s Section Job Model, not re-derived from zero.
+
+## Design Direction
+
+Which territory was selected (`design-direction.md`), the one or two
+criteria that decided it, and what it explicitly ruled out. Link to
+`design-territories.md` for the alternatives that lost and
+`design-dna.md` for the full binding contract.
 
 ## Design System
 
@@ -881,6 +965,22 @@ The landing page is NOT complete merely because:
 
 It is complete when:
 
+-1. `experience-model.md` exists (`65-experience-strategist`) — the
+   marketing-vs-utility gate was run, a journey was mapped and adapted
+   from a category experience model rather than templated, and every
+   section traces to a named job. `65-experience-strategist` §9's
+   experience critique and Final Quality Test passed, with any
+   journey/structure-level REJECT resolved by returning to that
+   skill's §5-§6, never by patching a section's copy or visuals in
+   place (§9.1).
+0. At least 3 genuinely divergent design territories were generated
+   and scored (`63-design-territories`), capable of carrying the
+   journey above, a `design-dna.md` was produced and treated as
+   binding, and `64-ai-aesthetic-detector` cleared both the pre-build
+   territory check and the post-build `/aesthetic-gate` §6 check —
+   with any genericness verdict resolved by re-selecting/re-generating
+   a territory, never by patching surface values on the one that
+   failed.
 1. The Core Argument is clear.
 2. Every section earns its place.
 3. The visual register is intentional.

@@ -6,9 +6,13 @@ description: Use this skill when designing marketing sites, landing pages, or an
 # Skill 11 — Landing Page Design
 
 **Role modeled:** Product Marketing Designer / Growth Designer
-**Consulted:** for any first-visit, conversion-oriented page
-**Depends on:** `01-design-philosophy`, `03-layout-system`,
-`18-copywriting`
+**Consulted:** for any first-visit, conversion-oriented page — after
+`65-experience-strategist` has produced `experience-model.md`
+**Depends on:** `01-design-philosophy`, `65-experience-strategist`
+(`experience-model.md`'s journey, Section Job Model, and hero-shape
+decision — this skill is the landing-page-specific execution of that
+skill's Landing Page category model, §6, not a second, competing
+requirements process), `03-layout-system`, `18-copywriting`
 **Feeds into:** `33-awwwards-judge`, `36-product-review`
 
 ---
@@ -33,8 +37,11 @@ page and make everything else secondary.
 **The message determines the structure, not the other way around.** What
 does this specific product need to prove, in what order, to convince a
 skeptical stranger? That argument order is the actual page structure —
-see `03-layout-system` §6.1. The generic template shape is what happens
-when that question is skipped.
+see `03-layout-system` §6.1, and `65-experience-strategist` §5's
+Section Job Model for the cross-category version of this same
+discipline (every section needs a named job — orient, prove, reassure,
+convert, ... — or it gets cut). The generic template shape is what
+happens when that question is skipped.
 
 **Trust is built incrementally.** Strangers don't extend trust on a
 headline alone. Each section should either remove a specific doubt

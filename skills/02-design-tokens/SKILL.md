@@ -6,10 +6,14 @@ description: Use this skill before any layout, typography, or component work whe
 # Skill 02 — Design Tokens
 
 **Role modeled:** Design Systems Engineer
-**Consulted:** immediately after `design-philosophy`, before any layout,
-typography, color, or component decision
+**Consulted:** immediately after `63-design-territories` has selected a
+territory and produced `design-dna.md`, before any layout, typography,
+color, or component decision
 **Depends on:** `01-design-philosophy` (the emotional register and
-hierarchy principles that tokens exist to serve)
+hierarchy principles that tokens exist to serve), `63-design-territories`
+(`design-dna.md`'s Color/Typography/Spatial/Shape/Surface Philosophy
+fields — tokens are *derived from* the selected territory, not invented
+independently of it)
 **Feeds into:** every design and engineering skill — nothing downstream
 should introduce a raw value this skill doesn't define
 
@@ -340,6 +344,12 @@ container-padding-inline → spacing-6 (mobile) / spacing-8 (desktop)
 - Never mix type-scale ratios within one product.
 - Shadows always correspond to a real elevation/z-index relationship —
   never used purely for visual weight without a stacking justification.
+- Never define the primitive color ramp, type-scale ratio, spacing base
+  unit, radius scale, or shadow intensity without checking them against
+  `design-dna.md` first, if one exists for this product
+  (`63-design-territories`) — a token set invented independently of the
+  selected territory is exactly how a product's tokens end up
+  technically valid but visually generic.
 
 ---
 
@@ -510,8 +520,10 @@ are all achieved by editing the token layer — this file never changes.
 
 ---
 
-**Previous skill:** `01-design-philosophy` — sets the register these token
-choices should trace back to.
+**Previous skill:** `63-design-territories` — the selected territory and
+its `design-dna.md` contract are what this skill's token choices trace
+back to (register, per `01-design-philosophy`, is the layer beneath
+that).
 **Next skill in build order:** `03-layout-system` — takes this token set
 (spacing scale, breakpoints, container) and defines how it's used to
 compose grids, asymmetry, and attention flow.

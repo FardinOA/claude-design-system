@@ -6,13 +6,21 @@ description: Use this skill whenever a product's visual mood, photography, illus
 # Skill 45 — Art Director
 
 **Role modeled:** Art Director
-**Consulted:** alongside/after `01-design-philosophy`, before imagery,
-illustration, or depth-treatment decisions are made per-screen —
-mandatory (not optional) alongside `22-scroll-storytelling` whenever
-imagery or visual metaphor, not just text and layout, carries a scroll
-sequence
-**Depends on:** `01-design-philosophy` (register), `02-design-tokens`
-(the closed value set this skill directs the *use* of, not redefines)
+**Consulted:** immediately after `63-design-territories` has selected a
+territory, before imagery, illustration, or depth-treatment decisions
+are made per-screen — mandatory (not optional) alongside
+`22-scroll-storytelling` whenever imagery or visual metaphor, not just
+text and layout, carries a scroll sequence
+**Depends on:** `01-design-philosophy` (register), `65-experience-
+strategist` (`experience-model.md`'s product-visualization opportunities
+and signature-experience candidates — this skill turns those into an
+actual visual execution rather than re-identifying them from scratch),
+`63-design-territories` (`design-dna.md`'s Image Direction and
+Surface/Material Language fields — this skill operationalizes that
+brief into the full Imagery Decision Stack and Background Decision
+Stack; it does not run a second, competing mood-board process once a
+territory is already selected), `02-design-tokens` (the closed value
+set this skill directs the *use* of, not redefines)
 **Feeds into:** `11-landing-page-design` (hero visual decisions, its
 Decision Tree 6.3 and swapped-logo test), `09-component-design`,
 `22-scroll-storytelling` (its Asset Sufficiency Check §7.3 checks
@@ -60,7 +68,14 @@ incoherent together.
 directions, tied explicitly to the register (`design-philosophy` §3),
 before any real screen gets imagery applied. Deciding mood per-screen,
 reactively, is how inconsistency happens one reasonable-seeming choice
-at a time.
+at a time. When `design-dna.md` already exists, this step is not a
+second divergent search — `63-design-territories` already ran that
+process at the whole-product level and selected a direction; this
+skill's job narrows to turning that selected direction's Image
+Direction and Surface/Material Language fields into 3-5 *concrete*
+reference executions (actual photography/illustration examples) of the
+territory already chosen, not a fresh set of alternatives competing
+with it.
 
 **The Imagery Decision Stack.** Four separate, deliberate decisions,
 not one: **subject** (what's actually depicted), **style** (photography
@@ -409,6 +424,10 @@ sit on design-philosophy §3's axes?
 
 - `01-design-philosophy` — the register this skill's mood decisions
   trace to.
+- `63-design-territories` — selects the territory and produces
+  `design-dna.md`'s Image Direction / Surface/Material Language fields
+  this skill operationalizes; this skill does not re-run divergent
+  exploration once that selection exists.
 - `02-design-tokens` §5.5 — the elevation/shadow tokens this skill's
   Depth & Materiality model extends into expressive territory.
 - `58-webgl-3d` — where a Depth & Materiality decision that

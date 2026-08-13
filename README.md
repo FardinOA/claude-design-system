@@ -1,12 +1,12 @@
 # sudo-designer
 
-![skills](https://img.shields.io/badge/skills-62-6366f1)
+![skills](https://img.shields.io/badge/skills-65-6366f1)
 ![status](https://img.shields.io/badge/status-complete-22c55e)
 ![claude code](https://img.shields.io/badge/claude%20code-plugin-111827)
 
 > Elevated privileges for design taste.
 
-A production-grade Claude Code plugin: 62 skills, each a standalone
+A production-grade Claude Code plugin: 65 skills, each a standalone
 internal-handbook-style document that encodes the mindset, rules, and
 review bar of a real specialist — a Design Director, a Staff Frontend
 Engineer, a Motion Director, an Awwwards jury member. Not prompts —
@@ -17,16 +17,29 @@ Drop this into any Claude Code project so Claude behaves like a
 coordinated team of specialists instead of a single generalist
 assistant.
 
+**The operating question is never "how do I generate this."** It's
+"what is the best possible product experience for this business, this
+audience, and this goal — and what's the best way to communicate it?"
+`CLAUDE.md` §0 is a genuine orchestration layer above the skill-routing
+table: `65-experience-strategist` turns positioning/audience/goal into
+a user journey, a category-aware experience model (SaaS, landing page,
+agency, portfolio, creative studio, product launch), and a
+section-by-section job map — *before* `63-design-territories` explores
+a single visual direction, before `02-design-tokens` defines a value,
+and long before any component gets named. Product thinking, then
+design direction, then design system, then implementation — in that
+order, structurally, not as a hopeful sequence of prompts.
+
 ## At a glance
 
 | Phase | Skills | Answers |
 |---|---|---|
-| **Product Intelligence** | 5 | What are we building, for whom, and why would they care — before any pixel? |
-| **Foundation** | 9 | What are the tokens and visual mood, and what's the taste filter everything else passes through? |
+| **Product Intelligence** | 6 | What are we building, for whom, why would they care, and what experience — journey, category model, section jobs — communicates it, before any pixel? |
+| **Foundation** | 10 | What are the tokens and visual mood, and what's the taste filter everything else passes through — including which visual direction, out of genuine alternatives, this specific product actually earns? |
 | **Design** | 11 | How does that foundation become a real screen — dashboard, landing page, form, empty state? |
 | **Motion** | 12 | Does this animation earn its place, and how is it actually implemented? |
 | **Engineering** | 15 | Is the code itself correct — architecture, types, performance, security, accessibility, SEO, assets, localization? |
-| **Review** | 8 | Is this actually done, by whose bar, and could it be simpler? |
+| **Review** | 9 | Is this actually done, by whose bar, could it be simpler, and does it just look like every other generated site? |
 | **Research** | 2 | What can be reverse-engineered from a site you didn't build — and how do you rethink and rebuild one you already own? |
 
 ## Install
@@ -53,21 +66,28 @@ review skill; tokens before raw values; Server Components first, etc.).
 
 ## Commands
 
-Twelve guided slash commands. The first four are requirements
-interviews that route through a skill chain; the rest orchestrate
-parallel agents or lenses into review/diagnosis pipelines, or (for the
-two immersive-specific commands) compose with the first four and
-`/aesthetic-gate` rather than duplicating them. None of them writes a
-line of code (or a review verdict) until their interview/gate is
-answered — the one exception is `/improve-animations`' optional
-`execute` step, which writes to an isolated worktree, never the
-checkout under review.
+Thirteen guided slash commands. `/experience-design` is the Product
+Thinking orchestration layer (`CLAUDE.md` §0) made directly invocable —
+journey, category-aware experience model, section-job map, hero shape,
+show-don't-tell audit, and the experience-level critique, all before
+any visual territory or component exists. The next four are
+requirements interviews that route through a skill chain, entering
+*through* `/experience-design` rather than re-deriving their own
+requirements logic; the rest orchestrate parallel agents or lenses into
+review/diagnosis pipelines, or (for the two immersive-specific
+commands) compose with the build commands and `/aesthetic-gate` rather
+than duplicating them. None of them writes a line of code (or a review
+verdict) until their interview/gate is answered — the one exception is
+`/improve-animations`' optional `execute` step, which writes to an
+isolated worktree, never the checkout under review.
 
-The first four don't each carry their own review logic — they all end
-by handing off to `/aesthetic-gate`, the one closed loop: implement →
-browser verification → parallel review → reconcile findings → fix →
-browser verification again → re-review → sign-off. One command owns
-that loop instead of four slightly-drifted copies of it.
+The four build commands don't each carry their own review logic — they
+all end by handing off to `/aesthetic-gate`, the one closed loop:
+implement → browser verification → parallel review → reconcile
+findings → fix → browser verification again → re-review → sign-off.
+One command owns that loop instead of four slightly-drifted copies of
+it. Nor do they each carry their own requirements/experience logic —
+that's `/experience-design`'s job, once, upstream of all four.
 
 Reconciliation isn't a vibe — `CLAUDE.md` §3 fixes a priority
 hierarchy (product correctness > usability/accessibility > performance
@@ -80,10 +100,11 @@ impressive.
 
 | Command | For | Routes through |
 |---|---|---|
-| `/landing-page` | A single conversion-driven page | `(product-strategist → ux-researcher → information-architect) → design-philosophy → art-director → design-tokens → layout-system → landing-page-design → scroll-storytelling (if scroll drives a narrative) → typography → color-system → component-design → copywriting → asset-management → staff-frontend-engineer → accessibility-specialist → seo → performance-engineer` → `/aesthetic-gate` (implement → browser-verify → storytelling check → parallel review → reconcile → fix → browser-verify again → re-review → sign-off) |
-| `/marketing-site` | A multi-page site (home, pricing, about, blog, …) | Same chain as above, applied per page, register/tokens decided once site-wide → `/aesthetic-gate` per page (full Award-Caliber Review on Home + highest-intent page, `apple-judge`-only reduction pass elsewhere) → `ux-review` once across the cross-page path |
-| `/dashboard` | An internal tool, admin panel, or analytics view | `design-philosophy → design-tokens → layout-system → dashboard-design → data-visualization → component-design → react-architect/nextjs-architect → accessibility-specialist → performance-engineer` → `/aesthetic-gate` (`awwwards-judge` resolves `N/A` — not hero-driven) |
-| `/saas-product` | A full product: marketing + app + auth + billing | Scopes which surfaces are needed first, then composes the chains above per surface, each ending in its own `/aesthetic-gate` run, with `security-review` mandatory on any auth/billing surface and `ux-review` once across the cross-surface journey |
+| `/experience-design` | The Product Thinking layer itself, standalone or as Phase 0 for the four commands below | Reads/writes `business-context.md`/`product-spec.md` → marketing-vs-utility gate (`experience-strategist` §4) → journey (§5) → category-aware experience model (§6, adapted not templated) → section-job map → hero-as-opening-scene, product visualization, signature-experience candidates → show-don't-tell audit → experience critique + Final Quality Test (§9) → writes `experience-model.md`, hands off |
+| `/landing-page` | A single conversion-driven page | `(product-strategist → ux-researcher → information-architect) → design-philosophy → experience-strategist (journey, category model, section-job map → experience-model.md) → design-territories (≥3 divergent visual directions, scored, selected → design-dna.md) → art-director → design-tokens → layout-system → landing-page-design → scroll-storytelling (if scroll drives a narrative) → typography → color-system → component-design → copywriting → asset-management → staff-frontend-engineer → accessibility-specialist → seo → performance-engineer` → `/aesthetic-gate` (implement → browser-verify → storytelling check → parallel review, including ai-aesthetic-detector's combination/diversity check and experience-strategist's journey-level critique → reconcile → fix (a genericness verdict returns to whichever layer it traces to — journey or visual territory — never a surface patch) → browser-verify again → re-review → sign-off) |
+| `/marketing-site` | A multi-page site (home, pricing, about, blog, …) | Same chain as above, applied per page, journey/register/tokens decided once site-wide → `/aesthetic-gate` per page (full Award-Caliber Review on Home + highest-intent page, `apple-judge`-only reduction pass elsewhere) → `ux-review` once across the cross-page path |
+| `/dashboard` | An internal tool, admin panel, or analytics view | `design-philosophy → experience-strategist (§4's gate routes here directly, skipping the journey/narrative apparatus) → design-territories → design-tokens → layout-system → dashboard-design → data-visualization → component-design → react-architect/nextjs-architect → accessibility-specialist → performance-engineer` → `/aesthetic-gate` (`awwwards-judge` resolves `N/A` — not hero-driven; `ai-aesthetic-detector` still runs, generic dashboard chrome is its own failure mode) |
+| `/saas-product` | A full product: marketing + app + auth + billing | Scopes which surfaces are needed first, then composes the chains above per surface (marketing surfaces through the full experience-strategist journey, the app surface through its utility gate), each ending in its own `/aesthetic-gate` run, with `security-review` mandatory on any auth/billing surface and `ux-review` once across the cross-surface journey |
 | `/design-gate` | Is the underlying premise of a change correct — before implementation review | Dispatches `premise-critic` + `domain-invariant` + `architecture-critic` in parallel, reaches a consensus verdict (`broken`/`needs-refinement`/`sound`), hard-stops on `broken` |
 | `/review-branch` | Full branch review before opening a PR | Runs `/design-gate` as phase 0 (hard stop if the premise is broken), then dispatches `qa-regression` + `ui-ux-reviewer` + `cross-repo-consistency` + `code-quality` in parallel, reconciles one consensus list, applies approved fixes sequentially, verifies by actually running tests |
 | `/aesthetic-gate` | Full pre-release sign-off on any production surface, after `design-review` | Runs the 31-section launch gate — product correctness, navigation/footer decisions, section-by-section justification, anti-generic/anti-template checks, copy-integrity checks, component/hierarchy/typography/color/layout/motion/responsive/accessibility/engineering/security/performance/conversion/SEO checks, browser + interaction verification, a storytelling surface check (scroll-driven pages: Scroll Frame Test, Boredom Test, narrative density), award-caliber review (dispatching `apple-judge` + `awwwards-judge` in parallel, blind to each other), `design-review`, `ux-review`, and multi-judge reconciliation — each scored `PASS`/`FAIL`/`BLOCKED`/`N/A` with required evidence, iterated until every blocking gate clears |
@@ -155,9 +176,9 @@ as one undifferentiated ask. Per `CLAUDE.md`'s routing table, a
 dashboard/internal-tool task pulls in:
 
 ```
-design-philosophy → design-tokens → layout-system → dashboard-design →
-data-visualization → component-design → react-architect/nextjs-architect →
-accessibility-specialist → design-review
+design-philosophy → design-territories → design-tokens → layout-system →
+dashboard-design → data-visualization → component-design →
+react-architect/nextjs-architect → accessibility-specialist → design-review
 ```
 
 and `14-dark-mode` + `05-color-system` layer on for the dark-mode work
@@ -192,6 +213,11 @@ task routes through:
 >   client boundary.
 > - **Never skip straight to code.** Design-facing work starts at
 >   `design-philosophy`, not at the component.
+> - **Experience before design system, design system before
+>   implementation.** `experience-strategist` (journey, category
+>   experience model, section-job map) runs before `design-territories`
+>   explores a single visual direction — a distinctive palette on a
+>   generic journey hasn't satisfied this rule.
 > - **The Product Spec is a contract, not a suggestion.** Once filled
 >   out, design/engineering work that contradicts it raises
 >   `SPEC CONFLICT` and asks the user, rather than silently redefining
@@ -204,11 +230,12 @@ task routes through:
 ```
 sudo-designer/
 ├── .claude-plugin/
-│   ├── plugin.json          # plugin manifest — 62 skills + 12 commands + 10 agents registered
+│   ├── plugin.json          # plugin manifest — 65 skills + 13 commands + 10 agents registered
 │   └── marketplace.json     # local marketplace catalog
-├── CLAUDE.md                 # global operating rules + skill routing table
+├── CLAUDE.md                 # global operating rules + Product Thinking orchestration layer (§0) + skill routing table
 ├── README.md                 # this file
-├── commands/                 # 12 guided slash commands
+├── commands/                 # 13 guided slash commands
+│   ├── experience-design.md  # Product Thinking orchestration layer, standalone or as Phase 0
 │   ├── landing-page.md
 │   ├── marketing-site.md
 │   ├── dashboard.md
@@ -258,7 +285,7 @@ sudo-designer/
 │   ├── apple-hig.md
 │   ├── material3.md
 │   ├── nng.md
-│   ├── anti-patterns.md      # cross-cutting index of all 62 skills' §8 sections
+│   ├── anti-patterns.md      # cross-cutting index of all 65 skills' §8 sections
 │   └── inspiration/          # raw references studied by website-case-study
 │       └── <reference-name>/
 │           ├── reference.md  # (or the source asset itself, when saveable)
@@ -277,7 +304,7 @@ sudo-designer/
 │   ├── buttons/               # component-level, sourced from real shipped code
 │   ├── layout/                # cross-section composition techniques
 │   └── commerce/              # product cards, catalog rows, promo treatments
-└── skills/                   # all 62 skills, each with SKILL.md
+└── skills/                   # all 65 skills, each with SKILL.md
     ├── 01-design-philosophy/
     ├── 02-design-tokens/
     ├── ...
@@ -304,7 +331,10 @@ sudo-designer/
     ├── 59-immersive-performance/
     ├── 60-immersive-accessibility/
     ├── 61-localization-stress-test/
-    └── 62-immersive-visual-qa/
+    ├── 62-immersive-visual-qa/
+    ├── 63-design-territories/
+    ├── 64-ai-aesthetic-detector/
+    └── 65-experience-strategist/
 ```
 
 - **`templates/`** — fill-in-the-blank briefs, not code scaffolding.
@@ -319,13 +349,22 @@ sudo-designer/
   redefining scope. `immersive-experience-spec.md` is the same
   contract, specialized for `57-immersive-experience` Level 2+ work —
   filled out after, not instead of, the two above.
+  `experience-model-template.md` is `65-experience-strategist`'s
+  artifact — the journey, category experience model, and section-job
+  map — filled out *before* `design-territories-template.md` and
+  `design-dna-template.md`, `63-design-territories`' pair: the
+  exploration record (every territory generated, scored, and either
+  selected or rejected) and
+  the binding Design DNA contract downstream design/motion work is
+  checked against, the same bindingness pattern one layer down from
+  `product-spec.md`.
 - **`business/`** — prose reference behind
   `business-context-template.md`'s fields (`CLAUDE.md` §1.3), the same
   relationship `references/` has to the skills it supports. Fill out
   the template; use these when a field (an invariant, a success
   metric) is hard to answer well.
 - **`checklists/award-winning-launch-checklist.md`** — the master gate,
-  synthesizing the hard bars from all 62 skills (tokens → hierarchy →
+  synthesizing the hard bars from all 65 skills (tokens → hierarchy →
   accessibility → code review → performance → the scored design-review
   rubric → the award-caliber bar for hero surfaces → final sign-off)
   into one sequence, so nothing gets skipped under deadline pressure.
@@ -366,7 +405,7 @@ sudo-designer/
   commerce), each with a `README.md` explaining what belongs there and
   cross-referencing the skill that governs it.
 
-## The 62 skills
+## The 65 skills
 
 Numbered by the order they were added to the plugin, not by consultation
 order — the phase groupings below (and `CLAUDE.md`'s routing table) are
@@ -379,11 +418,15 @@ runs *before* Foundation despite being numbered `41`–`44` and `47`.
 43. **Information Architect** — sitemap and content grouping decided before navigation
 44. **Product Psychology** — cognitive load and conversion psychology as one lens, always with a stated mechanism
 47. **Content Research** — what to write about and why, grounded in a real question, before copywriting executes
+65. **Experience Strategist** — the orchestration-layer skill (`CLAUDE.md` §0): turns positioning/audience/goal into a user journey, a category-aware experience model (SaaS/landing page/agency/portfolio/creative studio/product launch, adapted not templated), and a section-by-section job map — before `design-territories` explores a single visual direction; also owns the marketing-vs-utility gate that decides whether the immersive quality bar applies at all
 
-For a brand-new product, this chain culminates in two documents, not
+For a brand-new product, this chain culminates in three documents, not
 just conversation output — `templates/business-context-template.md`
-(goals, constraints, invariants) and `templates/product-spec-template.md`
-(frozen scope, page/flow inventory). See `CLAUDE.md` §1.2.
+(goals, constraints, invariants), `templates/product-spec-template.md`
+(frozen scope, page/flow inventory), and `templates/experience-model-
+template.md` (journey, category experience model, section-job map —
+`65-experience-strategist`'s output, and what `design-territories.md`
+is checked against). See `CLAUDE.md` §0 and §1.2.
 
 ### Foundation — the taste and token layer everything else builds on
 1. **Design Philosophy** — the mindset/taste filter all downstream design passes through
@@ -395,6 +438,7 @@ just conversation output — `templates/business-context-template.md`
 7. **Iconography** — one icon language, label-unless-universal
 8. **Visual Hierarchy** — the synthesis diagnostic (squint test, five-second test)
 45. **Art Director** — mood, photography/illustration direction, depth and materiality, beyond token values
+63. **Design Territories** — generates ≥3 genuinely divergent visual directions (not palette swaps of one) capable of carrying the journey `65-experience-strategist` defined, critiques and scores each against the product, and produces the binding `design-dna.md` contract — the stage that stops "premium" from defaulting to dark/gradient/glass; runs between Experience Strategist and Art Director/Design Tokens
 
 ### Design — applying the foundation to real surfaces
 9. **Component Design** — the six required properties every component needs
@@ -449,6 +493,7 @@ just conversation output — `templates/business-context-template.md`
 38. **Performance Audit** — measured Core Web Vitals and bundle budgets, pass/fail
 40. **Apple Judge** — a third, distinct bar: reduction, not correctness or spectacle
 62. **Immersive Visual QA** — the viewport matrix, scroll-state, and interaction-sequence evidence `/aesthetic-gate` §22 requires for immersive surfaces specifically, plus a floor-and-ceiling experience score no aesthetic dimension can buy back a usability/accessibility/performance failure on
+64. **AI Aesthetic Detector** — scores generic-AI-aesthetic pattern *combinations* (never single elements in isolation) against the selected territory before build and the shipped surface after; a genericness verdict routes back to Design Territories for a substantially different direction, never a surface-value patch on the same one
 
 ### Research — standalone, independent of build order
 39. **Website Case Study** — reverse-engineers any third-party site into reusable design/engineering lessons, applying this plugin's own skills (typography, color, motion, accessibility, awwwards-judge) outward instead of re-deriving them

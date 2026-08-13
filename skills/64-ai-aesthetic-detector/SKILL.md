@@ -1,0 +1,411 @@
+---
+name: ai-aesthetic-detector
+description: Standalone detector for generic-AI-generated-website PATTERNS and COMBINATIONS (not single elements judged in isolation), plus a visual-diversity evaluator comparing a design against common defaults and the territories it was chosen over. Run it against a selected design-territories.md/design-dna.md choice before implementation, and again against the shipped, rendered surface as part of /aesthetic-gate §6. On a high genericness verdict, it triggers RE-IMAGINE — return to 63-design-territories and select or generate a substantially different territory — never a patch (swap the gradient hue, change the border-radius) to the one that failed.
+---
+
+# Skill 64 — AI Aesthetic Detector
+
+**Role modeled:** The outside critic doing genre pattern-matching —
+"I've seen this exact site shape a dozen times this week" — a failure
+mode that survives every individual rubric score because each choice
+in isolation looked defensible; it's the *combination* that reads as
+generated.
+
+**Consulted:** (a) against `design-territories.md`/`design-dna.md`
+before implementation begins, to catch a "winning" territory that
+quietly reconstructed the generic default under a different name; (b)
+against the shipped, rendered surface as `/aesthetic-gate` §6 — this
+skill is that section's canonical detection logic, referenced rather
+than duplicated.
+
+**Depends on:** `63-design-territories` (`design-territories.md`'s
+rejected alternatives are the evidence this skill checks the shipped
+result against), `34-design-review` and `33-awwwards-judge` (their
+distinctiveness/genre-comparison findings are inputs here, not a
+competing rubric).
+
+**Feeds into:** `/aesthetic-gate` §6 and §13-equivalent checks, the
+"Avoid AI Defaults" rule already present in `commands/landing-page.md`,
+`commands/marketing-site.md`, `commands/dashboard.md`, and
+`commands/saas-product.md` (this skill is their shared detection logic
+rather than four slightly-drifted copies of the same list).
+
+---
+
+## 1. Purpose
+
+Individually, a dark background, a gradient, a rounded card, and a pill
+badge are all legitimate design choices — no single one of them proves
+anything. The generic-AI-aesthetic failure is a **combination
+signature**: several of these specific elements co-occurring in the
+specific arrangement that reads, instantly, as "a website a model
+generated" rather than "a website someone designed for this product."
+A checklist that flags individual elements either over-triggers (bans
+dark mode outright, which is wrong — see `63-design-territories` §5)
+or under-triggers (each element defended individually, "well, THIS
+gradient has a reason"). This skill's job is pattern-matching at the
+combination level, the same way a human critic recognizes a template
+shape at a glance before they could articulate which single element
+gave it away.
+
+The second, related failure this skill catches: a design that clears
+every individual rubric — hierarchy, spacing, contrast, accessibility —
+and is still indistinguishable from "another premium SaaS website."
+Passing every itemized check is not the same as being distinctive; §7
+is a comparative evaluation, not an itemized one.
+
+---
+
+## 2. Philosophy
+
+**Detect combinations, not elements.** The presence of one pattern from
+§4's cluster list is not automatically a failure — the question is
+always whether the *combination* crosses a genericness threshold, and
+whether each element that IS present cleared `63-design-territories`
+§5's burden of proof.
+
+**A rejected territory reappearing is the strongest signal available.**
+`design-territories.md` already contains a specific, on-record
+description of the generic-default territory this product's team
+considered and explicitly moved past (§6.1's fake-diversity check
+exists partly to make sure that record is honest). If the shipped
+result resembles that rejected territory more than the one that was
+selected, something regressed during build — this is a more precise
+signal than any generic checklist, because it's checking against
+*this product's own* documented alternative, not a universal list.
+
+**Genericness is graded, not binary.** Report a genericness signal
+strength, not a single flag — "3 of 5 cluster members present" is
+actionable; "generic: yes/no" is not.
+
+**The fix for genericness is never a patch.** Changing a gradient's
+hue, swapping a border-radius value, or renaming a component does not
+change the *structure* that reads as generic. If the verdict is
+REJECT, the required response is returning to `63-design-territories`
+— selecting a different surviving territory or generating a genuinely
+new one — never adjusting surface values on the same territory (§6.2
+gives the concrete diagnostic for telling these apart).
+
+---
+
+## 3. Mental Models
+
+**The Cluster, Not the Checklist.** A "generic AI aesthetic" isn't one
+thing — it's several recognizable clusters, each with its own member
+list, and a design can fall into any of them (or none). Treat each
+cluster as a named pattern to check for as a whole, not a bag of
+independent flags (§4).
+
+**Structure vs. Surface.** Every generic cluster has a *structural*
+core (a composition shape, an information architecture, a motion
+vocabulary) and a *surface* layer (specific hues, specific radii,
+specific copy). Re-decorating the surface while keeping the structure
+is why "just change the gradient" doesn't work — the structure is what
+a viewer's pattern-matching actually keys on, and it's exactly what
+survives a surface-only patch (§6.2).
+
+**Comparative, Not Absolute, Distinctiveness.** "Is this distinctive"
+is not answerable by staring at the design alone — it requires an
+explicit comparison set: the territories that lost (`design-territories.md`),
+5-10 genuinely current genre-relevant sites (reuse `awwwards-judge`
+§24.2's genre comparison, don't re-derive it), and — if this session
+has produced other builds — whether they're all converging on the same
+hero/nav/footer shape regardless of product (§7.3).
+
+**Rubber-Stamping Is the Failure Mode of This Skill Itself.** A
+detector that always passes because "it looks nice" or because fixing
+it feels like extra work has failed at its one job. §8 names this
+explicitly as this skill's own anti-pattern to guard against.
+
+---
+
+## 4. Section A — The Combination Signature
+
+Score how many members of each cluster are present **simultaneously**
+in the surface under review. A cluster match strength of "most members
+present" is the actual finding — not any single member.
+
+### Cluster 1 — "SaaS-Generic"
+- Dark navy/black surface as the base
+- Blue-to-purple (or similar) gradient as the primary accent
+- Giant centered hero composition
+- A glowing ambient orb or blur blob in the background
+- A floating dashboard/product mockup as the hero visual
+- Glass/frosted-blur cards
+
+*Match strength:* 4+ members present simultaneously = strong signal.
+2-3 = worth naming explicitly and checking each member's stated reason
+against `design-dna.md`. 0-1 = not this cluster.
+
+### Cluster 2 — "Template-Generic"
+- Pill-shaped eyebrow badge above the headline
+- Centered headline + centered gray subhead
+- Two-button CTA pair (solid + outline)
+- Repeated 3-column feature-card grid
+- Generic logo strip / "trusted by" wall
+- Testimonial carousel with rounded avatar + quote
+- Accordion FAQ
+- 4-column link-dump footer + copyright bar
+
+*Match strength:* same scale as Cluster 1 — this is the anatomy
+`design-philosophy` §8 already names as "the single most common
+failure mode," scored here systematically instead of by feel.
+
+### Cluster 3 — "Motion-Generic"
+- Every section using the same fade-up-on-scroll animation
+- No animation variety across an entire page (identical duration,
+  easing, and trigger for every element)
+- Motion present with no stated communicative purpose
+  (`19-motion-principles`' "why did this move" test failing repeatedly)
+
+*Match strength:* this cluster is about *uniformity*, not any single
+animation — one fade-up is not a finding; every section using the
+identical one is.
+
+### Cluster 4 — "Pricing/Card-Generic"
+- Three pricing cards, one with a "Most Popular"/"Recommended" pill
+- Checkmark-bullet feature lists with no differentiation logic
+- Identical card shape/radius/shadow reused for pricing, features,
+  and testimonials with no register-driven variation
+
+Clusters are not exhaustive or mutually exclusive — a design can score
+against more than one, and a new cluster may need naming for a
+category this list doesn't yet cover (a dashboard-specific or
+mobile-specific generic shape, for instance). When that happens, name
+it explicitly with its own member list rather than forcing it into an
+existing cluster.
+
+### Verdict scale
+
+| Signal | Meaning |
+|---|---|
+| 0-1 members, any cluster | Not a finding. |
+| 2-3 members, one cluster | Name it, check each member's stated reason in `design-dna.md`/`design-territories.md`. If reasons exist and are product-specific, PASS with a note. If not, HIGH. |
+| 4+ members, one cluster, OR 2-3 members across 2+ clusters | REJECT. Go to §6. |
+
+---
+
+## 5. Section B — Visual Diversity Evaluation
+
+Answer these eight questions with evidence, not impression — each maps
+to a concrete comparison, not a gut check:
+
+1. **Is the color strategy distinctive?** Compare against the
+   territories that lost in `design-territories.md` — does the shipped
+   palette actually differ from the rejected default, or did it drift
+   back during implementation?
+2. **Is the composition distinctive?** Compare hero/section shapes
+   against `design-dna.md`'s Composition Philosophy — and, per §7.3, 
+   against other surfaces built this session.
+3. **Is the typography distinctive?** Compare against the Typography
+   Philosophy field and against genre-comparison sites (§7).
+4. **Is the material language distinctive?** Compare against the
+   Surface/Material Language field — did "glass" or "flat" enter
+   without being in the winning territory's actual language?
+5. **Is the hero concept distinctive?** Run `landing-page-design`'s
+   Hero Differentiation Test if any other page exists this session.
+6. **Is the section rhythm distinctive?** Check `layout-system`'s
+   section-variation model — does density/alignment/background
+   actually vary section to section, or is every section the same
+   shape restated?
+7. **Is the motion language distinctive?** Cross-check against Cluster
+   3 (§4) and `design-dna.md`'s Motion Philosophy field.
+8. **Overall: does this read as "another premium SaaS website"?**
+   This is the integrative question the other seven feed — answer it
+   last, and answer it against the genre-comparison set (§7), not in
+   the abstract.
+
+Any "no" (not distinctive) on 3 or more of the first seven, or a "yes"
+on question 8, means: do not proceed. Go to §6.
+
+---
+
+## 6. Section C — Verdict and Re-Imagine Trigger
+
+### 6.1 Combined verdict
+
+```
+Section A (§4) REJECT, OR Section B (§5) fails (3+ "no"s or a "yes" on
+question 8)?
+├─ Yes → REJECT. Full genericness verdict — proceed to 6.2.
+└─ No, both sections pass or return only isolated LOW/MEDIUM notes →
+   PASS. Record the evidence (which clusters were checked, what score
+   each earned) in design-critique.md and proceed.
+```
+
+### 6.2 "Is this a patch-able bug, or does it require re-imagining?"
+
+This is the decision that actually prevents the failure mode named in
+Non-Negotiable Rule #14 — teams that "fix" a generic verdict by
+changing a gradient hue and re-submitting the same structure.
+
+```
+Does the REJECT verdict trace to the STRUCTURE (composition shape,
+information architecture, which elements exist and where) or only to
+a SURFACE VALUE (a specific color, a specific radius, a specific
+duration) that's inconsistent with an otherwise-sound, already-distinct
+structure?
+
+├─ Structure is the problem (Section A found 4+ cluster members, or
+│  Section B found the composition/hero/rhythm itself unoriginal) →
+│  RE-IMAGINE. Return to `63-design-territories`. Either select a
+│  different territory that already survived Decision Tree 6.1 in
+│  `design-territories.md`, or generate a genuinely new one if none of
+│  the existing alternatives resolve the finding. Rebuild the affected
+│  sections against the (new or reselected) design-dna.md — not just
+│  the flagged element.
+│
+└─ Only a surface value is inconsistent with an already-sound,
+   already-distinct structure (e.g., one component quietly used a
+   raw hex instead of the territory's actual token) → This is a
+   `design-tokens` §7.1 leak, not a genericness verdict — fix the
+   value, re-run §4/§5 to confirm the fix didn't mask a structural
+   issue underneath.
+```
+
+Worked example of the failure this tree exists to prevent:
+
+> **BAD:** Detector flags Cluster 1 at 4/6 members (dark navy, blue
+> gradient, glow orb, floating dashboard). Team changes the gradient
+> from blue/purple to orange/pink and resubmits. Detector still finds
+> 4/6 members — the gradient's *presence*, giant centered hero,
+> glowing orb, and floating dashboard were never addressed, because
+> the hue was never the actual finding. Structure unchanged, verdict
+> unchanged.
+>
+> **GOOD:** Same finding. Team returns to `design-territories.md`,
+> where an editorial, light, asymmetric territory had already been
+> developed and scored (§6.3 in `63-design-territories`) but lost on a
+> closer-but-not-dominant margin. They re-select it, and rebuild the
+> hero and affected sections against its actual Composition and Surface/
+> Material fields — not just its color. Re-running §4 against the
+> rebuilt hero finds 0/6 Cluster 1 members, because the structure
+> itself changed.
+
+### 6.3 Recording the outcome
+
+Every run of this skill — pass or reject — gets logged in
+`design-critique.md`: what was checked, the cluster scores, the
+diversity-question answers, and (if REJECT) which branch of 6.2 was
+taken and what changed as a result. This is what lets
+`/aesthetic-gate`'s later re-review confirm the fix actually addressed
+structure rather than re-asserting the same claim.
+
+---
+
+## 7. Comparative Evidence Sources
+
+Do not evaluate genericness by staring at the design in isolation —
+gather actual comparison evidence:
+
+### 7.1 Rejected territories
+`design-territories.md`'s non-winning entries (`63-design-territories`
+§6.2) — the most specific, product-relevant comparison set available,
+because they were built *for this exact product* and explicitly not
+chosen.
+
+### 7.2 Genre comparison
+Reuse `33-awwwards-judge` §24.2's process: review 5-10 current,
+genuinely relevant sites. Do not rely on memory alone; if current
+references aren't actually available, say so rather than inventing
+named competitors.
+
+### 7.3 Session cross-check
+If this plugin has produced other pages/products in the current
+session, compare hero structure, nav shape, footer shape, and pricing
+shape across them (`landing-page-design`'s Hero Differentiation Test
+run pairwise). Two different products converging on the same structure
+regardless of register is itself a finding, independent of whether
+either one individually trips §4.
+
+---
+
+## 8. Anti-patterns (this skill's own failure modes)
+
+- **Flagging on a single element.** Rejecting a design because it uses
+  dark mode, or a gradient, or a pill, in isolation — the whole point
+  of §4 is combination scoring, not element-banning.
+- **False-negative from a surface-only fix.** Accepting a resubmission
+  because the flagged gradient's hue changed, without re-checking
+  whether the structural cluster members are still present (§6.2's
+  worked BAD example).
+- **Rubber-stamping because it "looks nice."** Passing §5's questions
+  without an actual comparison (§7) behind each answer — "distinctive"
+  has to be demonstrated against something, not asserted.
+- **Treating this skill as a one-time gate.** Running it only at final
+  `/aesthetic-gate` and never against the selected territory before
+  build (§1's "(a)" trigger) — by the time implementation is done,
+  fixing a structural problem is far more expensive than catching it
+  at territory selection.
+- **Inventing a genre-comparison set** instead of saying references
+  weren't available (mirrors `33-awwwards-judge`'s own rule against
+  fabricating comparisons).
+- **Skipping the Re-Imagine trigger because it's inconvenient.**
+  Recording a REJECT verdict and shipping anyway without running §6.2
+  — the verdict is only useful if it's acted on.
+
+---
+
+## 9. Checklists
+
+**Before implementation (territory-stage run):**
+- [ ] `design-territories.md` and `design-dna.md` exist and are read
+- [ ] Section A (§4) run against the *selected* territory's stated
+      decisions, not just its name
+- [ ] Section B (§5) run, each answer backed by a stated comparison
+- [ ] Verdict recorded in `design-critique.md` before implementation
+      starts
+
+**At `/aesthetic-gate` §6 (post-build run):**
+- [ ] Section A run against the actual rendered, shipped surface
+- [ ] Section B run against the actual rendered, shipped surface
+- [ ] §7's comparative evidence sources actually consulted, not
+      assumed
+- [ ] If REJECT: Decision Tree 6.2 run, branch taken stated explicitly
+- [ ] If RE-IMAGINE branch taken: confirmed `63-design-territories` was
+      actually re-entered, not just a surface value changed
+- [ ] Re-run of §4/§5 after any fix, to confirm the underlying finding
+      actually cleared
+
+---
+
+## 10. Self-Review Rubric
+
+| Category | 1 (fail) | 5 (pass) |
+|---|---|---|
+| Combination discipline | Individual elements flagged in isolation | Only combinations scored; individual elements checked against their stated reason |
+| Evidence | "Feels generic" asserted | Comparison against rejected territories, genre set, and/or session cross-check, cited |
+| Verdict granularity | Binary generic/not | Graded signal strength per cluster, per question |
+| Fix discipline | Surface-only patch accepted as resolution | Decision Tree 6.2 run; structural findings routed back to territory stage |
+| Recording | Findings live only in conversation | `design-critique.md` updated with cluster scores and resolution branch |
+
+---
+
+## 11. References
+
+- `63-design-territories` — the territory record this skill checks the
+  shipped design against, and the stage the RE-IMAGINE trigger (§6.2)
+  returns to.
+- `34-design-review`, `33-awwwards-judge` §24.2 — the distinctiveness
+  and genre-comparison disciplines this skill draws evidence from
+  rather than re-deriving.
+- `01-design-philosophy` §8, §9 (Anti-patterns/Examples) — the original
+  ad hoc version of the template-shape observation this skill scores
+  systematically.
+- `19-motion-principles` — the "why did this move" test behind Cluster
+  3 (§4).
+- `commands/aesthetic-gate.md` §6 — where this skill's post-build run
+  is invoked as part of the closed review loop; that section defers to
+  this skill's cluster list rather than maintaining its own copy.
+- `templates/design-dna-template.md` — the document Section A/B checks
+  are run against for "was this earned."
+
+---
+
+**Previous skill:** `63-design-territories` — produces the territory
+record and Design DNA this skill checks against, and the destination
+this skill's REJECT verdict returns to.
+**Used by:** `commands/aesthetic-gate.md` §6 (post-build gate),
+`commands/landing-page.md` / `marketing-site.md` / `dashboard.md` /
+`saas-product.md` (their "Avoid AI Defaults" rules point here instead
+of each keeping an independent list).
