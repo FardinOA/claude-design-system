@@ -1,0 +1,86 @@
+# Business Context Template
+
+Fill this out at the end of the Product Intelligence chain (after
+`41-product-strategist`, and `42-ux-researcher` if the audience section
+below needs it) and before `product-spec-template.md`. Positioning and
+success metrics already exist in prose once `product-strategist` §10's
+checklist is complete — this document is that same information made
+structured and checkable, plus two things prose usually loses:
+constraints and invariants.
+
+Keep the filled-out version with the project. It's the thing every
+downstream skill's "traceability" checks are actually checking against —
+"does this design decision trace back to strategy" only has a real
+answer if strategy is written down somewhere specific.
+
+---
+
+## 1. Goals
+
+Per `41-product-strategist` §10 — restate the already-decided positioning
+and metrics here in structured form. Don't re-decide them; if they
+aren't decided yet, go fill out `product-strategist` first.
+
+**Primary goal** (the one metric that, if it moved, would mean this
+worked):
+
+<!-- e.g. "40% of signups complete onboarding within 24 hours" — specific
+and measurable, not aspirational. -->
+
+**Secondary goals:**
+
+| Goal | Metric | Why it's secondary, not primary |
+|---|---|---|
+| | | |
+
+## 2. Constraints
+
+Things the design and build are bound by — not preferences, facts. Leave
+a row blank (don't delete it) if genuinely not applicable, so it's clear
+the question was asked, not skipped.
+
+| Constraint type | Specifics |
+|---|---|
+| Regulated claims | <!-- e.g. no medical claims, no guaranteed-return language --> |
+| Pricing rules | <!-- e.g. price must match the billing system exactly, no "starting at" without a real minimum --> |
+| Roles & permissions | <!-- e.g. admins can X, members cannot --> |
+| Supported regions / locales | <!-- e.g. US + EU only at launch --> |
+| Technical / platform limitations | <!-- e.g. must run inside an existing iframe host, no third-party cookies --> |
+
+## 3. Invariants
+
+Things later design or engineering work must never change, regardless of
+how reasonable a specific improvement looks in isolation. This is the
+list `product-spec-template.md` §5's SPEC CONFLICT protocol checks
+against — a change that would violate one of these is a conflict to
+surface, not a decision to make quietly.
+
+| Invariant | Why it's non-negotiable |
+|---|---|
+| e.g. "Pricing must never be visually ambiguous" | |
+| e.g. "Destructive actions require explicit confirmation" | |
+| e.g. "Checkout cannot depend on animation completion" | |
+
+## 4. Who this explicitly excludes
+
+Per `41-product-strategist` §5 (audience-as-everyone is an anti-pattern)
+— restate who this is NOT for here, since it's as load-bearing as the
+constraints above and easy to lose once positioning gets compressed into
+a one-liner elsewhere.
+
+<!-- e.g. "Not for teams larger than 50 — the product intentionally
+doesn't have the admin/permissions depth that would need." -->
+
+## 5. Owner / last reviewed
+
+| Field | Value |
+|---|---|
+| Owner | |
+| Last reviewed | |
+
+---
+
+**Once filled out**, this feeds directly into `product-spec-template.md`
+§1 (frozen inputs) and is the reference point for every downstream
+skill's traceability check, not just design ones — `31-security-review`
+and `36-product-review` check against §2 and §3 above specifically.

@@ -2,7 +2,7 @@
 
 The single master gate before calling anything genuinely done. Every
 item here traces to a specific skill's rule — this document doesn't
-introduce new taste, it synthesizes the hard bars from across all 56
+introduce new taste, it synthesizes the hard bars from across all 57
 skills into one sequence so nothing gets skipped under deadline
 pressure.
 
@@ -36,6 +36,9 @@ From `/aesthetic-gate` §0, `01-design-philosophy` §10, `02-design-tokens` §11
       closest competitor
 - [ ] Every token this build needs already exists in the closed set, or
       was added with a documented reason — nothing inlined ad hoc
+- [ ] `validators/token-scan.sh` run against the changed surface and
+      exits clean — any leak triaged (swap in a token, or propose one)
+      before moving on
 
 ## 1. Product correctness
 
@@ -107,6 +110,11 @@ From `/aesthetic-gate` §7:
       certifications, or integrations
 - [ ] Copy states what/who/why-different/what's-next, not generic
       AI/SaaS language chosen because it "sounds premium"
+- [ ] *(Multi-locale/RTL products)* Localization Stress Test passed —
+      real or pseudo-localized content rendered (not assessed from
+      code), RTL checked per-element against the Mirror Line, plural/
+      date/currency formatting verified per locale, no raw i18n key
+      reachable (`57-localization-stress-testing`)
 
 ## 8. Components
 

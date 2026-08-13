@@ -360,6 +360,6 @@ craft bar, each with an honest stated cost.
 
 ---
 
-**Next in build order:** none — skill 56 is the most recently added,
-and explicit-invocation only (§1) rather than part of the normal build
-sequence.
+**Next in build order:** `57-localization-stress-testing`, though this
+skill is explicit-invocation only (§1) rather than part of the normal
+build sequence itself.

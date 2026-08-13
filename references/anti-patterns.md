@@ -1,10 +1,10 @@
 # Reference — Consolidated Anti-Patterns
 
-Every one of the 56 skills already has its own §8 Anti-patterns section
+Every one of the 57 skills already has its own §8 Anti-patterns section
 — this document doesn't replace those. It's a cross-cutting index of
 the anti-patterns that recur most often, organized by category instead
 of by skill, so "does this fall into a known trap" can be checked in
-one pass instead of hunting across 56 files. Each entry links to the
+one pass instead of hunting across 57 files. Each entry links to the
 skill with the full explanation, rules, and fix.
 
 Not exhaustive by design — see the source skill's own §8 for its
@@ -144,6 +144,19 @@ complete list.
 - **Invisible or default focus states.** Relying on the unstyled
   browser-default outline, or removing it entirely. →
   `09-component-design` §8, `30-accessibility-specialist` §8
+
+## Localization
+
+- **Asked, not rendered.** "Does this support RTL?" answered by reading
+  the component code instead of rendering real bidirectional content
+  and checking it. → `57-localization-stress-testing` §8
+- **Blanket RTL flip.** `direction: rtl` applied globally with no
+  per-element audit of what should and shouldn't mirror — media
+  controls and logos end up mirrored along with everything else. →
+  `57-localization-stress-testing` §3, §8
+- **Raw key leakage.** A missing translation surfaces as a raw i18n key
+  or a blank string instead of a defined fallback. →
+  `57-localization-stress-testing` §8
 
 ## Redesign & Migration
 

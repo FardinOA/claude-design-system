@@ -139,6 +139,10 @@ product experience remains generic.
 * [ ] No arbitrary inline design values were introduced.
 * [ ] New tokens have documented reasons.
 * [ ] Token names communicate semantic intent.
+* [ ] `validators/token-scan.sh` run against the changed surface and
+  exits clean (0) — any leak it reports is triaged per
+  `prompts/token-leak-audit.md`'s check 4 (swap in an existing token,
+  or propose a new one) before this section passes.
 
 ---
 
@@ -376,6 +380,28 @@ Copy must communicate:
 Avoid generic AI/SaaS language. Do not use a phrase merely because it
 sounds premium — every line should survive "would this sentence be
 true and specific if you swapped in a competitor's product?"
+
+## Localization Stress Test
+
+Applies whenever `business-context.md` §2 declares more than one
+supported region/locale, or the surface explicitly claims multi-language
+or RTL support. Per `57-localization-stress-testing`:
+
+* [ ] Pseudo-localized or real translated content rendered in the
+  actual layout — not assessed by reading the code.
+* [ ] At least one long-word locale (e.g. German) checked for
+  truncation/overflow on every string-bound element.
+* [ ] If RTL is claimed: a real RTL locale (Arabic or Hebrew) rendered
+  end to end, with icons/media controls checked against the Mirror
+  Line (`57-localization-stress-testing` §3) rather than mirrored by
+  default.
+* [ ] Dates, currency, numbers, and plurals verified per locale via
+  locale-aware formatting APIs.
+* [ ] Missing-translation fallback verified — no raw i18n key reachable
+  in the rendered UI.
+
+Single-locale products: confirm that's a recorded decision in
+`business-context.md` §2, then skip the rest of this subsection.
 
 ---
 

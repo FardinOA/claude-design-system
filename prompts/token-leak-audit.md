@@ -5,6 +5,15 @@ A single-shot grep-based sweep for raw-value leaks, per
 review — it's mechanical and catches a large class of "not actually
 following the token system" issues in seconds.
 
+**Deterministic checks 1–3 below now also exist as an executable:**
+`validators/token-scan.sh [target-dir]`. Run the script for the
+grep sweep itself (it exits 1 if it finds anything, 0 if clean, so it's
+usable as a gate, not just a report) and use this prompt for the
+judgment layer the script deliberately doesn't automate — check 4,
+deciding per hit whether an existing token already covers it or a new
+one should be proposed. Keep using this prompt standalone in contexts
+without shell access (e.g. reviewing a pasted diff).
+
 ---
 
 **Prompt to use:**

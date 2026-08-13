@@ -1,12 +1,12 @@
 # sudo-designer
 
-![skills](https://img.shields.io/badge/skills-56-6366f1)
+![skills](https://img.shields.io/badge/skills-57-6366f1)
 ![status](https://img.shields.io/badge/status-complete-22c55e)
 ![claude code](https://img.shields.io/badge/claude%20code-plugin-111827)
 
 > Elevated privileges for design taste.
 
-A production-grade Claude Code plugin: 56 skills, each a standalone
+A production-grade Claude Code plugin: 57 skills, each a standalone
 internal-handbook-style document that encodes the mindset, rules, and
 review bar of a real specialist — a Design Director, a Staff Frontend
 Engineer, a Motion Director, an Awwwards jury member. Not prompts —
@@ -25,7 +25,7 @@ assistant.
 | **Foundation** | 9 | What are the tokens and visual mood, and what's the taste filter everything else passes through? |
 | **Design** | 11 | How does that foundation become a real screen — dashboard, landing page, form, empty state? |
 | **Motion** | 10 | Does this animation earn its place, and how is it actually implemented? |
-| **Engineering** | 12 | Is the code itself correct — architecture, types, performance, security, accessibility, SEO, assets? |
+| **Engineering** | 13 | Is the code itself correct — architecture, types, performance, security, accessibility, SEO, assets, localization? |
 | **Review** | 7 | Is this actually done, by whose bar, and could it be simpler? |
 | **Research** | 2 | What can be reverse-engineered from a site you didn't build — and how do you rethink and rebuild one you already own? |
 
@@ -187,6 +187,10 @@ task routes through:
 >   client boundary.
 > - **Never skip straight to code.** Design-facing work starts at
 >   `design-philosophy`, not at the component.
+> - **The Product Spec is a contract, not a suggestion.** Once filled
+>   out, design/engineering work that contradicts it raises
+>   `SPEC CONFLICT` and asks the user, rather than silently redefining
+>   scope.
 > - **Self-review before handoff.** Every skill's rubric runs before
 >   presenting work as finished, not after the user points out the gaps.
 
@@ -195,7 +199,7 @@ task routes through:
 ```
 sudo-designer/
 ├── .claude-plugin/
-│   ├── plugin.json          # plugin manifest — 56 skills + 10 commands + 10 agents registered
+│   ├── plugin.json          # plugin manifest — 57 skills + 10 commands + 10 agents registered
 │   └── marketplace.json     # local marketplace catalog
 ├── CLAUDE.md                 # global operating rules + skill routing table
 ├── README.md                 # this file
@@ -224,9 +228,13 @@ sudo-designer/
 ├── templates/                 # fill-in-the-blank briefs, referenced by skills/commands
 │   ├── design-brief-template.md
 │   ├── page-brief-template.md
-│   └── component-spec-template.md
+│   ├── component-spec-template.md
+│   ├── business-context-template.md
+│   └── product-spec-template.md
 ├── checklists/                # cross-cutting checklists (span multiple skills)
 │   └── award-winning-launch-checklist.md
+├── validators/                 # executable deterministic checks (heavier prompts graduate here)
+│   └── token-scan.sh          # runnable counterpart to prompts/token-leak-audit.md, CI-gateable
 ├── prompts/                   # single-shot spot-check prompts (lighter than commands/)
 │   ├── grayscale-hierarchy-test.md
 │   ├── awwwards-critique.md
@@ -238,7 +246,7 @@ sudo-designer/
 │   ├── apple-hig.md
 │   ├── material3.md
 │   ├── nng.md
-│   ├── anti-patterns.md      # cross-cutting index of all 56 skills' §8 sections
+│   ├── anti-patterns.md      # cross-cutting index of all 57 skills' §8 sections
 │   └── inspiration/          # raw references studied by website-case-study
 │       └── <reference-name>/
 │           ├── reference.md  # (or the source asset itself, when saveable)
@@ -257,7 +265,7 @@ sudo-designer/
 │   ├── buttons/               # component-level, sourced from real shipped code
 │   ├── layout/                # cross-section composition techniques
 │   └── commerce/              # product cards, catalog rows, promo treatments
-└── skills/                   # all 56 skills, each with SKILL.md
+└── skills/                   # all 57 skills, each with SKILL.md
     ├── 01-design-philosophy/
     ├── 02-design-tokens/
     ├── ...
@@ -278,22 +286,36 @@ sudo-designer/
     ├── 53-apple-fluid-motion/
     ├── 54-motion-opportunity-audit/
     ├── 55-frontend-library-picks/
-    └── 56-variant-prototyping/
+    ├── 56-variant-prototyping/
+    └── 57-localization-stress-testing/
 ```
 
 - **`templates/`** — fill-in-the-blank briefs, not code scaffolding.
   Each traces its fields directly to a skill's own checklist/decision
   trees (e.g. `design-brief-template.md` is `01-design-philosophy` §10
   turned into a document you actually fill out and keep with the
-  project, referenced during review).
+  project, referenced during review). `business-context-template.md`
+  and `product-spec-template.md` are the pair the Product Intelligence
+  chain produces (`CLAUDE.md` §1.2) — once filled out, they're a
+  contract: downstream design/engineering work that contradicts them
+  raises `SPEC CONFLICT` and asks the user instead of quietly
+  redefining scope.
 - **`checklists/award-winning-launch-checklist.md`** — the master gate,
-  synthesizing the hard bars from all 56 skills (tokens → hierarchy →
+  synthesizing the hard bars from all 57 skills (tokens → hierarchy →
   accessibility → code review → performance → the scored design-review
   rubric → the award-caliber bar for hero surfaces → final sign-off)
   into one sequence, so nothing gets skipped under deadline pressure.
   This is the single most direct answer to "is this actually
   award-winning" — see [See it in action](#see-it-in-action) below for
   how it composes with the rest of the plugin.
+- **`validators/`** — where a deterministic check graduates from a
+  prompt into an actual executable once it's worth CI-gating.
+  `token-scan.sh` is the pilot: the same three greps
+  `prompts/token-leak-audit.md` describes, runnable directly
+  (`validators/token-scan.sh [target-dir]`), exiting non-zero on any
+  leak. The judgment layer (should-fix vs. propose-a-new-token per hit)
+  stays in the prompt — the script only automates the deterministic
+  part.
 - **`prompts/`** — short, single-shot prompts for a quick spot-check
   mid-build (grayscale/hierarchy test, a fast Awwwards-style critique,
   a token-leak grep audit, an accessibility pass, an HSL ramp
@@ -320,7 +342,7 @@ sudo-designer/
   commerce), each with a `README.md` explaining what belongs there and
   cross-referencing the skill that governs it.
 
-## The 56 skills
+## The 57 skills
 
 Numbered by the order they were added to the plugin, not by consultation
 order — the phase groupings below (and `CLAUDE.md`'s routing table) are
@@ -333,6 +355,11 @@ runs *before* Foundation despite being numbered `41`–`44` and `47`.
 43. **Information Architect** — sitemap and content grouping decided before navigation
 44. **Product Psychology** — cognitive load and conversion psychology as one lens, always with a stated mechanism
 47. **Content Research** — what to write about and why, grounded in a real question, before copywriting executes
+
+For a brand-new product, this chain culminates in two documents, not
+just conversation output — `templates/business-context-template.md`
+(goals, constraints, invariants) and `templates/product-spec-template.md`
+(frozen scope, page/flow inventory). See `CLAUDE.md` §1.2.
 
 ### Foundation — the taste and token layer everything else builds on
 1. **Design Philosophy** — the mindset/taste filter all downstream design passes through
@@ -381,6 +408,7 @@ runs *before* Foundation despite being numbered `41`–`44` and `47`.
 31. **Security Review** — never trust the client, validate at every boundary
 32. **Testing** — behavior over implementation, the testing pyramid
 46. **SEO** — crawlability as a prerequisite, metadata specific per page, never a post-launch pass
+57. **Localization Stress Testing** — real (or pseudo-localized) rendered content, RTL verified per-element against a mirror line, never "does this support RTL" answered from the code
 48. **Asset Management** — naming conventions, an automated optimization pipeline, licensing tracked
 55. **Frontend Library Picks** — a curated, opinionated pick per common task (toasts, OTP inputs, charts, drag and drop, state, styling); explicit-invocation only, the one skill in this plugin that doesn't auto-trigger
 

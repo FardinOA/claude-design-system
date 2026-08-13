@@ -12,7 +12,7 @@ Do not apply every skill to every task. Route by task shape.
 
 | Task shape | Consult (in order) |
 |---|---|
-| Brand new product, before any design work | product-strategist → ux-researcher → information-architect (if multi-page/multi-section) → content-research (if content-heavy) — then hand off to the row below |
+| Brand new product, before any design work | product-strategist → ux-researcher → information-architect (if multi-page/multi-section) → content-research (if content-heavy) → write `business-context.md` and `product-spec.md` from `templates/` (see §1.2) — then hand off to the row below |
 | New product / landing page / marketing site | (product-strategist → ux-researcher → information-architect → content-research, if not already done) → design-philosophy → art-director → design-tokens → layout-system → landing-page-design → scroll-storytelling (if scroll contributes to narrative — see §1.1) → typography → color-system → component-design → copywriting → asset-management → staff-frontend-engineer → accessibility-specialist → seo → performance-engineer → `/aesthetic-gate` |
 | Dashboard / internal tool / SaaS app | (product-strategist → ux-researcher, if not already done) → design-philosophy → design-tokens → layout-system → dashboard-design → data-visualization → component-design → react-architect / nextjs-architect → accessibility-specialist → performance-engineer → `/aesthetic-gate` |
 | Pricing, onboarding, checkout, or any conversion-relevant flow | product-psychology, alongside the row above — trust, urgency, and decision-load checks layer onto whichever chain applies |
@@ -27,6 +27,7 @@ Do not apply every skill to every task. Route by task shape.
 | Styling with Tailwind | design-tokens → tailwind-expert |
 | Before calling anything "done" | `/aesthetic-gate` for any design-facing surface — it bundles design-review, code-review, accessibility-specialist, performance-audit, browser verification, and (where applicable) awwwards-judge + apple-judge into one closed loop, reconciled per §3's priority hierarchy, not a single pass-through checklist. `ux-review` on top for a cross-surface flow. |
 | Security-sensitive surface (auth, payments, user input, file upload) | security-review, always, non-negotiable |
+| Product declares more than one supported language/region, or a request mentions translation/RTL/international users | localization-stress-testing, alongside responsive-design and accessibility-specialist — render real or pseudo-localized content and check it, never answer "does this support RTL" from the code alone; gated on `business-context.md` §2's declared locales |
 | Studying a competitor/inspiration site for reusable lessons | website-case-study, standalone — applies the relevant lenses above (typography, color-system, motion-principles, accessibility-specialist, awwwards-judge, etc.) outward at a site you didn't build |
 | Redesigning/rebuilding an existing product you own (a live site, a running app, an inherited codebase) | reimagine, first — diagnose with design-review/code-review/accessibility-specialist/performance-audit/seo, triage every surface Keep/Rebuild/Remove, then route whatever's Rebuild through the matching row above, full chain, no lighter bar for having existed before |
 
@@ -75,6 +76,36 @@ Density rule and `11-landing-page-design`'s Scope Challenge. Do not
 interpret "more" as "more sections" when the actual gap is "more
 story."
 
+### 1.2 The Product Spec is a contract, not a suggestion
+
+The Product Intelligence chain (`product-strategist` →
+`ux-researcher` → `information-architect` → `content-research`)
+produces real decisions — a positioning sentence, a persona, a
+sitemap — but as prose scattered across a conversation, those
+decisions are easy for later work to misremember, narrow, or quietly
+reinterpret. Two templates turn that output into an artifact instead:
+`templates/business-context-template.md` (goals, constraints,
+invariants — the facts and hard limits later work is bound by) and
+`templates/product-spec-template.md` (frozen scope, page/flow
+inventory, decided-vs-open) filled out from it.
+
+**Trigger.** Any "Brand new product" row task, once the Product
+Intelligence chain (or whichever steps of it apply) is done. Skip it
+for single-component work or a small addition to a product that
+already has both documents current — don't regenerate the whole chain
+per task.
+
+**Once both documents exist, they're binding**, not reference
+material. If `design-philosophy`, `component-design`,
+`staff-frontend-engineer`, or any other downstream skill discovers
+that what it's building contradicts the spec — a constraint that
+doesn't fit the real content, an invariant a requested change would
+break — it does not pick a side and continue. It raises
+**SPEC CONFLICT** per `product-spec-template.md` §5: state the
+contradiction, state both positions, ask the user to resolve it. The
+resolution is appended to the spec's Amendment Log (§6) — the spec is
+never silently rewritten to match whatever got built instead.
+
 ## 2. Non-negotiables
 
 - **Nothing ships without its review skill.** A landing page is not done
@@ -91,6 +122,12 @@ story."
   browser API, local state).
 - **Never skip straight to code.** Design-facing work starts at
   `design-philosophy`, not at the component. A wrong foundation compounds.
+- **The Product Spec is a contract, not a suggestion.** Once
+  `templates/product-spec-template.md` is filled out for a product
+  (§1.2), design and engineering work that discovers a contradiction
+  raises `SPEC CONFLICT` and asks the user — it never silently
+  redefines scope, an invariant, or a constraint to make the current
+  task easier.
 - **Never skip straight to invention.** Before designing any major
   surface, `design-philosophy`'s Design Precedent Review runs first —
   check `patterns/` and `references/inspiration/` for relevant
@@ -221,7 +258,7 @@ spectacle over speed for that surface.
 
 ## 5. Skill index
 
-All 56 skills are built. See `README.md` for the full list grouped by
+All 57 skills are built. See `README.md` for the full list grouped by
 phase (Product Intelligence, Foundation, Design, Motion, Engineering,
 Review, Research) and a one-line description of each.
-`.claude-plugin/plugin.json` registers all 56 for plugin installation.
+`.claude-plugin/plugin.json` registers all 57 for plugin installation.
