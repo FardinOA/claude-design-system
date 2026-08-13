@@ -379,12 +379,19 @@ EXPERIENCE DESIGN (65-experience-strategist — journey, category
   experience model, section-job map, hero shape → experience-model.md;
   see §0 for the full node)
   ↓
-VISUAL TERRITORIES (63-design-territories — ≥3, genuinely divergent,
-  each capable of carrying the journey above)
+CATEGORY DEFAULT ANALYSIS (63-design-territories §5.3 — this product's
+  real category and its 5 stock visual strategies, named BEFORE any
+  territory exists, so territories are generated knowing the genre's
+  median rather than audited against it afterward)
+  ↓
+VISUAL TERRITORIES (63-design-territories — ≥3, genuinely divergent on
+  BOTH the aesthetic axes and the thesis (§3), each capable of carrying
+  the journey above, none a recombination of the category defaults)
   ↓
 DESIGN DIRECTION (the selection + reasoning)
   ↓
-DESIGN DNA (design-dna.md — binding)
+DESIGN DNA (design-dna.md — binding; Evidence Binding table filled
+  FIRST, §5.2 — every decision citing an input that predates it)
   ↓
 DESIGN SYSTEM (art-director, design-tokens — derived from the DNA)
   ↓
@@ -496,6 +503,19 @@ a REJECT verdict on a surface-only fix.
   absence. Once selected, `design-dna.md` is binding the same way
   `product-spec.md` is (§1.2) — a downstream contradiction raises
   **DESIGN DNA CONFLICT**, never a silent reinterpretation.
+- **No evidence → no visual decision.** Requiring "a product-specific
+  reason" constrains the prose, not the design — a convincing
+  product-specific reason can be invented for any choice, after the
+  fact. `63-design-territories` §5.2 requires every major visual
+  decision to cite an input that existed *before* the decision
+  (`business-context.md`, `product-spec.md`, `experience-model.md`,
+  user research, a brand asset, a documented behavior), recorded in
+  `design-dna.md`'s Evidence Binding table and resolved automatically
+  by `validators/specificity-scan.sh`. Citing an artifact produced
+  alongside the decision is circular and rejected. And because slop is
+  genre-dependent, §5.3's Category Default Analysis runs *before*
+  territories are generated — escaping one genre's stock answers by
+  landing on another's is not originality.
 - **Genericness triggers re-imagination, not a patch.**
   `64-ai-aesthetic-detector` detects generic-AI-aesthetic *combinations*
   (never single elements in isolation) both before build (against the
@@ -699,21 +719,50 @@ default. A hook cannot be narrated past.
 |---|---|---|
 | `validators/design-dna-gate.sh` | `PreToolUse` on `Write` of a design surface (`.tsx/.jsx/.vue/.svelte/.astro/.css/.scss`) | **Blocks** the write if no `design-dna.md` exists — §1.4's "no UI before Visual Territories," made non-optional. `Edit` is exempt; tests/configs/`globals.css` are exempt. |
 | `validators/slop-scan.sh` | `PostToolUse` on `Write`/`Edit` | **Reports back** to the agent when ≥3 generic-aesthetic clusters co-occur (dark surface, cool/violet gradient, glow, glassmorphism, pill badge, giant centered hero, fade-up-only motion) — `64-ai-aesthetic-detector`'s combination rule, executable. |
-| `validators/specificity-scan.sh` | `PostToolUse` on `design-dna.md` / `design-territories.md` | **Reports back** on reasoning-by-adjective (`63-design-territories` §5.1's No Moodboard Reasoning), lightness-strategy convergence in either direction (§6.1), and fewer than 3 stated theses (§3). Runs at authoring time, when a fix costs three lines of prose. |
+| `validators/specificity-scan.sh` | `PostToolUse` on `design-dna.md` / `design-territories.md` | **Reports back** on reasoning-by-adjective (`63-design-territories` §5.1), lightness-strategy convergence in either direction (§6.1), fewer than 3 stated theses (§3), and — the one check prose cannot satisfy — **Evidence Binding** (§5.2): it resolves every citation, failing a missing file, an absent `§N` section, a circular source, or an unbound decision. Runs at authoring time, when a fix costs three lines of prose. |
 | `validators/token-scan.sh` | Manual / CI | Raw hex and px leaks (§2's "tokens before values"). |
 
-**What is deliberately not automated.** `slop-scan.sh` enumerates known
-clusters, so it catches the current generation of defaults and will
-decay as those shift. The durable check is the **Swappable Design
-Test** (`34-design-review` §3, `awwwards-judge` §3.4): strip the
-branding and ask whether the design could belong to a competitor, then
-whether its logic would survive being handed to a law firm, a sneaker
-brand, a medical device, a developer tool, and a restaurant. That
-requires judgment and lives in the judges, not in a grep. Likewise,
-`specificity-scan.sh` can tell that a sentence never claimed a
-mechanism; it cannot tell whether a claimed mechanism is true of the
-product. Both scanners narrow the gap. Neither closes it, and neither
-is a substitute for `/aesthetic-gate` actually running.
+### 6.1 Why Evidence Binding is the load-bearing check
+
+Every other rule in this framework constrains *prose*, and prose is the
+one thing a language model can always produce more of. "Requires a
+product-specific reason" is satisfiable by inventing one:
+
+> "The asymmetric layout reflects the product's non-linear workflow."
+
+That sentence names a mechanism, references product behavior, and reads
+as thoroughly specific. It passes §5.1. It is worthless if the product
+has no non-linear workflow — and an equally convincing sentence can be
+generated for any decision, after the fact, on demand. This is
+**claimed** specificity. It is unfalsifiable by construction.
+
+`63-design-territories` §5.2 replaces it with **evidenced** specificity:
+every major visual decision cites an input that existed *before* the
+decision was made. "Before" is the entire mechanism. A citation into
+`business-context.md`, `product-spec.md`, or `experience-model.md`
+either resolves or it doesn't, and `specificity-scan.sh` resolves it —
+checking the file exists, the `§N` section is really there, and the
+source isn't circular (`design-dna.md` and `design-territories.md` are
+produced *with* the visual decision, so citing them proves nothing).
+
+The result is a constraint that cannot be met by writing better text —
+only by the product actually having the property claimed, recorded
+somewhere the user can see and contest. That is the difference between
+a system that knows what slop looks like and one that is structurally
+prevented from producing it.
+
+**What is still deliberately not automated.** `slop-scan.sh` enumerates
+known clusters, so it catches the current generation of defaults and
+decays as those shift — which is exactly why `63-design-territories`
+§5.3 requires a Category Default Analysis *before* territories are
+generated: slop is genre-dependent, and a check tuned to AI-SaaS
+defaults (dark, gradient, glow) waves luxury-goods defaults (beige,
+serif, oversized whitespace) straight through. The durable check is the
+**Swappable Design Test** (`34-design-review` §3, `awwwards-judge`
+§3.4), which needs judgment and lives in the judges. And
+`specificity-scan.sh` can resolve a citation but cannot verify the
+cited section *says* what the row claims. These narrow the gap. None of
+them closes it, and none substitutes for `/aesthetic-gate` running.
 
 Both hooks **fail open** on infrastructure problems (no `jq`, unparseable
 payload) and closed on design violations — a hook that blocks work for

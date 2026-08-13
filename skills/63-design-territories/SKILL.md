@@ -226,6 +226,14 @@ and narrative fit — not "which mockup do I personally like more."
 8. **An adjective is not a reason** (§5.1). Every visual decision pairs
    its description with a mechanism traceable to something concrete
    about this product.
+9. **No evidence → no visual decision** (§5.2). Every major visual
+   decision cites an input that existed *before* the decision. A reason
+   written afterward to explain a choice already made is claimed
+   specificity, not evidenced specificity, and a model can generate one
+   for any choice on demand.
+10. **Category defaults are analyzed before territories are generated**
+    (§5.3), because slop is genre-dependent — a check tuned to one
+    genre's stock answers waves another genre's straight through.
 
 ---
 
@@ -310,6 +318,93 @@ that the product wasn't consulted.
 This rule is enforced mechanically by `validators/specificity-scan.sh`
 against `design-dna.md`, per `CLAUDE.md` §6 — it is not left to
 whether a generation pass remembers to be rigorous.
+
+### 5.2 Evidence Binding — claimed vs. evidenced specificity
+
+§5.1 stops reasoning-by-adjective. It does not stop the harder failure,
+and this section exists because that failure is the one that survives
+every other check in this plugin:
+
+> "The asymmetric layout reflects the product's non-linear workflow."
+
+Nothing in §5.1 catches this. It names a mechanism, it references
+product behavior, it reads as thoroughly product-specific — and it is
+worthless if the product has no non-linear workflow. A language model
+can generate a convincing product-specific reason for *any* visual
+decision, after the fact, on demand. Requiring "a product-specific
+reason" therefore constrains the prose, not the design.
+
+The distinction that matters:
+
+| | |
+|---|---|
+| **Claimed specificity** | "This is asymmetric because the product has a non-linear workflow." Unfalsifiable. Written after the decision. |
+| **Evidenced specificity** | "The product lets users branch from any research node into a new investigation (`experience-model.md` §2, journey step 4), so the primary navigation deliberately avoids a linear sequence." Points at something a reader can go check. |
+
+**The rule: every major visual decision cites an input that existed
+*before* the visual decision was made.** "Before" is the whole
+mechanism. Prose can be generated to fit any choice; a citation into a
+document already on disk either resolves or it doesn't. This is the
+first constraint in this skill that cannot be satisfied by writing
+better text — only by the product actually having the property claimed,
+recorded somewhere the user could contest it.
+
+Valid sources are prior artifacts and real-world inputs:
+`business-context.md`, `product-spec.md`, `experience-model.md`, user
+research, an existing brand asset, a real data shape, a documented
+product behavior.
+
+**Circular citations are rejected**: `design-dna.md` itself,
+`design-territories.md`, `design-direction.md`, "the register," "the
+brand," "best practice." Each is produced at or after the moment of the
+visual decision, so citing one proves nothing about whether the reason
+predated the choice. `validators/specificity-scan.sh` checks for these
+by name.
+
+Recorded in the Evidence Binding table of
+`templates/design-dna-template.md`, filled out *before* the philosophy
+sections rather than back-filled to explain them. **No evidence → no
+visual decision.** A decision with no prior evidence is a finding: find
+the evidence, add it to the upstream artifact where the user can see
+and contest it, or drop the decision.
+
+### 5.3 Category Default Analysis — slop is genre-dependent
+
+Run this **before** generating territories (§6.1), not as a review
+afterward.
+
+§5's banned-defaults list enumerates *one genre's* stock answers — the
+dark/gradient/glass cluster that AI SaaS converged on. That list is
+useful and it is also a liability, because an enumerated list of known
+patterns can be routed around:
+
+> "The detector looks for dark + glow + glass, so: beige + serif +
+> oversized whitespace."
+
+That is not a different design. It is a different genre's median. Beige,
+serif, thin rules, editorial photography and vast whitespace are exactly
+as stock for luxury goods as dark-and-glowing is for developer tools,
+and a check tuned to the second waves the first straight through.
+
+So, before territories exist:
+
+1. **Name the product's actual category** — the honest one, not the
+   flattering one.
+2. **List the 5 most common visual strategies currently used in it.**
+   For AI SaaS: giant hero, product screenshot, logo wall, feature
+   cards, dark gradient, glowing orb. For luxury goods: serif display
+   type, oversized whitespace, editorial photography, cream/beige, thin
+   rules, asymmetric grid. For developer tools: near-black terminal,
+   monospace, code blocks, blue/purple accent, grid, technical diagram.
+3. **Check every generated territory against that list.** A territory
+   that merely recombines its category's five defaults has found the
+   genre's median, not this product's answer — this is the
+   Swapped-Product Test (§3) applied to the category rather than to a
+   single competitor.
+
+Using a category default is permitted; arriving at one by default is
+not. Each one used needs a row in the Evidence Binding table, on the
+same terms as any other decision.
 
 - Never let two territories in the same set differ on fewer than 3 of
   §3's axes — that's a palette swap, not a territory (Decision Tree 6.1).
