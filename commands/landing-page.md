@@ -143,11 +143,23 @@ Density mental model.
 Do not write markup, components, CSS, or final copy before this phase
 is complete.
 
-If `$ARGUMENTS` exists, treat it as initial context only.
+If `business-context.md` and/or `product-spec.md`
+(`templates/business-context-template.md` /
+`templates/product-spec-template.md`, per `CLAUDE.md` §1.2) already
+exist for this product, read them first and pre-fill every question
+below from what they already establish — positioning, audience,
+constraints, invariants — instead of re-asking. Only ask about what
+they leave open. If either document is missing or contradicts what the
+user is now describing, surface that (a `SPEC CONFLICT` per
+`product-spec-template.md` §5 if a spec already exists and disagrees)
+rather than silently overwriting it.
+
+If `$ARGUMENTS` exists otherwise, treat it as initial context only.
 
 It does NOT replace this phase.
 
-Ask the following questions directly in one message:
+Ask the following questions directly in one message (skip whatever's
+already answered by an existing business-context/spec):
 
 ### 1. Core Argument
 
@@ -186,6 +198,22 @@ Consider:
 What happens immediately after the primary action?
 
 What does the user actually receive?
+
+---
+
+### 4. Primary Anxiety / Psychological Hook
+
+Per `44-product-psychology` — every landing page's primary action is,
+by definition, a conversion moment, so this skill runs by default here
+rather than waiting for an explicit conversion-flow flag.
+
+What doubt does a skeptical visitor hold before converting (too
+expensive, too complicated, not for them, not credible, wrong timing)?
+What single mechanism on this page resolves it?
+
+Every persuasion technique used later (Phase 2D–2I) must trace back to
+a mechanism named here — a stated reason, not "this pattern usually
+converts well."
 
 ---
 
@@ -271,10 +299,13 @@ A complete landing page is not automatically a good landing page.
 # PHASE 2 — DESIGN ROUTE
 
 Once requirements are complete, route through — per `CLAUDE.md` §1's
-"New product / landing page / marketing site" row:
+"New product / landing page / marketing site" row, plus the
+conversion-relevant-flow row (a landing page's primary action always
+qualifies):
 
 (product-strategist → ux-researcher → information-architect, if not
 already established this session)
+→ product-psychology (the mechanism named in Phase 1 §4)
 → design-philosophy
 → art-director
 → design-tokens
@@ -325,6 +356,15 @@ Write down:
 Then define the design principle in one paragraph.
 
 Every major visual decision must be explainable through this principle.
+
+**CRITICAL:** Do not default to a standard blocky SaaS structure (hero
+→ feature grid → testimonial carousel → pricing → FAQ → footer,
+unexamined). Consult `45-art-director` for a bespoke layout rhythm and
+inspect `patterns/layout` for section-bridging and composition
+techniques (e.g. `organic-blob-section-bridge.md`,
+`component-showcase-bento-grid.md`) — per Rule 2 above, adapt the
+underlying principle behind whichever pattern actually fits this
+product's register, don't reproduce it as found.
 
 ---
 
@@ -638,6 +678,14 @@ Motion may communicate:
 
 Do not add animation merely because the page should feel "premium."
 
+Every interactive element (button, link, form field, toggle) gets
+hover/focus/active/loading motion from `23-microinteractions`' defaults
+— this is baseline, not optional, independent of whether the page uses
+scroll storytelling. Reserve `53-apple-fluid-motion` for genuinely
+gesture-driven elements only (a draggable carousel, a swipeable card
+stack) — most landing pages have none, and reaching for spring-physics
+motion where a simple transition suffices is over-scoped.
+
 ## Before moving to Phase 3
 
 If any section relies on scroll storytelling, run
@@ -770,6 +818,11 @@ The sentence the page is designed to prove.
 ## Emotional Register
 
 The final register.
+
+## Psychological Angle
+
+The anxiety named in Phase 1 §4 and the specific mechanism used to
+resolve it — two sentences, not a restatement of the whole page.
 
 ## Section Architecture
 
