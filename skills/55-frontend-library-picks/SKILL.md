@@ -133,7 +133,7 @@ fade doesn't need it; plain CSS transitions are the right tool there.
 | Real 3D scenes in a React codebase (camera, lighting, materials, particles) | [React Three Fiber](https://r3f.docs.pmnd.rs) + [drei](https://github.com/pmndrs/drei) |
 | Post-processing effects on a Three.js scene (bloom, DOF, chromatic aberration) | [postprocessing](https://github.com/pmndrs/postprocessing) via [@react-three/postprocessing](https://github.com/pmndrs/react-postprocessing) |
 
-Only reach for these once `58-webgl-experience`'s Medium Ladder (§3)
+Only reach for these once `58-webgl-3d`'s Medium Ladder (§3)
 confirms the effect genuinely needs real 3D — a simple 3D globe is
 still `Cobe` above, not a full R3F scene.
 
@@ -233,7 +233,7 @@ Is the task covered by §5's list?
   Fiber, unless there's a specific reason to stay imperative.
 - **A full 3D scene reached for when a spinning globe icon was the
   actual ask** — Cobe covers that without R3F's setup cost; see
-  `58-webgl-experience` §6.1 before reaching for the heavier tool.
+  `58-webgl-3d` §6.1 before reaching for the heavier tool.
 
 ---
 

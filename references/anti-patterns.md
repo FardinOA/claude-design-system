@@ -92,6 +92,32 @@ complete list.
   shipped without checking `prefers-reduced-motion`. →
   `19-motion-principles` §8, `30-accessibility-specialist` §8
 
+## Immersive Experience
+
+- **Immersion by default.** Cinematic/scroll-driven/spatial treatment
+  reached for because a brief said "premium" or "award-winning," with
+  no stated business reason. → `57-immersive-experience` §8
+- **Scroll hijacking applied by default.** Native scroll overridden "to
+  make scrolling feel more controlled," with no narrative reason that
+  genuinely requires it. → `57-immersive-experience`'s
+  `scroll-experience.md`
+- **Cursor-dependent navigation.** An interactive element discoverable
+  only via a custom cursor's hover state, with no keyboard or static
+  affordance. → `60-immersive-accessibility` §8
+- **Fake 3D depth.** Flat imagery or CSS layering presented with false
+  perspective/lighting cues that don't survive interaction (parallax
+  that breaks on resize, a "3D" card with no actual depth response) —
+  the immersive-specific case of `01-design-philosophy`'s general
+  decoration-vs-substance check. → `57-immersive-experience`'s
+  `spatial-composition.md`
+- **Uniform maximum intensity.** Every section built at "wow"
+  spectacle with no quiet/build/release rhythm — reads as noise, not
+  immersion. → `57-immersive-experience`'s `wow-budget.md`
+- **WebGL without purpose.** A 3D scene or particle field added
+  because it's technically impressive, not because a lighter medium
+  (CSS/SVG/Canvas2D) genuinely can't deliver the effect. →
+  `58-webgl-3d` §8
+
 ## Buttons & Interactive Elements
 
 - **Floating buttons everywhere.** Every action promoted to a floating/
@@ -149,14 +175,14 @@ complete list.
 
 - **Asked, not rendered.** "Does this support RTL?" answered by reading
   the component code instead of rendering real bidirectional content
-  and checking it. → `57-localization-stress-testing` §8
+  and checking it. → `61-localization-stress-test` §8
 - **Blanket RTL flip.** `direction: rtl` applied globally with no
   per-element audit of what should and shouldn't mirror — media
   controls and logos end up mirrored along with everything else. →
-  `57-localization-stress-testing` §3, §8
+  `61-localization-stress-test` §3, §8
 - **Raw key leakage.** A missing translation surfaces as a raw i18n key
   or a blank string instead of a defined fallback. →
-  `57-localization-stress-testing` §8
+  `61-localization-stress-test` §8
 
 ## Redesign & Migration
 

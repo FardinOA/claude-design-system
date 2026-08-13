@@ -80,7 +80,7 @@ depth — layering, blur, shadow direction. If the experience needs a
 camera that actually moves through space, GPU-driven particle counts,
 or interactive lighting/material response (not just the illusion of
 depth via z-axis layering), that's a different medium, not a heavier
-version of this one — hand off to `58-webgl-experience`, which owns
+version of this one — hand off to `58-webgl-3d`, which owns
 scene anatomy, GPU performance budget, and the fallback path that real
 3D requires. Don't build a true-3D scene's camera/lighting/material
 direction here; this skill decides the register it must match, `58`
@@ -411,7 +411,7 @@ sit on design-philosophy §3's axes?
   trace to.
 - `02-design-tokens` §5.5 — the elevation/shadow tokens this skill's
   Depth & Materiality model extends into expressive territory.
-- `58-webgl-experience` — where a Depth & Materiality decision that
+- `58-webgl-3d` — where a Depth & Materiality decision that
   needs true 3D (real camera movement, GPU-driven particles,
   interactive lighting) gets handed off and actually built.
 - `11-landing-page-design` Decision Tree 6.3 — the swapped-logo test

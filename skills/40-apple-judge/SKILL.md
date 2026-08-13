@@ -62,6 +62,19 @@ it again, adversarially, after the fact: does it still need to be its
 own element, or could its function be absorbed, merged, or removed
 entirely now that the rest of the product exists around it?
 
+**Apple-inspired means principles, not imitation.** On a
+`57-immersive-experience` Level 2+ surface, this skill's job is not to
+check whether the result looks like an Apple product — it's to apply
+the same reduction discipline (§3's Reduction Interrogation) to
+motion and interaction complexity specifically: does every choreographed
+step (`interaction-choreography.md`), transition
+(`transition-design.md`), and camera move (`58-webgl-3d`'s
+`camera-systems.md`) still need to exist, or could two collapse into
+one? Clarity, hierarchy, restraint, interaction quality, motion
+quality, continuity, responsiveness, and accessibility are evaluated
+the same way any other element is — adversarially, after the fact, not
+assumed correct because it's polished.
+
 ---
 
 ## 3. Mental Models
@@ -345,6 +358,9 @@ everything that follows.
   reused here for the merge decision (6.2).
 - `33-awwwards-judge` — the bar this skill can conflict with; see
   Decision Tree 6.3 for resolution.
+- `57-immersive-experience`, `58-webgl-3d` — where this skill's
+  reduction discipline applies to choreography, transitions, and
+  camera work specifically, on Level 2+ surfaces.
 - Dieter Rams, *Ten Principles for Good Design* — "as little design as
   possible," already cited by `design-philosophy`, the clearest
   statement of this skill's actual test.

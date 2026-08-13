@@ -41,6 +41,14 @@ landing page competes against thousands of other SaaS landing pages —
 the bar for "original" is relative to what a viewer has already seen a
 hundred times in that specific genre, not against art in the abstract.
 
+**This bar never overrides business usability.** Per `CLAUDE.md` §3's
+priority hierarchy, this skill sits at the bottom on purpose — a
+strong spectacle score is never a reason to accept a usability,
+accessibility, or performance regression. On a `57-immersive-experience`
+surface, `62-immersive-visual-qa`'s `experience-score.md` makes this
+explicit: this skill's dimensions are ceiling scores, never floor
+scores, and a high score here cannot buy back a floor failure.
+
 ---
 
 ## 3. Mental Models
@@ -287,7 +295,7 @@ alone?
 | Creativity | No identifiable wow-moment | Clear, specific, memorable standout moment |
 | Content | Generic, unremarkable copy | Sharp, specific, voice-driven copy |
 | Narrative Craft | Boredom/Scroll Frame Test fail (22-scroll-storytelling §7.5/§7.7); motion or camera work compensates for absent Narrative Payload | Frame Test passes; motion or a WebGL camera sequence carries or reinforces a real, storyboarded narrative structure |
-| Spatiality *(WebGL/3D surfaces only, `N/A` otherwise)* | 3D reached for decoratively (58-webgl-experience §8's "3D as decoration"); no real sense of depth/space beyond a static render | Camera/lighting/depth genuinely create spatial presence, earning the Medium Ladder climb (58-webgl-experience §3) |
+| Spatiality *(WebGL/3D surfaces only, `N/A` otherwise)* | 3D reached for decoratively (58-webgl-3d §8's "3D as decoration"); no real sense of depth/space beyond a static render | Camera/lighting/depth genuinely create spatial presence, earning the Medium Ladder climb (58-webgl-3d §3) |
 | Overall | Competent but forgettable | Stands out against current genre competitors |
 
 ---
@@ -306,7 +314,7 @@ alone?
   Frame Test this skill's Narrative Craft category scores against, and
   §7.2's Narrative Payload, the thing the Narrative Craft Test (6.4)
   checks whether motion is carrying or compensating for.
-- `58-webgl-experience` §3, §8 — the Medium Ladder and "3D as
+- `58-webgl-3d` §3, §8 — the Medium Ladder and "3D as
   decoration" anti-pattern the Spatiality category scores against, on
   surfaces that use it.
 - Awwwards, Land-book, Godly — genre-comparison reference sources for

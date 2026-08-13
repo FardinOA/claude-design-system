@@ -1,9 +1,30 @@
 ---
-name: webgl-experience
+name: webgl-3d
 description: Use this skill only when an experience genuinely needs real 3D space — a camera moving through a scene, GPU-driven particle counts, or interactive lighting/material response — not for "make this feel more premium." Governs Three.js/React Three Fiber scene anatomy (camera, lighting, materials, post-processing), a GPU performance budget stated before building, and a mandatory graceful-degradation path for reduced-motion, WebGL-unavailable, and context-loss cases. Trigger on requests like "add a 3D hero," "build a WebGL scene," "make this immersive with particles/shaders," "camera-driven product showcase" — but first check `45-art-director`'s Depth & Materiality and this skill's own Medium Ladder (§3) for whether CSS/SVG/Canvas2D already delivers the effect without the engineering and performance cost of WebGL.
 ---
 
-# Skill 58 — WebGL Experience
+# Skill 58 — WebGL / 3D
+
+This `SKILL.md` is the orchestrator: it holds the judgment calls (when
+to use this medium at all, what register it must match, what the
+performance/fallback contract is). Twelve satellite files hold the
+per-topic technical depth — read the relevant one once this skill's own
+Decision Trees (§6) confirm the work is in scope:
+
+| File | Covers |
+|---|---|
+| `threejs.md` | Scene/renderer/camera/geometry/material/lighting/animation-loop/controls/raycasting/disposal — the base Three.js API surface |
+| `scene-architecture.md` | The Experience → Scene → Interaction → Lifecycle tree; explicit cleanup, no abandoned contexts |
+| `camera-systems.md` | Perspective/orthographic, interpolation, path, easing, scroll- and pointer-driven movement |
+| `lighting.md` | Key/fill/rim, ambient vs. directional, HDRI/environment lighting, shadow-quality tradeoffs |
+| `materials.md` | PBR roughness/metalness, normal maps, emissive, transparency/transmission, texture optimization |
+| `shaders.md` | Vertex/fragment shaders, uniforms, time-based effects, noise, distortion, procedural textures |
+| `particles.md` | Particle fields, instancing, GPU-friendly techniques, density, adaptive quality |
+| `postprocessing.md` | Bloom, depth of field, vignette, chromatic aberration, film grain, color grading |
+| `3d-product-presentation.md` | Product reveal/rotation/exploded views/configuration — hardware, automotive, luxury, industrial use cases |
+| `interaction.md` | Raycasting-driven hover/click/drag on 3D objects |
+| `asset-optimization.md` | Texture/model compression, LOD, instancing, draw-call reduction, device-capability detection |
+| `fallback-strategy.md` | The WebGL → Canvas → static-image → HTML/CSS degradation ladder |
 
 **Role modeled:** Creative technologist / WebGL experience engineer
 **Consulted:** after `45-art-director` (mood/atmosphere/register already

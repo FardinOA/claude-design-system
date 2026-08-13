@@ -360,6 +360,6 @@ craft bar, each with an honest stated cost.
 
 ---
 
-**Next in build order:** `57-localization-stress-testing`, though this
+**Next in build order:** `61-localization-stress-test`, though this
 skill is explicit-invocation only (§1) rather than part of the normal
 build sequence itself.

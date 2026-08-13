@@ -27,8 +27,9 @@ Do not apply every skill to every task. Route by task shape.
 | Styling with Tailwind | design-tokens → tailwind-expert |
 | Before calling anything "done" | `/aesthetic-gate` for any design-facing surface — it bundles design-review, code-review, accessibility-specialist, performance-audit, browser verification, and (where applicable) awwwards-judge + apple-judge into one closed loop, reconciled per §3's priority hierarchy, not a single pass-through checklist. `ux-review` on top for a cross-surface flow. |
 | Security-sensitive surface (auth, payments, user input, file upload) | security-review, always, non-negotiable |
-| Product declares more than one supported language/region, or a request mentions translation/RTL/international users | localization-stress-testing, alongside responsive-design and accessibility-specialist — render real or pseudo-localized content and check it, never answer "does this support RTL" from the code alone; gated on `business-context.md` §2's declared locales |
-| A camera moving through real 3D space, GPU-driven particles, or interactive lighting/material response is genuinely needed — not "make this feel more premium" | webgl-experience, after art-director establishes the register — first check webgl-experience §6.1's Medium Ladder for whether CSS/SVG/Canvas2D already delivers the effect; only climb to this skill once that's ruled out |
+| Product declares more than one supported language/region, or a request mentions translation/RTL/international users | localization-stress-test, alongside responsive-design and accessibility-specialist — render real or pseudo-localized content and check it, never answer "does this support RTL" from the code alone; gated on `business-context.md` §2's declared locales |
+| Cinematic marketing, scroll-driven storytelling, spatial/interactive experience, or "immersive"/"Awwwards-level" ambition for a surface — before any of it gets built | immersive-experience, first — selects an explicit Immersion Level (0-5, §1.3) and routes conditionally to the rows below; never defaults to Level 5 |
+| A camera moving through real 3D space, GPU-driven particles, or interactive lighting/material response is genuinely needed — not "make this feel more premium" | webgl-3d, after art-director establishes the register and immersive-experience's Level selection reaches 5 — first check webgl-3d §6.1's Medium Ladder for whether CSS/SVG/Canvas2D already delivers the effect; only climb to this skill once that's ruled out |
 | Studying a competitor/inspiration site for reusable lessons | website-case-study, standalone — applies the relevant lenses above (typography, color-system, motion-principles, accessibility-specialist, awwwards-judge, etc.) outward at a site you didn't build |
 | Redesigning/rebuilding an existing product you own (a live site, a running app, an inherited codebase) | reimagine, first — diagnose with design-review/code-review/accessibility-specialist/performance-audit/seo, triage every surface Keep/Rebuild/Remove, then route whatever's Rebuild through the matching row above, full chain, no lighter bar for having existed before |
 
@@ -107,6 +108,76 @@ contradiction, state both positions, ask the user to resolve it. The
 resolution is appended to the spec's Amendment Log (§6) — the spec is
 never silently rewritten to match whatever got built instead.
 
+### 1.3 Immersive work is level-selected, then conditionally routed
+
+`57-immersive-experience` is the orchestration layer above
+`45-art-director`, `22-scroll-storytelling`, the motion skills, and
+`58-webgl-3d` — it decides *whether* and *how much* immersion a
+surface warrants before any of those execute. See that skill's §3 for
+the full Immersion Level scale (0-5) and §6.1 for the selection
+Decision Tree. **Never default to Level 5** — this is restated here
+because it's the single most important rule in that skill, not because
+it's optional guidance confined to one file.
+
+**Conditional routing, not blanket activation.** Once a level is
+selected:
+
+```text
+IF conventional business UI (Level 0):
+  Use the normal design-system routing (§1's table above). None of
+  the immersive skills activate.
+
+IF cinematic marketing (Level 2):
+  Add: art-director, immersive-experience, motion (per §1's Animation
+  row), storytelling only if scroll genuinely drives a sequence
+  (Level 3, not Level 2).
+
+IF scroll-driven (Level 3):
+  Add: scroll-storytelling (mandatory), gsap/motion-craft per the
+  Animation row's existing fork.
+
+IF spatial/interactive (Level 4):
+  Add: spatial-composition.md's technology selection (CSS/SVG/Canvas
+  first).
+
+IF 3D is required (Level 5):
+  Add: webgl-3d — only once its own §6.1 independently confirms it.
+
+IF international:
+  Add: localization-stress-test (§1's existing row).
+
+IF Level 2 or higher, always add:
+  immersive-performance, immersive-accessibility (checked throughout,
+  not appended after) — these are not optional at any immersive level
+  above the baseline.
+
+IF experimental visual direction:
+  Add: variant-prototyping, awwwards-judge (both already
+  explicit-invocation/standalone per their own skill files).
+```
+
+Do not activate every immersive skill blindly regardless of level —
+`58-webgl-3d` has no reason to run for a Level 2 surface, and
+`22-scroll-storytelling` has no reason to run for a Level 1 surface.
+The level selected in `57-immersive-experience` §6.1 is what
+determines which of these rows actually apply, per its own Decision
+Tree.
+
+**Business Brain.** `business/business-context.md`,
+`product-invariants.md`, and `success-metrics.md` are the prose
+reference layer behind `templates/business-context-template.md` — read
+them when a template field is hard to answer well; the template itself
+is still the artifact that actually gets filled out and becomes
+binding (§1.2). Every Immersion Level selection traces back to this
+same business context — an immersive decision with no traceable
+business reason fails `57-immersive-experience` §6.2's gate.
+
+**Entry point.** `commands/immersive-site.md` runs this level
+selection and conditional routing end to end for a new surface, then
+hands off to `/landing-page`/`/marketing-site`/`/dashboard` for the
+underlying build and to `commands/immersive-gate.md` (which itself
+runs `/aesthetic-gate` in full) for sign-off at Level 2+.
+
 ## 2. Non-negotiables
 
 - **Nothing ships without its review skill.** A landing page is not done
@@ -151,6 +222,20 @@ never silently rewritten to match whatever got built instead.
   sign-off. `/aesthetic-gate` is this loop, already built — a
   design-facing command hands off to it rather than re-deriving a
   thinner version of the same loop inline.
+- **Immersion is never added without purpose, and never defaults to
+  Level 5.** `57-immersive-experience` §6.2's gate (does this
+  technique improve comprehension, storytelling, product
+  demonstration, emotional engagement, brand identity, discovery,
+  conversion, or clarity) applies to every individual immersive
+  technique, not just the overall level. The full rule set — never
+  judge immersive work from code alone, always provide reduced-motion
+  and graceful-degradation behavior, never trap a user inside an
+  animation, never let visual novelty override product clarity, treat
+  performance and accessibility as part of the experience rather than
+  a post-processing step — lives in `57-immersive-experience`,
+  `59-immersive-performance`, and `60-immersive-accessibility`'s own
+  Rules sections; this bullet is the pointer, not a second copy of
+  it.
 
 ## 3. How skills compose
 
@@ -259,7 +344,7 @@ spectacle over speed for that surface.
 
 ## 5. Skill index
 
-All 58 skills are built. See `README.md` for the full list grouped by
+All 62 skills are built. See `README.md` for the full list grouped by
 phase (Product Intelligence, Foundation, Design, Motion, Engineering,
 Review, Research) and a one-line description of each.
-`.claude-plugin/plugin.json` registers all 58 for plugin installation.
+`.claude-plugin/plugin.json` registers all 62 for plugin installation.

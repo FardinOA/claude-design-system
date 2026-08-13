@@ -385,7 +385,7 @@ true and specific if you swapped in a competitor's product?"
 
 Applies whenever `business-context.md` §2 declares more than one
 supported region/locale, or the surface explicitly claims multi-language
-or RTL support. Per `57-localization-stress-testing`:
+or RTL support. Per `61-localization-stress-test`:
 
 * [ ] Pseudo-localized or real translated content rendered in the
   actual layout — not assessed by reading the code.
@@ -393,7 +393,7 @@ or RTL support. Per `57-localization-stress-testing`:
   truncation/overflow on every string-bound element.
 * [ ] If RTL is claimed: a real RTL locale (Arabic or Hebrew) rendered
   end to end, with icons/media controls checked against the Mirror
-  Line (`57-localization-stress-testing` §3) rather than mirrored by
+  Line (`61-localization-stress-test` §3) rather than mirrored by
   default.
 * [ ] Dates, currency, numbers, and plurals verified per locale via
   locale-aware formatting APIs.
@@ -806,14 +806,14 @@ If a metric exceeds the project's budget:
 
 ## WebGL / 3D Surfaces
 
-Applies only if the surface uses `58-webgl-experience`:
+Applies only if the surface uses `58-webgl-3d`:
 
 * [ ] GPU budget (draw calls, particle count, texture memory) stated
   and profiled on real mid-tier hardware, not just a dev machine.
 * [ ] Fallback path tested: `prefers-reduced-motion`,
   WebGL-unavailable, and context-loss all render something usable, not
   a blank area.
-* [ ] Medium Ladder (`58-webgl-experience` §3) was actually climbed
+* [ ] Medium Ladder (`58-webgl-3d` §3) was actually climbed
   deliberately — CSS/SVG/Canvas2D ruled out first, not skipped.
 
 ---

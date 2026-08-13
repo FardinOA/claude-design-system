@@ -1,9 +1,24 @@
 ---
-name: localization-stress-testing
+name: localization-stress-test
 description: Use this skill whenever a product declares support for more than one language, region, or reading direction — before calling any surface done. Governs text-expansion resilience, real RTL rendering (not a blanket CSS flip), locale-aware date/currency/number formatting, correct pluralization, and graceful missing-translation fallback. Trigger on requests like "add a language," "support RTL," "translate this," "is this ready for international users," or whenever `business-context-template.md` §2 lists more than one supported region/locale — even if the user doesn't name this skill directly. Never answer "does this support RTL" by reading the code; render real bidi content and check.
 ---
 
-# Skill 57 — Localization Stress Testing
+# Skill 61 — Localization Stress Test
+
+This `SKILL.md` holds the judgment calls (when this runs, what
+severity a failure gets, how it composes with `13-responsive-design`
+and `30-accessibility-specialist`). Seven satellite files hold the
+per-topic depth:
+
+| File | Covers |
+|---|---|
+| `text-expansion.md` | The Pseudo-Localization Test, the Longest-String Budget, per-element expansion handling |
+| `rtl.md` | The Mirror Line, real bidi rendering, reading-order vs. screen-reader order |
+| `typography.md` | Font fallback for non-Latin scripts, line-height/reading-width under translated text |
+| `numbers.md` | Locale-aware number formatting, digit grouping, decimal separators |
+| `dates.md` | Locale-aware date/time formatting, calendar systems, relative-time phrasing |
+| `currencies.md` | Currency symbol placement, code vs. symbol, locale-aware formatting |
+| `layout-stress.md` | Combined worst-case testing — long words + RTL + large numbers together, not each in isolation |
 
 **Role modeled:** Localization/Internationalization QA engineer
 **Consulted:** alongside `13-responsive-design` and

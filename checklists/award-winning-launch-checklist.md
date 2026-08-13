@@ -114,7 +114,7 @@ From `/aesthetic-gate` §7:
       real or pseudo-localized content rendered (not assessed from
       code), RTL checked per-element against the Mirror Line, plural/
       date/currency formatting verified per locale, no raw i18n key
-      reachable (`57-localization-stress-testing`)
+      reachable (`61-localization-stress-test`)
 
 ## 8. Components
 
@@ -217,7 +217,7 @@ not a pass criterion:
 - [ ] *(WebGL/3D surfaces)* GPU budget profiled on real mid-tier
       hardware; `prefers-reduced-motion`/no-WebGL/context-loss fallback
       tested; Medium Ladder climbed deliberately
-      (`58-webgl-experience`)
+      (`58-webgl-3d`)
 
 ## 19. Conversion quality
 
