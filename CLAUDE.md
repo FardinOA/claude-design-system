@@ -172,6 +172,18 @@ portfolio/studio sites — the same marketing-facing set §0.1 names. Per
 its own header, it explicitly refuses to run past the gate on a
 utility surface rather than forcing immersive treatment onto one.
 
+`prompts/studio-agency-brief.md` is its counterpart from the other
+direction, and the two are complementary rather than alternatives:
+`master-immersive.md` is a *directive* prompt telling the model how to
+behave, while the brief is the *evidence* it gets held to. Since §5.2's
+Evidence Binding requires every visual decision to cite an input that
+predates it, whatever a kickoff message carries becomes the citable
+pool — so a build opened with directives but no product facts is
+unbound from its first decision, however strict the directives were.
+The brief covers what the product is, how it actually wins, the honest
+category and comparison set, the real asset inventory, and observed
+behavior, with per-category swaps.
+
 ## 1. Routing: which skill for which task
 
 Do not apply every skill to every task. Route by task shape.
