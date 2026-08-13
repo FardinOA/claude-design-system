@@ -384,6 +384,16 @@ sudo-designer/
   a token-leak grep audit, an accessibility pass, an HSL ramp
   generator) — lighter-weight than the full guided `commands/` or a
   complete skill application, for when you just need one quick check.
+  `master-immersive.md` is the one exception in kind, not just
+  content — a compressed, single-message kickoff for the whole
+  `CLAUDE.md` §0 marketing-facing pipeline (Product Intelligence check
+  → utility gate → Experience Design → Design Territories/DNA → Design
+  System → motion craft → `64-ai-aesthetic-detector` →
+  `/aesthetic-gate`), for starting a bespoke immersive build without
+  stepping through `/experience-design` interactively — it still runs
+  every gate in that chain, including refusing to proceed past §0.1's
+  gate on a utility surface, so it's a shortcut to the pipeline, never
+  around it.
 - **`references/`** — condensed notes on external authorities cited by
   several skills: `refactoring-ui.md`, `apple-hig.md`, `material3.md`,
   and `nng.md` (Nielsen Norman Group) are all populated.

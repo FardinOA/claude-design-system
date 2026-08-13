@@ -152,6 +152,26 @@ contradicts a decision already made in `experience-model.md` or
 (the same escalation shape as `DESIGN DNA CONFLICT`), not a silent
 scope reduction.
 
+### 0.4 Compressed kickoff for marketing-facing surfaces
+
+`prompts/master-immersive.md` is a single-message, compressed version
+of this section's chain — Product Intelligence check → §0.1's gate →
+Experience Design → Design Territories/DNA → Design System →
+cinematic/motion craft → `64-ai-aesthetic-detector` → `/aesthetic-gate`
+— for quickly kicking off a bespoke marketing build without stepping
+through `/experience-design`'s phases one at a time. It is a shortcut
+to invoking this pipeline, never a shortcut around it: it still opens
+by confirming `business-context.md`/`product-spec.md` and running
+§0.1's marketing-vs-utility gate before anything else, and it still
+routes any REJECT from `64-ai-aesthetic-detector` back through
+`63-design-territories` or `65-experience-strategist` per §0.2, never
+as a surface patch.
+
+**Scope:** landing pages, marketing sites, product launches, agency/
+portfolio/studio sites — the same marketing-facing set §0.1 names. Per
+its own header, it explicitly refuses to run past the gate on a
+utility surface rather than forcing immersive treatment onto one.
+
 ## 1. Routing: which skill for which task
 
 Do not apply every skill to every task. Route by task shape.
