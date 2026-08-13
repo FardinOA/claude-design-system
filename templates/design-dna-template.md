@@ -17,6 +17,81 @@ started against it.
 
 ---
 
+## Evidence Binding
+
+<!--
+REQUIRED, and filled out FIRST — before every philosophy section below.
+
+`63-design-territories` §5.1 already bans reasoning-by-adjective. This
+section closes the harder loophole: a *fabricated* reason. "The
+asymmetric layout reflects the product's non-linear workflow" reads as
+product-specific and satisfies every prose rule, while being pure
+post-hoc invention if the product has no such workflow.
+
+The rule: every major visual decision cites an input that **existed
+before the visual decision was made**. Not a justification written
+afterward to explain a choice already taken — a fact that was on disk
+first, and that a reader can go check.
+
+Valid Source values are prior artifacts and real-world inputs:
+  business-context.md §N     product-spec.md §N
+  experience-model.md §N     user research / interviews (cite which)
+  an existing brand asset    a real data shape or schema
+  a documented product behavior (cite where it's documented)
+
+NOT valid, and rejected as circular by validators/specificity-scan.sh:
+  design-dna.md (this file)  design-territories.md
+  design-direction.md        "the register"  "the brand"  "best practice"
+These are produced at or after the moment of the visual decision, so
+citing them proves nothing about whether the reason predated the choice.
+
+If a decision has no prior evidence, that is a finding, not a formatting
+problem. Either locate the evidence, add it to the appropriate upstream
+artifact where it can be checked (and where the user can contest it), or
+drop the decision. **No evidence → no visual decision.**
+-->
+
+| Decision | Evidence | Source | Mechanism |
+|---|---|---|---|
+| <!-- e.g. Asymmetric primary nav --> | <!-- users branch from any research node into a new investigation --> | <!-- experience-model.md §2 --> | <!-- prevents a linear reading model --> |
+| <!-- e.g. Warm ivory base surface --> | <!-- sessions average 40+ min of continuous reading --> | <!-- business-context.md §1 --> | <!-- pulls away from the dashboard category users are escaping --> |
+| | | | |
+
+<!--
+Cover at minimum: base surface / lightness strategy, accent color,
+typeface choice, composition strategy, imagery direction, and motion
+character. A philosophy section below whose central decision has no row
+here is unbound — and unbound decisions are where the generic default
+re-enters, because nothing is holding them to anything.
+-->
+
+## Category Default Analysis
+
+<!--
+Also filled BEFORE the philosophy sections. Slop is genre-dependent, not
+universal: an enumerated list of known-generic patterns only ever
+describes the *last* genre to converge. Beige-serif-whitespace is as
+stock for luxury goods as dark-gradient-glow is for AI SaaS, and a
+detector tuned to the second will wave the first straight through.
+
+1. Name this product's actual category (not the flattering one).
+2. List the 5 most common visual strategies currently used in it.
+3. For each: does the selected territory use it? If yes, the Evidence
+   Binding table above must contain a row justifying it — a genre
+   convention is exactly the kind of decision that arrives by default.
+
+The point is not that a category default may never be used. It is that
+using one must be a decision, and recombining four or five of them is
+not a design direction — it is the genre's median with this product's
+logo on it.
+-->
+
+**Category:** <!-- e.g. AI research tooling -->
+
+| Common strategy in this category | Used here? | If used, evidence row |
+|---|---|---|
+| | | |
+
 ## Design Thesis
 
 <!-- What is the central visual idea, in one paragraph? Should read as a

@@ -442,9 +442,28 @@ product's register, don't reproduce it as found.
 # PHASE 2A-PRIME — DESIGN TERRITORIES
 
 Per `CLAUDE.md` §1.4 and `63-design-territories`, do not go from the
-register above directly to tokens or components. Generate at least 3
-territories that genuinely diverge — not palette variations of one
-idea (`63-design-territories` §6.1's fake-diversity check).
+register above directly to tokens or components.
+
+**First, before any territory exists** — `63-design-territories` §5.3's
+Category Default Analysis. Name the product's real category, list the 5
+most common visual strategies currently used in it, and hold that list
+alongside territory generation. Territories are generated in knowledge
+of the genre's stock answers, not audited against them afterward.
+Skipping this is how a build escapes the AI-SaaS defaults and lands
+squarely on the luxury-goods ones instead — beige, serif, oversized
+whitespace, editorial photography — which is the same failure wearing
+different clothes.
+
+Then generate at least 3 territories that genuinely diverge — not
+palette variations of one idea (`63-design-territories` §6.1's
+fake-diversity check), and not three recombinations of the five
+category defaults just listed.
+
+Divergence is checked twice: on the aesthetic axes (§6.1's ≥3-axis
+rule) **and** on thesis — no two territories may make the same argument
+about what the product wins on (§3's Divergent Theses). Three
+territories that look completely different while all arguing "this
+product wins on proof" are one territory rendered three times.
 
 For each territory, work through the full 15-field treatment (name,
 thesis, emotional goal, brand relationship, color/typography/
@@ -455,10 +474,29 @@ risks, why it fits, why it does NOT fit) — see
 
 Score every surviving territory against product/audience/positioning/
 psychology/usability/narrative (Decision Tree 6.3), run the Anti-Bias
-Check (dark is not free, light is not penalized), and select. Record
-the winner and rationale in `design-direction.md`, then produce the
-binding `design-dna.md` (`templates/design-dna-template.md`) — this
-governs every visual decision from Phase 2B onward.
+Check (dark is not free, light is not penalized — and if the whole set
+converged on one lightness strategy in either direction, say why per
+§6.1), and select. Record the winner and rationale in
+`design-direction.md`, then produce the binding `design-dna.md`
+(`templates/design-dna-template.md`) — this governs every visual
+decision from Phase 2B onward.
+
+**Fill `design-dna.md`'s Evidence Binding table before its philosophy
+sections, not after** (`63-design-territories` §5.2). Every major
+decision — base surface, accent, typeface, composition, imagery, motion
+— cites an input that existed *before* the decision:
+`business-context.md`, `product-spec.md`, `experience-model.md`, user
+research, a brand asset, a documented product behavior. Citing
+`design-dna.md`, `design-territories.md`, "the register," or "best
+practice" is circular and rejected.
+
+This is the difference between *claimed* and *evidenced* specificity.
+"The asymmetric layout reflects the product's non-linear workflow"
+satisfies every prose rule in this command and is worth nothing if the
+product has no such workflow — and a reason like that can be generated
+for any decision, after the fact, on demand. A citation either resolves
+against a file already on disk or it doesn't.
+`validators/specificity-scan.sh` resolves them automatically on write.
 
 Before proceeding: run `64-ai-aesthetic-detector` §4/§5 against the
 *selected* territory itself. If it scores as a reconstruction of a

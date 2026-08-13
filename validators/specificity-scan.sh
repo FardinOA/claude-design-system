@@ -138,16 +138,125 @@ if [[ -f "$terr" ]]; then
   fi
 fi
 
+# --- Check 4: Evidence Binding (§5.2) --------------------------------
+# The one check here that a generation pass cannot satisfy by writing
+# better prose. §5.1 catches reasoning with no mechanism; this catches
+# reasoning with a FABRICATED mechanism, by requiring each decision to
+# cite a prior artifact and then actually resolving the citation.
+case "$TARGET" in
+  *design-dna.md)
+    dnadir="${TARGET%/*}"; [[ "$dnadir" == "$TARGET" ]] && dnadir="."
+
+    if ! grep -qiE '^\s*##\s*Evidence Binding' "$TARGET"; then
+      findings=$((findings + 1))
+      add "## No Evidence Binding table (§5.2)"
+      add "  design-dna.md must bind each major visual decision to an"
+      add "  input that existed BEFORE the decision — see"
+      add "  templates/design-dna-template.md. Without it, every"
+      add "  philosophy section below is unbound, and unbound is where"
+      add "  the generic default re-enters."
+      add ""
+    else
+      rows=$(awk '/^##[[:space:]]*[Ee]vidence [Bb]inding/{f=1;next} /^##[[:space:]]/{if(f)exit} f' "$TARGET")
+      nrows=0; bad=""
+
+      while IFS= read -r row; do
+        [[ "$row" == \|* ]] || continue
+        grep -qE '^\|[[:space:]]*-|^\|[[:space:]]*Decision' <<<"$row" && continue
+        grep -q '<!--' <<<"$row" && continue
+        # strip leading/trailing pipe, take field 3 (Source)
+        src=$(awk -F'|' '{print $4}' <<<"$row" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')
+        dec=$(awk -F'|' '{print $2}' <<<"$row" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')
+        [[ -z "$dec" && -z "$src" ]] && continue
+        nrows=$((nrows + 1))
+
+        if [[ -z "$src" ]]; then
+          bad+="    [$dec] — no Source. Unbound decision."$'\n'
+          continue
+        fi
+
+        # Circular: produced at or after the visual decision, so citing
+        # one proves nothing about what came first.
+        if grep -qiE 'design-dna|design-territor|design-direction|^the register$|^the brand$|best practice|industry standard' <<<"$src"; then
+          bad+="    [$dec] — circular source \"$src\". Cite an artifact"$'\n'
+          bad+="      that predates the visual decision, not one produced with it."$'\n'
+          continue
+        fi
+
+        # Resolve a cited .md file, if one is named.
+        cited=$(grep -oE '[A-Za-z0-9_-]+\.md' <<<"$src" | head -1)
+        if [[ -n "$cited" ]]; then
+          path=""
+          for cand in "$dnadir/$cited" "./$cited"; do
+            [[ -f "$cand" ]] && { path="$cand"; break; }
+          done
+          [[ -z "$path" ]] && path=$(find . -maxdepth 3 -name "$cited" -not -path '*/node_modules/*' 2>/dev/null | head -1)
+
+          if [[ -z "$path" ]]; then
+            bad+="    [$dec] — cites $cited, which does not exist. A"$'\n'
+            bad+="      citation to a missing file is not evidence."$'\n'
+            continue
+          fi
+
+          # If a §N anchor was given, verify that section is really there.
+          anchor=$(grep -oE '§[[:space:]]*[0-9]+' <<<"$src" | grep -oE '[0-9]+' | head -1)
+          if [[ -n "$anchor" ]]; then
+            if ! grep -qE "^#{1,4}[[:space:]]*(§[[:space:]]*)?${anchor}[.[:space:])]" "$path"; then
+              bad+="    [$dec] — cites $cited §$anchor, but that section"$'\n'
+              bad+="      is not in the file. Check the anchor, or record the"$'\n'
+              bad+="      evidence there before citing it."$'\n'
+            fi
+          fi
+        fi
+      done <<<"$rows"
+
+      if (( nrows == 0 )); then
+        findings=$((findings + 1))
+        add "## Evidence Binding table is empty (§5.2)"
+        add "  The heading exists but binds nothing. Cover at minimum:"
+        add "  base surface, accent color, typeface, composition, imagery,"
+        add "  and motion character."
+        add ""
+      elif [[ -n "$bad" ]]; then
+        n=$(grep -c '^    \[' <<<"$bad")
+        findings=$((findings + n))
+        add "## Unbound or unresolvable evidence — $n decision(s) (§5.2)"
+        add ""
+        add "$bad"
+        add "  No evidence → no visual decision. Locate the evidence, add"
+        add "  it to the upstream artifact where the user can contest it,"
+        add "  or drop the decision. Do not write a more convincing"
+        add "  sentence — that is the exact failure this check exists for."
+        add ""
+      fi
+    fi
+
+    if ! grep -qiE '^\s*##\s*Category Default Analysis' "$TARGET"; then
+      findings=$((findings + 1))
+      add "## No Category Default Analysis (§5.3)"
+      add "  Name the product's real category, list its 5 most common"
+      add "  visual strategies, and mark which the territory uses. Slop"
+      add "  is genre-dependent: beige/serif/whitespace is as stock for"
+      add "  luxury as dark/gradient/glow is for AI SaaS, and a check"
+      add "  tuned to one waves the other through."
+      add ""
+    fi
+    ;;
+esac
+
 (( findings > 0 )) || exit 0
 
 {
   echo "sudo-designer / specificity-scan: $findings finding(s) in $TARGET"
   echo
   printf '%s' "$report"
-  echo "Whether a stated mechanism is actually TRUE of this product is not"
-  echo "checkable here — that is 63-design-territories §6.3's job and the"
-  echo "judges'. This scanner only catches reasoning that never claimed a"
-  echo "mechanism at all."
+  echo "Scope: this catches reasoning with no mechanism (§5.1) and"
+  echo "citations that do not resolve — a missing file, an absent section,"
+  echo "a source produced at the same moment as the decision (§5.2)."
+  echo "It cannot verify that a resolving citation SAYS what the row"
+  echo "claims it says; that remains 63-design-territories §6.3's job and"
+  echo "the judges'. Writing a more convincing sentence does not clear"
+  echo "any of these — only recording the evidence upstream does."
 } >&2
 
 [[ "$HOOK_MODE" == "1" ]] && exit 2
