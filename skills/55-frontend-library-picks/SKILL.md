@@ -126,6 +126,17 @@ animations, or gesture-driven values — the same fork
 `51-motion-implementation` §6.2's tool ladder draws. A simple hover or
 fade doesn't need it; plain CSS transitions are the right tool there.
 
+### 3D / WebGL
+
+| Task | Library |
+|---|---|
+| Real 3D scenes in a React codebase (camera, lighting, materials, particles) | [React Three Fiber](https://r3f.docs.pmnd.rs) + [drei](https://github.com/pmndrs/drei) |
+| Post-processing effects on a Three.js scene (bloom, DOF, chromatic aberration) | [postprocessing](https://github.com/pmndrs/postprocessing) via [@react-three/postprocessing](https://github.com/pmndrs/react-postprocessing) |
+
+Only reach for these once `58-webgl-experience`'s Medium Ladder (§3)
+confirms the effect genuinely needs real 3D — a simple 3D globe is
+still `Cobe` above, not a full R3F scene.
+
 ### Charts
 
 | Task | Library |
@@ -218,6 +229,11 @@ Is the task covered by §5's list?
   zustand.
 - **Template-literal className ternaries three conditions deep** —
   clsx (or cva if it's variant-shaped).
+- **Raw Three.js scene-graph code in a React codebase** — React Three
+  Fiber, unless there's a specific reason to stay imperative.
+- **A full 3D scene reached for when a spinning globe icon was the
+  actual ask** — Cobe covers that without R3F's setup cost; see
+  `58-webgl-experience` §6.1 before reaching for the heavier tool.
 
 ---
 

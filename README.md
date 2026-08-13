@@ -1,12 +1,12 @@
 # sudo-designer
 
-![skills](https://img.shields.io/badge/skills-57-6366f1)
+![skills](https://img.shields.io/badge/skills-58-6366f1)
 ![status](https://img.shields.io/badge/status-complete-22c55e)
 ![claude code](https://img.shields.io/badge/claude%20code-plugin-111827)
 
 > Elevated privileges for design taste.
 
-A production-grade Claude Code plugin: 57 skills, each a standalone
+A production-grade Claude Code plugin: 58 skills, each a standalone
 internal-handbook-style document that encodes the mindset, rules, and
 review bar of a real specialist — a Design Director, a Staff Frontend
 Engineer, a Motion Director, an Awwwards jury member. Not prompts —
@@ -24,7 +24,7 @@ assistant.
 | **Product Intelligence** | 5 | What are we building, for whom, and why would they care — before any pixel? |
 | **Foundation** | 9 | What are the tokens and visual mood, and what's the taste filter everything else passes through? |
 | **Design** | 11 | How does that foundation become a real screen — dashboard, landing page, form, empty state? |
-| **Motion** | 10 | Does this animation earn its place, and how is it actually implemented? |
+| **Motion** | 11 | Does this animation earn its place, and how is it actually implemented? |
 | **Engineering** | 13 | Is the code itself correct — architecture, types, performance, security, accessibility, SEO, assets, localization? |
 | **Review** | 7 | Is this actually done, by whose bar, and could it be simpler? |
 | **Research** | 2 | What can be reverse-engineered from a site you didn't build — and how do you rethink and rebuild one you already own? |
@@ -199,7 +199,7 @@ task routes through:
 ```
 sudo-designer/
 ├── .claude-plugin/
-│   ├── plugin.json          # plugin manifest — 57 skills + 10 commands + 10 agents registered
+│   ├── plugin.json          # plugin manifest — 58 skills + 10 commands + 10 agents registered
 │   └── marketplace.json     # local marketplace catalog
 ├── CLAUDE.md                 # global operating rules + skill routing table
 ├── README.md                 # this file
@@ -246,7 +246,7 @@ sudo-designer/
 │   ├── apple-hig.md
 │   ├── material3.md
 │   ├── nng.md
-│   ├── anti-patterns.md      # cross-cutting index of all 57 skills' §8 sections
+│   ├── anti-patterns.md      # cross-cutting index of all 58 skills' §8 sections
 │   └── inspiration/          # raw references studied by website-case-study
 │       └── <reference-name>/
 │           ├── reference.md  # (or the source asset itself, when saveable)
@@ -265,7 +265,7 @@ sudo-designer/
 │   ├── buttons/               # component-level, sourced from real shipped code
 │   ├── layout/                # cross-section composition techniques
 │   └── commerce/              # product cards, catalog rows, promo treatments
-└── skills/                   # all 57 skills, each with SKILL.md
+└── skills/                   # all 58 skills, each with SKILL.md
     ├── 01-design-philosophy/
     ├── 02-design-tokens/
     ├── ...
@@ -287,7 +287,8 @@ sudo-designer/
     ├── 54-motion-opportunity-audit/
     ├── 55-frontend-library-picks/
     ├── 56-variant-prototyping/
-    └── 57-localization-stress-testing/
+    ├── 57-localization-stress-testing/
+    └── 58-webgl-experience/
 ```
 
 - **`templates/`** — fill-in-the-blank briefs, not code scaffolding.
@@ -301,7 +302,7 @@ sudo-designer/
   raises `SPEC CONFLICT` and asks the user instead of quietly
   redefining scope.
 - **`checklists/award-winning-launch-checklist.md`** — the master gate,
-  synthesizing the hard bars from all 57 skills (tokens → hierarchy →
+  synthesizing the hard bars from all 58 skills (tokens → hierarchy →
   accessibility → code review → performance → the scored design-review
   rubric → the award-caliber bar for hero surfaces → final sign-off)
   into one sequence, so nothing gets skipped under deadline pressure.
@@ -342,7 +343,7 @@ sudo-designer/
   commerce), each with a `README.md` explaining what belongs there and
   cross-referencing the skill that governs it.
 
-## The 57 skills
+## The 58 skills
 
 Numbered by the order they were added to the plugin, not by consultation
 order — the phase groupings below (and `CLAUDE.md`'s routing table) are
@@ -396,6 +397,7 @@ just conversation output — `templates/business-context-template.md`
 52. **Motion Vocabulary** — reverse-lookup glossary turning a vague description ("the bouncy thing when a popover opens") into its exact term (Pop in), for naming an effect rather than designing or building one
 53. **Apple Fluid Motion** — gesture-driven spring physics (interruptibility, velocity handoff, momentum projection, rubber-banding) for drag/swipe/sheet UI, plus the translucent-materials system that goes with it
 54. **Motion Opportunity Audit** — read-only sweep for missing (or excessive) animation, gating every candidate against the frequency/purpose/speed/function test and reporting rejected candidates with equal rigor to survivors
+58. **WebGL Experience** — real Three.js/R3F scenes (camera, lighting, materials, particles), scoped by a Medium Ladder so CSS/SVG/Canvas2D get tried first; mandatory GPU budget and graceful-degradation fallback
 
 ### Engineering — building it right
 24. **Staff Frontend Engineer** — architecture, derived state, effects-synchronize

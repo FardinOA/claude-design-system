@@ -2,7 +2,7 @@
 
 The single master gate before calling anything genuinely done. Every
 item here traces to a specific skill's rule — this document doesn't
-introduce new taste, it synthesizes the hard bars from across all 57
+introduce new taste, it synthesizes the hard bars from across all 58
 skills into one sequence so nothing gets skipped under deadline
 pressure.
 
@@ -214,6 +214,10 @@ not a pass criterion:
       never reported as measured when it wasn't
 - [ ] Any over-budget metric traced to a specific cause, fixed, and
       re-measured
+- [ ] *(WebGL/3D surfaces)* GPU budget profiled on real mid-tier
+      hardware; `prefers-reduced-motion`/no-WebGL/context-loss fallback
+      tested; Medium Ladder climbed deliberately
+      (`58-webgl-experience`)
 
 ## 19. Conversion quality
 

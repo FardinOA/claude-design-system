@@ -804,6 +804,18 @@ If a metric exceeds the project's budget:
 2. fix cause
 3. re-measure
 
+## WebGL / 3D Surfaces
+
+Applies only if the surface uses `58-webgl-experience`:
+
+* [ ] GPU budget (draw calls, particle count, texture memory) stated
+  and profiled on real mid-tier hardware, not just a dev machine.
+* [ ] Fallback path tested: `prefers-reduced-motion`,
+  WebGL-unavailable, and context-loss all render something usable, not
+  a blank area.
+* [ ] Medium Ladder (`58-webgl-experience` §3) was actually climbed
+  deliberately — CSS/SVG/Canvas2D ruled out first, not skipped.
+
 ---
 
 # 19 — CONVERSION QUALITY
