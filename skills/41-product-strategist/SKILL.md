@@ -201,6 +201,13 @@ demote it explicitly (11-landing-page-design §5).
   becomes actual messaging and CTA structure.
 - `36-product-review` — checks the shipped result against the metrics
   defined here.
+- `templates/business-context-template.md` §1 / `business/business-
+  context.md`'s Economic Mechanism section — the dollar-value path from
+  the metrics decided here to what they're actually worth; required for
+  high-stakes engagements, not just "will convert better."
+- `templates/client-narrative-template.md` — for paying-client
+  engagements, the client-readable recap of this positioning once it's
+  decided, per its own One-Sentence Test (§3 above).
 - April Dunford, *Obviously Awesome* — positioning methodology this
   skill's One-Sentence Test draws from.
 - Clayton Christensen, Jobs to Be Done — the "hired for a job" framing

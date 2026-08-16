@@ -16,6 +16,10 @@ files when a section is hard to answer well.
 - **`success-metrics.md`** — deeper guidance on choosing metrics that
   actually validate the work (template §1), with anti-patterns for
   metrics that look rigorous but aren't.
+- **This file's Economic Mechanism section below** — deeper guidance on
+  template §1's economic-mechanism field: stating the actual path from
+  "the primary goal moved" to "the business is worth more money," not
+  just that it did.
 
 ---
 
@@ -56,9 +60,57 @@ has no answer without an actual, written business objective to check
 against. Skipping this step doesn't skip the decision; it just makes
 the decision implicit and unreviewable.
 
+## Economic Mechanism
+
+Template §1 asks for a primary goal and metric — "40% of signups
+complete onboarding within 24 hours." That's necessary but not
+sufficient for a high-stakes engagement, because it stops one step
+short of the question that actually justifies the spend: **if that
+metric moves, what is that worth, in money, to this business?**
+
+State the mechanism as a chain, not a claim:
+
+> [Design decision] → [behavior/metric that changes] → [what that
+> metric is worth, at this business's actual numbers]
+
+A stated dollar figure isn't the point — a *traceable path* to one is.
+"This will feel more premium and convert better" is not a mechanism;
+it's the same unfalsifiable shape §6.1's Evidence Binding discussion
+warns about, applied to money instead of aesthetics. It can be written
+for any project, regardless of whether it's true, which is exactly why
+it doesn't count. A real mechanism names the specific number
+(demo-to-close rate, checkout abandonment, support-ticket volume,
+average deal size, activation rate) and the business's actual figures
+for it — figures that can be wrong, checked, and argued about, unlike
+an adjective.
+
+**Anti-patterns specific to this field:**
+
+- **Vibes-to-value.** "A more premium design justifies premium
+  pricing" with no stated number connecting the two — the design
+  equivalent of `success-metrics.md`'s vanity-metric warning, applied
+  one layer up, to the business case itself rather than the design
+  metric.
+- **Borrowed benchmarks.** Citing an industry-average conversion lift
+  instead of this business's own funnel numbers — directionally
+  useful for sizing ambition, but not a substitute for this product's
+  actual figures once they're knowable.
+- **Retrofitted ROI.** Written after the design is chosen, to justify
+  a decision already made on aesthetic grounds, rather than informing
+  the decision before it's made — the same failure `41-product-
+  strategist` §8 names for metrics generally.
+
+This section is optional the way a metric can genuinely not exist yet
+(a pre-revenue product with no funnel data) — in that case, state that
+explicitly rather than inventing a number. It is not optional to skip
+when the number is knowable and simply wasn't asked for.
+
 ## Rule
 
 Fill out `templates/business-context-template.md` before any design
 work starts on a new product, per `CLAUDE.md` §1.2 — this directory
 supports that document, it doesn't replace the requirement to actually
-complete it.
+complete it. For engagements with a paying external client, also
+consider `templates/client-narrative-template.md` (§1.2) once this
+document and `product-spec.md` exist — the client-facing recap of the
+same decisions, never a second source of truth for them.

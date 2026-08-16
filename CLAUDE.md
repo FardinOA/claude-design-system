@@ -191,6 +191,7 @@ Do not apply every skill to every task. Route by task shape.
 | Task shape | Consult (in order) |
 |---|---|
 | Brand new product, before any design work | product-strategist → ux-researcher → information-architect (if multi-page/multi-section) → content-research (if content-heavy) → write `business-context.md` and `product-spec.md` from `templates/` (see §1.2) — then hand off to the row below |
+| Paying external client needs to review/sign off on strategy before build | (row above, if not already done) → fill `templates/client-narrative-template.md` from the documents that row produced — never a substitute for them, see §1.2 |
 | New product / landing page / marketing site / agency / portfolio / product launch | (product-strategist → ux-researcher → information-architect → content-research, if not already done) → design-philosophy → **experience-strategist** (§0 — marketing-vs-utility gate, journey, category experience model, section-job map, hero shape → `experience-model.md`) → **design-territories** → art-director → design-tokens → layout-system → landing-page-design → scroll-storytelling (if scroll contributes to narrative — see §1.1) → typography → color-system → component-design → copywriting → asset-management → staff-frontend-engineer → accessibility-specialist → seo → performance-engineer → `/aesthetic-gate` (§6 runs **ai-aesthetic-detector**; **experience-strategist** §9 runs alongside, per §0.2) |
 | Dashboard / internal tool / SaaS app | (product-strategist → ux-researcher, if not already done) → design-philosophy → **experience-strategist** (§4's gate routes utility surfaces here directly, skipping the journey/narrative apparatus) → **design-territories** → design-tokens → layout-system → dashboard-design → data-visualization → component-design → react-architect / nextjs-architect → accessibility-specialist → performance-engineer → `/aesthetic-gate` (§6 runs **ai-aesthetic-detector**) |
 | Pricing, onboarding, checkout, or any conversion-relevant flow | product-psychology, alongside the row above — trust, urgency, and decision-load checks layer onto whichever chain applies |
@@ -289,6 +290,28 @@ break — it does not pick a side and continue. It raises
 contradiction, state both positions, ask the user to resolve it. The
 resolution is appended to the spec's Amendment Log (§6) — the spec is
 never silently rewritten to match whatever got built instead.
+
+**Economic mechanism, not just a metric.** `business-context-
+template.md` §1 also asks for the *economic mechanism* behind the
+primary goal — not just that a metric moves, but the traceable path
+from that metric moving to what it's worth to the business (its own
+Economic Mechanism section, in `business/business-context.md`, has the
+full guidance and anti-patterns). This is required for the same reason
+positioning is required in one sentence: an untraceable "this will
+convert better" is exactly as unfalsifiable as an untraceable "this
+feels premium," and the fix is the same one §2's non-negotiables and
+§6.1's Evidence Binding already apply to aesthetics — a claim that
+could be written regardless of whether it's true isn't evidence.
+
+**Client-facing engagements.** `templates/client-narrative-template.md`
+is the optional counterpart for work with a paying external client —
+it packages `business-context.md`, `product-spec.md`, `experience-
+model.md`, and `design-dna.md`'s already-made decisions into a form a
+client can read once and repeat back, per the same One-Sentence Test
+`41-product-strategist` §3 applies to positioning. It never decides
+anything itself; if it and a source document disagree, the source
+document is correct and the narrative is stale, the same direction
+`product-spec-template.md` §5 already resolves conflicts.
 
 ### 1.3 Immersive work is level-selected, then conditionally routed
 

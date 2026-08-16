@@ -265,7 +265,11 @@ sudo-designer/
 │   ├── component-spec-template.md
 │   ├── business-context-template.md
 │   ├── product-spec-template.md
-│   └── immersive-experience-spec.md
+│   ├── immersive-experience-spec.md
+│   ├── experience-model-template.md
+│   ├── design-territories-template.md
+│   ├── design-dna-template.md
+│   └── client-narrative-template.md   # optional — paying-client engagements only
 ├── business/                   # prose reference behind business-context-template.md
 │   ├── business-context.md
 │   ├── product-invariants.md
@@ -455,11 +459,15 @@ runs *before* Foundation despite being numbered `41`–`44` and `47`.
 
 For a brand-new product, this chain culminates in three documents, not
 just conversation output — `templates/business-context-template.md`
-(goals, constraints, invariants), `templates/product-spec-template.md`
-(frozen scope, page/flow inventory), and `templates/experience-model-
-template.md` (journey, category experience model, section-job map —
+(goals, constraints, invariants, and the economic mechanism behind the
+primary goal), `templates/product-spec-template.md` (frozen scope,
+page/flow inventory), and `templates/experience-model-template.md`
+(journey, category experience model, section-job map —
 `65-experience-strategist`'s output, and what `design-territories.md`
-is checked against). See `CLAUDE.md` §0 and §1.2.
+is checked against). See `CLAUDE.md` §0 and §1.2. For engagements with
+a paying external client, `templates/client-narrative-template.md`
+packages those same decisions into a client-readable recap — optional,
+and never a second source of truth for them.
 
 ### Foundation — the taste and token layer everything else builds on
 1. **Design Philosophy** — the mindset/taste filter all downstream design passes through
