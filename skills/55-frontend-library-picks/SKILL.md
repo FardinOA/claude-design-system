@@ -295,6 +295,13 @@ Is the task covered by §5's list?
   plugin's `50-motion-craft`/`51-motion-implementation`/`53-apple-fluid-
   motion` already cite.
 
+
+**Imported knowledge layer** (advisory — CLAUDE.md §1.5, §7):
+
+- `references/knowledge/stacks/*.csv` — 22 per-framework guideline
+  sets. Useful for assessing what working in a candidate stack actually
+  entails before picking it. Advisory per CLAUDE.md §7 tier 6.
+
 ---
 
 **Next in build order:** none — skill 55 is the most recently added,

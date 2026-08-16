@@ -189,6 +189,15 @@ Is it a simple format check (email pattern, required-field)?
 - Nielsen Norman Group — form usability and validation-timing research.
 - Baymard Institute — checkout/form abandonment research.
 
+
+**Imported knowledge layer** (advisory — CLAUDE.md §1.5, §7):
+
+- `references/knowledge/ux/ux-guidelines.md` — the Forms (11 entries),
+  Data Entry, and Forms/Accessibility categories, each with concrete
+  good/bad code. Symptom-level companion to this skill's rules;
+  advisory per CLAUDE.md §7 tier 5, except that `Critical`/`High`
+  entries are blocking per §3.
+
 ---
 
 **Next in build order:** `18-copywriting`.

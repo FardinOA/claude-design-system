@@ -210,6 +210,10 @@ Do not apply every skill to every task. Route by task shape.
 | A camera moving through real 3D space, GPU-driven particles, or interactive lighting/material response is genuinely needed — not "make this feel more premium" | webgl-3d, after art-director establishes the register and immersive-experience's Level selection reaches 5 — first check webgl-3d §6.1's Medium Ladder for whether CSS/SVG/Canvas2D already delivers the effect; only climb to this skill once that's ruled out |
 | Studying a competitor/inspiration site for reusable lessons | website-case-study, standalone — applies the relevant lenses above (typography, color-system, motion-principles, accessibility-specialist, awwwards-judge, etc.) outward at a site you didn't build |
 | Redesigning/rebuilding an existing product you own (a live site, a running app, an inherited codebase) | reimagine, first — diagnose with design-review/code-review/accessibility-specialist/performance-audit/seo, triage every surface Keep/Rebuild/Remove, then route whatever's Rebuild through the matching row above, full chain, no lighter bar for having existed before |
+| Implementing against a specific framework — including one with no skill of its own (SwiftUI, Flutter, Jetpack Compose, Three.js, Angular, Laravel, WPF/WinUI/Avalonia/Uno/UWP, JavaFX) | the matching engineering row above, then `references/knowledge/stacks/<stack>.csv` for framework-specific guidance — advisory, consulted during Implementation only, never during art direction (§1.5) |
+| Choosing, pairing, or shipping a typeface | typography decides the pairing from the product's register → `references/knowledge/fonts/google-fonts.csv` for family metadata (axes, subsets, weights) → **`references/knowledge/fonts/google-font-licenses.json` to resolve the license before it ships**, per asset-management. Never pick the family from the catalog and reason backwards. |
+| A symptom-level UX, form, responsive, or accessibility check during implementation or review | `references/knowledge/ux/ux-guidelines.md`, alongside the relevant skill — advisory (§7 tier 5), except that `Critical`/`High` entries clear §3's "Usability & accessibility" tier and are therefore blocking |
+| Picking a chart type, or an icon's accessibility treatment | data-visualization / iconography decide; `references/knowledge/charts/chart-selection.md` supplies the `When NOT to Use` elimination criteria and required a11y fallback, `references/knowledge/icons/icon-usage.md` supplies the decorative/meaningful/interactive role taxonomy |
 
 Not every skill in a chain runs on every task — the router determines
 applicability (e.g. skip `product-strategist`/`ux-researcher` if
@@ -455,6 +459,55 @@ new one, then rebuild the affected sections against the (re)selected
 CONFLICT` or `DESIGN DNA CONFLICT` is — the build does not proceed past
 a REJECT verdict on a surface-only fix.
 
+### 1.5 The imported knowledge layer is consulted late, and never generates
+
+`references/knowledge/` holds third-party craft knowledge imported from
+`ui-ux-pro-max` (MIT — see that directory's `ATTRIBUTION.md`): UX
+defect guidelines, chart-selection criteria, icon role taxonomy,
+per-framework implementation guidance for 22 stacks, and the Google
+Fonts catalog with resolved per-family licenses. It is genuinely useful
+and it is deliberately held at arm's length, because a knowledge base
+that answers "what should this look like" is indistinguishable from the
+trained-in default this framework exists to prevent.
+
+**The rule that decided what was imported**, and that governs any future
+import into that directory:
+
+> Import a file if its primary key is a **problem**. Refuse it if its
+> primary key is a **product category**.
+
+The source plugin's `products.csv`, `colors.csv`, and `ui-reasoning.csv`
+are one joined table keyed on product type — `SaaS (General)` →
+glassmorphism → `Hero + Features + CTA` → trust blue → `#2563EB`. That
+is art direction pre-decided by genre, arriving before
+`63-design-territories` has run, which is exactly §2's first
+non-negotiable inverted. None of the three was imported, nor was
+`styles.csv`'s 88-style menu, nor the generator script that turns a
+query string into a finished design system. Those omissions are
+recorded in `ATTRIBUTION.md` so they don't get "completed" later by
+someone assuming the import was unfinished.
+
+**Where it enters.** Implementation and review. Never
+`01-design-philosophy`, never `63-design-territories`, never while
+`design-dna.md` is being written. A visual decision citing a file in
+`references/knowledge/` as its evidence **fails**
+`63-design-territories` §5.2 — Evidence Binding requires an input about
+*this product*, and nothing in that directory is about any particular
+product. `validators/specificity-scan.sh` treats such a citation the
+same way it treats a circular one.
+
+**What outranks it.** Everything in §7's Knowledge Layer Priority above
+tier 5 — the product's own requirements, this framework's principles,
+case-study intelligence in `patterns/`, and the internal
+pattern/anti-pattern library. If `ux-guidelines.md` and `design-dna.md`
+disagree about a visual decision, the DNA wins. The single exception
+runs through §3's hierarchy rather than around it: a `Critical` or
+`High` usability/accessibility entry sits in the "Usability &
+accessibility" tier, above aesthetic quality, and therefore wins —
+not because the knowledge layer was promoted, but because
+accessibility outranks aesthetics no matter where the finding came
+from.
+
 ## 2. Non-negotiables
 
 - **Do not optimize for "premium," "beautiful," "modern," or
@@ -528,6 +581,17 @@ a REJECT verdict on a surface-only fix.
   genre-dependent, §5.3's Category Default Analysis runs *before*
   territories are generated — escaping one genre's stock answers by
   landing on another's is not originality.
+- **Knowledge is consulted, never obeyed.** `references/knowledge/` is
+  imported third-party craft knowledge held at tier 5 of §7's Knowledge
+  Layer Priority — advisory, subordinate to case-study intelligence in
+  `patterns/`, and forbidden as evidence for a visual decision (§1.5).
+  It enters at Implementation and review, never at art direction. If it
+  and the product's art direction disagree, the art direction wins. The
+  one thing that never happens: a layout, palette, style, or section
+  order chosen because the knowledge layer recommended it for this kind
+  of product — that is the category-median lookup §2's first bullet
+  exists to prevent, and it is not laundered by the recommendation
+  having come from a file.
 - **Genericness triggers re-imagination, not a patch.**
   `64-ai-aesthetic-detector` detects generic-AI-aesthetic *combinations*
   (never single elements in isolation) both before build (against the
@@ -794,3 +858,75 @@ to a slop-scan finding is never a hue/radius/font patch on the same
 structure — it's either pointing at the `design-dna.md` clause that made
 each cluster a product-specific decision, or returning to
 `63-design-territories`.
+
+## 7. Knowledge Layer Priority
+
+§3's hierarchy resolves conflicts between *review findings* — usability
+versus performance versus spectacle. This section resolves a different
+conflict: when two **sources of design knowledge** disagree about what
+to do, which one is authoritative.
+
+```text
+1. Product / brand requirements
+     business-context.md, product-spec.md, real brand assets, stated
+     constraints. Contradicting these raises SPEC CONFLICT (§1.2).
+
+2. Claude Design System principles
+     §2's non-negotiables, the skills in skills/, design-dna.md once
+     selected. Contradicting the DNA raises DESIGN DNA CONFLICT (§1.4).
+
+3. Case-study-derived design intelligence
+     patterns/, references/inspiration/ — real decisions from real
+     shipped work, with cited sources and recorded tradeoffs, filtered
+     through Context Transfer Analysis (patterns/README.md).
+
+4. Internal patterns and anti-patterns
+     references/anti-patterns.md, references/nng.md,
+     references/apple-hig.md, references/material3.md,
+     references/refactoring-ui.md.
+
+5. Imported UI/UX knowledge
+     references/knowledge/ — ui-ux-pro-max (MIT). Advisory. See §1.5.
+
+6. Framework conventions
+     references/knowledge/stacks/, library docs, ecosystem idiom.
+
+7. Generic defaults
+     What the model would produce unprompted. Never a justification.
+     If a decision's only support is this tier, it has no support.
+```
+
+**Imported UI/UX knowledge is advisory, not authoritative.** It must
+never override product-specific art direction, case-study evidence, or
+an anti-slop principle. Concretely: if tier 5 says "use a bento grid
+for this product type" and tier 3's case-study evidence plus the
+product's narrative point to an editorial asymmetric composition, the
+answer is the editorial composition — and the knowledge layer's
+suggestion was never a competing option, it was a lower-tier input that
+lost. The correct output of consulting tier 5 is a *check*, not a
+*direction*.
+
+Two clarifications this ordering is easy to misread on:
+
+- **A lower tier does not become authoritative by being more specific,
+  more recent, or better documented.** Tier 5's entries cite framework
+  docs and carry `Verified At` timestamps; tier 3's patterns are
+  hand-written from a single site. The timestamps do not promote tier
+  5. Specificity to *this product* is what the ordering tracks, and
+  tier 5 has none by construction.
+- **§3 still applies within a tier's findings.** A `Critical`
+  accessibility entry from tier 5 outranks an aesthetic preference from
+  tier 2 — not because tier 5 was promoted, but because §3 puts
+  accessibility above aesthetic quality regardless of source. The two
+  hierarchies are orthogonal: §7 decides *whose claim wins* when
+  sources conflict about the same question, §3 decides *which concern
+  wins* when categories conflict. When both apply, §3 resolves the
+  category first, then §7 resolves the source within it.
+
+**Why this section exists.** A knowledge base large enough to answer
+every question will be consulted before thinking starts, because
+lookup is cheaper than reasoning — and the answer it returns is, by
+construction, the median of its category. That is the same failure
+mode as §2's first non-negotiable, arriving through a side door
+labeled "research." Tiering the sources is what keeps
+`references/knowledge/` a reference instead of a generator.

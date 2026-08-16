@@ -182,6 +182,13 @@ Is it essential to the primary task at this breakpoint?
 - MDN container queries documentation — technical reference for the
   container-query decision in §6.1.
 
+
+**Imported knowledge layer** (advisory — CLAUDE.md §1.5, §7):
+
+- `references/knowledge/ux/ux-guidelines.md` — the Responsive (8),
+  Touch (6), and Layout (9) categories. Advisory per CLAUDE.md §7 tier
+  5; consult by symptom, not as a checklist replacement.
+
 ---
 
 **Next in build order:** `14-dark-mode`.

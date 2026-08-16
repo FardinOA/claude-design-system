@@ -314,6 +314,18 @@ Does a second, unrelated feature actually need this right now — not
 - `27-typescript-expert` — the type-system rules that reinforce the
   state-modeling principles here.
 
+
+**Imported knowledge layer** (advisory — CLAUDE.md §1.5, §7):
+
+- `references/knowledge/stacks/*.csv` — per-framework implementation
+  guidelines for 22 stacks, each entry carrying Do/Don't, good and bad
+  code, severity, a `Docs URL`, and a `Verified At` date. Covers
+  frameworks this plugin has no skill for at all (SwiftUI, Flutter,
+  Jetpack Compose, Three.js, Angular, Laravel, WPF, WinUI, Avalonia,
+  Uno, UWP, JavaFX) as well as ones it does. Advisory per CLAUDE.md §7
+  tier 6 (framework conventions) — consulted during implementation,
+  and it never reaches back into a design decision already made.
+
 ---
 
 **Next in build order:** `25-nextjs-architect`.

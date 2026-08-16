@@ -189,6 +189,19 @@ More than ~6–8 distinct series needed?
 - Cleveland & McGill's pre-attentive attribute research — position/length
   vs. angle/area/color perceptual accuracy ranking.
 
+
+**Imported knowledge layer** (advisory — CLAUDE.md §1.5, §7):
+
+- `references/knowledge/charts/chart-selection.md` — 25 data shapes
+  with a default chart type, and more usefully a `When NOT to Use` line
+  and a required accessibility fallback for each. The elimination
+  criteria are the load-bearing part; a chart failing its own
+  `When NOT to Use` is wrong regardless of how it sits in the layout.
+  Keyed on data shape, never on product category, which is why it is
+  safe to consult here — but still advisory per CLAUDE.md §7 tier 5,
+  and it never chooses a chart *style* or palette. That comes from
+  `design-dna.md`.
+
 ---
 
 **Next in build order:** `16-empty-states`.

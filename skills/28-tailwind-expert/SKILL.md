@@ -207,6 +207,14 @@ same app (13-responsive-design §6.1)?
 - `class-variance-authority` (cva) documentation — the variant-authoring
   pattern this skill mandates for multi-variant components.
 
+
+**Imported knowledge layer** (advisory — CLAUDE.md §1.5, §7):
+
+- `references/knowledge/stacks/html-tailwind.csv` and
+  `references/knowledge/stacks/shadcn.csv` — framework-specific
+  guidelines with good/bad code and docs links. Advisory per CLAUDE.md
+  §7 tier 6.
+
 ---
 
 **Next in build order:** `29-performance-engineer`.
