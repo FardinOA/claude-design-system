@@ -193,6 +193,7 @@ Do not apply every skill to every task. Route by task shape.
 | Brand new product, before any design work | product-strategist → ux-researcher → information-architect (if multi-page/multi-section) → content-research (if content-heavy) → write `business-context.md` and `product-spec.md` from `templates/` (see §1.2) — then hand off to the row below |
 | Paying external client needs to review/sign off on strategy before build | (row above, if not already done) → fill `templates/client-narrative-template.md` from the documents that row produced — never a substitute for them, see §1.2 |
 | New product / landing page / marketing site / agency / portfolio / product launch | (product-strategist → ux-researcher → information-architect → content-research, if not already done) → design-philosophy → **experience-strategist** (§0 — marketing-vs-utility gate, journey, category experience model, section-job map, hero shape → `experience-model.md`) → **design-territories** → art-director → design-tokens → layout-system → landing-page-design → scroll-storytelling (if scroll contributes to narrative — see §1.1) → typography → color-system → component-design → copywriting → asset-management → staff-frontend-engineer → accessibility-specialist → seo → performance-engineer → `/aesthetic-gate` (§6 runs **ai-aesthetic-detector**; **experience-strategist** §9 runs alongside, per §0.2) |
+| Brief names specific reference sites to study and build "in the spirit of" (never to clone) | `/reference-build` (§1.6) — `website-case-study` per reference → Reference Synthesis (`templates/reference-synthesis-template.md`) → the row above, unchanged, seeded with reference evidence at **experience-strategist**'s journey and **design-territories** §5.3's Category Default Analysis |
 | Dashboard / internal tool / SaaS app | (product-strategist → ux-researcher, if not already done) → design-philosophy → **experience-strategist** (§4's gate routes utility surfaces here directly, skipping the journey/narrative apparatus) → **design-territories** → design-tokens → layout-system → dashboard-design → data-visualization → component-design → react-architect / nextjs-architect → accessibility-specialist → performance-engineer → `/aesthetic-gate` (§6 runs **ai-aesthetic-detector**) |
 | Pricing, onboarding, checkout, or any conversion-relevant flow | product-psychology, alongside the row above — trust, urgency, and decision-load checks layer onto whichever chain applies |
 | Any page meant to be publicly discoverable/indexed | seo, before calling it done — crawlability and metadata are structural, not a post-launch pass |
@@ -530,6 +531,57 @@ accessibility" tier, above aesthetic quality, and therefore wins —
 not because the knowledge layer was promoted, but because
 accessibility outranks aesthetics no matter where the finding came
 from.
+
+### 1.6 Reference-grounded builds are synthesized, never cloned
+
+A brief that opens with named reference sites ("build something in the
+spirit of these three sites, but original") is a variant of the "New
+product / landing page" row above, not a different pipeline — it just
+arrives with its own evidence already named instead of the command
+having to go find some. `39-website-case-study` already reverse-engineers
+a third-party site into reusable lessons, sorted into the Four Levels
+(surface aesthetic → design pattern → design principle → product
+context) specifically so a study teaches transferable reasoning, never
+visual imitation. `commands/reference-build.md` is the thin
+orchestration layer that runs that skill once per reference, synthesizes
+the results, and hands off to the unmodified chain above.
+
+**What changes.** Two insertion points, both additive:
+
+- `63-design-territories` §5.3's Category Default Analysis — normally
+  generated from general knowledge of the category — is instead seeded
+  from real, observed strategies shared across the studied references
+  (`templates/reference-synthesis-template.md` §4). This is stronger
+  evidence than the skill's own default process, not a replacement for
+  its logic.
+- `design-dna.md`'s Evidence Binding table (`63-design-territories`
+  §5.2) may cite reference-derived evidence — but only a Level 3
+  principle recorded in `reference-synthesis.md` §7, each with its own
+  citation into a specific reference's `analysis.md` section. A bare
+  citation of a reference by name ("looks like site X's hero") is
+  exactly the Level 1 surface detail §5.2 exists to reject, and is not
+  made valid by arriving through this command instead of by accident.
+
+**What does not change.** Everything else in the routing table's
+marketing-facing row runs unmodified — `65-experience-strategist` still
+derives the journey from *this* product's audience and goal (a
+reference's Experience Arc is comparison data, per
+`reference-synthesis.md` §9, never a template to reorder into);
+`63-design-territories` still generates ≥3 genuinely divergent
+territories and scores them; `64-ai-aesthetic-detector` and
+`/aesthetic-gate` still run in full. `reference-build.md` adds one
+additional check before the gate: whether the finished build, logo and
+copy swapped, would be mistaken for one of the *studied references
+specifically* — not just the category median. That check fails the same
+way a genericness REJECT fails, and is resolved the same way (§0.2):
+back to Design Territories, never a surface patch.
+
+**The premise this all rests on.** `39-website-case-study` §7's
+Non-Copying Rule and `CLAUDE.md` §7's tier-3, advisory status for
+case-study-derived intelligence are not suspended for this command —
+they are the entire reason it's safe to name real competitor or
+inspiration sites in a brief at all. A reference is evidence a decision
+can point at; it is never itself the decision.
 
 ## 2. Non-negotiables
 

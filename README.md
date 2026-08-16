@@ -66,7 +66,7 @@ review skill; tokens before raw values; Server Components first, etc.).
 
 ## Commands
 
-Thirteen guided slash commands. `/experience-design` is the Product
+Fourteen guided slash commands. `/experience-design` is the Product
 Thinking orchestration layer (`CLAUDE.md` §0) made directly invocable —
 journey, category-aware experience model, section-job map, hero shape,
 show-don't-tell audit, and the experience-level critique, all before
@@ -109,6 +109,7 @@ impressive.
 | `/review-branch` | Full branch review before opening a PR | Runs `/design-gate` as phase 0 (hard stop if the premise is broken), then dispatches `qa-regression` + `ui-ux-reviewer` + `cross-repo-consistency` + `code-quality` in parallel, reconciles one consensus list, applies approved fixes sequentially, verifies by actually running tests |
 | `/aesthetic-gate` | Full pre-release sign-off on any production surface, after `design-review` | Runs the 31-section launch gate — product correctness, navigation/footer decisions, section-by-section justification, anti-generic/anti-template checks, copy-integrity checks, component/hierarchy/typography/color/layout/motion/responsive/accessibility/engineering/security/performance/conversion/SEO checks, browser + interaction verification, a storytelling surface check (scroll-driven pages: Scroll Frame Test, Boredom Test, narrative density), award-caliber review (dispatching `apple-judge` + `awwwards-judge` in parallel, blind to each other), `design-review`, `ux-review`, and multi-judge reconciliation — each scored `PASS`/`FAIL`/`BLOCKED`/`N/A` with required evidence, iterated until every blocking gate clears |
 | `/case-study` | A large/complex site, for `website-case-study` | Runs Phase 1/2 once, then parallelizes Phase 3's independent lenses (visual, motion, technical, narrative/psychology) across agents instead of one long serial pass |
+| `/reference-build` | A brief that names specific reference sites to build "in the spirit of," never to clone | `website-case-study` per reference → Reference Synthesis (`reference-synthesis.md`) → `/experience-design` (journey informed by reference Experience-Arc comparanda) → `design-territories` (§5.3's Category Default Analysis seeded from real observed references; Evidence Binding may cite only Level-3 principles from the synthesis, never a bare reference name) → normal build chain → a pre-`/aesthetic-gate` craft-parity + non-copying structural check against the references → `/aesthetic-gate` |
 | `/reimagine` | Redesigning/rebuilding an existing product you own, for `reimagine` | Parallelizes the diagnosis phase's five independent lenses (design, code, accessibility, performance, SEO) across agents, reconciles into a Keep/Rebuild/Remove triage, then hands Rebuild items to the normal chain |
 | `/improve-animations` | Auditing existing motion code across a codebase and turning findings into executable fix plans | Recon once → fans out up to 8 category audits (citing `motion-craft`/`apple-fluid-motion`/`motion-opportunity-audit` for values rather than re-deriving them) → vets every finding at its real `file:line` → user selects which become plans → writes self-contained `plans/NNN-slug.md` files a separate, weaker executor can run; optional `execute`/`reconcile` sub-commands |
 | `/immersive-site` | A project where cinematic, scroll-driven, spatial, or 3D treatment might be warranted — undecided | `business-context.md` → `immersive-experience` (Immersion Level 0-5 selection, §6.1, never defaults to 5) → hands off to `/landing-page`/`/marketing-site`/`/dashboard` for the underlying build, with immersive skills layered on conditionally by level → `/immersive-gate` at Level 2+ |
@@ -234,7 +235,7 @@ sudo-designer/
 │   └── marketplace.json     # local marketplace catalog
 ├── CLAUDE.md                 # global operating rules + Product Thinking orchestration layer (§0) + skill routing table
 ├── README.md                 # this file
-├── commands/                 # 13 guided slash commands
+├── commands/                 # 14 guided slash commands
 │   ├── experience-design.md  # Product Thinking orchestration layer, standalone or as Phase 0
 │   ├── landing-page.md
 │   ├── marketing-site.md
@@ -269,7 +270,8 @@ sudo-designer/
 │   ├── experience-model-template.md
 │   ├── design-territories-template.md
 │   ├── design-dna-template.md
-│   └── client-narrative-template.md   # optional — paying-client engagements only
+│   ├── client-narrative-template.md   # optional — paying-client engagements only
+│   └── reference-synthesis-template.md # optional — /reference-build only
 ├── business/                   # prose reference behind business-context-template.md
 │   ├── business-context.md
 │   ├── product-invariants.md
@@ -369,7 +371,12 @@ sudo-designer/
   selected or rejected) and
   the binding Design DNA contract downstream design/motion work is
   checked against, the same bindingness pattern one layer down from
-  `product-spec.md`.
+  `product-spec.md`. `reference-synthesis-template.md` is
+  `/reference-build`'s artifact — aggregates N `website-case-study`
+  reports into a Category Default Analysis input and a pre-authorized,
+  Level-3-only citation pool for `design-dna.md`'s Evidence Binding
+  table; advisory (tier 3, `CLAUDE.md` §7), never binding the way
+  `design-dna.md` itself is.
 - **`business/`** — prose reference behind
   `business-context-template.md`'s fields (`CLAUDE.md` §1.3), the same
   relationship `references/` has to the skills it supports. Fill out
