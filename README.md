@@ -265,7 +265,11 @@ sudo-designer/
 │   ├── component-spec-template.md
 │   ├── business-context-template.md
 │   ├── product-spec-template.md
-│   └── immersive-experience-spec.md
+│   ├── immersive-experience-spec.md
+│   ├── experience-model-template.md
+│   ├── design-territories-template.md
+│   ├── design-dna-template.md
+│   └── client-narrative-template.md   # optional — paying-client engagements only
 ├── business/                   # prose reference behind business-context-template.md
 │   ├── business-context.md
 │   ├── product-invariants.md
@@ -286,10 +290,18 @@ sudo-designer/
 │   ├── material3.md
 │   ├── nng.md
 │   ├── anti-patterns.md      # cross-cutting index of all 65 skills' §8 sections
-│   └── inspiration/          # raw references studied by website-case-study
-│       └── <reference-name>/
-│           ├── reference.md  # (or the source asset itself, when saveable)
-│           └── analysis.md
+│   ├── inspiration/          # raw references studied by website-case-study
+│   │   └── <reference-name>/
+│   │       ├── reference.md  # (or the source asset itself, when saveable)
+│   │       └── analysis.md
+│   └── knowledge/            # imported third-party craft knowledge (MIT) — ADVISORY
+│       ├── README.md         #   the patterns/ vs knowledge/ distinction
+│       ├── ATTRIBUTION.md    #   sources, licenses, and what was deliberately NOT imported
+│       ├── ux/               #   119 issue-keyed UX defects, severity-ranked
+│       ├── charts/           #   25 data shapes → chart type + When-NOT-to-Use + a11y fallback
+│       ├── icons/            #   105 icons keyed on semantic role, not visual style
+│       ├── stacks/           #   22 frameworks, raw CSV (incl. SwiftUI, Flutter, Compose, Three.js)
+│       └── fonts/            #   1934 Google Fonts families + resolved per-family licenses
 ├── patterns/                  # accumulating library, populated by website-case-study
 │   ├── hero/
 │   ├── navigation/
@@ -406,6 +418,21 @@ sudo-designer/
   study` run studied, one subdirectory per reference, kept separate
   from the *interpreted* output in `patterns/` (§5 of the skill's own
   process: reference → observation → principle → pattern).
+  `references/knowledge/` is a fourth kind — imported third-party craft
+  knowledge from `ui-ux-pro-max` (MIT), held **advisory and
+  subordinate** at tier 5 of CLAUDE.md §7's Knowledge Layer Priority.
+  It records what is generally known about a *problem* (119 UX defects,
+  25 data-shape→chart mappings, a 105-icon semantic-role taxonomy, 22
+  frameworks' implementation guidelines, 1934 Google Fonts families
+  with resolved licenses) and never what a given product should look
+  like. It enters at Implementation and review, never at art direction,
+  and `validators/specificity-scan.sh` rejects it as evidence for a
+  visual decision. The source plugin's product-category-keyed
+  tables — `products.csv`, `colors.csv`, `ui-reasoning.csv`,
+  `styles.csv` — were deliberately not imported, for the reason
+  recorded in `ATTRIBUTION.md`: they answer "what should this look
+  like" from the genre alone, which is the failure CLAUDE.md §2 opens
+  by prohibiting.
 - **`patterns/`** — an accumulating pattern library, not seeded with
   invented examples. `39-website-case-study` writes every pattern it
   extracts here (in addition to that run's report), so real research
@@ -432,11 +459,15 @@ runs *before* Foundation despite being numbered `41`–`44` and `47`.
 
 For a brand-new product, this chain culminates in three documents, not
 just conversation output — `templates/business-context-template.md`
-(goals, constraints, invariants), `templates/product-spec-template.md`
-(frozen scope, page/flow inventory), and `templates/experience-model-
-template.md` (journey, category experience model, section-job map —
+(goals, constraints, invariants, and the economic mechanism behind the
+primary goal), `templates/product-spec-template.md` (frozen scope,
+page/flow inventory), and `templates/experience-model-template.md`
+(journey, category experience model, section-job map —
 `65-experience-strategist`'s output, and what `design-territories.md`
-is checked against). See `CLAUDE.md` §0 and §1.2.
+is checked against). See `CLAUDE.md` §0 and §1.2. For engagements with
+a paying external client, `templates/client-narrative-template.md`
+packages those same decisions into a client-readable recap — optional,
+and never a second source of truth for them.
 
 ### Foundation — the taste and token layer everything else builds on
 1. **Design Philosophy** — the mindset/taste filter all downstream design passes through

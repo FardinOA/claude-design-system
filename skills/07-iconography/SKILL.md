@@ -172,6 +172,17 @@ What's the emotional register (design-philosophy §3)?
 - `30-accessibility-specialist` — the accessible-labeling requirements
   this skill must satisfy.
 
+
+**Imported knowledge layer** (advisory — CLAUDE.md §1.5, §7):
+
+- `references/knowledge/icons/icon-usage.md` — 105 icons keyed on
+  semantic role rather than visual style, with `Allowed Contexts` per
+  entry. Consult it for the accessibility treatment a given usage
+  requires; this skill still owns style, weight, grid, and whether the
+  product uses an icon there at all. The specific Phosphor glyph names
+  are disposable — the role taxonomy is what transfers. Advisory per
+  CLAUDE.md §7 tier 5.
+
 ---
 
 **Next in build order:** `08-visual-hierarchy`.

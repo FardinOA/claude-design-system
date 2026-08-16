@@ -200,6 +200,14 @@ correct within seconds of a data change?
 - `29-performance-engineer` — the runtime-cost lens applied to
   rendering-mode and bundle decisions.
 
+
+**Imported knowledge layer** (advisory — CLAUDE.md §1.5, §7):
+
+- `references/knowledge/stacks/nextjs.csv` — Next.js-specific
+  guidelines with `Docs URL` and `Verified At` per entry. Advisory per
+  CLAUDE.md §7 tier 6; this skill's rules take precedence where they
+  disagree.
+
 ---
 
 **Next in build order:** `26-react-architect`.

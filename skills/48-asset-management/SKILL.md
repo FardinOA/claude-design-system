@@ -187,6 +187,20 @@ Was this created originally for this product, or sourced externally
 - `24-staff-frontend-engineer` — where organized assets live within the
   Feature Folder convention.
 
+
+**Imported knowledge layer** (advisory — CLAUDE.md §1.5, §7):
+
+- `references/knowledge/fonts/google-font-licenses.json` — resolved
+  licenses for 1934 Google Fonts families, derived from the `google/fonts`
+  `METADATA.pb` at a pinned revision. This is the lookup that answers
+  this skill's licensing requirement for any Google-hosted family:
+  resolve the family here before it ships, and record the result
+  alongside the asset. Self-hosting a family does not change its
+  license terms.
+- `references/knowledge/fonts/google-fonts.csv` — the family metadata
+  (subsets, variable axes, styles) that determines what actually needs
+  to be downloaded and subset in the pipeline.
+
 ---
 
 **Engineering-phase skill.**

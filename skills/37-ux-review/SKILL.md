@@ -189,6 +189,16 @@ progress, and does the error message tell them specifically what to do
 - Jakob Nielsen's Cognitive Walkthrough methodology — the basis for
   this skill's core evaluation method.
 
+
+**Imported knowledge layer** (advisory — CLAUDE.md §1.5, §7):
+
+- `references/knowledge/ux/ux-guidelines.md` — 119 issue-keyed defects
+  across 20 categories, severity-ranked. Useful as a sweep during
+  review to catch symptom-level problems this skill's flow-oriented
+  lens can miss. Advisory per CLAUDE.md §7 tier 5 — findings from it
+  are reconciled through §3's hierarchy like any other, with
+  `Critical`/`High` clearing the "Usability & accessibility" tier.
+
 ---
 
 **Next in build order:** `38-performance-audit`.

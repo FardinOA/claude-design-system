@@ -313,6 +313,21 @@ weight/color adjustments?
 - Robert Bringhurst, *The Elements of Typographic Style* — the classical
   reference for measure, leading, and type pairing.
 
+
+**Imported knowledge layer** (advisory — CLAUDE.md §1.5, §7):
+
+- `references/knowledge/fonts/google-fonts.csv` — 1934 Google Fonts
+  families with category, stroke, variable axes, subsets, and
+  popularity rank. Consult it **after** the register and pairing
+  intent are decided, to find families that satisfy them. Never scan
+  the catalog first and reason backwards to a rationale — that inverts
+  §1.4's sequence and produces a font chosen for availability rather
+  than for the product. Advisory per CLAUDE.md §7 tier 5.
+- `references/knowledge/fonts/google-font-licenses.json` — resolved
+  per-family license (OFL / Apache 2.0 / Ubuntu Font License) from
+  `google/fonts`. Check it before a family ships; see
+  `48-asset-management`.
+
 ---
 
 **Previous skills:** `01-design-philosophy`, `02-design-tokens`,

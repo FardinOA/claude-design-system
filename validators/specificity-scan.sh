@@ -183,6 +183,21 @@ case "$TARGET" in
           continue
         fi
 
+        # Non-product-specific: the imported knowledge layer records what
+        # is generally known about a problem, never anything about THIS
+        # product. It resolves as a file, so it would otherwise pass the
+        # existence check below while binding a decision to nothing.
+        # CLAUDE.md §1.5, §7 tier 5.
+        if grep -qiE 'references/knowledge|ux-guidelines|chart-selection|icon-usage|google-fonts|knowledge/stacks' <<<"$src"; then
+          bad+="    [$dec] — non-product-specific source \"$src\"."$'\n'
+          bad+="      references/knowledge/ is imported general knowledge"$'\n'
+          bad+="      (CLAUDE.md §1.5). It says nothing about THIS product,"$'\n'
+          bad+="      so it cannot evidence a visual decision. Cite"$'\n'
+          bad+="      business-context.md, product-spec.md,"$'\n'
+          bad+="      experience-model.md, research, or a brand asset."$'\n'
+          continue
+        fi
+
         # Resolve a cited .md file, if one is named.
         cited=$(grep -oE '[A-Za-z0-9_-]+\.md' <<<"$src" | head -1)
         if [[ -n "$cited" ]]; then

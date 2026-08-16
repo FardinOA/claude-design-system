@@ -222,6 +222,22 @@ text color, background)?
 - `05-color-system` §5 — the non-color-signal rule this skill enforces
   as a hard accessibility requirement.
 
+
+**Imported knowledge layer** (advisory — CLAUDE.md §1.5, §7):
+
+- `references/knowledge/ux/ux-guidelines.md` — 119 issue-keyed defects
+  with Do/Don't and code, 20 of them in the Accessibility category and
+  more scattered through Forms, Touch, Animation, and Responsive. Use it
+  as a symptom lookup while auditing, not as a substitute for this
+  skill's checks. Advisory per CLAUDE.md §7 tier 5 — but its `Critical`
+  and `High` entries sit in §3's "Usability & accessibility" tier and
+  are therefore blocking, the same as this skill's own findings.
+- `references/knowledge/icons/icon-usage.md` — the
+  decorative/meaningful/interactive role taxonomy that decides an
+  icon's labeling treatment. Role is a property of the *usage*, not the
+  glyph; the same magnifier is decorative beside the word "Search" and
+  interactive alone in a button.
+
 ---
 
 **Next in build order:** `31-security-review`.

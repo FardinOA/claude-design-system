@@ -33,6 +33,17 @@ and measurable, not aspirational. -->
 |---|---|---|
 | | | |
 
+**Economic mechanism** — how does moving the primary goal actually turn
+into money for this business? Not "this will feel more premium" — the
+specific path: which number changes, and what that number is worth.
+See `business/business-context.md`'s Economic Mechanism section for
+how to state this well and common ways to get it wrong.
+
+<!-- e.g. "A 5% lift in demo-to-close on our $60k average enterprise
+deal, at ~40 demos/quarter, is ~$120k/quarter in pipeline — the
+redesigned demo-request flow only has to move that number, not look
+better." -->
+
 ## 2. Constraints
 
 Things the design and build are bound by — not preferences, facts. Leave

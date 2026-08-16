@@ -217,6 +217,13 @@ Does the consumer need to pass arbitrary content into a slot?
 - Kent C. Dodds' writing on custom hooks and compound components — widely
   referenced patterns this skill formalizes.
 
+
+**Imported knowledge layer** (advisory — CLAUDE.md §1.5, §7):
+
+- `references/knowledge/stacks/react.csv` — React-specific guidelines
+  with good/bad code, severity, and docs links. Advisory per CLAUDE.md
+  §7 tier 6; this skill's rules take precedence where they disagree.
+
 ---
 
 **Next in build order:** `27-typescript-expert`.
