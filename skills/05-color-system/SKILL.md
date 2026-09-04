@@ -93,6 +93,51 @@ active nav state) reads as more premium than the same hue smeared at 20%
 opacity across many elements "for brand consistency." Concentration reads
 as confidence; dilution reads as decoration.
 
+**Color Strategy Before Values.** Decide the strategy before generating
+a single hex. A palette isn't a set of colors that individually look
+good — it's answers to seven questions, decided together, that the
+actual values (ramps, gradients, glow) get derived from afterward:
+
+| Question | What it decides |
+|---|---|
+| **Dominant Field** | What is the main visual environment — the surface color that dominates the frame most of the time? |
+| **Tonal Range** | How dark/light does the overall composition sit, and how much range does it use? |
+| **Temperature** | What's the warm/cool relationship, and is it consistent or does it shift by context? |
+| **Chromatic Structure** | Which colors in the system are neutral (structural) and which are expressive (meaningful)? |
+| **Accent Strategy** | Where does high-chroma color appear, and how frequently (60-30-10, above)? |
+| **Focal Color** | Which single color draws the eye first, and is that the color that *should* draw it first? |
+| **Atmospheric Effects** | If gradients/glow/blur exist, what do they contribute to the strategy above — see §7's Atmospheric Effects Specification? |
+
+**Category associations inform a hypothesis; they never substitute for
+checking it.** "Blue reads as trust," "navy reads as enterprise," "gold
+reads as luxury," "purple reads as AI" are real, learnable associations
+— they may be one input into a Color Strategy answer. They are never
+sufficient justification on their own, for the same reason
+`63-design-territories` §5.1 rejects "premium" as a bare adjective: the
+sentence "navy communicates trust and stability" is true of any fintech
+product's palette and says nothing about *this* one. State the actual
+mechanism instead — what about this product's content, audience, or
+brand history makes this color strategy the right one — the same
+Evidence Binding discipline `63-design-territories` §5.2 requires for
+any other visual decision. A palette chosen because it matches the
+Color Strategy answers above, which in turn trace to the product, is a
+decision; a palette chosen because "gold = luxury" is a lookup.
+
+**Palette Relationship Testing.** Individual colors pass or fail in
+isolation (contrast, distinguishability) but a *palette* is evaluated as
+a composition. After Color Strategy is answered and values are
+generated, test the set as a system: relative lightness across the
+ramp, relative saturation across hues, warm/cool balance, dominant-vs-
+accent ratio, focal contrast, surface separation, text readability, and
+how any atmospheric effect integrates with the rest. The diagnostic
+question: **would this palette still have the same internal logic if
+one color were randomly replaced?** If yes — if swapping the brand hue
+for an arbitrary different one wouldn't actually break anything about
+how the palette reads — the palette was likely assembled from category
+association rather than designed as a set of deliberate relationships,
+and it's worth re-deriving from the Color Strategy table above rather
+than shipping as-is.
+
 ---
 
 ## 4. Principles
@@ -111,6 +156,21 @@ as confidence; dilution reads as decoration.
 6. **Every color usage must resolve through the semantic layer**
    (`design-tokens` §5.1) — no direct hex, no direct primitive reference
    in components.
+7. **Decide Color Strategy before generating values.** Dominant Field,
+   Tonal Range, Temperature, Chromatic Structure, Accent Strategy,
+   Focal Color, Atmospheric Effects (Mental Models §3) are answered
+   first; the actual hex values are the output of those answers, not a
+   starting point rationalized afterward.
+8. **A category color association is evidence to weigh, never a
+   sufficient reason.** "Blue = trust," "gold = luxury" may inform a
+   hypothesis; the palette still has to pass the Palette Relationship
+   Test (§3) and trace to something concrete about this product.
+9. **A gradient or glow is specified, not vibed.** Purpose, location,
+   color stops/source colors, opacity/intensity range, scale,
+   blur/transition behavior, and interaction with surfaces and
+   typography are recorded explicitly (§7's Atmospheric Effects
+   Specification) before it ships — the same rigor as any other design
+   decision, not a free pass because it "looks premium."
 
 ---
 
@@ -119,6 +179,15 @@ as confidence; dilution reads as decoration.
 - Never pick a color by eye without checking it against the systematic
   ramp — a color that "looks close enough" to the adjacent step usually
   isn't a real, distinct step.
+- Never justify a color or palette decision with a category association
+  alone ("navy = enterprise," "purple = AI," "gold = luxury") — it may
+  inform the Color Strategy table (§3), but the decision still needs a
+  reason that traces to this product specifically.
+- Never treat a gradient, glow, or blur effect's presence as the
+  decision — specify its role, placement, stops, intensity, and
+  interaction with surfaces/typography (§7) before it ships; an
+  unspecified atmospheric effect is exactly as much a token leak as a
+  raw hex value.
 - Never rely on hue alone to distinguish state (success vs. danger, active
   vs. inactive) — always pair with a second signal (icon, shape, text).
 - Never use more than one hue at full saturation simultaneously on a
@@ -174,6 +243,31 @@ color that still reads correctly against a near-black surface?
    against the dark surface.
 ```
 
+### 6.4 "Is this palette a designed system, or a category lookup?"
+
+```
+Run the Palette Relationship Test (§3): swap the brand hue (or the
+dominant field) for a different, arbitrary one — does anything about
+how the palette reads actually break?
+├─ Yes, something breaks (contrast relationships, the accent no longer
+│  stands out against the dominant field, warm/cool balance goes off) →
+│  The palette is a designed system — the relationships are real and
+│  load-bearing. Ship it.
+└─ No, nothing breaks — the palette still "works" with a different hue
+   dropped in → The palette is a category lookup wearing specific
+   values (this is what "navy because enterprise" produces). Go back
+   to the Color Strategy table (§3) and derive the values from an
+   actual answer to Dominant Field / Temperature / Accent Strategy /
+   Focal Color for this product, not from the category median.
+```
+
+This is a check on relationships, not on which colors were used — a
+navy-and-gold palette that fails this test needs re-deriving from
+Color Strategy; a navy-and-gold palette that passes (the relationships
+are real and specific to this product) is exactly as valid as any
+other palette. The test never penalizes a color for being a common
+one, only for standing in with no relationship to the rest of the set.
+
 ---
 
 ## 7. Best Practices
@@ -200,6 +294,29 @@ color that still reads correctly against a near-black surface?
   Button Personality model — dating, wellness, social, lifestyle); it
   actively works against a quiet/clinical register the same way an
   uncapped saturation ceiling would.
+- Run the Palette Relationship Test (§6.4) as an explicit step before
+  calling a palette final, not just when something feels off — the
+  failure mode it catches (a palette that would survive a random hue
+  swap) doesn't announce itself by looking bad.
+- Write an **Atmospheric Effects Specification** for every gradient,
+  glow, or blur effect that ships, the same way a component gets a spec
+  before it's built:
+
+  | Field | What it records |
+  |---|---|
+  | Purpose | What this effect is *for* — focal draw, depth cue, state signal, ambient mood |
+  | Location | Which surfaces/elements carry it, and which explicitly don't |
+  | Color stops / source colors | Adjacent ramp steps or named sources — never arbitrary hex values |
+  | Opacity / intensity range | The actual min/max, not "subtle" |
+  | Scale | Size relative to its container/viewport |
+  | Blur / transition behavior | Radius, easing, whether it animates |
+  | Interaction with surfaces | How it behaves crossing a card edge, a text block, a theme boundary |
+  | Interaction with typography | Minimum guaranteed contrast under the effect, checked, not assumed |
+  | Responsive behavior | Whether/how it scales or drops at smaller viewports |
+
+  An effect without this spec is the atmospheric equivalent of an
+  unnamed one-off hex value — `02-design-tokens`' token-before-values
+  rule extends here.
 
 ---
 
@@ -222,6 +339,22 @@ color that still reads correctly against a near-black surface?
 - **Pure black dark-mode surfaces.** `#000000` backgrounds that cause
   harsh contrast smearing and eye strain against light text — nearly
   every production dark mode uses a near-black (`gray-950`) instead.
+- **Category-association palette.** Choosing navy because "navy = 
+  enterprise" or purple because "purple = AI," with no Color Strategy
+  table (§3) behind it and no check against the Palette Relationship
+  Test (§6.4) — passes a glance, fails as soon as the hue is swapped
+  for another and nothing about the design actually changes.
+- **Undocumented atmospheric effect.** A gradient or glow shipped with
+  no recorded purpose, color stops, intensity range, or interaction
+  behavior (§7) — impossible for anyone downstream to tell whether it's
+  intentional or evaluate it for coherence, and impossible to maintain
+  consistently across the product.
+- **Penalizing a technique for being common.** Rejecting a dark surface,
+  gradient, or glow because it's frequently used elsewhere, rather than
+  checking whether *this* instance is executed with a defined role and
+  real color relationships (`64-ai-aesthetic-detector` §4.1) — a
+  common technique executed well is not the failure this skill exists
+  to catch.
 
 ---
 
@@ -253,6 +386,13 @@ color that still reads correctly against a near-black surface?
 ## 10. Checklists
 
 **Before finalizing a palette:**
+- [ ] Color Strategy table answered (§3) — Dominant Field, Tonal Range,
+      Temperature, Chromatic Structure, Accent Strategy, Focal Color,
+      Atmospheric Effects — before values were generated
+- [ ] Any category color association is backed by a product-specific
+      reason, not left as the sole justification (§5)
+- [ ] Palette Relationship Test run (§6.4) — the set doesn't survive a
+      random hue swap unchanged
 - [ ] Ramps generated systematically (HSL steps), not eyeballed
 - [ ] Saturation ceiling chosen deliberately, tied to register
 - [ ] State colors (success/warning/danger/info) checked in a
@@ -268,6 +408,10 @@ color that still reads correctly against a near-black surface?
       outside of dedicated brand moments
 - [ ] Text/background contrast passes WCAG AA at minimum (see
       accessibility-specialist)
+- [ ] Every gradient/glow/blur effect has an Atmospheric Effects
+      Specification (§7) — purpose, location, stops, intensity, scale,
+      blur/transition, surface/typography interaction, responsive
+      behavior
 
 ---
 
@@ -281,6 +425,8 @@ color that still reads correctly against a near-black surface?
 | Dark mode quality | Naive inversion, harsh/muddy | Deliberately tuned per token, comfortable to view |
 | Accessibility | Some pairs fail contrast | 100% of text/background pairs pass WCAG AA |
 | Register fit | Saturation/hue mismatched to product feel | Palette saturation and hue clearly support the register |
+| Palette coherence | Passes the Palette Relationship Test's failure condition — swap a hue, nothing breaks | Fails to swap cleanly; relationships are real and product-specific (§6.4) |
+| Atmospheric effect discipline | Gradient/glow present with no recorded purpose or spec | Every atmospheric effect has a §7 Specification and a defined role |
 
 ---
 
@@ -294,6 +440,11 @@ color that still reads correctly against a near-black surface?
   guidance; see `references/refactoring-ui.md`.
 - Coblis / color-blindness simulators — practical tool reference for
   state-color validation.
+- `63-design-territories` §5.4, `64-ai-aesthetic-detector` §4.1 — the
+  Intentional vs. Generic Application test that a territory's or a
+  shipped surface's expressive/material color use is checked against;
+  this skill is where the underlying Color Strategy and Atmospheric
+  Effects Specification actually get written down.
 
 ---
 

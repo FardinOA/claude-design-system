@@ -1,18 +1,23 @@
 #!/usr/bin/env bash
 #
-# slop-scan.sh — PostToolUse hook. Scores written UI code for the
-# generic-AI-aesthetic signature and hands the finding back to the agent.
+# slop-scan.sh — PostToolUse hook. Flags a co-occurring set of markers
+# for a coherence check and hands the prompt back to the agent.
 #
-# Executable counterpart to 64-ai-aesthetic-detector. It follows that
-# skill's central rule: score pattern COMBINATIONS, never single elements
-# in isolation. One gradient is a design choice. Dark surface + violet
-# gradient + blur glow + glass card + pill badge is the trained-in
-# default that every generative system converges on, and it is what
-# CLAUDE.md §1.4 exists to prevent.
+# Executable counterpart to 64-ai-aesthetic-detector §4.1: a grep script
+# cannot tell an intentional, well-executed use of dark surfaces,
+# gradients, glow, or glass from a default, unconsidered one — that
+# distinction needs judgment this script doesn't have. So it does not
+# assert genericness. It asks the agent to check: does each co-occurring
+# marker have a defined role, controlled execution, and a coherent
+# relationship to the rest of the system (63-design-territories §5.4)?
+# If yes, there is nothing to fix — say so and move on. Gradients, glow,
+# glassmorphism, dark themes, and saturated color are valid, neutral
+# design tools; this hook exists to catch them arriving by default with
+# no relationship to the product, not to penalize their use.
 #
 # This runs AFTER the write (PostToolUse cannot pre-empt one), so it does
-# not block — it reports, and a non-zero exit feeds the finding back to
-# the agent to act on while the code is still fresh.
+# not block — it reports, and a non-zero exit feeds the prompt back to
+# the agent to answer while the code is still fresh.
 #
 # Usage (wired via hooks/hooks.json, reads the hook payload on stdin):
 #   validators/slop-scan.sh
@@ -89,34 +94,34 @@ count=${#hit[@]}
 
 # --- Report ----------------------------------------------------------
 {
-  echo "sudo-designer / 64-ai-aesthetic-detector: generic-aesthetic"
-  echo "combination detected in $file — $count co-occurring clusters:"
+  echo "sudo-designer / 64-ai-aesthetic-detector: $count markers"
+  echo "co-occur in $file — worth a coherence check, not a violation:"
   echo
   for c in "${hit[@]}"; do echo "  - $c"; done
   cat <<'EOF'
 
-Any one of these is a legitimate choice. Together they are the
-trained-in default for "premium tech product" that this framework
-exists to prevent (CLAUDE.md §1.4, 63-design-territories §5) — the
-one every generative system converges on regardless of what the actual
-product, audience, or content calls for.
+Each of these is a legitimate, neutral design tool. None is a defect by
+itself, and this count is not a verdict — a grep script cannot tell an
+intentional, well-executed atmospheric system from a default one; only
+you can. Run 64-ai-aesthetic-detector §4.1 against each marker above:
 
-Do NOT resolve this by adjusting a hue, a radius, or a font on the same
-structure. Per 64-ai-aesthetic-detector §6.2 and CLAUDE.md §2, a
-surface patch leaves the same structural signature and fails re-check.
+  - Does it have a defined role (focus, depth, state, atmosphere)?
+  - Is it applied consistently, with controlled, deliberate intensity?
+  - Do its color relationships fit the rest of the palette
+    (05-color-system §3, §6)?
+  - Does it strengthen hierarchy/composition, or sit on top of it?
 
-Required response — one of:
+If every marker above answers yes — this is an intentional, coherent
+system. Say so explicitly and continue; nothing needs to change.
 
-  a. Point to the clause in design-dna.md that made each of these a
-     stated, product-specific decision. If they trace to a real
-     selected territory, they earn their place; say which clause.
-  b. Return to 63-design-territories: select a different territory that
-     already survived exploration, or generate a genuinely new one,
-     then rebuild this surface against the re-selected design-dna.md.
-
-If (a), state it explicitly rather than silently continuing — the whole
-point of this check is that "it was intentional" gets said out loud and
-checked, not assumed.
+If one or more answers no — that marker was reached for by default,
+with no relationship to the product, or competes with the others for
+attention with no shared logic (63-design-territories §5.4). Fix that
+specific marker's role/consistency/relationships. A marker that fails
+this because the underlying composition itself is generic (not just
+one surface value) is the case that routes back to
+63-design-territories, per 64-ai-aesthetic-detector §6.2 — not a
+default response to this count.
 EOF
 } >&2
 

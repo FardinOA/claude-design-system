@@ -125,7 +125,15 @@ record and the alternatives that lost. -->
 
 <!-- WHY the color strategy exists — the reasoning, not a hex list. Hex
 values belong in 02-design-tokens' output once derived from this
-reasoning, not here. -->
+reasoning, not here. Answer 05-color-system §3's Color Strategy table
+(Dominant Field, Tonal Range, Temperature, Chromatic Structure, Accent
+Strategy, Focal Color, Atmospheric Effects) here — a category
+association ("navy = enterprise") may inform the answer but is never
+sufficient on its own. If a gradient, glow, or blur effect is part of
+this territory, its Atmospheric Effects Specification (05-color-system
+§7 — purpose, location, stops, intensity, scale, blur/transition,
+surface/typography interaction, responsive behavior) belongs here, not
+left as an unspecified visual choice. -->
 
 ## Typography Philosophy
 
@@ -190,9 +198,14 @@ look impressive." -->
 ## Anti-Patterns
 
 <!-- What this system explicitly rejects — the territories that lost
-(design-territories.md) and the specific banned-default elements (§5 of
+(design-territories.md) and the specific structural defaults (§5 of
 63-design-territories) that did NOT earn a place here, stated plainly so
-later work doesn't reintroduce them "just this once." -->
+later work doesn't reintroduce them "just this once." This is about
+structure, not material technique — do not list "gradients" or "dark
+mode" here as rejected on principle; if an expressive/material
+technique was deliberately excluded, state why it didn't fit this
+territory's actual Color/Surface Philosophy, not that it's generically
+disallowed. -->
 
 ## Responsive Philosophy
 

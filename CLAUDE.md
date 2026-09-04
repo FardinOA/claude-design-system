@@ -212,7 +212,7 @@ Do not apply every skill to every task. Route by task shape.
 | A camera moving through real 3D space, GPU-driven particles, or interactive lighting/material response is genuinely needed — not "make this feel more premium" | webgl-3d, after art-director establishes the register and immersive-experience's Level selection reaches 5 — first check webgl-3d §6.1's Medium Ladder for whether CSS/SVG/Canvas2D already delivers the effect; only climb to this skill once that's ruled out |
 | Studying a competitor/inspiration site for reusable lessons | website-case-study, standalone — applies the relevant lenses above (typography, color-system, motion-principles, accessibility-specialist, awwwards-judge, etc.) outward at a site you didn't build |
 | Adding design references (URLs or screenshots) to a reusable, persistent library for later use | `/inspiration-add` (§1.7) — analyzes each reference once across eight observable dimensions, records partial per-dimension preferences, tags and indexes it; never re-analyzed per task. `--deep` runs the full `website-case-study` |
-| Before designing a screen — pulling relevant references from the inspiration library | `/inspiration-search` (§1.7) — task profile → retrieve only matching references (never the whole library) → `inspiration-brief.md` (roles assigned, conflicts resolved deliberately, preferences enforced); the implementation agent is handed this file explicitly. Runs standalone or inside `/experience-design` Phase 0 |
+| Before designing a screen — pulling relevant references from the inspiration library, when references are actually useful here | `/inspiration-search` (§1.7) — Phase 0 decides Mode A vs. Mode B; if Mode A: task profile → retrieve only matching references (never the whole library) → `inspiration-brief.md` (roles assigned, conflicts resolved deliberately, preferences enforced); the implementation agent is handed this file explicitly. If Mode B: skip the brief, proceed to independent design. Runs standalone or inside `/experience-design` Phase 0 |
 | Redesigning/rebuilding an existing product you own (a live site, a running app, an inherited codebase) | reimagine, first — diagnose with design-review/code-review/accessibility-specialist/performance-audit/seo, triage every surface Keep/Rebuild/Remove, then route whatever's Rebuild through the matching row above, full chain, no lighter bar for having existed before |
 | Implementing against a specific framework — including one with no skill of its own (SwiftUI, Flutter, Jetpack Compose, Three.js, Angular, Laravel, WPF/WinUI/Avalonia/Uno/UWP, JavaFX) | the matching engineering row above, then `references/knowledge/stacks/<stack>.csv` for framework-specific guidance — advisory, consulted during Implementation only, never during art direction (§1.5) |
 | Choosing, pairing, or shipping a typeface | typography decides the pairing from the product's register → `references/knowledge/fonts/google-fonts.csv` for family metadata (axes, subsets, weights) → **`references/knowledge/fonts/google-font-licenses.json` to resolve the license before it ships**, per asset-management. Never pick the family from the catalog and reason backwards. |
@@ -458,18 +458,30 @@ against it. If the user's stated preference is also the strongest
 territory after real alternatives were built and scored, it wins
 fairly; it does not win by never being compared.
 
-**No default aesthetic.** `63-design-territories` §5 is the concrete,
-checkable version of this rule: dark surfaces, gradients, glassmorphism,
-glowing orbs, floating mockups, giant centered heroes, pill badges,
-heavy rounding, fade-up-only motion, generic feature grids, and generic
-testimonial/pricing/footer shapes each require a *stated,
-product-specific reason* before they enter a territory — never a
-default. The burden of proof sits on the choice, the same way
-`landing-page-design` already treats the eyebrow pill. This applies
-symmetrically: a light interface is never scored as inherently less
-premium than a dark one, and dark mode is never penalized by default
-either — both directions clear the same Anti-Bias Check
-(`63-design-territories` §6.3).
+**No default aesthetic — and two different things get checked for it.**
+`63-design-territories` §5 draws a line between two failure modes that
+used to be flattened into one list. **Structural/compositional
+defaults** — floating dashboard/product mockups, giant centered heroes,
+pill badges, generic feature grids, generic testimonial/pricing/footer
+shapes, fade-up-as-the-only-motion vocabulary — still require a
+*stated, product-specific reason* before they enter a territory, never
+a default, the same way `landing-page-design` already treats the
+eyebrow pill. **Expressive/material techniques** — dark surfaces,
+gradients, glassmorphism, glow, saturated accent color, heavy
+rounding — are not on that list, and using one is never itself a
+finding. What's evaluated is execution: does the technique have a
+defined role, controlled and consistent application, and a coherent
+relationship to the rest of the system, or was it added by default with
+no relationship to the product and no coordination with whatever else
+is on screen (`64-ai-aesthetic-detector` §4's Intentional vs. Generic
+Application test)? A dark, gradient-rich, glass-surfaced interface with
+a controlled palette and a stated purpose for every layer is not
+generic; the same techniques reached for by default, competing with
+each other, or standing in for hierarchy are — regardless of which
+techniques they are. This applies symmetrically to lightness: a light
+interface is never scored as inherently less premium than a dark one,
+and dark mode is never penalized by default either — both directions
+clear the same Anti-Bias Check (`63-design-territories` §6.3).
 
 **Re-imagine, don't patch.** When `64-ai-aesthetic-detector` (run
 before build against the selected territory, and again post-build as
@@ -594,6 +606,27 @@ later task makes them relevant. `commands/inspiration-add.md` and
 `commands/inspiration-search.md` run it; `docs/inspiration-library-
 architecture.md` is the full spec.
 
+**Retrieval is optional, gated on relevance — never a mandatory step
+in every design task.** Before `/inspiration-search` queries anything,
+it decides whether relevant inspiration actually exists and whether
+using it would improve the result (its own Phase 0). Two valid modes:
+
+- **Mode A — inspiration-assisted.** Task → retrieve relevant
+  references → `inspiration-brief.md` → design. Runs when the user
+  explicitly asks for inspiration, or the library surfaces a genuine
+  match for this task.
+- **Mode B — independent design.** Task → product/task analysis →
+  visual exploration → design. Runs when no relevant inspiration exists,
+  or the task doesn't call for external reference material at all.
+
+Do not force an `inspiration-brief.md` into existing when retrieval
+found nothing useful — a thin or empty result is reported and the
+process moves to Mode B, per `commands/inspiration-search.md`'s own
+Phase 0 gate. **Mode B is never treated as a lower-quality outcome.**
+This plugin must be able to generate original visual directions with no
+reference site anywhere in the loop; inspiration expands the available
+vocabulary, it is not a prerequisite for design competence.
+
 **It reuses the existing engine.** `/inspiration-add` analyzes each URL
 and each screenshot through `39-website-case-study`'s lenses and
 Observation Capability Check — lighter by default (eight observable
@@ -700,9 +733,11 @@ greps.
   (§1.4) — at least 3 genuinely divergent territories, scored and
   selected with stated reasons, before a single token or component
   exists. "Premium," "modern," or "luxury" never map directly to a
-  fixed palette/material recipe; the burden of proof is on any
-  banned-default element (`63-design-territories` §5), not on its
-  absence. Once selected, `design-dna.md` is binding the same way
+  fixed palette/material recipe; the burden of proof is on unconsidered
+  structural/compositional defaults and on incoherent execution
+  (`63-design-territories` §5) — never on the mere presence of a
+  gradient, a dark surface, glow, or any other expressive technique.
+  Once selected, `design-dna.md` is binding the same way
   `product-spec.md` is (§1.2) — a downstream contradiction raises
   **DESIGN DNA CONFLICT**, never a silent reinterpretation.
 - **No evidence → no visual decision.** Requiring "a product-specific
@@ -731,20 +766,29 @@ greps.
   having come from a file.
 - **Genericness triggers re-imagination, not a patch.**
   `64-ai-aesthetic-detector` detects generic-AI-aesthetic *combinations*
-  (never single elements in isolation) both before build (against the
-  selected territory) and after build (`/aesthetic-gate` §6). A REJECT
-  verdict is resolved by returning to `63-design-territories` and
-  selecting or generating a substantially different territory — never
-  by adjusting a gradient, radius, or font on the same structure. See
-  §1.4 and `64-ai-aesthetic-detector` §6.2.
-- **Never skip straight to invention.** Before designing any major
+  (never single elements in isolation, and never a technique's mere
+  presence — see `64-ai-aesthetic-detector` §4's Intentional vs.
+  Generic Application test) both before build (against the selected
+  territory) and after build (`/aesthetic-gate` §6). A design that uses
+  gradients, glow, glass, dark surfaces, or saturated color with a
+  defined role and controlled execution is not what this detects. A
+  REJECT verdict is resolved by returning to `63-design-territories`
+  and selecting or generating a substantially different territory —
+  never by adjusting a gradient, radius, or font on the same structure.
+  See §1.4 and `64-ai-aesthetic-detector` §6.2.
+- **Check precedent before inventing — but a clean check that finds
+  nothing is not a failure to check.** Before designing any major
   surface, `design-philosophy`'s Design Precedent Review runs first —
   check `patterns/` and `references/inspiration/` for relevant
   precedent, filter it through a Context Transfer Analysis
   (`patterns/README.md`), and transform whatever survives (Originality
-  Through Transformation) rather than executing it as found or
-  inventing from a blank page. A wrong foundation compounds the same
-  way skipping `design-philosophy` entirely does.
+  Through Transformation). If nothing clears that filter — or the task
+  doesn't call for external reference at all — proceed straight to
+  independent design (product/task analysis → visual exploration →
+  design, §1.7's Mode B): that is not a lesser outcome, and this system
+  must be able to generate original visual directions with no reference
+  in the loop. What's not allowed is skipping the check itself and
+  inventing from a blank page without ever having looked.
 - **Self-review before handoff.** Every skill ends in a rubric. Run it before
   presenting work as finished, not after the user points out the gaps.
 - **The build loop closes.** Implementation is never followed by a single
@@ -931,7 +975,7 @@ default. A hook cannot be narrated past.
 | Check | Fires | Effect |
 |---|---|---|
 | `validators/design-dna-gate.sh` | `PreToolUse` on `Write` of a design surface (`.tsx/.jsx/.vue/.svelte/.astro/.css/.scss`) | **Blocks** the write if no `design-dna.md` exists — §1.4's "no UI before Visual Territories," made non-optional. `Edit` is exempt; tests/configs/`globals.css` are exempt. |
-| `validators/slop-scan.sh` | `PostToolUse` on `Write`/`Edit` | **Reports back** to the agent when ≥3 generic-aesthetic clusters co-occur (dark surface, cool/violet gradient, glow, glassmorphism, pill badge, giant centered hero, fade-up-only motion) — `64-ai-aesthetic-detector`'s combination rule, executable. |
+| `validators/slop-scan.sh` | `PostToolUse` on `Write`/`Edit` | **Reports back** to the agent when ≥3 markers co-occur (dark surface, cool/violet gradient, glow, glassmorphism, pill badge, giant centered hero, fade-up-only motion) — a coherence prompt, not a violation notice; a grep script cannot judge intentionality, so it asks the agent to confirm each marker has a stated role rather than asserting genericness itself. `64-ai-aesthetic-detector`'s combination rule, executable. |
 | `validators/specificity-scan.sh` | `PostToolUse` on `design-dna.md` / `design-territories.md` | **Reports back** on reasoning-by-adjective (`63-design-territories` §5.1), lightness-strategy convergence in either direction (§6.1), fewer than 3 stated theses (§3), and — the one check prose cannot satisfy — **Evidence Binding** (§5.2): it resolves every citation, failing a missing file, an absent `§N` section, a circular source, or an unbound decision. Runs at authoring time, when a fix costs three lines of prose. |
 | `validators/token-scan.sh` | Manual / CI | Raw hex and px leaks (§2's "tokens before values"). |
 

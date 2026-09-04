@@ -179,14 +179,17 @@ tool")? If yes, the territory has found the register's stock answer,
 not this product's specific answer — it needs another pass before it's
 a real option, not just a placeholder waiting to win by elimination.
 
-**Burden of Proof, Not Prohibition.** The banned-defaults list in §5 is
-not a list of things that may never ship. It's a list of things that
-may never ship *for free* — each one requires a stated reason that
-traces to this specific product's audience, content, or psychology
-before it earns a place in a territory. "It looks premium" is not that
-reason (§4, Principle 6; mirrors `product-psychology`'s requirement
-that every persuasion technique trace to a named mechanism, not "this
-pattern usually converts").
+**Burden of Proof, Not Prohibition.** The structural-defaults list in
+§5 is not a list of things that may never ship. It's a list of
+compositional shapes that may never ship *for free* — each one
+requires a stated reason that traces to this specific product's
+audience, content, or psychology before it earns a place in a
+territory. "It looks premium" is not that reason (§4, Principle 6;
+mirrors `product-psychology`'s requirement that every persuasion
+technique trace to a named mechanism, not "this pattern usually
+converts"). Expressive/material techniques (gradient, glow, glass,
+dark surfaces, saturated color) sit outside this list entirely — §5.4
+evaluates those on execution, not on a proof-of-entry requirement.
 
 **Selection Is Scored, Not Vibed.** The winning territory is chosen by
 running every surviving territory through Decision Tree 6.3 — a table
@@ -202,9 +205,10 @@ and narrative fit — not "which mockup do I personally like more."
    wearing three names.
 2. **Every territory gets the full treatment** (§6.2's 15 fields) — a
    one-line mood adjective ("modern and clean") is not a territory.
-3. **No default aesthetic ships without a stated, product-specific
-   reason** — the banned-defaults list in §5 requires proof, not
-   prohibition.
+3. **No unconsidered structural default, and no incoherent expressive
+   technique** — the structural-defaults list in §5 requires proof of
+   intent, not prohibition; expressive/material techniques (§5.4)
+   require coherent execution, not justification for existing.
 4. **The selected territory becomes `design-dna.md` — binding**, the
    same way `product-spec.md` is binding per `CLAUDE.md` §1.2.
    Downstream work that contradicts it raises a **DESIGN DNA CONFLICT**
@@ -239,39 +243,53 @@ and narrative fit — not "which mockup do I personally like more."
 
 ## 5. Rules — No Default Aesthetic
 
-None of the following may enter a territory, or survive into
+This section checks two genuinely different things, and treating them
+as one list is itself a failure mode this skill used to have. Keep them
+separate:
+
+**Structural/compositional defaults** — the shape of the page, not its
+material. None of the following may enter a territory, or survive into
 `design-dna.md`, without a stated reason that connects to *this*
 product's audience, content, psychology, or usability — genre
 convention or "it looks premium" alone does not clear the bar. This
 mirrors how `landing-page-design` already treats the eyebrow pill
-("defaults to off, not depends on register") — extended here to the
-whole aesthetic surface, before a single component exists:
+("defaults to off, not depends on register") — extended here to
+composition, before a single component exists:
 
-- Dark background / navy or black surfaces as the assumed base
-- Blue-to-purple (or any) gradient as the assumed accent treatment
-- Glassmorphism / frosted blur as the assumed surface material
-- A glowing ambient orb or blob as the assumed background element
 - A floating dashboard/product mockup as the assumed hero visual
 - Giant centered hero composition as the assumed layout
 - Pill-shaped badges as the assumed label/eyebrow treatment
-- Heavily rounded corners as the assumed shape language
 - Fade-up-on-scroll as the assumed (or only) motion vocabulary
 - A generic 3-card feature grid as the assumed content composition
 - A generic testimonial-carousel/logo-strip pairing as assumed proof
-- Huge oversized display type as the assumed typographic signature
 
-Each is a legitimate choice **when the product earns it** — a
-developer-tools product with a genuinely technical, night-shift-coder
-audience may earn dark mode; a data-forward analytics product may earn
-a controlled gradient as a semantic data-viz device. The rule is the
-burden of proof, run through Decision Tree 6.2, not a blacklist.
+Each is a legitimate choice **when the product earns it** — the rule is
+the burden of proof, run through Decision Tree 6.2, not a blacklist.
+
+**Expressive/material techniques** — dark surfaces, gradients,
+glassmorphism, glow, saturated accent color, blurred backgrounds, heavy
+rounding, oversized display type. These are **not** a banned-defaults
+list, and none of them requires a justifying reason merely to be
+*present* — a gradient is not guilty until proven innocent. Gradients,
+glow, glassmorphism, dark themes, and saturated color are valid,
+neutral design tools; treating their presence alone as a defect is
+exactly the over-correction this skill exists to avoid, not enforce.
+What actually gets checked is execution — §5.4 below, and
+`64-ai-aesthetic-detector` §4's Intentional vs. Generic Application
+test, which this skill's territory selection should already anticipate.
+The real problem was never "this territory has a gradient in it"; it's
+"this gradient was reached for by default, with no defined role, and no
+coordination with the rest of the system."
 
 ### 5.1 No Moodboard Reasoning
 
-The list above bans default *elements*. This bans the default *reason*,
-which is the more load-bearing half — a banned element is easy to swap,
-but reasoning-by-adjective regenerates the whole aesthetic from
-scratch every time it's allowed through.
+The structural-defaults list above bans default *elements*. This bans
+the default *reason*, which is the more load-bearing half — a banned
+element is easy to swap, but reasoning-by-adjective regenerates the
+whole aesthetic from scratch every time it's allowed through. (§5.4
+covers the equivalent reasoning failure for expressive/material
+techniques, which this section's substitution test doesn't reach on
+its own.)
 
 These words carry no design information on their own and may never
 stand as the justification for a decision:
@@ -373,10 +391,11 @@ and contest it, or drop the decision.
 Run this **before** generating territories (§6.1), not as a review
 afterward.
 
-§5's banned-defaults list enumerates *one genre's* stock answers — the
-dark/gradient/glass cluster that AI SaaS converged on. That list is
-useful and it is also a liability, because an enumerated list of known
-patterns can be routed around:
+§5 and §5.4 together enumerate *one genre's* stock combination — giant
+centered hero, floating mockup, dark/gradient/glass executed with no
+defined role, the cluster AI SaaS converged on. That combination is
+useful to name and it is also a liability, because an enumerated
+pattern list can be routed around:
 
 > "The detector looks for dark + glow + glass, so: beige + serif +
 > oversized whitespace."
@@ -416,9 +435,11 @@ same terms as any other decision.
   real option isn't real divergence.
 - Never let a territory pass the Swapped-Product Test's failure
   condition (§3) into the final selection without another pass.
-- Never treat "dark mode" as free — it costs the same burden-of-proof
-  as every item in this list, in both directions (a product doesn't
-  default to light either — see the Anti-Bias Check in §6.3).
+- Never assume "dark mode" is free of the lightness-convergence check —
+  if every surviving territory reads dark (or every one reads light),
+  that convergence needs a stated reason, in either direction (the
+  Anti-Bias Check in §6.3). This is a check on the *set*, not a tax on
+  using dark mode in any one territory — see §5.4.
 - Never finalize `design-dna.md` without every section of
   `templates/design-dna-template.md` filled with reasoning, not
   adjectives.
@@ -426,6 +447,54 @@ same terms as any other decision.
   design, motion) silently redefine a decision `design-dna.md` already
   made — that's a DESIGN DNA CONFLICT (§6.4), resolved by the user, not
   by whichever skill hit it first.
+
+### 5.4 Expressive/Material Execution Check
+
+This is where expressive/material techniques (dark surfaces, gradients,
+glow, glassmorphism, saturated color, blur, heavy rounding, oversized
+type) actually get evaluated — not by whether they appear, but by
+whether they're executed as part of a coherent system. Run this per
+technique, per territory:
+
+**Intentional expressive technique** — earns its place:
+- Has a defined visual role (draws focus, signals depth, marks a state,
+  sets atmosphere) — not "it's in the territory."
+- Applied consistently — the same gradient logic, the same glow
+  treatment, the same surface material recur on purpose, not
+  reinvented per component.
+- Intensity is controlled — opacity, blur radius, saturation, and scale
+  are deliberate values, not whatever the first attempt produced.
+- Color relationships are considered — hue/saturation/lightness chosen
+  in relation to the rest of the palette, not an arbitrary stock or
+  hex value dropped in (`05-color-system` §3's Color Strategy).
+- Serves the composition — strengthens hierarchy, focal direction, or
+  depth rather than sitting on top of it decoratively.
+
+**Generic application** — the actual finding:
+- Present because it's the default the generation reached for, with no
+  stated role.
+- No relationship to this product's register, content, or brand.
+- Multiple unrelated effects compete for attention in the same view
+  (a glow, a grid, and a gradient all animating with no shared logic —
+  `45-art-director` §5's never-stack-ambient-elements rule is the
+  concrete version of this for backgrounds specifically).
+- Removing it would not change the design's underlying logic — it was
+  layered on top, not built into the system.
+- It substitutes for hierarchy or composition instead of supporting an
+  already-sound one — e.g. a glow used to fake a focal point a layout
+  should have created through scale and placement instead.
+
+Only the second case is a finding, and even then the fix is almost
+never "remove the technique" — it's usually "give it the role,
+consistency, and relationships it's currently missing." A territory is
+free to be genuinely atmospheric, dark, saturated, or heavily gradient-
+driven when that's the coherent system this product calls for; the
+15-field treatment (§6.2, fields 5 and 8) is where that system gets
+written down, and `05-color-system` §3 and §7 are where a gradient or
+glow gets specified with the same rigor as any other design decision
+(purpose, placement, color stops, intensity, scale, interaction with
+surfaces and typography, responsive behavior) rather than left as a
+vibe.
 
 ---
 
@@ -583,6 +652,16 @@ requested feature impossible as specified?
 - Write the honest "why it does NOT fit" field (§6.2, field 15) before
   the "why it fits" field — it's easier to be honest about the
   weaknesses first, before getting attached to a direction.
+- Before locking in a territory's expressive/material choices, briefly
+  test at least one alternative within the same territory — a different
+  tonal relationship, a different accent concentration, a lighter
+  field instead of dark, a gradient-based atmosphere instead of flat
+  color, a more image-led composition — and state why the original
+  choice still wins. This is exploration, not a requirement to change
+  the answer: a dark canvas with a concentrated gold accent can survive
+  this test and still be exactly right — the point is that it was
+  actually tested against an alternative, not that the model's first
+  obvious solution was accepted uninspected.
 - When stuck generating a genuinely different third territory, pick
   two axes the first two territories agree on and deliberately flip
   both — that guarantees at least one structurally different option
@@ -626,11 +705,16 @@ requested feature impossible as specified?
   existing first — the DNA without the rejected alternatives on record
   reads as confident but is actually unverifiable; nobody downstream
   can tell whether real divergence happened.
-- **Treating the banned-defaults list (§5) as permission** to reach for
-  those elements once one reason is stated, rather than as a genuine
-  burden of proof scored per Decision Tree 6.2's spirit — a token
-  one-line justification ("this feels techy") is not a product-specific
-  reason.
+- **Treating the structural-defaults list (§5) as permission** to reach
+  for those elements once one reason is stated, rather than as a
+  genuine burden of proof scored per Decision Tree 6.2's spirit — a
+  token one-line justification ("this feels techy") is not a
+  product-specific reason.
+- **Flagging a gradient, glow, glass surface, dark theme, or saturated
+  color for merely being present.** This is the inverse failure — §5.4
+  exists specifically so an expressive technique is judged on defined
+  role, consistency, controlled intensity, and coherent color
+  relationships, never on whether it appears in the territory at all.
 
 ---
 
@@ -702,8 +786,11 @@ with a named risk, ready to be scored against the actual audience
 - [ ] At least 3 territories generated, each with all 15 fields (§6.2)
 - [ ] Every pair checked against Decision Tree 6.1 — genuine divergence
       confirmed, not fake diversity
-- [ ] Every banned-default element (§5) present in any territory has a
+- [ ] Every structural default (§5) present in any territory has a
       stated, product-specific reason
+- [ ] Every expressive/material technique (§5.4) present has a defined
+      role and controlled execution — not flagged merely for being
+      present
 - [ ] Scoring table (§6.3) completed against product/audience/
       positioning/psychology/usability/narrative
 - [ ] Anti-Bias Check run explicitly, in either direction
@@ -729,7 +816,7 @@ Score each 1–5. Anything below 4 needs another pass before handoff to
 | Divergence | Territories differ only in hue/accent | Territories diverge on 3+ structural axes each pair |
 | Completeness | Territories are mood adjectives | Full 15-field treatment per territory |
 | Justification | "Looks premium" as the stated reason | Every decision traces to product/audience/positioning/psychology/usability/narrative |
-| Anti-default discipline | Banned-default elements present with no stated reason | Every banned-default element earns its place with a product-specific reason |
+| Anti-default discipline | Structural defaults present with no stated reason, OR expressive techniques flagged merely for being present | Structural defaults earn their place with a product-specific reason; expressive techniques earn theirs through coherent execution (§5.4) |
 | Selection rigor | Winner picked by elimination or instinct | Winner scored against explicit criteria, weighted to what matters for this product |
 | Bias check | Dark/light scored on genre instinct | Anti-Bias Check run and stated explicitly, either direction |
 | Bindingness | DNA treated as a suggestion, quietly overridden downstream | DNA treated as binding; contradictions raise DESIGN DNA CONFLICT (§6.4) |
@@ -755,7 +842,14 @@ Score each 1–5. Anything below 4 needs another pass before handoff to
   rather than inventing it independently; see that skill's updated §2.
 - `64-ai-aesthetic-detector` — checks the selected territory (before
   build) and the shipped result (after build) against
-  `design-territories.md`'s record of what was rejected and why.
+  `design-territories.md`'s record of what was rejected and why; its §4
+  Intentional vs. Generic Application test is the shipped-surface
+  counterpart to this skill's §5.4.
+- `05-color-system` §3 (Color Strategy), §6 (Palette Relationship
+  Testing), §7 (gradient/glow as explicit system components) — where an
+  expressive/material technique named in a territory's Color philosophy
+  or Surface/Material Language field (§6.2, fields 5 and 8) actually
+  gets specified, not left as a mood word.
 - `templates/design-territories-template.md`,
   `templates/design-dna-template.md` — the fillable artifacts this
   skill produces.

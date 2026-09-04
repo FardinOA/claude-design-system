@@ -135,6 +135,15 @@ precedent — it's wrong for not knowing whether precedent existed and
 skipping the check anyway. This is not "look at inspiration for a
 vibe" — inspiration-browsing produces mood boards; this produces a
 reasoned decision about what to reuse and what to reject, per pattern.
+**If the check runs and nothing clears Decision Tree 6.4 — or nothing
+relevant exists to check in the first place — proceed straight to
+independent design (product/task analysis → visual exploration →
+design).** That is a complete, valid outcome of this step, not a
+fallback: quality is judged on the finished design, not on whether a
+reference was in the loop. What's not allowed is skipping the check and
+inventing from a blank page without ever having looked (`CLAUDE.md`
+§1.7's Mode A/Mode B distinction is this same rule, applied to the
+inspiration library specifically).
 
 **Originality Through Transformation.** A reference is evidence of a
 *principle*, never a template to reskin. When a precedent from the

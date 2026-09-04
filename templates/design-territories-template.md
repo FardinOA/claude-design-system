@@ -126,29 +126,46 @@ regenerated before proceeding to selection.
 
 ---
 
-## 3. Banned-Default Audit (§5 burden of proof)
+## 3. Structural Default Audit (§5 burden of proof)
 
-For every banned-default element (`63-design-territories` §5) present
-in ANY territory above, state the product-specific reason it earned a
-place — "genre convention" or "looks premium" does not count.
+For every structural/compositional default (`63-design-territories` §5)
+present in ANY territory above, state the product-specific reason it
+earned a place — "genre convention" or "looks premium" does not count.
 
 | Element | Present in which territory | Stated product-specific reason |
 |---|---|---|
-| Dark background/navy/black surface | | |
-| Blue/purple (or any) gradient accent | | |
-| Glassmorphism/frosted blur | | |
-| Glowing ambient orb/blob | | |
 | Floating dashboard/product mockup | | |
 | Giant centered hero | | |
 | Pill-shaped badges | | |
-| Heavily rounded corners | | |
 | Fade-up-on-scroll as the only motion | | |
 | Generic 3-card feature grid | | |
 | Testimonial carousel + logo strip | | |
-| Huge oversized display type | | |
 
 Any row with no stated reason: remove the element from that territory
 before scoring.
+
+## 3.1 Expressive/Material Execution Audit (§5.4)
+
+Dark surfaces, gradients, glassmorphism, glow, saturated color, heavy
+rounding, and oversized type are **not** subject to the audit above —
+using one is never itself a finding. For every one present in any
+territory, record its role and execution instead of a justification for
+existing:
+
+| Technique | Present in which territory | Defined role | Coherent with palette/system? (`05-color-system` §3) |
+|---|---|---|---|
+| Dark background/navy/black surface | | | |
+| Gradient accent | | | |
+| Glassmorphism/frosted blur | | | |
+| Glow/ambient blur | | | |
+| Heavily rounded corners | | | |
+| Oversized display type | | | |
+
+A row with a defined role and a coherent relationship to the rest of
+the system passes regardless of how many other rows are also present.
+A row with no defined role, or that competes with another row for
+attention with no shared logic, is the actual finding — fix its role/
+consistency/relationships (§5.4), not its presence.
 
 ---
 

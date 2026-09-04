@@ -90,22 +90,28 @@ Do not silently invent it.
 
 Actively reject generic AI admin-panel conventions.
 
-Do NOT automatically produce:
+Do NOT automatically produce, without a stated reason:
 
 * sidebar + topbar by default
 * 3-card KPI row at the top of every view
-* rounded cards everywhere
-* decorative gradient headers
+* rounded corners applied uniformly with no register-driven decision
+* a gradient header with no defined role (pure decoration, no
+  hierarchy or focal purpose — a gradient used *with* a stated role is
+  not this failure, see `05-color-system` §7)
 * a chart merely because a metric exists
 * generic empty states
 * dense tables with no scanability strategy
 
 These structures must earn their existence — per `63-design-territories`
-§5, with a stated product-specific reason, not genre convention.
+§5, with a stated product-specific reason, not genre convention. A
+gradient, rounded corner, or dark surface is never itself the finding —
+`63-design-territories` §5.4 and `05-color-system` §3 evaluate
+execution (defined role, coherent relationships), not presence.
 `64-ai-aesthetic-detector` checks the selected territory before build
-and the shipped dashboard after, scoring these as combinations rather
-than individual flags; a genericness verdict returns to the territory
-stage, not a surface patch.
+and the shipped dashboard after, scoring structural items as
+combinations and running §4.1's Intentional vs. Generic Application
+test on expressive/material ones before counting them; a genericness
+verdict returns to the territory stage, not a surface patch.
 
 ---
 

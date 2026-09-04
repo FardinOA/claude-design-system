@@ -58,11 +58,17 @@ is a comparative evaluation, not an itemized one.
 
 ## 2. Philosophy
 
-**Detect combinations, not elements.** The presence of one pattern from
-§4's cluster list is not automatically a failure — the question is
-always whether the *combination* crosses a genericness threshold, and
-whether each element that IS present cleared `63-design-territories`
-§5's burden of proof.
+**Detect combinations, not elements — and for expressive/material
+elements, detect execution, not presence.** The presence of one
+pattern from §4's cluster list is not automatically a failure. For
+structural members (a giant centered hero, a floating product mockup),
+the question is whether the *combination* crosses a genericness
+threshold. For expressive/material members (dark surfaces, gradients,
+glow, glass), presence never counts on its own — §4.1's Intentional vs.
+Generic Application test decides whether a given instance even enters
+the count, and a well-executed, coherent, on-purpose use of any of
+these techniques is not a finding regardless of how many are on
+screen.
 
 **A rejected territory reappearing is the strongest signal available.**
 `design-territories.md` already contains a specific, on-record
@@ -123,19 +129,69 @@ explicitly as this skill's own anti-pattern to guard against.
 
 Score how many members of each cluster are present **simultaneously**
 in the surface under review. A cluster match strength of "most members
-present" is the actual finding — not any single member.
+present" is the actual finding — not any single member. Before scoring
+Cluster 1 specifically, run §4.1 first — that cluster mixes structural
+members with expressive/material ones, and they are not counted the
+same way.
+
+### 4.1 Intentional vs. Generic Application — required before scoring any expressive/material member
+
+A dark surface, a gradient, a glow, a glass card, or a saturated accent
+color is a legitimate design tool. None of them is a Cluster 1 member
+by presence alone. Before counting one toward Cluster 1's score,
+classify it:
+
+**Intentional expressive technique — does NOT count toward the
+cluster score:**
+- Has a defined visual role (draws focus, signals depth, marks a
+  state, sets atmosphere) — not "it's just there."
+- Applied consistently across the surface, not reinvented per
+  component.
+- Intensity (opacity, blur radius, saturation, scale) is a controlled,
+  deliberate value.
+- Color relationships are considered in relation to the rest of the
+  palette (`05-color-system` §3), not an arbitrary stock value.
+- Strengthens hierarchy, focal direction, or depth rather than sitting
+  on top of the composition decoratively.
+
+**Generic application — counts toward the cluster score:**
+- Present with no stated role, apparently because it's the default the
+  generation reached for.
+- No relationship to this product's register, content, or brand.
+- Competes with other unrelated effects in the same view with no
+  shared logic (a glow, a grid, and a gradient all animating
+  independently).
+- Could be removed without changing the design's underlying logic —
+  it was layered on top, not built into the system.
+- Substitutes for hierarchy or composition the layout should be
+  creating on its own.
+
+This mirrors `63-design-territories` §5.4, run here against the
+shipped surface rather than the territory record. When in doubt,
+check `design-dna.md` for a stated role — a technique with one is
+intentional by construction; the absence of any stated role across
+several co-occurring techniques is itself evidence for "generic."
 
 ### Cluster 1 — "SaaS-Generic"
-- Dark navy/black surface as the base
+- Dark navy/black surface as the base *(expressive/material — run §4.1)*
 - Blue-to-purple (or similar) gradient as the primary accent
-- Giant centered hero composition
+  *(expressive/material — run §4.1)*
+- Giant centered hero composition *(structural)*
 - A glowing ambient orb or blur blob in the background
-- A floating dashboard/product mockup as the hero visual
-- Glass/frosted-blur cards
+  *(expressive/material — run §4.1)*
+- A floating dashboard/product mockup as the hero visual *(structural)*
+- Glass/frosted-blur cards *(expressive/material — run §4.1)*
 
-*Match strength:* 4+ members present simultaneously = strong signal.
-2-3 = worth naming explicitly and checking each member's stated reason
-against `design-dna.md`. 0-1 = not this cluster.
+*Match strength:* count a structural member whenever it's present.
+Count an expressive/material member only when §4.1 classifies it
+"generic application" — an intentional, well-executed instance of any
+of these does not add to the score, however many are on screen. 4+
+members counted simultaneously = strong signal. 2-3 = worth naming
+explicitly and checking each counted member's stated reason against
+`design-dna.md`. 0-1 = not this cluster. A surface with all six
+elements present but every expressive one classified "intentional" by
+§4.1 scores on its structural members only (at most 2) — that is a
+PASS on this cluster, not a near-miss.
 
 ### Cluster 2 — "Template-Generic"
 - Pill-shaped eyebrow badge above the headline
@@ -179,9 +235,13 @@ existing cluster.
 
 | Signal | Meaning |
 |---|---|
-| 0-1 members, any cluster | Not a finding. |
-| 2-3 members, one cluster | Name it, check each member's stated reason in `design-dna.md`/`design-territories.md`. If reasons exist and are product-specific, PASS with a note. If not, HIGH. |
-| 4+ members, one cluster, OR 2-3 members across 2+ clusters | REJECT. Go to §6. |
+| 0-1 members counted, any cluster | Not a finding. |
+| 2-3 members counted, one cluster | Name it, check each counted member's stated reason in `design-dna.md`/`design-territories.md`. If reasons exist and are product-specific, PASS with a note. If not, HIGH. |
+| 4+ members counted, one cluster, OR 2-3 counted across 2+ clusters | REJECT. Go to §6. |
+
+For Cluster 1, "counted" already excludes every expressive/material
+member §4.1 classified as intentional — this table is never applied to
+raw presence.
 
 ---
 
@@ -325,6 +385,11 @@ either one individually trips §4.
 - **Flagging on a single element.** Rejecting a design because it uses
   dark mode, or a gradient, or a pill, in isolation — the whole point
   of §4 is combination scoring, not element-banning.
+- **Skipping §4.1 and counting expressive/material members on sight.**
+  Treating a dark surface, gradient, glow, or glass card as a hit the
+  moment it's visible, without checking whether it's executed with a
+  defined role and controlled intensity — this reintroduces exactly the
+  blacklist behavior §4.1 exists to replace with contextual judgment.
 - **False-negative from a surface-only fix.** Accepting a resubmission
   because the flagged gradient's hue changed, without re-checking
   whether the structural cluster members are still present (§6.2's
@@ -351,7 +416,9 @@ either one individually trips §4.
 **Before implementation (territory-stage run):**
 - [ ] `design-territories.md` and `design-dna.md` exist and are read
 - [ ] Section A (§4) run against the *selected* territory's stated
-      decisions, not just its name
+      decisions, not just its name — §4.1's Intentional vs. Generic
+      Application test run on every expressive/material member before
+      any of them are counted
 - [ ] Section B (§5) run, each answer backed by a stated comparison
 - [ ] Verdict recorded in `design-critique.md` before implementation
       starts
@@ -373,7 +440,7 @@ either one individually trips §4.
 
 | Category | 1 (fail) | 5 (pass) |
 |---|---|---|
-| Combination discipline | Individual elements flagged in isolation | Only combinations scored; individual elements checked against their stated reason |
+| Combination discipline | Individual elements flagged in isolation, or expressive techniques flagged for presence | Only combinations scored; expressive/material elements pass through §4.1's execution test before ever counting |
 | Evidence | "Feels generic" asserted | Comparison against rejected territories, genre set, and/or session cross-check, cited |
 | Verdict granularity | Binary generic/not | Graded signal strength per cluster, per question |
 | Fix discipline | Surface-only patch accepted as resolution | Decision Tree 6.2 run; structural findings routed back to territory stage |
@@ -385,7 +452,12 @@ either one individually trips §4.
 
 - `63-design-territories` — the territory record this skill checks the
   shipped design against, and the stage the RE-IMAGINE trigger (§6.2)
-  returns to.
+  returns to; its §5.4 is the territory-stage counterpart to this
+  skill's §4.1.
+- `05-color-system` §3, §6, §7 — where a gradient, glow, or saturated
+  accent's execution (color relationships, palette coherence, explicit
+  purpose/placement/intensity) is actually specified, the evidence
+  §4.1's "intentional" classification checks against.
 - `34-design-review`, `33-awwwards-judge` §24.2 — the distinctiveness
   and genre-comparison disciplines this skill draws evidence from
   rather than re-deriving.

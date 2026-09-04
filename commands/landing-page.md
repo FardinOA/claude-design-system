@@ -105,9 +105,11 @@ Do not silently invent it.
 
 ## Rule 5 — Avoid AI Defaults
 
-Actively reject generic AI landing-page conventions.
+Actively reject generic AI landing-page conventions — but distinguish
+what's actually being rejected.
 
-Do NOT automatically produce:
+Do NOT automatically produce, without a stated reason (structural/
+compositional defaults — `63-design-territories` §5):
 
 - eyebrow pill
 - giant centered headline
@@ -115,22 +117,32 @@ Do NOT automatically produce:
 - floating dashboard mockup
 - logo strip
 - feature-card grid
-- gradient blobs
-- excessive glassmorphism
-- pricing cards
+- pricing cards (the generic Recommended-pill shape)
 - testimonial carousel
 - generic FAQ
 - generic footer
 
 These components must earn their existence — per `63-design-territories`
 §5, each requires a stated, product-specific reason before it enters
-the design, not a genre-convention default. `64-ai-aesthetic-detector`
-is the systematic version of this rule, run at Phase 2A-prime (against
-the selected territory) and again inside `/aesthetic-gate` §6 (against
-the shipped page) — it scores these as *combinations*, not individual
-flags, and a genericness verdict sends the build back to Phase 2A-prime
-for a substantially different territory, never a palette/radius patch
-on the same one.
+the design, not a genre-convention default.
+
+Gradients, glow, and glassmorphism are **not** on this list, and using
+one is never itself a violation of this rule — they're expressive/
+material techniques, evaluated on execution (`63-design-territories`
+§5.4, `05-color-system` §7): does the effect have a defined role,
+controlled intensity, and a coherent relationship to the palette, or
+was it added by default with no relationship to the product? A
+gradient wash or glass surface that's part of a deliberate, specified
+system is exactly as valid as a flat one.
+
+`64-ai-aesthetic-detector` is the systematic version of this rule, run
+at Phase 2A-prime (against the selected territory) and again inside
+`/aesthetic-gate` §6 (against the shipped page) — it scores the
+structural items as *combinations*, not individual flags, and runs its
+§4.1 Intentional vs. Generic Application test on any expressive/
+material technique before counting it at all. A genericness verdict
+sends the build back to Phase 2A-prime for a substantially different
+territory, never a palette/radius patch on the same one.
 
 ---
 

@@ -116,29 +116,37 @@ Do not force one layout pattern across all surfaces.
 
 ## Rule 4 — No Generic SaaS Defaults
 
-Do not automatically create:
+Do not automatically create, without a stated reason:
 
 - sidebar + topbar
 - 3-card dashboard
-- rounded cards everywhere
-- gradient hero
-- pricing cards
-- "Recommended" pill
+- rounded corners applied uniformly with no register-driven decision
+- pricing cards with a generic "Recommended" pill
 - generic settings list
 - generic onboarding wizard
 - centered auth card
-- excessive empty space
+- excessive empty space with no intentional negative-space purpose
 - decorative charts
 - generic SaaS copy
 
-Every major pattern must be justified by:
+A gradient hero is not on this list. Gradients, glow, glassmorphism,
+dark surfaces, and saturated color are expressive/material techniques,
+not structural defaults — they're evaluated on execution (a defined
+role, controlled intensity, coherent color relationships,
+`63-design-territories` §5.4, `05-color-system` §3/§7), never
+penalized for merely being present.
+
+Every major structural pattern must be justified by:
 
 Product → User → Task → Context
 
-`63-design-territories` §5 is the systematic version of this rule
-(burden of proof on each banned-default element), and
-`64-ai-aesthetic-detector` checks the combination of choices — not each
-one individually — before build and again per-surface at
+`63-design-territories` §5 is the systematic version of this rule for
+structural/compositional defaults (burden of proof on each one). §5.4
+is the counterpart for expressive/material techniques (burden of proof
+on incoherent execution, not on presence). `64-ai-aesthetic-detector`
+checks the combination of structural choices — not each one
+individually — and runs its §4.1 test on expressive/material ones
+before counting them, before build and again per-surface at
 `/aesthetic-gate` §6. A genericness verdict on any surface returns that
 surface to the territory stage; it does not get patched with a
 different gradient or radius.

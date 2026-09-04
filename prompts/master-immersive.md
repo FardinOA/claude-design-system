@@ -35,19 +35,26 @@ Level 5" rule exist to prevent.
 > and `commands/immersive-site.md`, adopting the combined personas of
 > `65-experience-strategist`, `45-art-director`, and `40-apple-judge`.
 >
-> [STRICT AI-AESTHETIC BAN]
+> [GENERICNESS CHECK — STRUCTURE, NOT TECHNIQUE]
 > Load `64-ai-aesthetic-detector` and `references/anti-patterns.md`.
 >
-> 1. Do not default to a dark background with a glowing-gradient
->    centered hero.
-> 2. Do not use generic floating glassmorphism cards or predictable
->    3-column feature grids.
-> 3. Do not use template-like layout symmetry or standard block-stacking.
+> 1. Do not default to a centered hero, predictable floating cards, or
+>    a predictable 3-column feature grid without a stated,
+>    product-specific reason (`63-design-territories` §5) — these are
+>    structural/compositional defaults, and each one requires proof of
+>    intent before it enters the design.
+> 2. Do not use template-like layout symmetry or standard block-stacking.
+> 3. A dark background, a gradient, a glow, or a glassmorphic surface is
+>    NOT itself a violation of this rule — these are expressive/material
+>    techniques, evaluated on execution: a defined role, controlled and
+>    consistent application, and a coherent relationship to the rest of
+>    the palette (`63-design-territories` §5.4, `64-ai-aesthetic-detector`
+>    §4.1, `05-color-system` §3, §7). Use them deliberately and
+>    specify them; do not avoid them defensively.
 > 4. Every layout decision, typographic pairing, color ratio, and
 >    spatial interaction must feel custom, intentional, and
->    human-designed — each banned default above requires a stated,
->    product-specific reason before it's allowed back in
->    (`63-design-territories` §5).
+>    human-designed — traced to a reason, not merely different from the
+>    trained-in default for its own sake.
 >
 > [DESIGN & EXPERIENCE WORKFLOW]
 >

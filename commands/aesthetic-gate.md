@@ -366,12 +366,40 @@ every command that references genericism.
 * [ ] Section A (Combination Signature) run — scored per cluster, not
   as isolated element flags. The presence of one pattern (a dark
   surface, a gradient, a rounded card) is never automatically a
-  failure; the combination is.
+  failure; the combination is. §4.1's Intentional vs. Generic
+  Application test is run on every expressive/material member before
+  it's counted toward any cluster.
 * [ ] Section B (Visual Diversity Evaluation) run — all 8 questions
   answered with an actual comparison (§7's evidence sources:
   `design-territories.md`'s rejected alternatives, genre comparison,
   session cross-check), not asserted from impression.
 * [ ] Verdict recorded in `design-critique.md`, per that skill's §6.3.
+
+**Coherence & Intentionality Check** — answer these against the shipped
+surface, not from impression:
+
+1. Does the design have a coherent visual direction?
+2. Are the color relationships intentional (`05-color-system` §3, §6)?
+3. Does the composition have hierarchy?
+4. Are expressive techniques (gradient, glow, glass, dark surface,
+   saturated color) controlled — defined role, consistent application?
+5. If gradient/glow is used, does it strengthen the visual direction?
+6. Do multiple effects compete with content, or with each other?
+7. Does the design rely on a default where a product-specific decision
+   was needed — this is the actual target, not the technique used to
+   express it?
+8. Are repeated patterns (section shapes, card styles) deliberate or
+   automatic?
+9. Does the rendered output feel internally consistent?
+10. Can the major visual decisions be explained, with a reason that
+    traces to the product?
+
+None of the following is, on its own, a finding: "gradient," "glow,"
+"glassmorphism," "dark UI," "saturated color," "large type," "rounded
+corners." These are neutral tools this system must be able to reach
+for — judge execution and context (questions 1-10 above), never
+presence alone. A finding here always names which question failed and
+why, not which technique was used.
 
 If the combined verdict (`64-ai-aesthetic-detector` §6.1) is REJECT:
 
@@ -601,8 +629,15 @@ Verify:
 * [ ] Interactive states
 * [ ] Error/success/warning states
 * [ ] Dark/light behavior where applicable
+* [ ] Palette passes the Palette Relationship Test — swapping the brand
+  hue would actually break something (`05-color-system` §6.4)
+* [ ] Any gradient/glow effect has a stated purpose and role, not just
+  a presence (`05-color-system` §7's Atmospheric Effects Specification)
 
 Do not use color as decoration without hierarchy or semantic purpose.
+Do not reject a color decision for being dark, saturated, or gradient-
+based — reject it only for lacking a coherent, product-specific reason
+(`05-color-system` §3).
 
 ---
 
