@@ -1570,6 +1570,23 @@ Otherwise:
 * [ ] Narrative Craft scored, not left blank, in the Awwwards review
   (§24).
 
+`N/A` unless scroll scrubs a pre-rendered camera chain
+(`66-cinematic-scroll-experience`). Otherwise, additionally:
+
+* [ ] Every join conditioned on an extracted neighbour frame, with the
+  boundary frames archived as evidence (`seam-law.md`) — never on a
+  still or a re-render.
+* [ ] Every join verified at the shipped page in both scroll
+  directions (same instant, same camera, same direction of travel).
+* [ ] Scrub tracks scroll continuously; no freeze on a fast flick with
+  a throttled phone decoder.
+* [ ] First paint is a poster, not a blank frame, and the clip takes
+  over without a composition flash.
+* [ ] Phones get a natively-composed vertical chain, or the crop
+  stopgap was explicitly agreed with the user (`portrait-chain.md`).
+* [ ] Reduced motion shows the still layer and fetches no video; the
+  story is legible in that layer alone.
+
 ## Verification
 
 * [ ] Desktop browser verification completed (§22.1).
@@ -1652,7 +1669,9 @@ If applicable, report:
 `N/A` if not applicable. Otherwise report: the Scroll Storyboard's
 narrative purpose, Scroll Frame Test result, Boredom Test result, and
 Narrative Craft finding (motion carrying the narrative vs. compensating
-for a missing Narrative Payload) — see §23.
+for a missing Narrative Payload) — see §23. For a pre-rendered camera
+chain, also report per-join seam verification (both directions) and the
+reduced-motion/still-layer result.
 
 ## Final Recommendation
 

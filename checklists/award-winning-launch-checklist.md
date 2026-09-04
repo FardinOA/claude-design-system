@@ -271,6 +271,27 @@ only where scroll drives a sequence, reveal, or story, `N/A` otherwise:
 - [ ] Every major visual state has a Narrative Payload — heading + one
       sentence + animation is not a finished section
 
+Additionally, where scroll scrubs a pre-rendered camera chain
+(`66-cinematic-scroll-experience`) — `N/A` for every other scroll
+surface:
+
+- [ ] Its §6.1 gate was answered before assets were produced, and the
+      cheaper discrete-reveal answer was explicitly ruled out
+- [ ] Every join was conditioned on an extracted frame from its
+      neighbour, with the boundary frames archived as evidence
+      (`seam-law.md`) — not on a still, and not on a re-render
+- [ ] Every join verified at the shipped page in **both** scroll
+      directions: same instant, same camera, same direction of travel
+- [ ] Scrub tracks scroll continuously — no freeze on a fast flick with
+      a throttled phone decoder
+- [ ] First paint is a poster, never a blank frame; no composition
+      flash when the clip takes over
+- [ ] Phones are served a natively-composed vertical chain, or the
+      centre-crop stopgap was explicitly agreed with the user
+      (`portrait-chain.md`)
+- [ ] Reduced motion shows the still layer and fetches no video at all;
+      the story is legible in that layer alone
+
 ## 24. Award-caliber review — hero-driven surfaces only
 
 From `/aesthetic-gate` §24, `33-awwwards-judge` §9, `40-apple-judge`.

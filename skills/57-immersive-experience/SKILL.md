@@ -307,6 +307,12 @@ understand?
 - `58-webgl-3d` §3, §6.1 — the sole authority on whether Level 5 is
   actually warranted; this skill's own level selection is necessary
   but not sufficient for reaching it.
+- `66-cinematic-scroll-experience` — the Level 3-4 production layer for
+  a scroll-scrubbed pre-rendered camera chain; reached only when its
+  own §6.1 gate confirms the narrative depends on continuous spatial
+  travel, and only after `22-scroll-storytelling`'s storyboard and
+  `design-dna.md` exist. Its §6.3 draws the boundary between an
+  authored camera path and `58-webgl-3d`'s real-time scene.
 - `59-immersive-performance`, `60-immersive-accessibility` — the
   non-negotiable requirements every level above 0 is checked against.
 - `33-awwwards-judge` — reviews the shipped result's narrative craft

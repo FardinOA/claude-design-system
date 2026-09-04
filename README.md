@@ -6,7 +6,7 @@
 
 > Elevated privileges for design taste.
 
-A production-grade Claude Code plugin: 65 skills, each a standalone
+A production-grade Claude Code plugin: 66 skills, each a standalone
 internal-handbook-style document that encodes the mindset, rules, and
 review bar of a real specialist — a Design Director, a Staff Frontend
 Engineer, a Motion Director, an Awwwards jury member. Not prompts —
@@ -233,7 +233,7 @@ task routes through:
 ```
 sudo-designer/
 ├── .claude-plugin/
-│   ├── plugin.json          # plugin manifest — 65 skills + 16 commands + 10 agents registered
+│   ├── plugin.json          # plugin manifest — 66 skills + 16 commands + 10 agents registered
 │   └── marketplace.json     # local marketplace catalog
 ├── CLAUDE.md                 # global operating rules + Product Thinking orchestration layer (§0) + skill routing table
 ├── README.md                 # this file
@@ -312,7 +312,7 @@ sudo-designer/
 │   ├── apple-hig.md
 │   ├── material3.md
 │   ├── nng.md
-│   ├── anti-patterns.md      # cross-cutting index of all 65 skills' §8 sections
+│   ├── anti-patterns.md      # cross-cutting index of all 66 skills' §8 sections
 │   ├── inspiration/          # the inspiration library — bundled seed tier (also: ~/.claude/sudo-designer/inspiration/)
 │   │   ├── _index/           #   taxonomy.md (controlled vocab) + built index.json / tags.json
 │   │   └── <source-slug>/
@@ -342,7 +342,7 @@ sudo-designer/
 │   ├── buttons/               # component-level, sourced from real shipped code
 │   ├── layout/                # cross-section composition techniques
 │   └── commerce/              # product cards, catalog rows, promo treatments
-└── skills/                   # all 65 skills, each with SKILL.md
+└── skills/                   # all 66 skills, each with SKILL.md
     ├── 01-design-philosophy/
     ├── 02-design-tokens/
     ├── ...
@@ -372,7 +372,8 @@ sudo-designer/
     ├── 62-immersive-visual-qa/
     ├── 63-design-territories/
     ├── 64-ai-aesthetic-detector/
-    └── 65-experience-strategist/
+    ├── 65-experience-strategist/
+    └── 66-cinematic-scroll-experience/
 ```
 
 - **`templates/`** — fill-in-the-blank briefs, not code scaffolding.
@@ -407,7 +408,7 @@ sudo-designer/
   the template; use these when a field (an invariant, a success
   metric) is hard to answer well.
 - **`checklists/award-winning-launch-checklist.md`** — the master gate,
-  synthesizing the hard bars from all 65 skills (tokens → hierarchy →
+  synthesizing the hard bars from all 66 skills (tokens → hierarchy →
   accessibility → code review → performance → the scored design-review
   rubric → the award-caliber bar for hero surfaces → final sign-off)
   into one sequence, so nothing gets skipped under deadline pressure.
@@ -487,7 +488,7 @@ sudo-designer/
   commerce), each with a `README.md` explaining what belongs there and
   cross-referencing the skill that governs it.
 
-## The 65 skills
+## The 66 skills
 
 Numbered by the order they were added to the plugin, not by consultation
 order — the phase groupings below (and `CLAUDE.md`'s routing table) are
@@ -552,6 +553,7 @@ and never a second source of truth for them.
 54. **Motion Opportunity Audit** — read-only sweep for missing (or excessive) animation, gating every candidate against the frequency/purpose/speed/function test and reporting rejected candidates with equal rigor to survivors
 57. **Immersive Experience** — selects an explicit Immersion Level (0-5) before any cinematic/scroll-driven/spatial/3D work starts, never defaults to Level 5, routes conditionally to the skills below instead of activating all of them
 58. **WebGL / 3D** — real Three.js/R3F scenes (camera, lighting, materials, particles), scoped by a Medium Ladder so CSS/SVG/Canvas2D get tried first; mandatory GPU budget and graceful-degradation fallback
+66. **Cinematic Scroll Experience** — the production layer for scroll-scrubbed camera chains: the frame-conditioning seam law that makes chained clips join invisibly, the camera-architecture decision, a capability contract that qualifies any generation backend by probe rather than naming a vendor, the native-portrait-over-crop rule for phones, and the runtime behaviors (blob seeking, seek coalescing, poster-until-paint) that keep a scrub from freezing; gated so that answering "no, use discrete reveals" is the expected outcome, and never entered before the storyboard and `design-dna.md` exist
 
 ### Engineering — building it right
 24. **Staff Frontend Engineer** — architecture, derived state, effects-synchronize

@@ -1,10 +1,10 @@
 # Reference — Consolidated Anti-Patterns
 
-Every one of the 58 skills already has its own §8 Anti-patterns section
+Every one of the 66 skills already has its own §8 Anti-patterns section
 — this document doesn't replace those. It's a cross-cutting index of
 the anti-patterns that recur most often, organized by category instead
 of by skill, so "does this fall into a known trap" can be checked in
-one pass instead of hunting across 58 files. Each entry links to the
+one pass instead of hunting across 66 files. Each entry links to the
 skill with the full explanation, rules, and fix.
 
 Not exhaustive by design — see the source skill's own §8 for its
@@ -117,6 +117,22 @@ complete list.
   because it's technically impressive, not because a lighter medium
   (CSS/SVG/Canvas2D) genuinely can't deliver the effect. →
   `58-webgl-3d` §8
+- **The unconditioned seam.** A chained clip generated from the source
+  still, or from a fresh render of the same description, instead of
+  from the neighbouring clip's actual extracted frame — the join pops
+  at exactly the moment the effect is meant to be invisible. →
+  `66-cinematic-scroll-experience`'s `seam-law.md`
+- **Trusting the crossfade.** A dissolve used to hide a content
+  mismatch rather than the sub-pixel drift it exists for. →
+  `66-cinematic-scroll-experience` §9
+- **The rendered chain with no story.** Long, beautiful continuous
+  travel across beats carrying no narrative payload — beautiful
+  emptiness with a bigger download. →
+  `66-cinematic-scroll-experience` §9, `22-scroll-storytelling` §7.6
+- **The crop passed off as the mobile version.** A wide cinematic
+  chain centre-cropped for phones and shipped without saying so — the
+  visitor sees the middle third of a composition made for a different
+  frame. → `66-cinematic-scroll-experience`'s `portrait-chain.md`
 
 ## Buttons & Interactive Elements
 

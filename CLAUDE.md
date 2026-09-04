@@ -210,6 +210,7 @@ Do not apply every skill to every task. Route by task shape.
 | Product declares more than one supported language/region, or a request mentions translation/RTL/international users | localization-stress-test, alongside responsive-design and accessibility-specialist — render real or pseudo-localized content and check it, never answer "does this support RTL" from the code alone; gated on `business-context.md` §2's declared locales |
 | Cinematic marketing, scroll-driven storytelling, spatial/interactive experience, or "immersive"/"Awwwards-level" ambition for a surface — before any of it gets built | immersive-experience, first — selects an explicit Immersion Level (0-5, §1.3) and routes conditionally to the rows below; never defaults to Level 5 |
 | A camera moving through real 3D space, GPU-driven particles, or interactive lighting/material response is genuinely needed — not "make this feel more premium" | webgl-3d, after art-director establishes the register and immersive-experience's Level selection reaches 5 — first check webgl-3d §6.1's Medium Ladder for whether CSS/SVG/Canvas2D already delivers the effect; only climb to this skill once that's ruled out |
+| Scroll position drives a **continuous pre-rendered camera** through a chain of scenes (a scroll-scrubbed video/frame sequence), not discrete reveals | cinematic-scroll-experience, after immersive-experience selects Level 3-4, scroll-storytelling has produced a Scroll Storyboard, and `design-dna.md` exists — run its §6.1 gate first: most scroll narratives are told better and far cheaper by discrete reveals, and answering "no" there is the expected outcome. Never entered before the storyboard and the DNA, since it produces expensive assets against a visual direction it does not choose (§1.8) |
 | Studying a competitor/inspiration site for reusable lessons | website-case-study, standalone — applies the relevant lenses above (typography, color-system, motion-principles, accessibility-specialist, awwwards-judge, etc.) outward at a site you didn't build |
 | Adding design references (URLs or screenshots) to a reusable, persistent library for later use | `/inspiration-add` (§1.7) — analyzes each reference once across eight observable dimensions, records partial per-dimension preferences, tags and indexes it; never re-analyzed per task. `--deep` runs the full `website-case-study` |
 | Before designing a screen — pulling relevant references from the inspiration library, when references are actually useful here | `/inspiration-search` (§1.7) — Phase 0 decides Mode A vs. Mode B; if Mode A: task profile → retrieve only matching references (never the whole library) → `inspiration-brief.md` (roles assigned, conflicts resolved deliberately, preferences enforced); the implementation agent is handed this file explicitly. If Mode B: skip the brief, proceed to independent design. Runs standalone or inside `/experience-design` Phase 0 |
@@ -343,10 +344,15 @@ IF cinematic marketing (Level 2):
 IF scroll-driven (Level 3):
   Add: scroll-storytelling (mandatory), gsap/motion-craft per the
   Animation row's existing fork.
+  Add cinematic-scroll-experience ONLY IF the narrative depends on a
+  continuous pre-rendered camera rather than discrete reveals — its
+  own §6.1 gate decides, and usually decides no (§1.8).
 
 IF spatial/interactive (Level 4):
   Add: spatial-composition.md's technology selection (CSS/SVG/Canvas
-  first).
+  first), and cinematic-scroll-experience under the same §6.1 gate
+  when the spatial move is an authored camera path rather than an
+  interactive scene.
 
 IF 3D is required (Level 5):
   Add: webgl-3d — only once its own §6.1 independently confirms it.
@@ -678,6 +684,54 @@ brief principle → `design-dna.md` row → code annotation
 (`<!-- inspiration: <slug>#<principle-id> -->`), each hop a file that
 greps.
 
+### 1.8 Cinematic scroll chains are produced, never art-directed
+
+`66-cinematic-scroll-experience` is a production skill, not a design
+one. It exists for a single technique: scroll position driving a
+**continuous pre-rendered camera** through a chain of scenes, where
+the connection between beats is the point and every join must be
+invisible. It owns the camera-architecture decision, the
+frame-conditioning law that makes chained clips seamless, the
+capability contract that decides whether a generation backend can hold
+a seam at all, and what the scroll-scrub runtime must do to avoid
+freezing. It owns nothing about what the world looks like.
+
+**The gate comes before the craft.** Its §6.1 asks whether the
+narrative genuinely depends on continuous spatial travel. Discrete
+reveals, pinned sequences, and transform-driven scroll —
+`22-scroll-storytelling` plus `51-motion-implementation` — tell most
+scroll stories better, cost a fraction, and degrade gracefully by
+default. A "no" at that gate is the expected result, not a failure of
+ambition, and the skill is written to make declining easy.
+
+**Three prerequisites, all of them hard.** `57-immersive-experience`
+§6.1 must have selected Level 3-4; `22-scroll-storytelling` §7 must
+have produced a Scroll Storyboard with a narrative payload per beat;
+`design-dna.md` must exist. The reason is §2's first non-negotiable in
+its most expensive form: this skill generates assets that cost real
+money and cannot be edited afterwards. A chain rendered before the
+visual direction was decided has either guessed at a world or imported
+one — and an imported one is `CLAUDE.md` §8's example convergence with
+a production budget attached. Every generation prompt derives from
+`design-dna.md`; if a property the generator needs was never decided
+there, that is a gap to resolve at `63-design-territories`, not at
+render time.
+
+**It names no vendor.** The skill states the *capabilities* a backend
+must have (start-frame conditioning always; end-frame conditioning for
+transit clips) and requires a cheap probe to verify them before any
+batch. Platforms, models, and prices move faster than any document
+tracks, and hard-coding one turns a method into an integration that
+quietly expires. A backend that cannot accept a start frame cannot
+build a chain — that is a fact about the technique, not a preference.
+
+**The still layer is a deliverable, not a fallback.** Every segment's
+opening frame ships as poster, reduced-motion experience, no-JS
+experience, and slow-connection first paint. If the story is not
+legible in that layer alone, the chain is decoration over an untold
+story, and `22-scroll-storytelling` §7.7's Scroll Frame Test already
+says so.
+
 ## 2. Non-negotiables
 
 - **Do not optimize for "premium," "beautiful," "modern," or
@@ -942,10 +996,10 @@ spectacle over speed for that surface.
 
 ## 5. Skill index
 
-All 65 skills are built. See `README.md` for the full list grouped by
+All 66 skills are built. See `README.md` for the full list grouped by
 phase (Product Intelligence, Foundation, Design, Motion, Engineering,
 Review, Research) and a one-line description of each.
-`.claude-plugin/plugin.json` registers all 65 for plugin installation.
+`.claude-plugin/plugin.json` registers all 66 for plugin installation.
 
 Three of the 65 are the design-decision-making layer described in §0
 and §1.4, and they don't add design tips — they add the structural
