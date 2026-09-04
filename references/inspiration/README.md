@@ -3,27 +3,38 @@
 The accumulating output of `39-website-case-study`'s deep, single-
 reference studies (as distinct from `patterns/`, which holds the
 individual reusable patterns *extracted* from these studies — see
-`patterns/README.md`). Each subdirectory here is one reference: a
-`reference.md` (provenance + Observation Capability) and an
-`analysis.md` (the full case study) — see `39-website-case-study` §7
-for why these stay as one document per reference instead of being
-fragmented across separate top-level directories.
+`patterns/README.md`). Each subdirectory here is one reference:
+
+- `reference.md` — provenance + Observation Capability Check
+- `analysis.md` — the full case study (see `39-website-case-study` §7
+  for why this stays as one document per reference rather than being
+  fragmented across separate top-level directories)
+- `card.md` — the compact retrieval unit: YAML front-matter (the sole
+  input to `validators/inspiration-index.sh`) plus a one-screen prose
+  summary that points back at `analysis.md`
+
+The `card.md` front-matter carries the controlled taxonomy tags and the
+eight per-dimension preference fields (`dim_*`); for the bundled seed
+these are all `neutral` (no per-user preference). Sources ingested via
+`/inspiration-add` add `observations.md` / `implications.md` /
+`preferences.md` / `screenshots/` as well — these seed studies predate
+that split and keep everything in `analysis.md`, which the card points
+back to.
 
 Before starting a new study, check here first — a close match to an
 already-studied reference gets cross-referenced rather than
 re-researched from zero, per `39-website-case-study` Decision Tree 6.4.
 
-This directory is also the **bundled seed tier** of the inspiration
-library (`/inspiration-add`, `/inspiration-search`,
-`docs/inspiration-library-architecture.md`). A source ingested through
-that workflow adds a `card.md` (the retrieval unit), `observations.md`,
-`implications.md`, `preferences.md`, and `screenshots/` alongside the
-`analysis.md` shape above; `_index/` holds the controlled tag taxonomy
-and the built query index. The two other tiers a search merges in — the
-persistent user library at `~/.claude/sudo-designer/inspiration/` and an
-optional per-project `inspiration/` — are not in this repo. This
-prose index (the sections below) stays hand-maintained for humans;
-`_index/` is what retrieval actually queries.
+This directory is the **bundled seed tier** of the inspiration library
+(`/inspiration-add`, `/inspiration-search`,
+`docs/inspiration-library-architecture.md`); `_index/` holds the
+controlled tag taxonomy and, once built, the query index. The two other
+tiers a search merges in — the persistent user library at
+`~/.claude/sudo-designer/inspiration/` and an optional per-project
+`inspiration/` — are not in this repo, and the merged built index lives
+in the user tier. This prose index (the sections below) stays
+hand-maintained for humans; `_index/` is what retrieval actually
+queries.
 
 ---
 
