@@ -1,6 +1,6 @@
 ---
 name: color-system
-description: Use this skill whenever a color palette, color system, or color decision is being made for a UI — choosing brand colors, generating a palette, styling states (success/warning/danger/info), or picking any color value in a component. Governs the closed HSL-based color-ramp system (50–950 steps per hue, six semantic hue families) that every color in the product must be drawn from. Trigger on requests like "pick a color palette," "what color should this button be," "add a dark mode," "style the error state," or any front-end work involving hex values, brand colors, or theming — even if the user doesn't say "color" explicitly. Never use a random or one-off hex value; every color traces back to a generated ramp step.
+description: Use this skill whenever a color palette, color system, or color decision is being made for a UI — choosing brand colors, generating a palette, styling states (success/warning/danger/info), or picking any color value in a component. Governs the full path from color conception (neutral environment, accent strategy, candidate palette directions) through the closed OKLCH-preferred (HSL-fallback) ramp system (50–950 steps per hue, six semantic hue families) that every color in the product must be drawn from. Trigger on requests like "pick a color palette," "what color should this button be," "add a dark mode," "style the error state," or any front-end work involving hex values, brand colors, or theming — even if the user doesn't say "color" explicitly. Never jump straight to a brand hue or a category association ("blue = trust," "navy = enterprise," "gold = luxury," "purple = AI"); conceive the color environment first, and never use a random or one-off hex value — every color traces back to a generated ramp step.
 ---
 
 # Skill 05 — Color System
@@ -12,7 +12,9 @@ brand palette definition, state colors, dark mode, or any component's
 color usage
 **Depends on:** `01-design-philosophy` (register), `02-design-tokens`
 (the ramp structure and semantic token names this skill governs the
-*use* of)
+*use* of), `63-design-territories` (when it has already run, its
+selected territory pre-answers this skill's Neutral Environment and
+Accent Strategy stages — see §3.0)
 **Feeds into:** `09-component-design`, `14-dark-mode`,
 `30-accessibility-specialist`
 
@@ -21,11 +23,23 @@ color usage
 ## 1. Purpose
 
 `02-design-tokens` defines *that* a closed color token set exists. This
-skill defines *how it's generated and used correctly*: how to build
-perceptually even ramps, how to choose a brand hue that expresses the
-right register, how state colors (success/warning/danger/info) stay
-legible and distinct, and how the same system produces a correct dark mode
-without a second design pass.
+skill defines *how it's conceived and generated correctly* — and those
+are two different jobs done in order.
+
+The first job is **conception**: deciding what color environment this
+product should inhabit — its neutral canvas, its tonal range, its
+temperature, whether and how an accent appears — before a single hex
+value exists. The second job is **systemization**: turning a conceived
+direction into perceptually even ramps, semantic tokens, verified
+contrast, state colors, and a correct dark mode.
+
+This skill has historically been strong at the second job and weak at
+the first — good at turning "navy and gold" into a rigorous token
+system, not as good at questioning whether navy and gold was ever the
+right direction for this product. §3 exists to fix that: it makes
+conception an explicit, staged process that happens *before*
+generation, so the ramp/token machinery in §7 and `02-design-tokens`
+is the output of a real decision, not the thing doing the deciding.
 
 ---
 
@@ -37,29 +51,49 @@ urgent / this is disabled / this is the button to press." Because it's
 processed pre-cognitively, inconsistency in color usage is felt as
 distrust before it's ever consciously diagnosed.
 
+**Conceive the environment before picking the accent.** The question
+that starts a palette is never "what's the brand color?" It's "what
+visual color environment should this product inhabit?" — what the
+canvas feels like, how light or dark it sits, whether it's warm or
+cool, how surfaces separate from each other. An accent chosen before
+that environment exists has nothing real to contrast against; it's
+just a hex value looking for a home. See §3.
+
 **A palette should be generated, not picked.** Individually eyeballed hex
 values almost never form a perceptually even ramp — steps look uneven,
 some too close together, some too far apart. Generating the ramp
-mathematically (fixed hue, systematic lightness/saturation steps in HSL)
-produces evenness that eyeballing can't reliably achieve.
+mathematically — in a perceptually uniform space (OKLCH preferred; HSL
+where tooling doesn't support OKLCH) with systematic lightness/chroma
+steps — produces evenness that eyeballing can't reliably achieve.
 
-**Saturation is a volume knob.** High saturation reads as urgent, energetic,
-youthful. Low saturation (more muted, more gray-mixed) reads as premium,
-calm, professional. This is one of the most direct levers for hitting the
-emotional register from `design-philosophy` §3 — and it should be a
-deliberate choice about the *whole palette's* saturation ceiling, not
-inconsistent hue by hue.
+**Reason in lightness + chroma + hue, not hue + shade.** HSL's
+"saturation" and "lightness" don't track how a color actually looks —
+the same S/L pair produces wildly different perceived brightness across
+hues. OKLCH's lightness (L) and chroma (C) are perceptually uniform,
+which means a palette's *relationships* — this step is lighter than
+that one, this accent has more chroma than that neutral — hold true by
+eye, not just by number. This is why §3 asks for a lightness
+relationship, a chroma hierarchy, and a hue relationship as three
+separate, explicit decisions, rather than "pick a hue, then generate
+shades."
+
+**Saturation/chroma is a volume knob.** High saturation reads as urgent,
+energetic, youthful. Low saturation (more muted, more gray-mixed) reads
+as premium, calm, professional. This is one of the most direct levers
+for hitting the emotional register from `design-philosophy` §3 — and it
+should be a deliberate choice about the *whole palette's* chroma
+ceiling, not inconsistent hue by hue.
 
 **State colors need to work for people who can't rely on hue.** Roughly
 1 in 12 men have some form of color vision deficiency. Success/warning/
 danger must be distinguishable by more than hue alone — see
 `accessibility-specialist`'s non-color-indicator rule, which this skill's
-state-color choices must support (sufficient lightness/saturation
+state-color choices must support (sufficient lightness/chroma
 difference, plus icon/shape backup, never color alone).
 
 **Dark mode is a lightness inversion with taste, not a filter.** A naive
 "invert everything" dark mode produces harsh, over-saturated colors that
-vibrate against black. A correct dark mode reduces saturation slightly and
+vibrate against black. A correct dark mode reduces chroma slightly and
 raises the base surface off pure black (`gray-950`, not `#000`) to avoid
 smearing/eye strain, while keeping brand hue recognizable.
 
@@ -67,36 +101,229 @@ smearing/eye strain, while keeping brand hue recognizable.
 
 ## 3. Mental Models
 
-**HSL as the Working Space.** Hue stays constant within a color family;
-lightness and saturation step systematically to build the ramp. This is
-why ramps should be authored in HSL (or a perceptually uniform space like
-OKLCH where available) rather than picking hex values directly — hex
-doesn't expose the lightness/saturation relationships that make a ramp
-feel even.
+### 3.0 Relationship to `63-design-territories`
 
-**60-30-10 Distribution.** A time-tested ratio for color balance:
-~60% dominant neutral (backgrounds, surfaces), ~30% secondary neutral or
-supporting color (secondary surfaces, borders, text), ~10% accent/brand
-(CTAs, key actions, brand moments). Products that saturate much more than
-10% of the screen in brand color tend to feel loud/overwhelming rather
-than premium.
+Two different entry points reach this skill, and they start at
+different stages:
 
-**Semantic Distance.** Success, warning, danger, and info hues should sit
-far enough apart on the hue wheel (and differ enough in lightness) that
-they're distinguishable even with reduced color vision or a washed-out
-display. Don't pick a warning-orange and danger-red that are near-adjacent
-without a strong lightness/saturation gap between them.
+- **A `design-dna.md` already exists** (the product went through
+  `63-design-territories`). Its Color Strategy answers, canvas/surface
+  treatment, and accent role are already decided at the territory
+  level — this skill inherits them rather than re-deriving them, and
+  starts at §3.6 (Color Relationship Specification) to turn the
+  selected territory's color language into actual values, ramps, and
+  tokens.
+- **No territory decision exists** (a standalone color request, a
+  small task, a single component's color, an early-stage product with
+  no `design-dna.md` yet). This skill runs its own lightweight version
+  of §3.1–§3.5 itself — the Neutral Environment and Accent Strategy
+  questions still have to be answered by *something* before values get
+  generated; if `63-design-territories` hasn't answered them, this
+  skill does.
 
-**60/40 Brand Confidence.** A single, confidently deployed brand hue at
-full saturation in a small number of high-stakes places (primary CTA,
-active nav state) reads as more premium than the same hue smeared at 20%
-opacity across many elements "for brand consistency." Concentration reads
-as confidence; dilution reads as decoration.
+Either way, the order in the rest of this section — environment before
+accent, accent before directions, directions before values, values
+before ramps — is not optional in either entry path.
 
-**Color Strategy Before Values.** Decide the strategy before generating
-a single hex. A palette isn't a set of colors that individually look
-good — it's answers to seven questions, decided together, that the
-actual values (ramps, gradients, glow) get derived from afterward:
+### 3.1 The Conception-Before-Systemization Order
+
+```
+PRODUCT CONTEXT
+      ↓
+COLOR CONCEPTION           (§3.2 – §3.4: neutral environment, accent
+      ↓                     strategy — what environment, not what hex)
+CANDIDATE PALETTE
+DIRECTIONS                 (§3.5: 3–5 genuinely distinct directions)
+      ↓
+DIRECTION SELECTION        (§3.9 Palette Relationship Test, scored —
+      ↓                     never the first familiar combination)
+COLOR RELATIONSHIP
+SPECIFICATION              (§3.6: how each value relates to the others,
+      ↓                     written before a single hex exists)
+CANDIDATE VALUES            (§3.7: actual hex/OKLCH values, evaluated
+      ↓                     as complete candidate palettes)
+PALETTE COHERENCE REVIEW    (§3.11: the gate before anything is
+      ↓                     systemized)
+RAMP GENERATION              (§3.12, `02-design-tokens` — OKLCH
+      ↓                     preferred, HSL fallback)
+SEMANTIC TOKENS
+```
+
+Do not start this process with "what's the brand color?" or "what hex
+should the button be?" — those are Stage 5 and Stage 6 questions.
+Starting there is precisely how a category association ("blue =
+trust") ends up standing in for a whole palette's worth of decisions
+that were never actually made.
+
+### 3.2 Stage 1 — Establish the Neutral Environment
+
+Before any accent is chosen, decide what the *neutral* environment is —
+the canvas, surfaces, borders, and text the accent will sit inside.
+Four questions, in order, values deliberately withheld until §3.7:
+
+**Canvas character.** What kind of neutral is this — warm neutral, cool
+neutral, mineral, paper-like, atmospheric dark, soft tinted,
+high-contrast monochrome? This is a description of a *quality*, not a
+hex code yet.
+
+**Tonal range.** Does the interface live primarily in very light tones,
+middle tones, very dark tones, a wide tonal range, or a deliberately
+compressed one?
+
+**Temperature relationship.** Predominantly warm, predominantly cool,
+neutral-with-warm-accent, neutral-with-cool-accent, or an intentionally
+mixed warm/cool relationship (e.g., a warm canvas with a cool focal
+element, for temperature contrast as the primary attention mechanism)?
+
+**Surface relationship.** How do canvas, primary surface, raised
+surface, border, and text relate to each other? For example:
+
+> canvas → slightly different surface → restrained elevation →
+> high-contrast text
+
+or:
+
+> deep atmospheric canvas → softly lifted surfaces → low-chroma borders
+> → luminous focal elements
+
+These four answers are the neutral environment. They must be settled
+*before* the accent is chosen — an accent's job is to sit inside this
+environment, and it can't be evaluated against an environment that
+doesn't exist yet.
+
+### 3.3 Stage 2 — Define Accent Strategy
+
+Only once §3.2 is answered, decide the accent:
+
+- **Is an accent necessary at all?** Not every product needs one —
+  some interfaces work entirely through the neutral environment's own
+  tonal and structural contrast.
+- **How many accents are necessary?** One controlled accent is the
+  default; more than one requires a stated reason (state semantics,
+  a multi-brand context, a data-viz need) — see `15-data-visualization`
+  for the case where more hues are legitimately required.
+- **What is the accent's role** — structural (marks hierarchy/state),
+  interactive (marks actionability), expressive (carries brand
+  personality), or atmospheric (mood/depth, e.g. a glow or gradient
+  field)? A single accent can carry more than one role, but the roles
+  should be named, not assumed.
+- **High or low chroma?** Tied to the register (`design-philosophy`
+  §3) and the chroma ceiling decided for the whole palette (§4
+  Principle 2).
+- **What does it contrast through** — hue, temperature, saturation/
+  chroma, or lightness? A cool accent against a warm canvas contrasts
+  through temperature; a saturated accent against a desaturated canvas
+  contrasts through chroma; these produce different feelings and are
+  not interchangeable defaults.
+- **How concentrated should it be?** Concentrated in key interactions,
+  distributed as small highlights, used as an atmospheric field,
+  introduced through a gradient, or largely absent — see §3.13's
+  60/40 Brand Confidence model. Do not assume every product needs one
+  obvious brand-colored button; that assumption is itself a category
+  default.
+
+### 3.4 Category Shortcut Reasoning Is Not Enough
+
+"Blue reads as trust," "navy reads as enterprise," "gold reads as
+luxury," "purple reads as AI," "dark reads as technical" are real,
+learnable associations. They may be **one** consideration feeding
+Stage 1 or Stage 2. They are never, on their own, sufficient to select
+a color — the sentence "navy communicates trust and stability" is true
+of any fintech product's palette and says nothing about *this* one.
+
+**Require at least two additional, independent pieces of evidence**
+before a category association is allowed to influence a decision —
+for example: product content, audience context, brand assets,
+composition, imagery, the selected visual direction (`design-dna.md`,
+if one exists), relevant inspiration (`inspiration-brief.md`, if one
+exists), or an intended contrast strategy (§3.2's temperature/chroma/
+lightness question). "Blue, because the product is a trust category,
+*and* the existing brand mark is already a cool cyan, *and* the content
+is dense financial data that benefits from a calm, low-chroma field" is
+a decision. "Blue, because trust" is a lookup wearing a decision's
+clothes.
+
+This is the same discipline `63-design-territories` §5.2's Evidence
+Binding applies to every other visual decision: an input that existed
+*before* the decision, not a justification invented to fit it after
+the fact.
+
+### 3.5 Stage 3 — Generate Candidate Palette Directions
+
+When the color direction isn't already constrained by an existing
+brand or a selected `design-dna.md` territory, generate **3 to 5
+genuinely distinct** directions before selecting one. "Distinct" means
+differing at the level of color *relationships*, not just which accent
+hue got dropped into an otherwise-identical structure.
+
+This is not a genuine set of directions:
+
+> Direction A: navy canvas + gold accent
+> Direction B: navy canvas + orange accent
+> Direction C: navy canvas + purple accent
+
+That's one direction with three accent swaps. Vary instead:
+
+- canvas temperature
+- tonal range
+- neutral character (warm/cool/mineral/paper-like/atmospheric)
+- accent strategy (necessity, role, concentration)
+- chromatic intensity (the chroma ceiling)
+- warm/cool relationship (uniform vs. intentionally mixed)
+- contrast model (hue-contrast vs. temperature-contrast vs.
+  lightness-contrast vs. chroma-contrast)
+
+For each direction, describe — in prose, in observable relationships,
+never in adjectives like "premium," "modern," "elegant," or
+"sophisticated" — nine things:
+
+| # | Field | What it describes |
+|---|---|---|
+| 1 | Canvas character | The neutral quality of the dominant surface |
+| 2 | Surface strategy | How surface/raised-surface/border separate from canvas |
+| 3 | Tonal range | Light/middle/dark/wide/compressed |
+| 4 | Temperature | Warm/cool/mixed, and where the mix happens |
+| 5 | Primary contrast strategy | Hue, temperature, chroma, or lightness — which one carries attention |
+| 6 | Accent role | Structural, interactive, expressive, atmospheric, or absent |
+| 7 | Accent concentration | Where and how often the accent appears |
+| 8 | Atmospheric effects | Gradient/glow/blur, if any, and what they contribute |
+| 9 | Why it fits *this* product | The evidence, per §3.4 — not an adjective |
+
+### 3.6 Stage 4 — Color Relationship Specification
+
+Once a direction is selected (§3.9's Palette Relationship Test, scored
+— never the first familiar combination), specify the relationships
+*before* generating hex/OKLCH values. Define, in order:
+
+1. Canvas
+2. Primary surface
+3. Raised surface
+4. Primary text
+5. Secondary text
+6. Border
+7. Interactive accent
+8. Accent hover/active
+9. Optional atmospheric colors
+
+For **each**, state its relationship to the others — not its hex value
+yet:
+
+> **Canvas:** a slightly warm, low-chroma off-white.
+> **Surface:** slightly lighter than the canvas rather than pure
+> white — a whisper of elevation, not a jump.
+> **Text:** a deep charcoal with a subtle warm bias, avoiding absolute
+> black — echoes the canvas's warmth at the opposite end of the
+> lightness range.
+> **Accent:** a controlled cool hue that provides temperature contrast
+> against the warm neutral environment — this is the palette's single
+> contrast mechanism; everything else in the system is neutral.
+
+This relationship reasoning is required before a value is finalized.
+This is also, unchanged from the prior version of this skill, the
+**Color Strategy table** — the same seven questions (Dominant Field,
+Tonal Range, Temperature, Chromatic Structure, Accent Strategy, Focal
+Color, Atmospheric Effects), now explicitly positioned as Stage 4
+rather than the starting point:
 
 | Question | What it decides |
 |---|---|
@@ -104,100 +331,282 @@ actual values (ramps, gradients, glow) get derived from afterward:
 | **Tonal Range** | How dark/light does the overall composition sit, and how much range does it use? |
 | **Temperature** | What's the warm/cool relationship, and is it consistent or does it shift by context? |
 | **Chromatic Structure** | Which colors in the system are neutral (structural) and which are expressive (meaningful)? |
-| **Accent Strategy** | Where does high-chroma color appear, and how frequently (60-30-10, above)? |
+| **Accent Strategy** | Where does high-chroma color appear, and how frequently (§3.13's 60-30-10)? |
 | **Focal Color** | Which single color draws the eye first, and is that the color that *should* draw it first? |
-| **Atmospheric Effects** | If gradients/glow/blur exist, what do they contribute to the strategy above — see §7's Atmospheric Effects Specification? |
+| **Atmospheric Effects** | If gradients/glow/blur exist, what do they contribute — see §7's Atmospheric Effects Specification? |
 
-**Category associations inform a hypothesis; they never substitute for
-checking it.** "Blue reads as trust," "navy reads as enterprise," "gold
-reads as luxury," "purple reads as AI" are real, learnable associations
-— they may be one input into a Color Strategy answer. They are never
-sufficient justification on their own, for the same reason
-`63-design-territories` §5.1 rejects "premium" as a bare adjective: the
-sentence "navy communicates trust and stability" is true of any fintech
-product's palette and says nothing about *this* one. State the actual
-mechanism instead — what about this product's content, audience, or
-brand history makes this color strategy the right one — the same
-Evidence Binding discipline `63-design-territories` §5.2 requires for
-any other visual decision. A palette chosen because it matches the
-Color Strategy answers above, which in turn trace to the product, is a
-decision; a palette chosen because "gold = luxury" is a lookup.
+### 3.7 Stage 5 — Generate Candidate Values, Then Select
 
-**Palette Relationship Testing.** Individual colors pass or fail in
-isolation (contrast, distinguishability) but a *palette* is evaluated as
-a composition. After Color Strategy is answered and values are
-generated, test the set as a system: relative lightness across the
-ramp, relative saturation across hues, warm/cool balance, dominant-vs-
-accent ratio, focal contrast, surface separation, text readability, and
-how any atmospheric effect integrates with the rest. The diagnostic
-question: **would this palette still have the same internal logic if
-one color were randomly replaced?** If yes — if swapping the brand hue
-for an arbitrary different one wouldn't actually break anything about
-how the palette reads — the palette was likely assembled from category
-association rather than designed as a set of deliberate relationships,
-and it's worth re-deriving from the Color Strategy table above rather
-than shipping as-is.
+With relationships specified, generate actual values. When no brand
+constraint exists, generate **multiple complete candidate palettes**
+within the selected direction — don't finalize the first set of values
+that satisfies the relationship spec.
+
+```
+PALETTE A
+Canvas character:
+Tonal relationship:
+Temperature:
+Accent strategy:
+Atmospheric strategy:
+Values: canvas / surface / text / secondary / border / accent
+
+PALETTE B
+...
+```
+
+Evaluate candidates against: internal coherence, product
+appropriateness, distinctiveness, accessibility, flexibility, and
+relationship to composition (how the values behave once laid out, not
+just as swatches). Select the strongest candidate — not the first
+familiar combination the process produced.
+
+### 3.8 Working Space: OKLCH Preferred, HSL Fallback
+
+Author ramps in **OKLCH** where tooling supports it; fall back to HSL
+where it doesn't. Either way, hue should stay constant within a color
+family while the other two axes step systematically — the difference
+is what those other two axes mean:
+
+- **OKLCH** — lightness (L) and chroma (C) are perceptually uniform.
+  Reason explicitly in three separate relationships: a **lightness
+  relationship** (how each step compares in perceived brightness), a
+  **chroma hierarchy** (which colors are more/less saturated, and
+  why), and a **hue relationship** (constant within a family;
+  deliberate if it shifts across a gradient, per §3.14). This is a
+  better conceptual model for palette coherence than "same hue,
+  different lightness," because it forces the chroma decision to be
+  made on purpose instead of falling out of whatever the lightness
+  step happened to produce.
+- **HSL** — usable, and it's what most of this system's existing
+  tooling assumes, but its saturation/lightness values don't track
+  perceived brightness evenly across hues — the same S/L pair looks
+  different in yellow than in blue. Treat HSL-generated ramps as a
+  fallback that still needs a by-eye check for the unevenness OKLCH
+  avoids by construction.
+
+### 3.9 Palette Relationship Testing
+
+Individual colors pass or fail in isolation (contrast,
+distinguishability) but a *palette* is evaluated as a composition.
+After a direction is selected and values are generated, test the set
+as a system: relative lightness across the ramp, relative chroma
+across hues, warm/cool balance, dominant-vs-accent ratio, focal
+contrast, surface separation, text readability, and how any
+atmospheric effect integrates with the rest.
+
+The diagnostic question: **would this palette still have the same
+internal logic if one color were randomly replaced?** If yes — if
+swapping the accent hue for an arbitrary different one wouldn't
+actually break anything about how the palette reads — the palette was
+likely assembled from category association rather than designed as a
+set of deliberate relationships, and it's worth re-deriving from
+§3.2–§3.6 rather than shipping as-is. See §6.4 for the full decision
+tree.
+
+### 3.10 The No-Context Default: A Baseline, Not a Hallucinated Identity
+
+If a palette is requested with little or no product context, do not
+invent a category identity to fill the gap. Two valid responses:
+
+1. **Ask for context**, when a useful answer genuinely depends on it
+   (a brand-defining palette, a product launch).
+2. **Give a versatile baseline palette explicitly labeled as a
+   scaffold**, when a reasonable answer can be given without context
+   (a prototype, a placeholder, a "just get me something coherent to
+   start from" request).
+
+The baseline must prioritize coherent neutral relationships, strong
+text hierarchy, one controlled accent, accessibility, and flexibility
+across common product types — and must **not** reach for a category
+identity it has no evidence for. Specifically, never default to: dark
+navy + gold, black + electric blue, a blue→purple gradient, generic
+startup indigo, or black + neon accent — these are exactly the
+category-median outputs §3.4 exists to prevent, and defaulting to one
+"because no context was given" is not a neutral choice, it's the
+median choice.
+
+**A concrete baseline**, built by actually running Stage 1–2 with a
+deliberately non-committal register (used here as a worked example of
+the process, not a recommended brand identity — replace the canvas
+temperature and accent hue as soon as real product context exists):
+
+*Neutral environment:* warm-neutral canvas, compressed-to-middle tonal
+range, temperature-mixed (warm canvas, cool accent — chosen so the
+accent's contrast mechanism is temperature, not just lightness).
+
+*Light mode*
+
+| Token | OKLCH | Relationship |
+|---|---|---|
+| canvas | `oklch(98.5% 0.004 80)` | faint warm neutral, not pure white |
+| surface | `oklch(100% 0 0)` | pure white raised slightly above the warm canvas — the lift *is* the temperature shift |
+| border | `oklch(90% 0.006 80)` | low-chroma, echoes canvas warmth |
+| text primary | `oklch(22% 0.01 80)` | near-black with the same warm bias, not `#000` |
+| text secondary | `oklch(48% 0.008 80)` | same hue family, lifted lightness |
+| accent | `oklch(55% 0.13 250)` | controlled mid-chroma blue — the palette's one cool element, providing temperature contrast against an otherwise warm system |
+| accent hover/active | `oklch(48% 0.15 250)` | darker, slightly more chroma |
+
+*Dark mode* (tuned per §6.3, not inverted)
+
+| Token | OKLCH | Relationship |
+|---|---|---|
+| canvas | `oklch(20% 0.006 260)` | cool-dark neutral, not `#000` |
+| surface | `oklch(24% 0.006 260)` | lifted above canvas |
+| border | `oklch(32% 0.008 260)` | low-chroma |
+| text primary | `oklch(96% 0.004 260)` | near-white, cool bias |
+| text secondary | `oklch(72% 0.006 260)` | same family, reduced lightness |
+| accent | `oklch(72% 0.12 250)` | lighter, less chroma than the light-mode accent — full-chroma light-mode blue reads harsh directly on a dark surface |
+
+This is one valid scaffold, not *the* default. Its point is that even
+a no-context answer is a relationship (warm canvas, cool accent,
+temperature as the contrast mechanism) rather than a swatch collection
+— the baseline still owes §3.9's test.
+
+### 3.11 Palette Coherence Review
+
+Before systemizing (§3.12 onward), run this review on the selected
+direction and its values:
+
+1. What is the dominant color environment?
+2. What colors are neutral?
+3. What color creates the primary contrast?
+4. Why does the accent belong with these neutrals?
+5. Is the warm/cool relationship intentional?
+6. Is the chroma hierarchy intentional?
+7. Is the tonal hierarchy clear?
+8. Could this palette be swapped with a generic category palette
+   without changing the design logic? (§3.9's swap test)
+9. Did the model select a familiar industry color by default? (§3.4)
+10. Does every color have a role?
+
+If the honest answer is "this is just a dark background + a generic
+accent + white text, with no stronger relationship strategy behind
+it," do not proceed to ramp generation. Return to §3.2–§3.5 and
+explore alternatives — this is the same non-negotiable §1.4 of
+`CLAUDE.md` states for visual territories generally, applied at the
+color layer specifically.
+
+### 3.12 60-30-10 Distribution
+
+A time-tested ratio for color balance: ~60% dominant neutral
+(backgrounds, surfaces), ~30% secondary neutral or supporting color
+(secondary surfaces, borders, text), ~10% accent/brand (CTAs, key
+actions, brand moments). Products that saturate much more than 10% of
+the screen in accent color tend to feel loud/overwhelming rather than
+premium.
+
+### 3.13 60/40 Brand Confidence
+
+A single, confidently deployed accent at full chroma in a small number
+of high-stakes places (primary CTA, active nav state) reads as more
+premium than the same hue smeared at 20% opacity across many elements
+"for brand consistency." Concentration reads as confidence; dilution
+reads as decoration.
+
+### 3.14 Gradient and Glow Are Derived, Not Vibed
+
+Gradients and glow are valid palette expressions — they are not
+prohibited, and their mere presence is never itself a finding (see
+`64-ai-aesthetic-detector` §4's Intentional vs. Generic Application
+test). What's required is that they're **derived from the selected
+palette direction**, not assembled from whichever hues are currently
+fashionable together.
+
+Do not default to `blue → purple` or `purple → pink` gradients unless
+the selected direction's hue relationship (§3.6, §3.8) actually
+supports that specific pairing — those two combinations specifically
+are common enough to be their own category default, and reaching for
+one because it "looks premium" is the same shortcut §3.4 rejects for
+solid colors. A gradient must specify, per §7's Atmospheric Effects
+Specification: participating hues, hue relationship, lightness
+relationship, saturation/chroma relationship, and spatial purpose.
+Glow should inherit from an existing palette color or a deliberate,
+specified atmospheric color — never an unrelated hue introduced for
+its own sake.
 
 ---
 
 ## 4. Principles
 
-1. **Generate ramps, don't eyeball them.** Fixed hue, systematic HSL steps,
-   checked for even perceptual spacing.
-2. **Constrain the saturation ceiling deliberately**, tied to the register
+1. **Conceive the environment before generating a value.** Neutral
+   environment (§3.2) and accent strategy (§3.3) are answered before
+   any hex or OKLCH value is written down — the ramp/token system is
+   the output of this decision, never the thing that makes it.
+2. **Generate ramps, don't eyeball them.** Fixed hue, systematic
+   OKLCH (preferred) or HSL steps, checked for even perceptual
+   spacing.
+3. **Constrain the chroma ceiling deliberately**, tied to the register
    — this is a whole-palette decision, not per-color.
-3. **State colors are never hue-only distinguishable** — pair with icon,
+4. **State colors are never hue-only distinguishable** — pair with icon,
    shape, or text label, always.
-4. **Concentrate brand color, don't dilute it.** Reserve full-saturation
-   brand hue for the highest-stakes, lowest-frequency elements (primary
+5. **Concentrate accent color, don't dilute it.** Reserve full-chroma
+   accent for the highest-stakes, lowest-frequency elements (primary
    actions); use neutral/muted tones everywhere else.
-5. **Design dark mode as a genuine second pass on lightness/saturation**,
+6. **Design dark mode as a genuine second pass on lightness/chroma**,
    not a mechanical inversion.
-6. **Every color usage must resolve through the semantic layer**
+7. **Every color usage must resolve through the semantic layer**
    (`design-tokens` §5.1) — no direct hex, no direct primitive reference
    in components.
-7. **Decide Color Strategy before generating values.** Dominant Field,
-   Tonal Range, Temperature, Chromatic Structure, Accent Strategy,
-   Focal Color, Atmospheric Effects (Mental Models §3) are answered
-   first; the actual hex values are the output of those answers, not a
-   starting point rationalized afterward.
-8. **A category color association is evidence to weigh, never a
-   sufficient reason.** "Blue = trust," "gold = luxury" may inform a
-   hypothesis; the palette still has to pass the Palette Relationship
-   Test (§3) and trace to something concrete about this product.
-9. **A gradient or glow is specified, not vibed.** Purpose, location,
-   color stops/source colors, opacity/intensity range, scale,
-   blur/transition behavior, and interaction with surfaces and
-   typography are recorded explicitly (§7's Atmospheric Effects
-   Specification) before it ships — the same rigor as any other design
-   decision, not a free pass because it "looks premium."
+8. **Generate at least 3 candidate palette directions before
+   selecting one**, unless the direction is already constrained by an
+   existing brand or a selected `design-dna.md` territory — and make
+   sure the directions differ at the level of color *relationships*
+   (§3.5), not just which accent hue got swapped in.
+9. **A category color association is evidence to weigh, never a
+   sufficient reason on its own.** "Blue = trust," "gold = luxury" may
+   inform a hypothesis; require at least two additional,
+   product-specific pieces of evidence (§3.4) before it factors into a
+   decision, and the palette still has to pass the Palette
+   Relationship Test (§3.9).
+10. **A gradient or glow is specified and derived, not vibed.**
+    Purpose, location, color stops/source colors, opacity/intensity
+    range, scale, blur/transition behavior, and interaction with
+    surfaces and typography are recorded explicitly (§7's Atmospheric
+    Effects Specification), and the hue relationship traces to the
+    selected palette direction (§3.14) — not to whichever gradient is
+    currently fashionable.
 
 ---
 
 ## 5. Rules
 
+- Never generate a hex or OKLCH value before answering Stage 1
+  (Neutral Environment, §3.2) and Stage 2 (Accent Strategy, §3.3) —
+  an accent chosen before its environment exists has nothing to
+  contrast against.
 - Never pick a color by eye without checking it against the systematic
   ramp — a color that "looks close enough" to the adjacent step usually
   isn't a real, distinct step.
 - Never justify a color or palette decision with a category association
   alone ("navy = enterprise," "purple = AI," "gold = luxury") — it may
-  inform the Color Strategy table (§3), but the decision still needs a
-  reason that traces to this product specifically.
+  inform Stage 1–3, but the decision needs at least two additional,
+  independent, product-specific reasons (§3.4).
+- Never generate fewer than 3 candidate palette directions when the
+  direction isn't already constrained by brand or a selected
+  `design-dna.md`, and never let those "directions" vary only in
+  accent hue while sharing an identical canvas/tonal/temperature
+  structure — that's a recolor, not a direction (§3.5).
+- Never answer a no-context "give me a palette" request by hallucinating
+  an industry identity (dark navy + gold, black + electric blue, a
+  blue→purple gradient, generic startup indigo, black + neon) — either
+  ask for context, or give the explicit versatile baseline (§3.10).
 - Never treat a gradient, glow, or blur effect's presence as the
   decision — specify its role, placement, stops, intensity, and
-  interaction with surfaces/typography (§7) before it ships; an
-  unspecified atmospheric effect is exactly as much a token leak as a
-  raw hex value.
+  interaction with surfaces/typography (§7) before it ships, and
+  derive its hue relationship from the selected direction (§3.14) —
+  an unspecified or off-direction atmospheric effect is exactly as
+  much a token leak as a raw hex value.
 - Never rely on hue alone to distinguish state (success vs. danger, active
   vs. inactive) — always pair with a second signal (icon, shape, text).
-- Never use more than one hue at full saturation simultaneously on a
+- Never use more than one hue at full chroma simultaneously on a
   single screen outside of data-visualization contexts (see
   `15-data-visualization`) — competing saturated colors fight for
   attention.
 - Never invert a light-mode palette mechanically for dark mode — check
   every semantic token by eye in the dark context; naive inversion
   produces harsh, vibrating colors.
-- Never let brand color exceed roughly 10% of a screen's visual area
+- Never let accent color exceed roughly 10% of a screen's visual area
   (60-30-10 model) outside of brand-moment surfaces (marketing hero,
   logo) — dilution reads as decoration, not confidence.
 - Never ship a state color pairing (e.g., warning vs. danger) without
@@ -207,28 +616,28 @@ than shipping as-is.
 
 ## 6. Decision Trees
 
-### 6.1 "What should the brand hue's saturation ceiling be?"
+### 6.1 "What should the accent's chroma ceiling be?"
 
 ```
 Where does the product's register sit (design-philosophy §3) on
 quiet↔loud and understated↔expressive?
-├─ Quiet / premium / clinical → Cap saturation lower (muted, desaturated
-│  brand tones); reserve any high-saturation moment for a single
+├─ Quiet / premium / clinical → Cap chroma lower (muted, desaturated
+│  accent tones); reserve any high-chroma moment for a single
 │  critical CTA only.
-└─ Loud / playful / accessible → Higher saturation ceiling is
+└─ Loud / playful / accessible → Higher chroma ceiling is
    appropriate across more surfaces, but 60-30-10 distribution still
    applies — loud doesn't mean everywhere.
 ```
 
-### 6.2 "Is this a legitimate use of brand-saturated color?"
+### 6.2 "Is this a legitimate use of full-chroma accent color?"
 
 ```
 Is this the primary action on the screen, or a genuine brand moment
 (logo, hero accent)?
-├─ Yes → Full-saturation brand color is appropriate here.
+├─ Yes → Full-chroma accent color is appropriate here.
 └─ No  → Use a neutral, a muted tone, or a lower-emphasis semantic
-         token instead. Reserve saturation for where it counts
-         (Principle 4).
+         token instead. Reserve chroma for where it counts
+         (Principle 5).
 ```
 
 ### 6.3 "How do I build dark mode for this palette?"
@@ -237,16 +646,16 @@ Is this the primary action on the screen, or a genuine brand moment
 For each semantic token: does a naive lightness inversion produce a
 color that still reads correctly against a near-black surface?
 ├─ Yes (rare, mostly true for pure neutrals) → Use it.
-└─ No → Manually adjust: typically reduce saturation slightly, raise
+└─ No → Manually adjust: typically reduce chroma slightly, raise
    the base surface off pure black (surface-page → gray-950, not
-   #000000), and re-check brand/state hues individually for harshness
+   #000000), and re-check accent/state hues individually for harshness
    against the dark surface.
 ```
 
 ### 6.4 "Is this palette a designed system, or a category lookup?"
 
 ```
-Run the Palette Relationship Test (§3): swap the brand hue (or the
+Run the Palette Relationship Test (§3.9): swap the accent hue (or the
 dominant field) for a different, arbitrary one — does anything about
 how the palette reads actually break?
 ├─ Yes, something breaks (contrast relationships, the accent no longer
@@ -256,44 +665,77 @@ how the palette reads actually break?
 └─ No, nothing breaks — the palette still "works" with a different hue
    dropped in → The palette is a category lookup wearing specific
    values (this is what "navy because enterprise" produces). Go back
-   to the Color Strategy table (§3) and derive the values from an
-   actual answer to Dominant Field / Temperature / Accent Strategy /
-   Focal Color for this product, not from the category median.
+   to §3.2–§3.6 and derive the values from an actual answer to Canvas
+   Character / Temperature / Accent Strategy / Focal Color for this
+   product, not from the category median.
 ```
 
 This is a check on relationships, not on which colors were used — a
 navy-and-gold palette that fails this test needs re-deriving from
-Color Strategy; a navy-and-gold palette that passes (the relationships
-are real and specific to this product) is exactly as valid as any
-other palette. The test never penalizes a color for being a common
-one, only for standing in with no relationship to the rest of the set.
+§3.2–§3.6; a navy-and-gold palette that passes (the relationships are
+real and specific to this product) is exactly as valid as any other
+palette. The test never penalizes a color for being a common one, only
+for standing in with no relationship to the rest of the set.
+
+### 6.5 "Do I have enough context to conceive a direction, or should I use the baseline?"
+
+```
+Is there a product-specific input to conceive from — content, audience,
+brand assets, a selected design-dna.md territory, an inspiration brief,
+or a stated register?
+├─ Yes → Run Stage 1–5 (§3.2–§3.7) for real. Do not shortcut to a
+│  category association even though one might come to mind quickly.
+└─ No, genuinely no context exists → Either ask for context (when the
+   answer needs to be brand-defining), or hand back the explicit
+   versatile baseline (§3.10), clearly labeled as a scaffold —
+   never a hallucinated industry identity standing in for missing
+   context.
+```
+
+### 6.6 "Are these candidate directions actually distinct, or is this one direction with three accents?"
+
+```
+For each pair of candidate directions: do they differ in canvas
+character, tonal range, temperature relationship, or contrast model
+(§3.5) — not just in which hue was dropped into an identical
+structure?
+├─ Yes, structurally distinct → Valid candidate set; proceed to
+│  selection (§3.9).
+└─ No, only the accent hue changed → Not a genuine direction set.
+   Regenerate at least one candidate by varying canvas temperature,
+   tonal range, neutral character, or contrast model — not the accent
+   alone.
+```
 
 ---
 
 ## 7. Best Practices
 
-- Author primitive ramps programmatically (a small script/tool that steps
-  lightness/saturation at fixed intervals per hue) rather than manually
-  picking each of the 11 steps.
+- Author primitive ramps programmatically — a small script/tool that
+  steps lightness and chroma at fixed intervals per hue in OKLCH where
+  available (e.g. via `culori` or `colorjs.io`), HSL otherwise — rather
+  than manually picking each of the 11 steps.
 - Run every state-color pairing through a color-blindness simulator
   (protanopia, deuteranopia, tritanopy) before finalizing.
-- Test brand color concentration by taking a screenshot and roughly
+- Test accent color concentration by taking a screenshot and roughly
   estimating the saturated-pixel percentage — if it's well above ~10%
   outside a marketing hero, that's a signal to desaturate secondary uses.
-- When building dark mode, don't just flip lightness — nudge saturation
+- When building dark mode, don't just flip lightness — nudge chroma
   down 5–15% for most hues; fully-saturated light-mode colors often look
   neon/harsh directly against dark surfaces.
 - Keep a "color usage doc" mapping each semantic token to its intended
   use case, so a new contributor doesn't have to guess whether
   `feedback-warning` or `feedback-danger` is correct for a given
   situation.
-- Treat a gradient fill as a saturation-ceiling decision, not a free
-  visual upgrade: a gradient between two adjacent-hue ramp steps (never
-  two arbitrary hex values) reads as warm/energetic and earns its place
-  on a register where that warmth is the point (`09-component-design`'s
-  Button Personality model — dating, wellness, social, lifestyle); it
-  actively works against a quiet/clinical register the same way an
-  uncapped saturation ceiling would.
+- Treat a gradient fill as a chroma-ceiling decision, not a free
+  visual upgrade: a gradient between two adjacent-hue ramp steps that
+  the selected direction's hue relationship actually supports (never
+  two arbitrary hex values, and never a default `blue→purple` or
+  `purple→pink`, per §3.14) reads as warm/energetic and earns its
+  place on a register where that warmth is the point
+  (`09-component-design`'s Button Personality model — dating, wellness,
+  social, lifestyle); it actively works against a quiet/clinical
+  register the same way an uncapped chroma ceiling would.
 - Run the Palette Relationship Test (§6.4) as an explicit step before
   calling a palette final, not just when something feels off — the
   failure mode it catches (a palette that would survive a random hue
@@ -322,13 +764,18 @@ one, only for standing in with no relationship to the rest of the set.
 
 ## 8. Anti-patterns
 
+- **Accent-first thinking.** Picking the brand/accent hue before the
+  neutral environment (§3.2) is established, then reverse-fitting a
+  canvas and surfaces around it — inverts the required order and
+  usually produces an environment that only makes sense because the
+  accent was already fixed.
 - **Eyeballed ramps.** Picking 11 shades of blue by feel, resulting in
   visible unevenness — some steps nearly identical, others a big jump.
 - **Hue-only state signaling.** A form field that turns red on error with
   no icon, no text change, nothing but the border color — invisible to
   colorblind users and easy to miss even for users with typical vision.
-- **Brand color everywhere.** Every button, every link, every active
-  state, every icon in full-saturation brand color — no concentration,
+- **Accent color everywhere.** Every button, every link, every active
+  state, every icon in full-chroma accent color — no concentration,
   no hierarchy, reads as loud rather than confident.
 - **Mechanically inverted dark mode.** Light-mode hex values run through
   an automatic invert filter — produces muddy, harsh, or washed-out
@@ -339,16 +786,33 @@ one, only for standing in with no relationship to the rest of the set.
 - **Pure black dark-mode surfaces.** `#000000` backgrounds that cause
   harsh contrast smearing and eye strain against light text — nearly
   every production dark mode uses a near-black (`gray-950`) instead.
-- **Category-association palette.** Choosing navy because "navy = 
-  enterprise" or purple because "purple = AI," with no Color Strategy
-  table (§3) behind it and no check against the Palette Relationship
-  Test (§6.4) — passes a glance, fails as soon as the hue is swapped
-  for another and nothing about the design actually changes.
+- **Category-association palette.** Choosing navy because "navy =
+  enterprise" or purple because "purple = AI," with no Stage 1–4
+  process (§3.2–§3.6) behind it and no check against the Palette
+  Relationship Test (§6.4) — passes a glance, fails as soon as the hue
+  is swapped for another and nothing about the design actually
+  changes.
+- **Directions that are recolors.** Generating "3 distinct directions"
+  that are actually one canvas/tonal/temperature structure with three
+  different accent hues swapped in (§3.5, §6.6) — satisfies the letter
+  of "generate multiple directions" while producing no real
+  alternative to evaluate.
+- **Hallucinated no-context identity.** Answering a bare "give me a
+  color palette" with a confident, fully-realized industry identity
+  (fintech navy, AI-startup violet, luxury gold) instead of either
+  asking for context or handing back the explicit versatile baseline
+  (§3.10) — the confidence is unearned when no product context was
+  ever given.
 - **Undocumented atmospheric effect.** A gradient or glow shipped with
   no recorded purpose, color stops, intensity range, or interaction
   behavior (§7) — impossible for anyone downstream to tell whether it's
   intentional or evaluate it for coherence, and impossible to maintain
   consistently across the product.
+- **Default fashionable gradient.** Reaching for `blue → purple` or
+  `purple → pink` because it's a common, attractive pairing, without
+  checking it against the selected direction's actual hue relationship
+  (§3.14) — the atmospheric-effects version of the category-association
+  anti-pattern above.
 - **Penalizing a technique for being common.** Rejecting a dark surface,
   gradient, or glow because it's frequently used elsewhere, rather than
   checking whether *this* instance is executed with a defined role and
@@ -359,6 +823,32 @@ one, only for standing in with no relationship to the rest of the set.
 ---
 
 ## 9. Examples
+
+**Category-shortcut conception (weak):**
+> Prompt: "Design a palette for an AI writing assistant."
+> Response: "Purple/violet, since AI products read as futuristic and
+> intelligent. Canvas: `#0F0A1E`. Accent: `#8B5CF6`."
+> This skips Stage 1–3 entirely — no neutral environment was conceived,
+> no accent strategy was decided, no alternative direction was
+> generated. It would look identical for any other AI product, because
+> nothing about *this* one was actually consulted.
+
+**Staged conception (strong), same prompt:**
+> Stage 1 (Neutral Environment): the product's actual content is dense
+> paragraphs of user-written text, read for long sessions — favors a
+> paper-like, warm-neutral canvas with a compressed tonal range, not an
+> atmospheric dark one, so extended reading doesn't fight eye strain.
+> Stage 2 (Accent Strategy): one low-chroma accent, interactive role
+> only (marks the "AI suggestion" affordance), concentrated — not
+> atmospheric, since the writing surface itself should stay quiet.
+> Stage 3: three directions generated — (A) warm-paper canvas / cool
+> low-chroma accent (temperature contrast), (B) cool-mineral canvas /
+> warm low-chroma accent (temperature contrast, inverted), (C)
+> compressed-neutral canvas / single higher-lightness accent
+> (lightness contrast instead of temperature). (A) selected: best
+> matches long-form reading comfort and gives the AI-suggestion accent
+> a real contrast mechanism to stand on.
+> Only now do actual values get generated (§3.6–§3.7).
 
 **Weak state color usage:**
 > Error state: input border turns from `gray-300` to `red-500`. Nothing
@@ -374,10 +864,10 @@ one, only for standing in with no relationship to the rest of the set.
 > this satisfies.
 
 **Brand concentration done well:**
-> A SaaS dashboard uses `brand-600` in exactly two places on the primary
+> A SaaS dashboard uses `accent-600` in exactly two places on the primary
 > screen: the "Create" primary button and the active state of the current
 > nav item. Everything else — links, icons, secondary buttons — uses
-> neutral grays or a single muted `info` tone. The two brand-colored
+> neutral grays or a single muted `info` tone. The two accent-colored
 > elements are unmistakable at a glance specifically because nothing else
 > on screen competes with them.
 
@@ -385,16 +875,27 @@ one, only for standing in with no relationship to the rest of the set.
 
 ## 10. Checklists
 
-**Before finalizing a palette:**
-- [ ] Color Strategy table answered (§3) — Dominant Field, Tonal Range,
-      Temperature, Chromatic Structure, Accent Strategy, Focal Color,
-      Atmospheric Effects — before values were generated
-- [ ] Any category color association is backed by a product-specific
-      reason, not left as the sole justification (§5)
-- [ ] Palette Relationship Test run (§6.4) — the set doesn't survive a
-      random hue swap unchanged
-- [ ] Ramps generated systematically (HSL steps), not eyeballed
-- [ ] Saturation ceiling chosen deliberately, tied to register
+**Before generating any palette values (Color Conception, §3.1–§3.9):**
+- [ ] Neutral environment established — canvas character, tonal range,
+      temperature relationship, surface relationship (§3.2)
+- [ ] Accent strategy decided — necessity, count, role, chroma, contrast
+      axis, concentration (§3.3)
+- [ ] Any category association is one of at least three total pieces
+      of evidence, never the sole reason (§3.4)
+- [ ] 3–5 genuinely distinct candidate directions generated, unless
+      brand/`design-dna.md` already constrains the direction (§3.5,
+      §6.6) — differing in relationships, not just accent hue
+- [ ] Selected direction's Color Relationship Specification written
+      (§3.6) before any hex/OKLCH value
+- [ ] Multiple candidate value sets generated within the direction and
+      evaluated, not just the first that satisfied the spec (§3.7)
+
+**Before finalizing a palette (systemization):**
+- [ ] Palette Coherence Review's 10 questions answered (§3.11) — a
+      "yes" on the swap-test question sends it back to §3.2–§3.5
+- [ ] Ramps generated systematically (OKLCH preferred, HSL fallback),
+      not eyeballed
+- [ ] Chroma ceiling chosen deliberately, tied to register
 - [ ] State colors (success/warning/danger/info) checked in a
       color-blindness simulator for distinguishability
 - [ ] Dark-mode values tuned by eye per token, not mechanically inverted
@@ -404,14 +905,15 @@ one, only for standing in with no relationship to the rest of the set.
 **Before shipping any color usage:**
 - [ ] Every color resolves through a semantic token (design-tokens §5.1)
 - [ ] No state is signaled by hue alone — icon/shape/text backup present
-- [ ] Brand-saturated color stays roughly within 60-30-10 distribution
+- [ ] Accent-saturated color stays roughly within 60-30-10 distribution
       outside of dedicated brand moments
 - [ ] Text/background contrast passes WCAG AA at minimum (see
       accessibility-specialist)
 - [ ] Every gradient/glow/blur effect has an Atmospheric Effects
       Specification (§7) — purpose, location, stops, intensity, scale,
       blur/transition, surface/typography interaction, responsive
-      behavior
+      behavior — and its hue relationship traces to the selected
+      direction (§3.14), not a default fashionable pairing
 
 ---
 
@@ -419,14 +921,16 @@ one, only for standing in with no relationship to the rest of the set.
 
 | Category | 1 (fail) | 5 (pass) |
 |---|---|---|
-| Ramp evenness | Visibly uneven, eyeballed steps | Systematically generated, perceptually even ramp |
+| Conception rigor | Palette invented directly from a category adjective or the first familiar hue that came to mind, no environment/accent staging | Full Stage 1–5 process run (§3.2–§3.7); Palette Coherence Review (§3.11) passed before ramp generation |
+| Direction diversity | "3 directions" that are one structure with three accent swaps | Candidate directions differ in canvas, tonal range, temperature, or contrast model (§3.5, §6.6) |
+| Ramp evenness | Visibly uneven, eyeballed steps | Systematically generated, perceptually even ramp (OKLCH preferred) |
 | State distinguishability | Hue-only signaling | Color + icon/shape/text redundancy on every state |
-| Brand concentration | Saturated color everywhere | Concentrated in the ~10% highest-stakes moments |
+| Accent concentration | Saturated color everywhere | Concentrated in the ~10% highest-stakes moments |
 | Dark mode quality | Naive inversion, harsh/muddy | Deliberately tuned per token, comfortable to view |
 | Accessibility | Some pairs fail contrast | 100% of text/background pairs pass WCAG AA |
-| Register fit | Saturation/hue mismatched to product feel | Palette saturation and hue clearly support the register |
+| Register fit | Chroma/hue mismatched to product feel | Palette chroma and hue clearly support the register |
 | Palette coherence | Passes the Palette Relationship Test's failure condition — swap a hue, nothing breaks | Fails to swap cleanly; relationships are real and product-specific (§6.4) |
-| Atmospheric effect discipline | Gradient/glow present with no recorded purpose or spec | Every atmospheric effect has a §7 Specification and a defined role |
+| Atmospheric effect discipline | Gradient/glow present with no recorded purpose or spec, or a default blue→purple/purple→pink pairing | Every atmospheric effect has a §7 Specification, a defined role, and a hue relationship derived from the selected direction (§3.14) |
 
 ---
 
@@ -434,6 +938,10 @@ one, only for standing in with no relationship to the rest of the set.
 
 - WCAG 2.1/2.2 color contrast requirements — enforced floor, see
   `30-accessibility-specialist`.
+- OKLCH color space — perceptually uniform lightness/chroma/hue;
+  `oklch.com` for interactive exploration, `culori` or `colorjs.io` for
+  programmatic ramp generation. This skill's preferred working space,
+  per §3.8.
 - Material Design 3 color system (HCT color space, tonal palettes) — see
   `references/material3.md`.
 - Refactoring UI (Wathan & Schoger) — practical palette-building
@@ -443,8 +951,9 @@ one, only for standing in with no relationship to the rest of the set.
 - `63-design-territories` §5.4, `64-ai-aesthetic-detector` §4.1 — the
   Intentional vs. Generic Application test that a territory's or a
   shipped surface's expressive/material color use is checked against;
-  this skill is where the underlying Color Strategy and Atmospheric
-  Effects Specification actually get written down.
+  this skill is where the underlying Color Conception (§3), Color
+  Relationship Specification, and Atmospheric Effects Specification
+  actually get written down.
 
 ---
 
