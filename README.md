@@ -66,7 +66,7 @@ review skill; tokens before raw values; Server Components first, etc.).
 
 ## Commands
 
-Fourteen guided slash commands. `/experience-design` is the Product
+Sixteen guided slash commands. `/experience-design` is the Product
 Thinking orchestration layer (`CLAUDE.md` §0) made directly invocable —
 journey, category-aware experience model, section-job map, hero shape,
 show-don't-tell audit, and the experience-level critique, all before
@@ -110,6 +110,8 @@ impressive.
 | `/aesthetic-gate` | Full pre-release sign-off on any production surface, after `design-review` | Runs the 31-section launch gate — product correctness, navigation/footer decisions, section-by-section justification, anti-generic/anti-template checks, copy-integrity checks, component/hierarchy/typography/color/layout/motion/responsive/accessibility/engineering/security/performance/conversion/SEO checks, browser + interaction verification, a storytelling surface check (scroll-driven pages: Scroll Frame Test, Boredom Test, narrative density), award-caliber review (dispatching `apple-judge` + `awwwards-judge` in parallel, blind to each other), `design-review`, `ux-review`, and multi-judge reconciliation — each scored `PASS`/`FAIL`/`BLOCKED`/`N/A` with required evidence, iterated until every blocking gate clears |
 | `/case-study` | A large/complex site, for `website-case-study` | Runs Phase 1/2 once, then parallelizes Phase 3's independent lenses (visual, motion, technical, narrative/psychology) across agents instead of one long serial pass |
 | `/reference-build` | A brief that names specific reference sites to build "in the spirit of," never to clone | `website-case-study` per reference → Reference Synthesis (`reference-synthesis.md`) → `/experience-design` (journey informed by reference Experience-Arc comparanda) → `design-territories` (§5.3's Category Default Analysis seeded from real observed references; Evidence Binding may cite only Level-3 principles from the synthesis, never a bare reference name) → normal build chain → a pre-`/aesthetic-gate` craft-parity + non-copying structural check against the references → `/aesthetic-gate` |
+| `/inspiration-add` | Adding design references (URLs or screenshots) to a reusable, persistent library | Observation Capability Check → per-reference analysis across eight observable dimensions (layout, typography, color, geometry, surface, imagery, motion, hierarchy — `--deep` runs the full `website-case-study`) → partial per-dimension preferences (`like`/`dislike`/`use-only`/`ignore`) → taxonomy tags → `card.md` per source → `inspiration-index.sh build`. Writes to `~/.claude/sudo-designer/inspiration/` by default (`--project` / `--bundled` for the other tiers) |
+| `/inspiration-search` | Pulling relevant references from the library before designing a screen | Task Profile from the product's own docs → `inspiration-index.sh search` (returns only matches, never the catalog) → one role per retrieved source, conflicts resolved deliberately not averaged, preferences enforced → writes `inspiration-brief.md` (Approved Principles are the only reference-derived Evidence-Binding citations `design-dna.md` may use) → handed to the implementation agent explicitly |
 | `/reimagine` | Redesigning/rebuilding an existing product you own, for `reimagine` | Parallelizes the diagnosis phase's five independent lenses (design, code, accessibility, performance, SEO) across agents, reconciles into a Keep/Rebuild/Remove triage, then hands Rebuild items to the normal chain |
 | `/improve-animations` | Auditing existing motion code across a codebase and turning findings into executable fix plans | Recon once → fans out up to 8 category audits (citing `motion-craft`/`apple-fluid-motion`/`motion-opportunity-audit` for values rather than re-deriving them) → vets every finding at its real `file:line` → user selects which become plans → writes self-contained `plans/NNN-slug.md` files a separate, weaker executor can run; optional `execute`/`reconcile` sub-commands |
 | `/immersive-site` | A project where cinematic, scroll-driven, spatial, or 3D treatment might be warranted — undecided | `business-context.md` → `immersive-experience` (Immersion Level 0-5 selection, §6.1, never defaults to 5) → hands off to `/landing-page`/`/marketing-site`/`/dashboard` for the underlying build, with immersive skills layered on conditionally by level → `/immersive-gate` at Level 2+ |
@@ -231,11 +233,11 @@ task routes through:
 ```
 sudo-designer/
 ├── .claude-plugin/
-│   ├── plugin.json          # plugin manifest — 65 skills + 13 commands + 10 agents registered
+│   ├── plugin.json          # plugin manifest — 65 skills + 16 commands + 10 agents registered
 │   └── marketplace.json     # local marketplace catalog
 ├── CLAUDE.md                 # global operating rules + Product Thinking orchestration layer (§0) + skill routing table
 ├── README.md                 # this file
-├── commands/                 # 14 guided slash commands
+├── commands/                 # 16 guided slash commands
 │   ├── experience-design.md  # Product Thinking orchestration layer, standalone or as Phase 0
 │   ├── landing-page.md
 │   ├── marketing-site.md
@@ -248,7 +250,10 @@ sudo-designer/
 │   ├── reimagine.md          # parallelizes reimagine's 5-lens diagnosis phase
 │   ├── improve-animations.md # audits motion code, writes executable fix plans to plans/
 │   ├── immersive-site.md     # selects Immersion Level 0-5, routes conditionally
-│   └── immersive-gate.md     # Level 2+ front matter around /aesthetic-gate, not a second gate
+│   ├── immersive-gate.md     # Level 2+ front matter around /aesthetic-gate, not a second gate
+│   ├── reference-build.md    # brief that names reference sites — study, synthesize, hand off
+│   ├── inspiration-add.md    # ingest URLs/screenshots into the persistent inspiration library
+│   └── inspiration-search.md # retrieve relevant references → inspiration-brief.md
 ├── agents/                   # 10 subagents (spec writer + design/code review + aesthetic judges)
 │   ├── architect.md
 │   ├── architecture-critic.md
@@ -271,15 +276,24 @@ sudo-designer/
 │   ├── design-territories-template.md
 │   ├── design-dna-template.md
 │   ├── client-narrative-template.md   # optional — paying-client engagements only
-│   └── reference-synthesis-template.md # optional — /reference-build only
+│   ├── reference-synthesis-template.md # optional — /reference-build only
+│   ├── inspiration-source-template.md  # per-reference: source/observations/implications/preferences
+│   ├── inspiration-card-template.md    # the retrieval unit — YAML front-matter schema
+│   └── inspiration-brief-template.md   # the per-task consumption contract
 ├── business/                   # prose reference behind business-context-template.md
 │   ├── business-context.md
 │   ├── product-invariants.md
 │   └── success-metrics.md
 ├── checklists/                # cross-cutting checklists (span multiple skills)
 │   └── award-winning-launch-checklist.md
+├── docs/                       # architecture notes for maintainers
+│   └── inspiration-library-architecture.md
 ├── validators/                 # executable deterministic checks (heavier prompts graduate here)
-│   └── token-scan.sh          # runnable counterpart to prompts/token-leak-audit.md, CI-gateable
+│   ├── token-scan.sh          # runnable counterpart to prompts/token-leak-audit.md, CI-gateable
+│   ├── design-dna-gate.sh     # PreToolUse — blocks UI writes with no design-dna.md
+│   ├── slop-scan.sh           # PostToolUse — reports generic-aesthetic cluster co-occurrence
+│   ├── specificity-scan.sh    # PostToolUse — resolves design-dna.md Evidence Binding citations
+│   └── inspiration-index.sh   # build/search/validate the inspiration library index
 ├── prompts/                   # single-shot spot-check prompts (lighter than commands/)
 │   ├── grayscale-hierarchy-test.md
 │   ├── awwwards-critique.md
@@ -292,10 +306,13 @@ sudo-designer/
 │   ├── material3.md
 │   ├── nng.md
 │   ├── anti-patterns.md      # cross-cutting index of all 65 skills' §8 sections
-│   ├── inspiration/          # raw references studied by website-case-study
-│   │   └── <reference-name>/
-│   │       ├── reference.md  # (or the source asset itself, when saveable)
-│   │       └── analysis.md
+│   ├── inspiration/          # the inspiration library — bundled seed tier (also: ~/.claude/sudo-designer/inspiration/)
+│   │   ├── _index/           #   taxonomy.md (controlled vocab) + built index.json / tags.json
+│   │   └── <source-slug>/
+│   │       ├── source.md · observations.md · implications.md · preferences.md
+│   │       ├── card.md       #   the retrieval unit (YAML front-matter → index)
+│   │       ├── screenshots/  #   captured or uploaded — the durable evidence
+│   │       └── analysis.md   #   only when studied with --deep / website-case-study
 │   └── knowledge/            # imported third-party craft knowledge (MIT) — ADVISORY
 │       ├── README.md         #   the patterns/ vs knowledge/ distinction
 │       ├── ATTRIBUTION.md    #   sources, licenses, and what was deliberately NOT imported
@@ -424,7 +441,21 @@ sudo-designer/
   (a screenshot, a site, a provided asset) that a `39-website-case-
   study` run studied, one subdirectory per reference, kept separate
   from the *interpreted* output in `patterns/` (§5 of the skill's own
-  process: reference → observation → principle → pattern).
+  process: reference → observation → principle → pattern). It is also
+  the **bundled seed tier** of the inspiration library
+  (`/inspiration-add`, `/inspiration-search`,
+  `docs/inspiration-library-architecture.md`): the same directory shape,
+  now with a `card.md` retrieval unit per source, an `_index/` with the
+  controlled tag taxonomy and the built query index, and two further
+  tiers a query merges in — the persistent user library at
+  `~/.claude/sudo-designer/inspiration/` and an optional per-project
+  `inspiration/`. Per-dimension preferences (`like`/`dislike`/
+  `use-only`/`ignore`) recorded at ingest are enforced by the index, so
+  a reference the user only likes one aspect of cannot influence any
+  other; retrieval returns only task-relevant sources and writes
+  `inspiration-brief.md`, whose Approved Principles are the only
+  reference-derived citations `design-dna.md`'s Evidence Binding table
+  may use.
   `references/knowledge/` is a fourth kind — imported third-party craft
   knowledge from `ui-ux-pro-max` (MIT), held **advisory and
   subordinate** at tier 5 of CLAUDE.md §7's Knowledge Layer Priority.

@@ -211,6 +211,8 @@ Do not apply every skill to every task. Route by task shape.
 | Cinematic marketing, scroll-driven storytelling, spatial/interactive experience, or "immersive"/"Awwwards-level" ambition for a surface — before any of it gets built | immersive-experience, first — selects an explicit Immersion Level (0-5, §1.3) and routes conditionally to the rows below; never defaults to Level 5 |
 | A camera moving through real 3D space, GPU-driven particles, or interactive lighting/material response is genuinely needed — not "make this feel more premium" | webgl-3d, after art-director establishes the register and immersive-experience's Level selection reaches 5 — first check webgl-3d §6.1's Medium Ladder for whether CSS/SVG/Canvas2D already delivers the effect; only climb to this skill once that's ruled out |
 | Studying a competitor/inspiration site for reusable lessons | website-case-study, standalone — applies the relevant lenses above (typography, color-system, motion-principles, accessibility-specialist, awwwards-judge, etc.) outward at a site you didn't build |
+| Adding design references (URLs or screenshots) to a reusable, persistent library for later use | `/inspiration-add` (§1.7) — analyzes each reference once across eight observable dimensions, records partial per-dimension preferences, tags and indexes it; never re-analyzed per task. `--deep` runs the full `website-case-study` |
+| Before designing a screen — pulling relevant references from the inspiration library | `/inspiration-search` (§1.7) — task profile → retrieve only matching references (never the whole library) → `inspiration-brief.md` (roles assigned, conflicts resolved deliberately, preferences enforced); the implementation agent is handed this file explicitly. Runs standalone or inside `/experience-design` Phase 0 |
 | Redesigning/rebuilding an existing product you own (a live site, a running app, an inherited codebase) | reimagine, first — diagnose with design-review/code-review/accessibility-specialist/performance-audit/seo, triage every surface Keep/Rebuild/Remove, then route whatever's Rebuild through the matching row above, full chain, no lighter bar for having existed before |
 | Implementing against a specific framework — including one with no skill of its own (SwiftUI, Flutter, Jetpack Compose, Three.js, Angular, Laravel, WPF/WinUI/Avalonia/Uno/UWP, JavaFX) | the matching engineering row above, then `references/knowledge/stacks/<stack>.csv` for framework-specific guidance — advisory, consulted during Implementation only, never during art direction (§1.5) |
 | Choosing, pairing, or shipping a typeface | typography decides the pairing from the product's register → `references/knowledge/fonts/google-fonts.csv` for family metadata (axes, subsets, weights) → **`references/knowledge/fonts/google-font-licenses.json` to resolve the license before it ships**, per asset-management. Never pick the family from the catalog and reason backwards. |
@@ -582,6 +584,66 @@ case-study-derived intelligence are not suspended for this command —
 they are the entire reason it's safe to name real competitor or
 inspiration sites in a brief at all. A reference is evidence a decision
 can point at; it is never itself the decision.
+
+### 1.7 The inspiration library is retrieved, preference-filtered, and never averaged
+
+`/reference-build` (§1.6) handles a brief that names its own references.
+The inspiration library handles the other direction: references
+accumulated over time, across projects, and pulled back only where a
+later task makes them relevant. `commands/inspiration-add.md` and
+`commands/inspiration-search.md` run it; `docs/inspiration-library-
+architecture.md` is the full spec.
+
+**It reuses the existing engine.** `/inspiration-add` analyzes each URL
+and each screenshot through `39-website-case-study`'s lenses and
+Observation Capability Check — lighter by default (eight observable
+dimensions: layout, typography, color, geometry, surface, imagery,
+motion, hierarchy), or the full case study with `--deep`. `/case-study`
+and `/reference-build` also emit a library card (Phase 2 wiring).
+Nothing here changes `39-website-case-study` §7's Non-Copying Rule or
+§7's tier-3 status — it operationalizes them.
+
+**Three storage tiers**, merged at retrieval, ranked project > user >
+bundled:
+
+- bundled seed — `${CLAUDE_PLUGIN_ROOT}/references/inspiration/` (ships
+  with the plugin, read-only in normal use)
+- user library — `~/.claude/sudo-designer/inspiration/` (the persistent
+  personal library; `/inspiration-add`'s default target; survives
+  plugin updates)
+- project overlay — `<project>/inspiration/` (optional, `--project`)
+
+**Partial preferences are structural, not advisory.** Each reference
+carries a per-dimension preference — `like` / `neutral` / `dislike` /
+`use-only` / `ignore`. `use-only` on any dimension makes every other
+dimension of that reference non-retrievable; `dislike` dimensions
+auto-populate the brief's Rejected Principles. "I only like the nav in
+screenshot 1" is then enforced by the index, not by memory — no other
+aspect of screenshot 1 can reach a generated design.
+
+**Retrieval is scoped and roles are singular.** `/inspiration-search`
+builds a Task Profile from the product's own documents (never from a
+reference), queries `validators/inspiration-index.sh` (which returns
+only matches — the catalog is never loaded into context), and writes
+`inspiration-brief.md`. Each retrieved source gets **exactly one role**;
+conflicts between a sparse reference and a dense one are resolved *for
+this product* with a stated reason, never blended into an averaged
+style — the same failure `64-ai-aesthetic-detector` exists to catch,
+arriving through the research door.
+
+**The brief is the consumption contract**, tier-3 advisory (§7), written
+next to `experience-model.md` / `design-dna.md`. Its **Approved
+Principles** — Level 3 principles, each with a `principle-id` and a
+trace to a `card.md` / `observations.md` — are the *only*
+reference-derived rows `design-dna.md`'s Evidence Binding table
+(`63-design-territories` §5.2) may cite; a raw observation or a bare
+"reference X" citation is rejected exactly as it is for
+`/reference-build`. The implementation agent is handed the brief's path
+explicitly — inspiration never reaches implementation as conversation
+memory. Traceability runs source → observations → retrieval match →
+brief principle → `design-dna.md` row → code annotation
+(`<!-- inspiration: <slug>#<principle-id> -->`), each hop a file that
+greps.
 
 ## 2. Non-negotiables
 

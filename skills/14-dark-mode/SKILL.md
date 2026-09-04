@@ -130,6 +130,19 @@ neon, or low-contrast?
 - Keep a slightly warm or cool tint (not pure neutral gray) in dark
   surfaces if the brand has a hue lean, for consistency with the light
   theme's character.
+- When a gradient sits against a dark canvas (hero wash, card surface,
+  active-state fill), interpolate it in OKLCH — `linear-gradient(in
+  oklch, …)` — not the browser-default sRGB. sRGB routes the midpoint
+  through a desaturated gray dead zone that reads far more strongly
+  against dark than against light; OKLCH holds perceptual lightness and
+  chroma across the transition. Endpoints are still adjacent ramp steps
+  (`05-color-system` §7), never two arbitrary hex values.
+- Tint dark-mode ambient shadows with a trace of the brand hue, the same
+  as light mode (`02-design-tokens` §5.5). Against a near-black surface a
+  pure-black shadow is nearly invisible and what little reads looks like
+  grime; a faint brand-hued ambient shadow — with the lightness step
+  doing the real elevation work — keeps the canvas from looking flat and
+  dirty.
 
 ---
 
@@ -149,6 +162,9 @@ neon, or low-contrast?
 - **Shadow-only elevation in dark mode.** Keeping light mode's
   shadow-based elevation system unchanged, where it's barely visible
   against a dark background.
+- **sRGB gradient dead zone.** A gradient against a dark surface left on
+  the browser-default sRGB interpolation, going visibly gray and muddy
+  through its midpoint instead of interpolating in OKLCH.
 
 ---
 
@@ -158,6 +174,9 @@ neon, or low-contrast?
       changes
 - [ ] No pure black surfaces, no pure white primary text
 - [ ] Elevation communicated via lightness steps, shadow secondary
+- [ ] Ambient shadows carry a faint brand-hue tint, not pure black
+- [ ] Gradients against dark surfaces interpolate in OKLCH, endpoints are
+      adjacent ramp steps
 - [ ] Every brand/state color individually checked against dark surfaces
 - [ ] WCAG AA contrast re-verified independently for dark mode
 - [ ] Full real screens reviewed in dark mode, not just isolated

@@ -244,6 +244,34 @@ shadow-lg    → modal, dialog — above an overlay
 shadow-xl    → toast/notification — above everything
 ```
 
+The three notes below are **craft guidance, not enforced values** — no
+validator checks them, and the exact numbers are a register decision
+(`design-philosophy` §3), not a recipe. Components still reference a
+single `shadow-*` token regardless of how the stack is composed.
+
+**Compose each level as a layered shadow, not one drop shadow.** A lone
+`0 4px 12px rgba(0,0,0,0.15)` reads as a hard slab hovering over the
+page. Depth comes from 2–3 stops per level: a tight, near-opaque
+contact shadow (small offset, small blur) for where the element meets
+the surface below, plus a wide, heavily blurred, low-opacity ambient
+shadow for dispersed light. A quiet/premium register keeps every stop
+shallow and low-contrast; a louder register can push the ambient stop
+further.
+
+**Tint shadows toward the brand hue rather than pure black.** Pure-black
+or pure-gray shadows look muddy and cut-out against any surface that
+isn't neutral. Mixing roughly 2–5% of the brand hue into each stop's
+color makes elevation feel part of the same palette. This is a
+qualitative nudge — the test is whether the shadow reads as integrated
+or as dirt, not whether it hits a percentage.
+
+**Map elevation tiers to interaction states, not to taste.** §9's
+shadow-as-decoration anti-pattern covers static misuse; the dynamic
+version is changing elevation arbitrarily on interaction. An element
+rests at one tier, lifts one tier on hover to signal "pickable," and
+drops to a lower or inset/`shadow-none` tier on press to signal
+"pushed" — the movement through the scale mirrors the physical action.
+
 ### 5.6 Border
 
 ```
@@ -412,6 +440,10 @@ levels (none/sm/md/lg/xl)?
 - When a rebrand or theme change happens, the test of a healthy token
   system is that it's achievable by editing the token file alone, with
   zero component code changes.
+- Author each `shadow-*` token as a layered stack (contact stop + ambient
+  stop) with a faint brand-hue tint, and tie any on-interaction elevation
+  change to the state it represents — see §5.5. Craft guidance, not an
+  enforced value; the token still resolves to one reference in components.
 
 ---
 
