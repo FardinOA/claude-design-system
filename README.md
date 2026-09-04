@@ -293,6 +293,7 @@ sudo-designer/
 │   ├── design-dna-gate.sh     # PreToolUse — blocks UI writes with no design-dna.md
 │   ├── slop-scan.sh           # PostToolUse — reports generic-aesthetic cluster co-occurrence
 │   ├── specificity-scan.sh    # PostToolUse — resolves design-dna.md Evidence Binding citations
+│   ├── example-leakage-guard.sh # PostToolUse — flags design decisions copied from this framework's OWN skill examples (CLAUDE.md §8)
 │   └── inspiration-index.sh   # build/search/validate the inspiration library index
 ├── prompts/                   # single-shot spot-check prompts (lighter than commands/)
 │   ├── grayscale-hierarchy-test.md
@@ -300,6 +301,12 @@ sudo-designer/
 │   ├── token-leak-audit.md
 │   ├── accessibility-quick-check.md
 │   └── color-ramp-generator.md
+├── tests/                     # plugin benchmark suite — repeated/varied runs, not unit tests
+│   ├── README.md              # how to run a benchmark pass (fresh session per run)
+│   ├── expected-behaviors.md  # PASS/FAIL rubric per test
+│   ├── benchmark-prompts/     # 10 prompts: zero-context, product-type variation,
+│   │                          #   gradients-allowed, inspiration on/off, repetition, blind-swap
+│   └── logs/                  # dated run logs — tracks convergence rate over time
 ├── references/                 # condensed notes on external authorities
 │   ├── refactoring-ui.md
 │   ├── apple-hig.md

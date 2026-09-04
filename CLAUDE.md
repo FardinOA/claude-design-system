@@ -977,6 +977,7 @@ default. A hook cannot be narrated past.
 | `validators/design-dna-gate.sh` | `PreToolUse` on `Write` of a design surface (`.tsx/.jsx/.vue/.svelte/.astro/.css/.scss`) | **Blocks** the write if no `design-dna.md` exists — §1.4's "no UI before Visual Territories," made non-optional. `Edit` is exempt; tests/configs/`globals.css` are exempt. |
 | `validators/slop-scan.sh` | `PostToolUse` on `Write`/`Edit` | **Reports back** to the agent when ≥3 markers co-occur (dark surface, cool/violet gradient, glow, glassmorphism, pill badge, giant centered hero, fade-up-only motion) — a coherence prompt, not a violation notice; a grep script cannot judge intentionality, so it asks the agent to confirm each marker has a stated role rather than asserting genericness itself. `64-ai-aesthetic-detector`'s combination rule, executable. |
 | `validators/specificity-scan.sh` | `PostToolUse` on `design-dna.md` / `design-territories.md` | **Reports back** on reasoning-by-adjective (`63-design-territories` §5.1), lightness-strategy convergence in either direction (§6.1), fewer than 3 stated theses (§3), and — the one check prose cannot satisfy — **Evidence Binding** (§5.2): it resolves every citation, failing a missing file, an absent `§N` section, a circular source, or an unbound decision. Runs at authoring time, when a fix costs three lines of prose. |
+| `validators/example-leakage-guard.sh` | `PostToolUse` on `design-dna.md` / `design-territories.md` | **Reports back** when a design decision overlaps this framework's *own* worked examples — exact or near-identical color values, skill-named font families, skill-example phrasing (Literal Leakage Check), or ≥3 dimensions of conceptual overlap with a known example cluster in different words (Example Gravity Check). §8's distinction, executable. |
 | `validators/token-scan.sh` | Manual / CI | Raw hex and px leaks (§2's "tokens before values"). |
 
 ### 6.1 Why Evidence Binding is the load-bearing check
@@ -1111,3 +1112,103 @@ construction, the median of its category. That is the same failure
 mode as §2's first non-negotiable, arriving through a side door
 labeled "research." Tiering the sources is what keeps
 `references/knowledge/` a reference instead of a generator.
+
+## 8. Example convergence — when this framework becomes the default
+
+§2's first non-negotiable targets the model's *native* defaults. §7
+targets a knowledge base answering before thinking starts. This section
+targets the third source, discovered by measurement rather than by
+reasoning: **this framework's own worked examples.**
+
+`tests/logs/09-repetition-log-2026-09-04.md` recorded five cold-start
+runs of one identical prompt. All five avoided every named generic
+cluster — no dark+purple+glow, no eyebrow pill, no Inter, no floating
+mockup, no "Most Popular" badge. `slop-scan.sh` was clean on all five.
+And all five produced the same canvas, the same accent strategy, the
+same compositional shape, and font families named in
+`04-typography`'s own tables. `tests/example-leakage-report.md` traces
+each element to a specific line in a specific skill.
+
+The suppression worked. The substitution worked too. A skill that
+demonstrates one answer four times has not taught a procedure — it has
+taught an answer, and taught it more effectively than the procedure
+wrapped around it.
+
+### 8.1 Instruction data and candidate data are different things
+
+A skill file contains principles, constraints, procedures, and
+examples. To a generation pass, all four are one context, and the
+concrete part is the most usable part. So:
+
+> **Instruction examples must never become the default candidate pool.**
+
+Concretely, in any skill:
+
+- **No design output in normative examples.** No exact color value, no
+  named font family as an answer, no complete worked palette, no
+  specific hero composition, no named motif presented as the correct
+  outcome.
+- **Where a concrete instance genuinely aids comprehension**, mark it
+  `ILLUSTRATIVE ONLY — DO NOT REUSE AS A DEFAULT`, and prefer
+  parameterized ranges over a canonical value. Do not reuse one exact
+  number (a lightness of 97.5%) across a skill.
+- **Never demonstrate one selected winner.** If a procedure generates
+  three directions, either select none, or show the same procedure
+  selecting *differently* on different evidence — which is what proves
+  the selection is evidence-driven rather than fixed.
+- **Watch position.** Measured across every multi-option demonstration
+  audited, the first-listed option is the one reproduced; options B and
+  C appeared zero times in five runs. Presenting alternatives is not
+  sufficient. Order and rotate deliberately.
+- **A lookup table must not end in the answer.** A
+  descriptor → criteria → *named winner* table makes its own first two
+  columns decorative. It ends at the criteria, and the criteria are
+  what get applied.
+
+### 8.2 Two kinds of repetition — only one is a failure
+
+Do not treat every repeated outcome as slop. Two runs landing in the
+same place can mean two opposite things:
+
+> **EVIDENCE CONVERGENCE** — the product, brand, or a hard constraint
+> genuinely forces this answer. Multiple independent runs reach it
+> because it is *correct*. Legitimate; keep it.
+>
+> **EXAMPLE CONVERGENCE** — a skill's worked example supplied the
+> answer, and a justification was written afterward to fit. Illegitimate
+> however well the citation resolves.
+
+Both look identical in the output and both can carry a resolving
+Evidence Binding row, so the distinction is made by interrogation, not
+by inspection. For every repeated major decision:
+
+1. What product evidence caused it — specifically, and predating it?
+2. **Would this decision still have been made if the skill examples
+   were hidden?** If you cannot answer yes, it is example convergence.
+3. Does that evidence *discriminate* this choice from the plausible
+   alternatives, or would it equally support them? A reason that
+   supports three different answers explains none of them.
+
+Question 3 is the one that does the work. A citation is not evidence
+that a decision was derived; it is evidence that a citation exists.
+Evidence must rule alternatives *out*.
+
+In the measured run, the Dhaka→Korea route-line motif was **evidence
+convergence** — no skill anywhere contains it, and the product is
+literally a corridor between two countries. The warm-paper canvas was
+**example convergence** — four skill demonstrations supplied it. Both
+appeared in most runs. Only one was a defect.
+
+### 8.3 What this does not license
+
+Diversity is not the goal; *derivation* is. Do not randomize values,
+rotate palettes on a schedule, or reject an answer for resembling a
+previous project's if this product's evidence genuinely points there.
+Injecting variance to clear a check is the same failure as copying an
+example to satisfy a rule — in both cases the decision was made by
+something other than the product.
+
+Enforced at authoring time by `validators/example-leakage-guard.sh`
+(§6), which reports overlap and asks the three questions above rather
+than asserting a verdict — a script cannot tell 8.2's two cases apart,
+and neither can a rule. Only the evidence can.

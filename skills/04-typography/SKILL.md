@@ -122,9 +122,10 @@ traps." Those exact descriptors are the query. They narrow
 typographic knowledge of those specific candidates then confirms or
 rejects against the finer anatomy the descriptor named (§5A.2 — the CSV
 tags category and era, not stroke contrast or ink traps by string match).
-The output is a real, catalog-backed family name (Space Grotesk, Chivo,
-Fraunces, Newsreader, Instrument Serif, Bricolage Grotesque, …), not a
-name recalled from training on "safe font" alone. If no descriptor exists
+The output is a real, catalog-backed family name — one the query
+returned and whose anatomy you verified — not a name recalled from
+training on "safe font" alone, and not a name recalled from this
+skill's own pages (§5A.2's quarantine rule). If no descriptor exists
 yet because no inspiration ran, the
 descriptor is derived from `design-philosophy` §3's register *first*,
 written down, and *then* used as the query — the sequence is always
@@ -306,17 +307,34 @@ naming one. A candidate that passes the CSV filter but doesn't actually
 carry the finer anatomy claimed is not a match — recheck it rather than
 asserting the CSV proves more than it tags.
 
-Worked mappings (CSV narrows the field, anatomy knowledge picks the
-match):
+Worked mappings — **descriptor → CSV filter → the anatomy you must then
+verify by eye**. This table deliberately ends at *what to check*, not at
+a family name. A third column naming winners would make the first two
+columns decorative: the query would never actually run, and the same
+handful of families would ship on every project regardless of descriptor
+(this is not hypothetical — it was measured; see
+`tests/example-leakage-report.md` §B2).
 
-| Descriptor phrase | CSV filter (narrows candidates) | Anatomy-confirmed match |
+| Descriptor phrase | CSV filter (narrows candidates) | Anatomy to verify on each candidate before naming one |
 |---|---|---|
-| "geometric grotesque, low stroke contrast, industrial coldness" | `Category = Sans Serif` ∧ `Keywords ⊇ {geometric, grotesque}` | Space Grotesk (monolinear geometric grotesque), Chivo (slab-adjacent grotesque), Bricolage Grotesque |
-| "high-contrast transitional serif" | `Category = Serif` ∧ `Keywords ⊇ {transitional}` | Newsreader, Source Serif 4 |
-| "ink-trapped / editorial display serif" | `Category = Serif` ∧ `Keywords ⊇ {editorial, transitional, didone}` ∧ has `Variable Axes` | Fraunces (opsz + SOFT + WONK axes give literal ink-trap/softness control), Instrument Serif |
-| "humanist sans, tall x-height, open apertures" | `Category = Sans Serif` ∧ `Keywords ⊇ {humanist}` | Instrument Sans, Hanken Grotesk, Figtree |
-| "branded technical mono for metadata" | `Category = Monospace` | IBM Plex Mono, Space Mono, Martian Mono |
-| "warm oldstyle serif for long reading" | `Category = Serif` ∧ `Keywords ⊇ {oldstyle}` | Lora, Spectral |
+| "geometric grotesque, low stroke contrast, industrial coldness" | `Category = Sans Serif` ∧ `Keywords ⊇ {geometric, grotesque}` | Monolinear stroke (near-zero thick/thin variation); closed or near-closed apertures; horizontal/vertical terminal cuts; circular rather than humanist `o` |
+| "high-contrast transitional serif" | `Category = Serif` ∧ `Keywords ⊇ {transitional}` | Pronounced thick/thin ratio; vertical or near-vertical stress axis; bracketed serifs; does the contrast survive at your smallest display size? |
+| "ink-trapped / editorial display serif" | `Category = Serif` ∧ `Keywords ⊇ {editorial, transitional, didone}` ∧ has `Variable Axes` | Actual ink traps at joins (not just sharp serifs); an `opsz` axis, or a display cut distinct from the text cut; behavior at 12px vs 96px |
+| "humanist sans, tall x-height, open apertures" | `Category = Sans Serif` ∧ `Keywords ⊇ {humanist}` | x-height ÷ cap-height ≥ ~0.72; genuinely open `a`/`c`/`e`/`s` apertures; calligraphic stress remnant; distinguishable `Il1` |
+| "branded technical mono for metadata" | `Category = Monospace` | Disambiguated `0O`/`Il1`; consistent advance width with the text face's rhythm; does it read as deliberate rather than as leftover code styling? |
+| "warm oldstyle serif for long reading" | `Category = Serif` ∧ `Keywords ⊇ {oldstyle}` | Diagonal stress axis; modest contrast; generous x-height for the measure you're setting; test at your actual body size and line length, not at display size |
+
+Run the query. Do not answer from recall — a family you can name without
+querying is a family you know because it is popular, which is the one
+property §5A.1 says must not decide this.
+
+**On naming families in this skill.** Specific families appear in this
+document only as scattered illustrations of an anatomical property, never
+as a per-descriptor answer set, and they are **quarantined from candidate
+generation**: a family is a valid candidate because *your query returned
+it and you verified its anatomy*, never because this skill mentioned it.
+If your shortlist is composed of families named in this file, that is the
+signal you skipped the query.
 
 Prefer families with `Variable Axes` when the design needs a wide weight
 range or optical sizing (`opsz`). Do **not** sort by `Popularity Rank`
@@ -324,7 +342,9 @@ and take the top — that path leads straight back to Inter. Popularity is
 a tiebreaker between two anatomically valid candidates, nothing more.
 
 The result of this step is 2–4 candidate families per role, each with the
-CSV row that narrowed it and the anatomical property that confirmed it.
+CSV row that narrowed it and the anatomical property you verified.
+Record the rejected candidates too: a shortlist with no rejections is a
+recalled answer wearing a query's clothes.
 
 ### 5A.3 The two-family architecture and its functional split
 

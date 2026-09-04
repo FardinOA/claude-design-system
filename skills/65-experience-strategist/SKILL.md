@@ -248,7 +248,19 @@ This is a *model* to adapt, not a fixed 10-step sequence every product
 must contain — a product with no real objections doesn't need an
 objection-handling beat; a product whose whole value is instantly
 obvious on sight may compress orient/relevance/curiosity into the hero
-itself. Map this journey against *this* product's actual argument
+itself.
+
+**Adaptation is not optional, and reproducing this order is the common
+failure.** Measured across cold-start runs, every one returned sections
+in roughly this printed order (`tests/example-leakage-report.md` §C3) —
+which is what a *template* looks like, even when the template is a
+journey rather than a section list. Some ordering overlap is legitimate:
+a cold visitor genuinely does need to understand before they can be
+convinced. What is not legitimate is arriving at the order by copying
+this block. Before accepting a sequence, name at least one beat this
+product drops, compresses, reorders, or repeats — and why. If nothing
+changes from the printed model, you have not yet mapped *this* product's
+argument. Map this journey against *this* product's actual argument
 (`11-landing-page-design`'s Core Argument, if this is a landing page),
 then assign one job per section from:
 
