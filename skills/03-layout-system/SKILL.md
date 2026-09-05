@@ -219,16 +219,48 @@ content need to say, and in what order does it need to say it?)
 
 ### 6.2 "Should this layout be centered/symmetric or asymmetric?"
 
+**Neither is the default.** An earlier version of this tree routed
+everything that wasn't "formal/institutional" to asymmetric, which
+produced off-center-focal-point compositions on essentially every
+product — the mirror image of the centered-template slop it was written
+to prevent, and just as uniform (measured: 5/5 runs,
+`tests/example-leakage-report.md` §B3). Both answers must be *reached*,
+not defaulted to.
+
+Answer these three about the content, then decide:
+
 ```
-Does the emotional register (design-philosophy §3) call for calm,
-formal, institutional trust (e.g., legal, enterprise procurement,
-government)?
-├─ Yes → Centered/symmetric is a legitimate deliberate choice. Use it
-│        with generous whitespace to keep it from feeling static/boring.
-└─ No  → Default to asymmetric weighted composition. Identify the
-         single focal point, position it off-center (~⅓ across), and
-         balance it with a differently-weighted secondary element.
+1. How many things compete for first attention in this section?
+   One → either composition works; the decision is made by Q2/Q3.
+   Two or more of genuinely different weight → asymmetric can
+     encode that ranking spatially.
+   Two or more of genuinely EQUAL weight (a comparison, a set of
+     peers, a choice between options) → symmetric encodes the
+     equality honestly; asymmetry would imply a ranking that
+     doesn't exist.
+
+2. Does the content have a natural reading direction or sequence?
+   Yes (a flow, a before/after, a progression) → composition should
+     carry it; that usually means asymmetric, and it means the
+     axis is chosen by the sequence, not by a ⅓ convention.
+   No (a single statement, a stable set) → symmetric is the honest
+     shape, and doesn't need apologising for.
+
+3. What does the surrounding page already do?
+   If every section resolves the same way, the page has one gesture
+     repeated, whatever that gesture is. Vary by section job
+     (`layout-system` §3's "Every Recurring Section Is a Decision").
 ```
+
+Then state the choice and what in the content decided it. "Asymmetric
+because centered feels templated" is not a reason — it's the same
+reasoning that produced the centered template, pointed the other way.
+
+Whichever is chosen, execute it fully: a symmetric composition needs
+generous whitespace and real hierarchy to avoid reading as static; an
+asymmetric one needs a deliberate focal position and a
+differently-weighted counterbalance, not an 8px nudge off-center (§8's
+Fake Asymmetry).
 
 ### 6.3 "How much whitespace does this section need?"
 

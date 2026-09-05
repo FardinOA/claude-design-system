@@ -733,17 +733,18 @@ territory, not three — it fails Decision Tree 6.1 before it ever
 reaches selection.
 
 **Strong (genuine divergence, for a bespoke furniture maker):**
-> **Territory A — "Workshop Ledger":** Warm off-white paper surface,
-> a single accent of oxidized-copper ink, editorial serif type at
-> generous measure, dense annotated product photography (grain visible,
-> tools and offcuts left in frame), minimal chrome, motion limited to
-> deliberate, slow crossfades between photographs — evokes a
-> craftsman's own record book. *Fits:* an audience buying something
-> expensive and permanent wants evidence of hand-craft, not a slick
-> interface. *Risk:* could read as a blog rather than a commerce
-> surface if hierarchy isn't disciplined.
->
-> **Territory B — "Showroom Concrete":** Cool gray concrete-textured
+
+> ⚠️ **ILLUSTRATIVE ONLY — DO NOT REUSE AS A DEFAULT.** These three are
+> derived from one specific maker's materials, audience, and
+> differentiator. Transplanting any of them onto a different product —
+> especially the paper/ledger one, which is the single most-copied
+> shape out of this skill (`tests/example-leakage-report.md` §B4) — is
+> the exact failure §5.2 exists to prevent. Read them for the *shape of
+> the divergence*, not for the directions themselves. No winner is
+> selected here on purpose; selection is §6.3's job, against a real
+> audience.
+
+> **Territory A — "Showroom Concrete":** Cool gray concrete-textured
 > surface, geometric sans display type, architectural full-bleed
 > photography shot in real interiors, spacious grid, motion reserved
 > for a single signature parallax as the visitor scrolls past a hero
@@ -752,7 +753,7 @@ reaches selection.
 > brands. *Risk:* colder register could undersell the handmade story
 > that's the actual differentiator.
 >
-> **Territory C — "Timber & Ink":** Near-black walnut-toned dark
+> **Territory B — "Timber & Ink":** Near-black walnut-toned dark
 > surface, warm brass accent (not gradient — a single flat metallic
 > tone), condensed serif headlines, macro texture photography (grain,
 > joinery detail), tactile hover states that reveal construction
@@ -764,6 +765,18 @@ reaches selection.
 > territory most likely to be picked "because dark feels premium" —
 > the Anti-Bias Check (§6.3) must confirm the material reason still
 > holds independent of that instinct.
+>
+> **Territory C — "Workshop Ledger":** Warm off-white paper surface,
+> a single accent of oxidized-copper ink, editorial serif type at
+> generous measure, dense annotated product photography (grain visible,
+> tools and offcuts left in frame), minimal chrome, motion limited to
+> deliberate, slow crossfades between photographs — evokes a
+> craftsman's own record book. *Fits:* an audience buying something
+> expensive and permanent wants evidence of hand-craft, not a slick
+> interface. *Risk:* could read as a blog rather than a commerce
+> surface if hierarchy isn't disciplined — and, measured across real
+> runs, this is the territory most likely to be selected because it is
+> familiar from examples rather than because it fits the product.
 
 Three territories that diverge on light/dark, warm/cool,
 editorial/architectural/tactile, photographic treatment, and motion

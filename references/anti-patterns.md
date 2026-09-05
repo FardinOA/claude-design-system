@@ -1,10 +1,10 @@
 # Reference — Consolidated Anti-Patterns
 
-Every one of the 58 skills already has its own §8 Anti-patterns section
+Every one of the 67 skills already has its own §8 Anti-patterns section
 — this document doesn't replace those. It's a cross-cutting index of
 the anti-patterns that recur most often, organized by category instead
 of by skill, so "does this fall into a known trap" can be checked in
-one pass instead of hunting across 58 files. Each entry links to the
+one pass instead of hunting across 67 files. Each entry links to the
 skill with the full explanation, rules, and fix.
 
 Not exhaustive by design — see the source skill's own §8 for its
@@ -117,6 +117,22 @@ complete list.
   because it's technically impressive, not because a lighter medium
   (CSS/SVG/Canvas2D) genuinely can't deliver the effect. →
   `58-webgl-3d` §8
+- **The unconditioned seam.** A chained clip generated from the source
+  still, or from a fresh render of the same description, instead of
+  from the neighbouring clip's actual extracted frame — the join pops
+  at exactly the moment the effect is meant to be invisible. →
+  `66-cinematic-scroll-experience`'s `seam-law.md`
+- **Trusting the crossfade.** A dissolve used to hide a content
+  mismatch rather than the sub-pixel drift it exists for. →
+  `66-cinematic-scroll-experience` §9
+- **The rendered chain with no story.** Long, beautiful continuous
+  travel across beats carrying no narrative payload — beautiful
+  emptiness with a bigger download. →
+  `66-cinematic-scroll-experience` §9, `22-scroll-storytelling` §7.6
+- **The crop passed off as the mobile version.** A wide cinematic
+  chain centre-cropped for phones and shipped without saying so — the
+  visitor sees the middle third of a composition made for a different
+  frame. → `66-cinematic-scroll-experience`'s `portrait-chain.md`
 
 ## Buttons & Interactive Elements
 
@@ -204,6 +220,43 @@ complete list.
 - **The silently broken URL structure.** Changing indexed page paths as
   part of a redesign with no redirect plan, forfeiting accumulated
   search ranking. → `49-reimagine` §8, `46-seo`
+
+## Build & Emitted Markup
+
+The gap between a decision and the markup emitted for it — none of
+these is an aesthetic disagreement, and all of them survive a design
+that was decided correctly. → `67-markup-defect-sweep` §8
+
+- **Measure collapse.** A heading rendering over far more lines than
+  its role can carry, because the container it landed in is narrower
+  than its type scale assumes — then "fixed" by shrinking the type,
+  which is one of the three terms that could be wrong. →
+  `67-markup-defect-sweep` §6.1
+- **A fixed line-count law.** Applying "never more than N lines" to an
+  editorial deck, producing a worse page than the wrap did. The role
+  sets the target. → `67-markup-defect-sweep` §8
+- **Dead cells left to chance.** A grid void that is neither repaired
+  nor recorded as intentional negative space — and its sibling, the
+  filler card added to plug it, which ships an element with no job. →
+  `67-markup-defect-sweep` §6.2
+- **Page-root clipping as an overflow fix.** The scrollbar disappears,
+  the offending element still overflows and is now invisible, and
+  anything that legitimately needs to escape a container is clipped
+  too. → `67-markup-defect-sweep` §5, `detection-procedures.md` §4
+- **The invisible label.** A label correct on the surface it was
+  designed against and unreadable on another surface the same
+  component renders on — one token defect appearing in six places. →
+  `67-markup-defect-sweep` §10
+- **Chrome mistaken for content.** Enumerated section labels and
+  counters that survive from the outline stage into the build; removing
+  them loses nothing. → `67-markup-defect-sweep` §3
+- **Art direction acquired during a sweep.** "While fixing the wrap I
+  also gave it a gradient" — a verification pass supplying a visual
+  default with no product evidence behind it. →
+  `67-markup-defect-sweep` §8, `CLAUDE.md` §1.9
+- **Randomizing to create variety.** Seeding or rotating a layout,
+  typeface, or component selection so the output differs — a decision
+  made by something other than the product. → `CLAUDE.md` §8.3
 
 ---
 

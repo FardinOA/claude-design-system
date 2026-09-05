@@ -1,12 +1,12 @@
 # sudo-designer
 
-![skills](https://img.shields.io/badge/skills-65-6366f1)
+![skills](https://img.shields.io/badge/skills-67-6366f1)
 ![status](https://img.shields.io/badge/status-complete-22c55e)
 ![claude code](https://img.shields.io/badge/claude%20code-plugin-111827)
 
 > Elevated privileges for design taste.
 
-A production-grade Claude Code plugin: 65 skills, each a standalone
+A production-grade Claude Code plugin: 67 skills, each a standalone
 internal-handbook-style document that encodes the mindset, rules, and
 review bar of a real specialist — a Design Director, a Staff Frontend
 Engineer, a Motion Director, an Awwwards jury member. Not prompts —
@@ -39,7 +39,7 @@ order, structurally, not as a hopeful sequence of prompts.
 | **Design** | 11 | How does that foundation become a real screen — dashboard, landing page, form, empty state? |
 | **Motion** | 12 | Does this animation earn its place, and how is it actually implemented? |
 | **Engineering** | 15 | Is the code itself correct — architecture, types, performance, security, accessibility, SEO, assets, localization? |
-| **Review** | 9 | Is this actually done, by whose bar, could it be simpler, and does it just look like every other generated site? |
+| **Review** | 10 | Did the build survive the design decisions, is this actually done, by whose bar, could it be simpler, and does it just look like every other generated site? |
 | **Research** | 2 | What can be reverse-engineered from a site you didn't build — and how do you rethink and rebuild one you already own? |
 
 ## Install
@@ -233,7 +233,7 @@ task routes through:
 ```
 sudo-designer/
 ├── .claude-plugin/
-│   ├── plugin.json          # plugin manifest — 65 skills + 16 commands + 10 agents registered
+│   ├── plugin.json          # plugin manifest — 67 skills + 16 commands + 10 agents registered
 │   └── marketplace.json     # local marketplace catalog
 ├── CLAUDE.md                 # global operating rules + Product Thinking orchestration layer (§0) + skill routing table
 ├── README.md                 # this file
@@ -293,6 +293,7 @@ sudo-designer/
 │   ├── design-dna-gate.sh     # PreToolUse — blocks UI writes with no design-dna.md
 │   ├── slop-scan.sh           # PostToolUse — reports generic-aesthetic cluster co-occurrence
 │   ├── specificity-scan.sh    # PostToolUse — resolves design-dna.md Evidence Binding citations
+│   ├── example-leakage-guard.sh # PostToolUse — flags design decisions copied from this framework's OWN skill examples (CLAUDE.md §8)
 │   └── inspiration-index.sh   # build/search/validate the inspiration library index
 ├── prompts/                   # single-shot spot-check prompts (lighter than commands/)
 │   ├── grayscale-hierarchy-test.md
@@ -300,12 +301,18 @@ sudo-designer/
 │   ├── token-leak-audit.md
 │   ├── accessibility-quick-check.md
 │   └── color-ramp-generator.md
+├── tests/                     # plugin benchmark suite — repeated/varied runs, not unit tests
+│   ├── README.md              # how to run a benchmark pass (fresh session per run)
+│   ├── expected-behaviors.md  # PASS/FAIL rubric per test
+│   ├── benchmark-prompts/     # 10 prompts: zero-context, product-type variation,
+│   │                          #   gradients-allowed, inspiration on/off, repetition, blind-swap
+│   └── logs/                  # dated run logs — tracks convergence rate over time
 ├── references/                 # condensed notes on external authorities
 │   ├── refactoring-ui.md
 │   ├── apple-hig.md
 │   ├── material3.md
 │   ├── nng.md
-│   ├── anti-patterns.md      # cross-cutting index of all 65 skills' §8 sections
+│   ├── anti-patterns.md      # cross-cutting index of all 67 skills' §8 sections
 │   ├── inspiration/          # the inspiration library — bundled seed tier (also: ~/.claude/sudo-designer/inspiration/)
 │   │   ├── _index/           #   taxonomy.md (controlled vocab) + built index.json / tags.json
 │   │   └── <source-slug>/
@@ -335,7 +342,7 @@ sudo-designer/
 │   ├── buttons/               # component-level, sourced from real shipped code
 │   ├── layout/                # cross-section composition techniques
 │   └── commerce/              # product cards, catalog rows, promo treatments
-└── skills/                   # all 65 skills, each with SKILL.md
+└── skills/                   # all 67 skills, each with SKILL.md
     ├── 01-design-philosophy/
     ├── 02-design-tokens/
     ├── ...
@@ -365,7 +372,9 @@ sudo-designer/
     ├── 62-immersive-visual-qa/
     ├── 63-design-territories/
     ├── 64-ai-aesthetic-detector/
-    └── 65-experience-strategist/
+    ├── 65-experience-strategist/
+    ├── 66-cinematic-scroll-experience/
+    └── 67-markup-defect-sweep/
 ```
 
 - **`templates/`** — fill-in-the-blank briefs, not code scaffolding.
@@ -400,7 +409,7 @@ sudo-designer/
   the template; use these when a field (an invariant, a success
   metric) is hard to answer well.
 - **`checklists/award-winning-launch-checklist.md`** — the master gate,
-  synthesizing the hard bars from all 65 skills (tokens → hierarchy →
+  synthesizing the hard bars from all 67 skills (tokens → hierarchy →
   accessibility → code review → performance → the scored design-review
   rubric → the award-caliber bar for hero surfaces → final sign-off)
   into one sequence, so nothing gets skipped under deadline pressure.
@@ -480,7 +489,7 @@ sudo-designer/
   commerce), each with a `README.md` explaining what belongs there and
   cross-referencing the skill that governs it.
 
-## The 65 skills
+## The 67 skills
 
 Numbered by the order they were added to the plugin, not by consultation
 order — the phase groupings below (and `CLAUDE.md`'s routing table) are
@@ -545,6 +554,7 @@ and never a second source of truth for them.
 54. **Motion Opportunity Audit** — read-only sweep for missing (or excessive) animation, gating every candidate against the frequency/purpose/speed/function test and reporting rejected candidates with equal rigor to survivors
 57. **Immersive Experience** — selects an explicit Immersion Level (0-5) before any cinematic/scroll-driven/spatial/3D work starts, never defaults to Level 5, routes conditionally to the skills below instead of activating all of them
 58. **WebGL / 3D** — real Three.js/R3F scenes (camera, lighting, materials, particles), scoped by a Medium Ladder so CSS/SVG/Canvas2D get tried first; mandatory GPU budget and graceful-degradation fallback
+66. **Cinematic Scroll Experience** — the production layer for scroll-scrubbed camera chains: the frame-conditioning seam law that makes chained clips join invisibly, the camera-architecture decision, a capability contract that qualifies any generation backend by probe rather than naming a vendor, the native-portrait-over-crop rule for phones, and the runtime behaviors (blob seeking, seek coalescing, poster-until-paint) that keep a scrub from freezing; gated so that answering "no, use discrete reveals" is the expected outcome, and never entered before the storyboard and `design-dna.md` exist
 
 ### Engineering — building it right
 24. **Staff Frontend Engineer** — architecture, derived state, effects-synchronize
@@ -573,6 +583,7 @@ and never a second source of truth for them.
 40. **Apple Judge** — a third, distinct bar: reduction, not correctness or spectacle
 62. **Immersive Visual QA** — the viewport matrix, scroll-state, and interaction-sequence evidence `/aesthetic-gate` §22 requires for immersive surfaces specifically, plus a floor-and-ceiling experience score no aesthetic dimension can buy back a usability/accessibility/performance failure on
 64. **AI Aesthetic Detector** — scores generic-AI-aesthetic pattern *combinations* (never single elements in isolation) against the selected territory before build and the shipped surface after; a genericness verdict routes back to Design Territories for a substantially different direction, never a surface-value patch on the same one
+67. **Markup Defect Sweep** — the build-layer verification pass between a design decision and the markup emitted for it: heading measure collapse computed as arithmetic against the role the composition gave the heading (not a fixed line-count law), grid dead cells resolved by area conservation, interactive labels swept across every surface and state they render on, horizontal overflow isolated to the offending element rather than clipped at the page root, affordance gaps located and routed instead of filled with invented motion, chrome labels removal-tested, spacing rhythm checked as a ratio, unlabeled placeholders surfaced — every finding carrying a measurement and routed to the skill that owns it; it selects no typeface, composition, palette, section order or animation library, and a clean sweep is not a passed review
 
 ### Research — standalone, independent of build order
 39. **Website Case Study** — reverse-engineers any third-party site into reusable design/engineering lessons, applying this plugin's own skills (typography, color, motion, accessibility, awwwards-judge) outward instead of re-deriving them

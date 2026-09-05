@@ -308,15 +308,27 @@ Once a direction is selected (§3.9's Palette Relationship Test, scored
 For **each**, state its relationship to the others — not its hex value
 yet:
 
-> **Canvas:** a slightly warm, low-chroma off-white.
-> **Surface:** slightly lighter than the canvas rather than pure
-> white — a whisper of elevation, not a jump.
-> **Text:** a deep charcoal with a subtle warm bias, avoiding absolute
-> black — echoes the canvas's warmth at the opposite end of the
-> lightness range.
-> **Accent:** a controlled cool hue that provides temperature contrast
-> against the warm neutral environment — this is the palette's single
-> contrast mechanism; everything else in the system is neutral.
+The required *form* of that statement, with the decision left open:
+
+> **Canvas:** [lightness position] with [chroma amount] at [temperature
+> direction] — because [what this surface holds].
+> **Surface:** separated from the canvas by [lightness step /
+> temperature step / border only] — chosen because [why that mechanism
+> and not the other two].
+> **Text:** [lightness position] in [same / different] hue family as the
+> canvas, avoiding absolute black or white.
+> **Accent:** [chroma level] at [temperature relative to the canvas],
+> whose contrast against the environment comes from [temperature /
+> lightness / chroma] — the palette's single contrast mechanism.
+
+Fill every bracket from Stage 1–2's decisions. Two products that filled
+these brackets differently are both correct; two products that filled
+them identically without different evidence behind them means one of
+them was not actually derived (§3.9).
+
+**Do not treat any one filling of this template as the model answer** —
+including warm-canvas/cool-accent, which is one of six environment
+families (§3.10), not the demonstrated correct one.
 
 This relationship reasoning is required before a value is finalized.
 This is also, unchanged from the prior version of this skill, the
@@ -426,42 +438,62 @@ category-median outputs §3.4 exists to prevent, and defaulting to one
 "because no context was given" is not a neutral choice, it's the
 median choice.
 
-**A concrete baseline**, built by actually running Stage 1–2 with a
-deliberately non-committal register (used here as a worked example of
-the process, not a recommended brand identity — replace the canvas
-temperature and accent hue as soon as real product context exists):
+**What a baseline must satisfy** — these are the requirements, not a
+palette. There is deliberately no worked "default palette" in this
+skill; a concrete one printed here would be copied instead of derived,
+and a memorized answer is exactly what §3.4 exists to prevent (see
+`tests/example-leakage-report.md` for the measured evidence that this
+happens).
 
-*Neutral environment:* warm-neutral canvas, compressed-to-middle tonal
-range, temperature-mixed (warm canvas, cool accent — chosen so the
-accent's contrast mechanism is temperature, not just lightness).
+A baseline is complete when it can answer all six:
 
-*Light mode*
+| Requirement | Test |
+|---|---|
+| Canvas is off the extremes | Not pure white, not pure black — it carries a stated lightness and a stated chroma, however small |
+| Surface separates from canvas by a named mechanism | Lightness step, temperature step, or border — state which one, and use it consistently |
+| Text hierarchy is two steps, both passing contrast | Primary and secondary sit in the same hue family at different lightness, both verified against the canvas (§5) |
+| Exactly one accent, with a role | Named use (interactive? status? brand moment?) and named non-uses |
+| The accent's contrast mechanism is stated | Temperature, lightness, or chroma — one of the three, chosen deliberately (§3.6) |
+| Dark mode is tuned, not inverted | §6.3 — accent lightness/chroma re-derived for a dark surface |
 
-| Token | OKLCH | Relationship |
+**Choosing the environment when there is no context.** Run Stage 1
+(§3.2) as normal. With no product evidence, the deciding input is what
+the *surface itself* will hold — reading length, data density, image
+presence, session duration — not a guess at a category. The full range
+of legitimate answers is at least six, and a no-context request does
+not narrow it to one:
+
+```
+warm light          cool light          near-achromatic light
+warm dark           cool dark           chromatic / expressive
+```
+
+Rotate deliberately. If the last several palettes you produced sat in
+one of these families, that is evidence you are producing a habit, not
+a decision — pick from a different family and check whether it serves
+the surface as well or better. None of the six is the safe one; each
+has a register it suits and a register it fights.
+
+**Illustrative ranges, not values.** When a baseline needs concrete
+numbers, generate them inside these ranges rather than reusing a
+canonical set:
+
+| Token | Lightness (L) | Chroma (C) |
 |---|---|---|
-| canvas | `oklch(98.5% 0.004 80)` | faint warm neutral, not pure white |
-| surface | `oklch(100% 0 0)` | pure white raised slightly above the warm canvas — the lift *is* the temperature shift |
-| border | `oklch(90% 0.006 80)` | low-chroma, echoes canvas warmth |
-| text primary | `oklch(22% 0.01 80)` | near-black with the same warm bias, not `#000` |
-| text secondary | `oklch(48% 0.008 80)` | same hue family, lifted lightness |
-| accent | `oklch(55% 0.13 250)` | controlled mid-chroma blue — the palette's one cool element, providing temperature contrast against an otherwise warm system |
-| accent hover/active | `oklch(48% 0.15 250)` | darker, slightly more chroma |
+| canvas (light) | ~92–99 | ~0–0.03 |
+| canvas (dark) | ~12–25 | ~0–0.02 |
+| text primary | ≥60 L separation from canvas | ~0–0.02 |
+| accent | wherever contrast requires against *this* canvas | typically 0.08–0.18; higher only with a stated reason |
 
-*Dark mode* (tuned per §6.3, not inverted)
+Hue is determined by the temperature direction chosen above, not
+supplied here. Two palettes built from these ranges with different
+temperature decisions are both correct; a palette that matches a
+previous project's exact values is a copy regardless of how well it is
+justified afterward.
 
-| Token | OKLCH | Relationship |
-|---|---|---|
-| canvas | `oklch(20% 0.006 260)` | cool-dark neutral, not `#000` |
-| surface | `oklch(24% 0.006 260)` | lifted above canvas |
-| border | `oklch(32% 0.008 260)` | low-chroma |
-| text primary | `oklch(96% 0.004 260)` | near-white, cool bias |
-| text secondary | `oklch(72% 0.006 260)` | same family, reduced lightness |
-| accent | `oklch(72% 0.12 250)` | lighter, less chroma than the light-mode accent — full-chroma light-mode blue reads harsh directly on a dark surface |
-
-This is one valid scaffold, not *the* default. Its point is that even
-a no-context answer is a relationship (warm canvas, cool accent,
-temperature as the contrast mechanism) rather than a swatch collection
-— the baseline still owes §3.9's test.
+Whatever the environment, the point holds: a no-context answer is still
+a set of relationships rather than a swatch collection, and it still
+owes §3.9's test.
 
 ### 3.11 Palette Coherence Review
 
@@ -833,22 +865,56 @@ structure?
 > generated. It would look identical for any other AI product, because
 > nothing about *this* one was actually consulted.
 
-**Staged conception (strong), same prompt:**
-> Stage 1 (Neutral Environment): the product's actual content is dense
-> paragraphs of user-written text, read for long sessions — favors a
-> paper-like, warm-neutral canvas with a compressed tonal range, not an
-> atmospheric dark one, so extended reading doesn't fight eye strain.
-> Stage 2 (Accent Strategy): one low-chroma accent, interactive role
-> only (marks the "AI suggestion" affordance), concentrated — not
-> atmospheric, since the writing surface itself should stay quiet.
-> Stage 3: three directions generated — (A) warm-paper canvas / cool
-> low-chroma accent (temperature contrast), (B) cool-mineral canvas /
-> warm low-chroma accent (temperature contrast, inverted), (C)
-> compressed-neutral canvas / single higher-lightness accent
-> (lightness contrast instead of temperature). (A) selected: best
-> matches long-form reading comfort and gives the AI-suggestion accent
-> a real contrast mechanism to stand on.
-> Only now do actual values get generated (§3.6–§3.7).
+**Staged conception (strong).** Two products, the *same* staged
+procedure, deliberately different outcomes — the point of the pair is
+that Stage 3's selection is decided by Stage 1's evidence, so a skill
+that always lands in the same environment family is not running the
+procedure.
+
+> ⚠️ **ILLUSTRATIVE ONLY — DO NOT REUSE AS A DEFAULT.** These
+> demonstrate the shape of the reasoning. Neither selected direction is
+> a recommended starting point, and reproducing either one's environment
+> on a different product is the failure mode §3.10 and
+> `64-ai-aesthetic-detector` §4 both exist to catch.
+
+> **Product 1 — a field-inspection app used outdoors on phones.**
+> Stage 1: content is short checklists and photos, read in
+> unpredictable daylight, sessions of a few minutes, often gloved and
+> one-handed — the deciding constraint is legibility under glare, not
+> reading comfort, which pushes toward maximum lightness separation and
+> away from any low-chroma subtlety that direct sun would erase.
+> Stage 2: one accent, status role (pass/fail/blocked), concentrated —
+> and it must survive being washed out, so chroma is high rather than
+> restrained.
+> Stage 3: (A) near-achromatic high-contrast canvas / high-chroma status
+> accent (lightness contrast, maximum), (B) cool-light canvas /
+> saturated warm accent (temperature contrast), (C) dark canvas /
+> luminous accent (for glare-free night inspections).
+> **(A) selected** — glare tolerance outranks refinement here, and
+> lightness contrast is the only mechanism that holds when the screen is
+> half-washed out.
+
+> **Product 2 — a live audio-mixing console for stage engineers.**
+> Stage 1: used in dark venues for hours, beside physical hardware, with
+> the operator's eyes adapting between a lit stage and the screen — a
+> light canvas would destroy dark adaptation and blind the operator,
+> which is a functional failure, not a stylistic one.
+> Stage 2: accents are channel-state signals read peripherally at a
+> glance (armed, clipping, muted), so they must be distinguishable by
+> hue *and* by lightness, since peripheral vision resolves neither well.
+> Stage 3: (A) near-black canvas / single luminous accent, (B) dark
+> desaturated-cool canvas / multi-hue state accents at controlled
+> chroma, (C) mid-dark neutral canvas / lightness-stepped states.
+> **(B) selected** — one accent cannot carry three simultaneous channel
+> states, and (A)'s near-black would lose the surface separation the
+> console's dense channel strips need.
+>
+> Note what did *not* decide it: "dark feels professional." Dark was
+> selected because dark adaptation is a physical constraint of the
+> venue. The same product used in a daylit broadcast studio would run
+> this procedure and legitimately land somewhere else.
+
+> In both cases, only now do actual values get generated (§3.6–§3.7).
 
 **Weak state color usage:**
 > Error state: input border turns from `gray-300` to `red-500`. Nothing

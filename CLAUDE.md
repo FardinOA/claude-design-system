@@ -205,11 +205,13 @@ Do not apply every skill to every task. Route by task shape.
 | Auditing an existing codebase's already-shipped animation and motion for correctness/quality issues, with a roadmap to fix them | `/improve-animations` — the deeper, 8-category counterpart to motion-opportunity-audit's gap-finding; writes self-contained plans to `plans/` other agents can execute, rather than reporting findings alone |
 | Any React/Next.js code | staff-frontend-engineer → react-architect → (nextjs-architect if applicable) → typescript-expert → performance-engineer |
 | Styling with Tailwind | design-tokens → tailwind-expert |
+| A surface has been built and the markup needs checking before review — or a specific build defect is reported ("the headline wraps five times," "there is a hole in this grid," "the page scrolls sideways") | markup-defect-sweep, after implementation and before `34-design-review` — it measures the emitted markup against decisions made upstream (measure vs. rendered line count, grid area conservation, label contrast across every surface, overflow isolation, affordance gaps, chrome labels, spacing rhythm, unlabeled placeholders) and routes each finding to the skill that owns it. It decides no typeface, composition, palette, section order, or animation — see §1.9 |
 | Before calling anything "done" | `/aesthetic-gate` for any design-facing surface — it bundles design-review, code-review, accessibility-specialist, performance-audit, browser verification, and (where applicable) awwwards-judge + apple-judge into one closed loop, reconciled per §3's priority hierarchy, not a single pass-through checklist. `ux-review` on top for a cross-surface flow. |
 | Security-sensitive surface (auth, payments, user input, file upload) | security-review, always, non-negotiable |
 | Product declares more than one supported language/region, or a request mentions translation/RTL/international users | localization-stress-test, alongside responsive-design and accessibility-specialist — render real or pseudo-localized content and check it, never answer "does this support RTL" from the code alone; gated on `business-context.md` §2's declared locales |
 | Cinematic marketing, scroll-driven storytelling, spatial/interactive experience, or "immersive"/"Awwwards-level" ambition for a surface — before any of it gets built | immersive-experience, first — selects an explicit Immersion Level (0-5, §1.3) and routes conditionally to the rows below; never defaults to Level 5 |
 | A camera moving through real 3D space, GPU-driven particles, or interactive lighting/material response is genuinely needed — not "make this feel more premium" | webgl-3d, after art-director establishes the register and immersive-experience's Level selection reaches 5 — first check webgl-3d §6.1's Medium Ladder for whether CSS/SVG/Canvas2D already delivers the effect; only climb to this skill once that's ruled out |
+| Scroll position drives a **continuous pre-rendered camera** through a chain of scenes (a scroll-scrubbed video/frame sequence), not discrete reveals | cinematic-scroll-experience, after immersive-experience selects Level 3-4, scroll-storytelling has produced a Scroll Storyboard, and `design-dna.md` exists — run its §6.1 gate first: most scroll narratives are told better and far cheaper by discrete reveals, and answering "no" there is the expected outcome. Never entered before the storyboard and the DNA, since it produces expensive assets against a visual direction it does not choose (§1.8) |
 | Studying a competitor/inspiration site for reusable lessons | website-case-study, standalone — applies the relevant lenses above (typography, color-system, motion-principles, accessibility-specialist, awwwards-judge, etc.) outward at a site you didn't build |
 | Adding design references (URLs or screenshots) to a reusable, persistent library for later use | `/inspiration-add` (§1.7) — analyzes each reference once across eight observable dimensions, records partial per-dimension preferences, tags and indexes it; never re-analyzed per task. `--deep` runs the full `website-case-study` |
 | Before designing a screen — pulling relevant references from the inspiration library, when references are actually useful here | `/inspiration-search` (§1.7) — Phase 0 decides Mode A vs. Mode B; if Mode A: task profile → retrieve only matching references (never the whole library) → `inspiration-brief.md` (roles assigned, conflicts resolved deliberately, preferences enforced); the implementation agent is handed this file explicitly. If Mode B: skip the brief, proceed to independent design. Runs standalone or inside `/experience-design` Phase 0 |
@@ -343,10 +345,15 @@ IF cinematic marketing (Level 2):
 IF scroll-driven (Level 3):
   Add: scroll-storytelling (mandatory), gsap/motion-craft per the
   Animation row's existing fork.
+  Add cinematic-scroll-experience ONLY IF the narrative depends on a
+  continuous pre-rendered camera rather than discrete reveals — its
+  own §6.1 gate decides, and usually decides no (§1.8).
 
 IF spatial/interactive (Level 4):
   Add: spatial-composition.md's technology selection (CSS/SVG/Canvas
-  first).
+  first), and cinematic-scroll-experience under the same §6.1 gate
+  when the spatial move is an authored camera path rather than an
+  interactive scene.
 
 IF 3D is required (Level 5):
   Add: webgl-3d — only once its own §6.1 independently confirms it.
@@ -678,6 +685,94 @@ brief principle → `design-dna.md` row → code annotation
 (`<!-- inspiration: <slug>#<principle-id> -->`), each hop a file that
 greps.
 
+### 1.8 Cinematic scroll chains are produced, never art-directed
+
+`66-cinematic-scroll-experience` is a production skill, not a design
+one. It exists for a single technique: scroll position driving a
+**continuous pre-rendered camera** through a chain of scenes, where
+the connection between beats is the point and every join must be
+invisible. It owns the camera-architecture decision, the
+frame-conditioning law that makes chained clips seamless, the
+capability contract that decides whether a generation backend can hold
+a seam at all, and what the scroll-scrub runtime must do to avoid
+freezing. It owns nothing about what the world looks like.
+
+**The gate comes before the craft.** Its §6.1 asks whether the
+narrative genuinely depends on continuous spatial travel. Discrete
+reveals, pinned sequences, and transform-driven scroll —
+`22-scroll-storytelling` plus `51-motion-implementation` — tell most
+scroll stories better, cost a fraction, and degrade gracefully by
+default. A "no" at that gate is the expected result, not a failure of
+ambition, and the skill is written to make declining easy.
+
+**Three prerequisites, all of them hard.** `57-immersive-experience`
+§6.1 must have selected Level 3-4; `22-scroll-storytelling` §7 must
+have produced a Scroll Storyboard with a narrative payload per beat;
+`design-dna.md` must exist. The reason is §2's first non-negotiable in
+its most expensive form: this skill generates assets that cost real
+money and cannot be edited afterwards. A chain rendered before the
+visual direction was decided has either guessed at a world or imported
+one — and an imported one is `CLAUDE.md` §8's example convergence with
+a production budget attached. Every generation prompt derives from
+`design-dna.md`; if a property the generator needs was never decided
+there, that is a gap to resolve at `63-design-territories`, not at
+render time.
+
+**It names no vendor.** The skill states the *capabilities* a backend
+must have (start-frame conditioning always; end-frame conditioning for
+transit clips) and requires a cheap probe to verify them before any
+batch. Platforms, models, and prices move faster than any document
+tracks, and hard-coding one turns a method into an integration that
+quietly expires. A backend that cannot accept a start frame cannot
+build a chain — that is a fact about the technique, not a preference.
+
+**The still layer is a deliverable, not a fallback.** Every segment's
+opening frame ships as poster, reduced-motion experience, no-JS
+experience, and slow-connection first paint. If the story is not
+legible in that layer alone, the chain is decoration over an untold
+story, and `22-scroll-storytelling` §7.7's Scroll Frame Test already
+says so.
+
+### 1.9 Build defects are swept, not reviewed — and never art-directed
+
+`67-markup-defect-sweep` occupies a lane nothing else in this framework
+covered: the gap between a design decision and the markup that was
+emitted for it. Every skill above it decides something. None of them
+checks whether the decision survived the build.
+
+**The distinction that makes it safe.** A heading rendering over five
+ragged lines when its composition asked it to read as one spoken
+statement is not an aesthetic disagreement — the role came from
+`11-landing-page-design` §3, the line count is countable, and the cause
+is one of exactly three terms in a calculation (container measure, type
+size, copy length). That is a defect. "This headline should be bigger"
+is a preference, and it is not this skill's to hold. Every entry in its
+catalog carries a measurement for this reason: **if a finding cannot be
+stated as a number, a ratio, or a rendered fact, it belongs to
+`34-design-review`, not here.**
+
+**It locates; the owning skill decides.** An affordance gap goes to
+`23-microinteractions` / `51-motion-implementation`; a headline too long
+for its role goes to `18-copywriting`; a contrast failure goes to
+`30-accessibility-specialist`, which holds every threshold; a defect
+appearing at one width only goes to `13-responsive-design`. A sweep that
+answers one of those itself has acquired art direction through a
+verification door — §8's substitution, arriving by a route §8 does not
+name.
+
+**What it must never do**, restated here because a verification pass is
+unusually exposed to it: select a typeface, a hero composition, a
+palette, a section order, a layout archetype, or an animation library.
+It also never randomizes to create variety — a seeded or rotated
+selection is as unbound from the product as a copied one, and §8.3
+already forbids it.
+
+**A clean sweep is not a passed review.** It means the build no longer
+obscures the design. `34-design-review`, `64-ai-aesthetic-detector`, and
+`/aesthetic-gate` are entirely unaffected by it — which is the point of
+running it first, so a reviewer spends attention on the design rather
+than on build noise.
+
 ## 2. Non-negotiables
 
 - **Do not optimize for "premium," "beautiful," "modern," or
@@ -942,12 +1037,12 @@ spectacle over speed for that surface.
 
 ## 5. Skill index
 
-All 65 skills are built. See `README.md` for the full list grouped by
+All 67 skills are built. See `README.md` for the full list grouped by
 phase (Product Intelligence, Foundation, Design, Motion, Engineering,
 Review, Research) and a one-line description of each.
-`.claude-plugin/plugin.json` registers all 65 for plugin installation.
+`.claude-plugin/plugin.json` registers all 67 for plugin installation.
 
-Three of the 65 are the design-decision-making layer described in §0
+Three of the 67 are the design-decision-making layer described in §0
 and §1.4, and they don't add design tips — they add the structural
 gates that decide what experience a product gets, which visual
 direction expresses it, and whether either has drifted back toward the
@@ -977,6 +1072,7 @@ default. A hook cannot be narrated past.
 | `validators/design-dna-gate.sh` | `PreToolUse` on `Write` of a design surface (`.tsx/.jsx/.vue/.svelte/.astro/.css/.scss`) | **Blocks** the write if no `design-dna.md` exists — §1.4's "no UI before Visual Territories," made non-optional. `Edit` is exempt; tests/configs/`globals.css` are exempt. |
 | `validators/slop-scan.sh` | `PostToolUse` on `Write`/`Edit` | **Reports back** to the agent when ≥3 markers co-occur (dark surface, cool/violet gradient, glow, glassmorphism, pill badge, giant centered hero, fade-up-only motion) — a coherence prompt, not a violation notice; a grep script cannot judge intentionality, so it asks the agent to confirm each marker has a stated role rather than asserting genericness itself. `64-ai-aesthetic-detector`'s combination rule, executable. |
 | `validators/specificity-scan.sh` | `PostToolUse` on `design-dna.md` / `design-territories.md` | **Reports back** on reasoning-by-adjective (`63-design-territories` §5.1), lightness-strategy convergence in either direction (§6.1), fewer than 3 stated theses (§3), and — the one check prose cannot satisfy — **Evidence Binding** (§5.2): it resolves every citation, failing a missing file, an absent `§N` section, a circular source, or an unbound decision. Runs at authoring time, when a fix costs three lines of prose. |
+| `validators/example-leakage-guard.sh` | `PostToolUse` on `design-dna.md` / `design-territories.md` | **Reports back** when a design decision overlaps this framework's *own* worked examples — exact or near-identical color values, skill-named font families, skill-example phrasing (Literal Leakage Check), or ≥3 dimensions of conceptual overlap with a known example cluster in different words (Example Gravity Check). §8's distinction, executable. |
 | `validators/token-scan.sh` | Manual / CI | Raw hex and px leaks (§2's "tokens before values"). |
 
 ### 6.1 Why Evidence Binding is the load-bearing check
@@ -1111,3 +1207,103 @@ construction, the median of its category. That is the same failure
 mode as §2's first non-negotiable, arriving through a side door
 labeled "research." Tiering the sources is what keeps
 `references/knowledge/` a reference instead of a generator.
+
+## 8. Example convergence — when this framework becomes the default
+
+§2's first non-negotiable targets the model's *native* defaults. §7
+targets a knowledge base answering before thinking starts. This section
+targets the third source, discovered by measurement rather than by
+reasoning: **this framework's own worked examples.**
+
+`tests/logs/09-repetition-log-2026-09-04.md` recorded five cold-start
+runs of one identical prompt. All five avoided every named generic
+cluster — no dark+purple+glow, no eyebrow pill, no Inter, no floating
+mockup, no "Most Popular" badge. `slop-scan.sh` was clean on all five.
+And all five produced the same canvas, the same accent strategy, the
+same compositional shape, and font families named in
+`04-typography`'s own tables. `tests/example-leakage-report.md` traces
+each element to a specific line in a specific skill.
+
+The suppression worked. The substitution worked too. A skill that
+demonstrates one answer four times has not taught a procedure — it has
+taught an answer, and taught it more effectively than the procedure
+wrapped around it.
+
+### 8.1 Instruction data and candidate data are different things
+
+A skill file contains principles, constraints, procedures, and
+examples. To a generation pass, all four are one context, and the
+concrete part is the most usable part. So:
+
+> **Instruction examples must never become the default candidate pool.**
+
+Concretely, in any skill:
+
+- **No design output in normative examples.** No exact color value, no
+  named font family as an answer, no complete worked palette, no
+  specific hero composition, no named motif presented as the correct
+  outcome.
+- **Where a concrete instance genuinely aids comprehension**, mark it
+  `ILLUSTRATIVE ONLY — DO NOT REUSE AS A DEFAULT`, and prefer
+  parameterized ranges over a canonical value. Do not reuse one exact
+  number (a lightness of 97.5%) across a skill.
+- **Never demonstrate one selected winner.** If a procedure generates
+  three directions, either select none, or show the same procedure
+  selecting *differently* on different evidence — which is what proves
+  the selection is evidence-driven rather than fixed.
+- **Watch position.** Measured across every multi-option demonstration
+  audited, the first-listed option is the one reproduced; options B and
+  C appeared zero times in five runs. Presenting alternatives is not
+  sufficient. Order and rotate deliberately.
+- **A lookup table must not end in the answer.** A
+  descriptor → criteria → *named winner* table makes its own first two
+  columns decorative. It ends at the criteria, and the criteria are
+  what get applied.
+
+### 8.2 Two kinds of repetition — only one is a failure
+
+Do not treat every repeated outcome as slop. Two runs landing in the
+same place can mean two opposite things:
+
+> **EVIDENCE CONVERGENCE** — the product, brand, or a hard constraint
+> genuinely forces this answer. Multiple independent runs reach it
+> because it is *correct*. Legitimate; keep it.
+>
+> **EXAMPLE CONVERGENCE** — a skill's worked example supplied the
+> answer, and a justification was written afterward to fit. Illegitimate
+> however well the citation resolves.
+
+Both look identical in the output and both can carry a resolving
+Evidence Binding row, so the distinction is made by interrogation, not
+by inspection. For every repeated major decision:
+
+1. What product evidence caused it — specifically, and predating it?
+2. **Would this decision still have been made if the skill examples
+   were hidden?** If you cannot answer yes, it is example convergence.
+3. Does that evidence *discriminate* this choice from the plausible
+   alternatives, or would it equally support them? A reason that
+   supports three different answers explains none of them.
+
+Question 3 is the one that does the work. A citation is not evidence
+that a decision was derived; it is evidence that a citation exists.
+Evidence must rule alternatives *out*.
+
+In the measured run, the Dhaka→Korea route-line motif was **evidence
+convergence** — no skill anywhere contains it, and the product is
+literally a corridor between two countries. The warm-paper canvas was
+**example convergence** — four skill demonstrations supplied it. Both
+appeared in most runs. Only one was a defect.
+
+### 8.3 What this does not license
+
+Diversity is not the goal; *derivation* is. Do not randomize values,
+rotate palettes on a schedule, or reject an answer for resembling a
+previous project's if this product's evidence genuinely points there.
+Injecting variance to clear a check is the same failure as copying an
+example to satisfy a rule — in both cases the decision was made by
+something other than the product.
+
+Enforced at authoring time by `validators/example-leakage-guard.sh`
+(§6), which reports overlap and asks the three questions above rather
+than asserting a verdict — a script cannot tell 8.2's two cases apart,
+and neither can a rule. Only the evidence can.

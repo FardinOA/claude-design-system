@@ -81,6 +81,11 @@ command's own normal chain — not a replacement for it:
 Level 3+:  22-scroll-storytelling (mandatory Scroll Storyboard, per
            that skill's own trigger rule — this level is when it fires)
         ↓
+Level 3-4: 66-cinematic-scroll-experience — ONLY if its §6.1 gate
+           confirms the narrative depends on a continuous pre-rendered
+           camera rather than discrete reveals. Expect it to say no;
+           the transform-driven answer below is the usual one
+        ↓
 50-motion-craft → 51-motion-implementation → (21-gsap or
 20-framer-motion per the implementation fork) → 52-motion-vocabulary
 (for naming) → 53-apple-fluid-motion (gesture-driven elements only)
@@ -103,7 +108,9 @@ performance-engineer            (the underlying command's own chain
 ```
 
 Not every step fires at every level — `58-webgl-3d` only at Level 5,
-`22-scroll-storytelling` only at Level 3+, `61-localization-stress-test`
+`22-scroll-storytelling` only at Level 3+,
+`66-cinematic-scroll-experience` only when a rendered camera chain is
+genuinely the medium (its own §6.1), `61-localization-stress-test`
 only if multi-locale. Use conditional routing, never activate every
 skill blindly regardless of the selected level.
 

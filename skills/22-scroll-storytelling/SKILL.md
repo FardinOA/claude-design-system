@@ -563,6 +563,12 @@ beats got compressed, cut, or watered down along the way.
   §6.3 classification feeds into at the per-section level.
 - `33-awwwards-judge` — the Narrative Craft category and Scroll Frame
   Test this skill's §7.7 is the canonical source of.
+- `66-cinematic-scroll-experience` — the production layer for the one
+  case where scroll drives a *continuous pre-rendered camera* rather
+  than discrete reveals; it executes against this skill's storyboard
+  and never substitutes for it. Its §6.1 gate exists to send most
+  scroll narratives back here, since a transform-driven sequence tells
+  them better and costs a fraction.
 - `/aesthetic-gate`'s Storytelling Surface Check — where this skill's
   storyboard gets re-verified against the actual shipped, rendered
   result, not just the plan.

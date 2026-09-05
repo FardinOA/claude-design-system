@@ -21,6 +21,29 @@ the relevant checks have been re-run.
 
 ---
 
+# PREREQUISITE — BUILD-LAYER SWEEP
+
+Before running this gate, `67-markup-defect-sweep` should have been run
+against the surface and its blocking set cleared.
+
+The reason is economy of attention, not ceremony. A surface arriving
+here with a headline collapsed to five lines, a hole in a grid, a
+label unreadable on one of its variants, or a sideways scroll will
+consume this gate's reviewers — and `design-review`, `apple-judge`, and
+`awwwards-judge` in particular — on build noise, and their findings
+will read as design criticism of defects that no design decision
+caused.
+
+If the sweep has not been run, run it first and return. If it was run
+and findings remain open, list them here as known build-layer failures
+so no reviewer spends a finding on them.
+
+A cleared sweep is **not** a partial pass of this gate. It says the
+build no longer obscures the design; every check below is unaffected
+by it.
+
+---
+
 # OPERATING PRINCIPLE
 
 Run this gate top-to-bottom.
@@ -1570,6 +1593,23 @@ Otherwise:
 * [ ] Narrative Craft scored, not left blank, in the Awwwards review
   (§24).
 
+`N/A` unless scroll scrubs a pre-rendered camera chain
+(`66-cinematic-scroll-experience`). Otherwise, additionally:
+
+* [ ] Every join conditioned on an extracted neighbour frame, with the
+  boundary frames archived as evidence (`seam-law.md`) — never on a
+  still or a re-render.
+* [ ] Every join verified at the shipped page in both scroll
+  directions (same instant, same camera, same direction of travel).
+* [ ] Scrub tracks scroll continuously; no freeze on a fast flick with
+  a throttled phone decoder.
+* [ ] First paint is a poster, not a blank frame, and the clip takes
+  over without a composition flash.
+* [ ] Phones get a natively-composed vertical chain, or the crop
+  stopgap was explicitly agreed with the user (`portrait-chain.md`).
+* [ ] Reduced motion shows the still layer and fetches no video; the
+  story is legible in that layer alone.
+
 ## Verification
 
 * [ ] Desktop browser verification completed (§22.1).
@@ -1652,7 +1692,9 @@ If applicable, report:
 `N/A` if not applicable. Otherwise report: the Scroll Storyboard's
 narrative purpose, Scroll Frame Test result, Boredom Test result, and
 Narrative Craft finding (motion carrying the narrative vs. compensating
-for a missing Narrative Payload) — see §23.
+for a missing Narrative Payload) — see §23. For a pre-rendered camera
+chain, also report per-join seam verification (both directions) and the
+reduced-motion/still-layer result.
 
 ## Final Recommendation
 
