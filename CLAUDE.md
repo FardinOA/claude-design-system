@@ -205,6 +205,7 @@ Do not apply every skill to every task. Route by task shape.
 | Auditing an existing codebase's already-shipped animation and motion for correctness/quality issues, with a roadmap to fix them | `/improve-animations` — the deeper, 8-category counterpart to motion-opportunity-audit's gap-finding; writes self-contained plans to `plans/` other agents can execute, rather than reporting findings alone |
 | Any React/Next.js code | staff-frontend-engineer → react-architect → (nextjs-architect if applicable) → typescript-expert → performance-engineer |
 | Styling with Tailwind | design-tokens → tailwind-expert |
+| A surface has been built and the markup needs checking before review — or a specific build defect is reported ("the headline wraps five times," "there is a hole in this grid," "the page scrolls sideways") | markup-defect-sweep, after implementation and before `34-design-review` — it measures the emitted markup against decisions made upstream (measure vs. rendered line count, grid area conservation, label contrast across every surface, overflow isolation, affordance gaps, chrome labels, spacing rhythm, unlabeled placeholders) and routes each finding to the skill that owns it. It decides no typeface, composition, palette, section order, or animation — see §1.9 |
 | Before calling anything "done" | `/aesthetic-gate` for any design-facing surface — it bundles design-review, code-review, accessibility-specialist, performance-audit, browser verification, and (where applicable) awwwards-judge + apple-judge into one closed loop, reconciled per §3's priority hierarchy, not a single pass-through checklist. `ux-review` on top for a cross-surface flow. |
 | Security-sensitive surface (auth, payments, user input, file upload) | security-review, always, non-negotiable |
 | Product declares more than one supported language/region, or a request mentions translation/RTL/international users | localization-stress-test, alongside responsive-design and accessibility-specialist — render real or pseudo-localized content and check it, never answer "does this support RTL" from the code alone; gated on `business-context.md` §2's declared locales |
@@ -732,6 +733,46 @@ legible in that layer alone, the chain is decoration over an untold
 story, and `22-scroll-storytelling` §7.7's Scroll Frame Test already
 says so.
 
+### 1.9 Build defects are swept, not reviewed — and never art-directed
+
+`67-markup-defect-sweep` occupies a lane nothing else in this framework
+covered: the gap between a design decision and the markup that was
+emitted for it. Every skill above it decides something. None of them
+checks whether the decision survived the build.
+
+**The distinction that makes it safe.** A heading rendering over five
+ragged lines when its composition asked it to read as one spoken
+statement is not an aesthetic disagreement — the role came from
+`11-landing-page-design` §3, the line count is countable, and the cause
+is one of exactly three terms in a calculation (container measure, type
+size, copy length). That is a defect. "This headline should be bigger"
+is a preference, and it is not this skill's to hold. Every entry in its
+catalog carries a measurement for this reason: **if a finding cannot be
+stated as a number, a ratio, or a rendered fact, it belongs to
+`34-design-review`, not here.**
+
+**It locates; the owning skill decides.** An affordance gap goes to
+`23-microinteractions` / `51-motion-implementation`; a headline too long
+for its role goes to `18-copywriting`; a contrast failure goes to
+`30-accessibility-specialist`, which holds every threshold; a defect
+appearing at one width only goes to `13-responsive-design`. A sweep that
+answers one of those itself has acquired art direction through a
+verification door — §8's substitution, arriving by a route §8 does not
+name.
+
+**What it must never do**, restated here because a verification pass is
+unusually exposed to it: select a typeface, a hero composition, a
+palette, a section order, a layout archetype, or an animation library.
+It also never randomizes to create variety — a seeded or rotated
+selection is as unbound from the product as a copied one, and §8.3
+already forbids it.
+
+**A clean sweep is not a passed review.** It means the build no longer
+obscures the design. `34-design-review`, `64-ai-aesthetic-detector`, and
+`/aesthetic-gate` are entirely unaffected by it — which is the point of
+running it first, so a reviewer spends attention on the design rather
+than on build noise.
+
 ## 2. Non-negotiables
 
 - **Do not optimize for "premium," "beautiful," "modern," or
@@ -996,12 +1037,12 @@ spectacle over speed for that surface.
 
 ## 5. Skill index
 
-All 66 skills are built. See `README.md` for the full list grouped by
+All 67 skills are built. See `README.md` for the full list grouped by
 phase (Product Intelligence, Foundation, Design, Motion, Engineering,
 Review, Research) and a one-line description of each.
-`.claude-plugin/plugin.json` registers all 66 for plugin installation.
+`.claude-plugin/plugin.json` registers all 67 for plugin installation.
 
-Three of the 65 are the design-decision-making layer described in §0
+Three of the 67 are the design-decision-making layer described in §0
 and §1.4, and they don't add design tips — they add the structural
 gates that decide what experience a product gets, which visual
 direction expresses it, and whether either has drifted back toward the
