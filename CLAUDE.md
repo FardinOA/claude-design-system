@@ -1024,6 +1024,35 @@ spectacle over speed for that surface.
   (fold into the headline, plain unboxed text, an inline accent,
   unboxed icon+label) — there's almost always one of these that carries
   the same information without the chip.
+- **The generic default is genre-dependent, and it is not only the dark
+  one.** A run that escapes the dark/gradient/glass default reliably
+  lands on one of three others: warm cream canvas + high-contrast serif
+  display + terracotta accent; near-black + a single acid-green or
+  vermilion accent doing every job on the page; broadsheet hairline
+  rules + zero radius + dense newspaper columns.
+  `64-ai-aesthetic-detector` §4 scores these as Clusters 5, 6 and 7,
+  alongside the SaaS/template/motion/pricing ones — a detector tuned
+  only to Cluster 1 waves all three straight through, which is §6.1's
+  "slop is genre-dependent" in concrete form. The first of the three is
+  also this framework's own measured convergence (§8), so it is the one
+  a build is most likely to reach *through* this plugin rather than in
+  spite of it.
+- **Chrome tells survive a territory change, so they are checked
+  separately.** A page can clear §1.4's territory work, land on a
+  genuinely product-specific direction, and still carry the same micro-
+  decisions every generated page carries: a tracked-out ALL-CAPS eyebrow
+  above every heading, meta strings joined with middle dots, `WORD —
+  fragment` labels, a tinted near-black standing in for a decided canvas
+  value, monospace on small labels with nothing data-like to signal, `→`
+  appended to button text, one word of a headline accented to
+  manufacture emphasis, `01 / 02 / 03` markers on content that isn't a
+  sequence. `64-ai-aesthetic-detector` §4's Cluster 8 scores these and
+  `04-typography` §8 names the typographic ones. This is the **one**
+  genericness finding whose fix is genuinely local rather than a return
+  to `63-design-territories` (§0.2's routing does not apply to it
+  alone), and the test is built in: strip every one of them and re-read
+  the page. If nothing about how it reads changed, that is the finding —
+  none of them was carrying information.
 - **Beautiful emptiness.** A page can pass every layout/spacing/motion
   check individually and still fail because a large scroll distance
   carries no narrative or visual change — whitespace that isn't
@@ -1070,7 +1099,7 @@ default. A hook cannot be narrated past.
 | Check | Fires | Effect |
 |---|---|---|
 | `validators/design-dna-gate.sh` | `PreToolUse` on `Write` of a design surface (`.tsx/.jsx/.vue/.svelte/.astro/.css/.scss`) | **Blocks** the write if no `design-dna.md` exists — §1.4's "no UI before Visual Territories," made non-optional. `Edit` is exempt; tests/configs/`globals.css` are exempt. |
-| `validators/slop-scan.sh` | `PostToolUse` on `Write`/`Edit` | **Reports back** to the agent when ≥3 markers co-occur (dark surface, cool/violet gradient, glow, glassmorphism, pill badge, giant centered hero, fade-up-only motion) — a coherence prompt, not a violation notice; a grep script cannot judge intentionality, so it asks the agent to confirm each marker has a stated role rather than asserting genericness itself. `64-ai-aesthetic-detector`'s combination rule, executable. |
+| `validators/slop-scan.sh` | `PostToolUse` on `Write`/`Edit` | **Reports back** to the agent when ≥3 markers co-occur (dark surface, cool/violet gradient, glow, glassmorphism, pill badge, giant centered hero, fade-up-only motion), and separately on Cluster 8's chrome micro-tells and Cluster 5's documented-convergence palette — three groups counted independently, since a cream canvas and a near-black one cannot be the same finding — a coherence prompt, not a violation notice; a grep script cannot judge intentionality, so it asks the agent to confirm each marker has a stated role rather than asserting genericness itself. `64-ai-aesthetic-detector`'s combination rule, executable. |
 | `validators/specificity-scan.sh` | `PostToolUse` on `design-dna.md` / `design-territories.md` | **Reports back** on reasoning-by-adjective (`63-design-territories` §5.1), lightness-strategy convergence in either direction (§6.1), fewer than 3 stated theses (§3), and — the one check prose cannot satisfy — **Evidence Binding** (§5.2): it resolves every citation, failing a missing file, an absent `§N` section, a circular source, or an unbound decision. Runs at authoring time, when a fix costs three lines of prose. |
 | `validators/example-leakage-guard.sh` | `PostToolUse` on `design-dna.md` / `design-territories.md` | **Reports back** when a design decision overlaps this framework's *own* worked examples — exact or near-identical color values, skill-named font families, skill-example phrasing (Literal Leakage Check), or ≥3 dimensions of conceptual overlap with a known example cluster in different words (Example Gravity Check). §8's distinction, executable. |
 | `validators/token-scan.sh` | Manual / CI | Raw hex and px leaks (§2's "tokens before values"). |
@@ -1127,7 +1156,8 @@ Deliberate waivers, for work that genuinely isn't design-led:
 touch .no-design-dna                    # per project: skip the DNA gate
 export SUDO_DESIGNER_SKIP_DNA_GATE=1    # per session
 export SUDO_DESIGNER_SKIP_SLOP_SCAN=1   # per session
-export SUDO_DESIGNER_SLOP_THRESHOLD=4   # default 3 clusters
+export SUDO_DESIGNER_SLOP_THRESHOLD=4   # default 3, atmospheric group
+export SUDO_DESIGNER_CHROME_THRESHOLD=4 # default 3, chrome group
 ```
 
 A waiver is a stated decision, not a workaround. Per §1.4, the response
@@ -1293,6 +1323,14 @@ convergence** — no skill anywhere contains it, and the product is
 literally a corridor between two countries. The warm-paper canvas was
 **example convergence** — four skill demonstrations supplied it. Both
 appeared in most runs. Only one was a defect.
+
+That canvas, its terracotta accent, and the high-contrast serif it
+arrives with are now named as a scored cluster
+(`64-ai-aesthetic-detector` §4, Cluster 5) and greppable at write time
+(`slop-scan.sh`'s group C), so the convergence this log measured is
+caught by the same machinery as any other — while still being handed
+back as §8.2's three questions rather than asserted as a verdict, since
+a product genuinely made of paper is entitled to the answer.
 
 ### 8.3 What this does not license
 

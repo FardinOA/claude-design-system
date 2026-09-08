@@ -26,8 +26,21 @@
 #   0 — below threshold, or not a design surface
 #   2 — generic-aesthetic combination detected, reported to the agent
 #
+# Three independent marker groups, counted separately because they are
+# different failure modes and mixing them produces incoherent reports
+# (a cream canvas and a near-black one cannot both be the same finding):
+#
+#   A. atmospheric   — 64 §4 Cluster 1's dark/gradient/glow/glass set
+#   B. chrome        — 64 §4 Cluster 8's micro-tells, which survive a
+#                      territory change and are the one group whose fix
+#                      is genuinely local
+#   C. convergence   — 64 §4 Cluster 5's specific palette pairing, the
+#                      one this framework itself was measured producing
+#                      (tests/logs/09-repetition-log-2026-09-04.md)
+#
 # Tuning:
-#   export SUDO_DESIGNER_SLOP_THRESHOLD=4   (default 3 clusters)
+#   export SUDO_DESIGNER_SLOP_THRESHOLD=4   (default 3, group A)
+#   export SUDO_DESIGNER_CHROME_THRESHOLD=4 (default 3, group B)
 #   export SUDO_DESIGNER_SKIP_SLOP_SCAN=1   (off for this session)
 
 set -uo pipefail
@@ -56,8 +69,11 @@ case "$file" in
 esac
 
 THRESHOLD="${SUDO_DESIGNER_SLOP_THRESHOLD:-3}"
+CHROME_THRESHOLD="${SUDO_DESIGNER_CHROME_THRESHOLD:-3}"
 
 hit=()
+chrome=()
+conv=()
 
 has() { grep -qiE "$1" <<<"$body"; }
 
@@ -89,16 +105,64 @@ has 'text-center' && has 'text-(5|6|7|8|9)xl' \
 has 'translate-y-(4|6|8|10|12)[^"]*opacity-0|opacity-0[^"]*translate-y-|initial=\{\{[^}]*\by:\s*-?[0-9]+[^}]*\bopacity:\s*0|initial=\{\{[^}]*\bopacity:\s*0[^}]*\by:\s*-?[0-9]+' \
   && hit+=("fade-up-only motion")
 
+# --- Group B: chrome (64 §4 Cluster 8) -------------------------------
+# Micro-decisions that appear whatever the visual direction is, which is
+# why a territory change does not remove them. Each is legitimate when it
+# encodes something; the signature is several of them at once, none of
+# them carrying information.
+
+has 'uppercase[^"]*tracking-(wide|wider|widest)|tracking-(wide|wider|widest)[^"]*uppercase|text-transform:\s*uppercase[^};]*letter-spacing' \
+  && chrome+=("tracked-out all-caps micro-label")
+
+has '·|&middot;|&#183;' \
+  && chrome+=("middle-dot meta string (A · B · C)")
+
+has '[A-Z]{3,}\s+(—|&mdash;)\s+[a-z]' \
+  && chrome+=("WORD — fragment label")
+
+has '#0[bB]0[bB]0[bB]|#111\b|#0[aA]0[aA]0[aA]|#0[fF]0[fF]0[fF]' \
+  && chrome+=("tinted near-black standing in for a decided canvas value")
+
+has 'font-mono[^"]*text-(xs|sm)\b|text-(xs|sm)[^"]*font-mono|font-family:[^;]*mono[^}]*font-size:\s*(1[0-3]px|0\.[5-8][0-9]*rem)' \
+  && chrome+=("monospace on small labels")
+
+has '(→|&rarr;|&#8594;)\s*(<|\{|"|'"'"')' \
+  && chrome+=("arrow appended to link/button text")
+
+has '>\s*0[1-9]\s*<|content:\s*"0[1-9]"|"0[1-9]"\s*[,}]' \
+  && chrome+=("01 / 02 / 03 numbered markers")
+
+# --- Group C: documented convergence (64 §4 Cluster 5) ---------------
+# The one pairing this plugin has measured itself producing. Two of the
+# three is the signature; #D97757 is also Anthropic's own interaction
+# accent, so it reads as a tell twice over.
+
+has '#[fF]4[fF]1[eE][aA]|#[fF][4-9][fF][0-6][eE][0-9a-fA-F]|#[fF][5-9][eE][8-9c-fC-F][dD][0-9a-fA-F]' \
+  && conv+=("warm cream/oat canvas")
+
+has '#[dD]97757|#[dD]9[78][0-9a-fA-F]{3}|#[cC][89][5-7][0-9a-fA-F]{3}' \
+  && conv+=("terracotta / warm-clay accent")
+
+has 'font-serif' && has 'text-(5|6|7|8|9)xl' \
+  && conv+=("high-contrast serif at display scale")
+
 count=${#hit[@]}
-(( count >= THRESHOLD )) || exit 0
+chrome_count=${#chrome[@]}
+conv_count=${#conv[@]}
+
+(( count >= THRESHOLD )) || (( chrome_count >= CHROME_THRESHOLD )) \
+  || (( conv_count >= 2 )) || exit 0
 
 # --- Report ----------------------------------------------------------
 {
-  echo "sudo-designer / 64-ai-aesthetic-detector: $count markers"
-  echo "co-occur in $file — worth a coherence check, not a violation:"
+  echo "sudo-designer / 64-ai-aesthetic-detector — coherence check on"
+  echo "$file. None of the following is a verdict:"
   echo
-  for c in "${hit[@]}"; do echo "  - $c"; done
-  cat <<'EOF'
+
+  if (( count >= THRESHOLD )); then
+    echo "GROUP A · atmospheric ($count markers, 64 §4 Cluster 1):"
+    for c in "${hit[@]}"; do echo "  - $c"; done
+    cat <<'EOF'
 
 Each of these is a legitimate, neutral design tool. None is a defect by
 itself, and this count is not a verdict — a grep script cannot tell an
@@ -123,6 +187,54 @@ one surface value) is the case that routes back to
 63-design-territories, per 64-ai-aesthetic-detector §6.2 — not a
 default response to this count.
 EOF
+    echo
+  fi
+
+  if (( chrome_count >= CHROME_THRESHOLD )); then
+    echo "GROUP B · chrome ($chrome_count markers, 64 §4 Cluster 8):"
+    for c in "${chrome[@]}"; do echo "  - $c"; done
+    cat <<'EOF'
+
+These are the micro-decisions that survive a change of visual
+direction, which is why they are counted apart from Group A. Each is
+correct when it encodes something — mono where columns line up,
+numbers where the content really is a sequence, an all-caps label where
+the heading genuinely needed a category.
+
+Run Cluster 8's strip test rather than judging them one at a time:
+remove every marker above and re-read the surface. If nothing about how
+it reads changed, that is the finding — none of them was carrying
+information, and removing them is the whole fix. If something was lost,
+those members were doing a job; say which, and continue.
+
+This group does NOT route back to 63-design-territories on its own
+(64-ai-aesthetic-detector §6.1) — chrome is the one case where the
+surface really was the problem.
+EOF
+    echo
+  fi
+
+  if (( conv_count >= 2 )); then
+    echo "GROUP C · documented convergence ($conv_count of 3, 64 §4 Cluster 5):"
+    for c in "${conv[@]}"; do echo "  - $c"; done
+    cat <<'EOF'
+
+This specific pairing is the one this framework has been measured
+producing from its own worked examples: tests/logs/09-repetition-log-
+2026-09-04.md recorded 5/5 cold-start runs landing on it, traced in
+tests/example-leakage-report.md to four skill demonstrations. The
+terracotta value is also Anthropic's own interaction accent.
+
+So this is not the category-default question Group A asks. It is
+CLAUDE.md §8.2's: would these values still have been chosen if the
+skill examples were hidden, and does the evidence behind them rule out
+the alternatives rather than merely permit this one? A product whose
+own materials, brand, or content genuinely point at warm paper keeps
+it and says so, citing the design-dna.md row. Anything else is example
+convergence, and the fix is at 63-design-territories, not here.
+EOF
+    echo
+  fi
 } >&2
 
 exit 2

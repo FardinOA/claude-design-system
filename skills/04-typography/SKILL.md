@@ -380,7 +380,7 @@ loose where it is small and set in caps:
 | Section headings | `text-2xl`–`text-4xl` | `-0.01em` to `-0.02em` | Same effect, gentler |
 | Body copy | `text-sm`–`text-lg` | `0` (the family's designed default) | The type designer already spaced it for reading; do not touch |
 | Small-caps / label text | `text-sm` and below, lowercase | `0` | — |
-| All-caps overline / eyebrow / nav label | `text-xs`–`text-sm`, uppercase | `+0.06em` to `+0.12em` | Capitals have no ascender/descender rhythm to separate them; without positive tracking they jam and lose legibility |
+| All-caps overline / eyebrow / nav label *(set it this way once §8 has confirmed it should exist at all)* | `text-xs`–`text-sm`, uppercase | `+0.06em` to `+0.12em` | Capitals have no ascender/descender rhythm to separate them; without positive tracking they jam and lose legibility |
 | All-caps in a button | `text-sm` uppercase | `+0.02em` to `+0.05em` | Lighter, because button labels are short and already isolated |
 
 The values above are `letter-spacing` intents; if `design-tokens` §5.2
@@ -538,6 +538,31 @@ weight/color adjustments?
 - **Single-family shortcut.** Shipping one grotesque for both headline
   and body because pairing felt like extra work, with no
   `inspiration-brief.md` austerity exception on record.
+- **Single-word headline accenting.** Italicising, bolding, or
+  recolouring one word of a headline to manufacture emphasis. It is the
+  most reliable generated-page tell there is, and it almost always means
+  the sentence itself isn't carrying the emphasis it's being asked to
+  carry — rewrite the line (`18-copywriting`) before styling one word of
+  it. The exception is a word doing real semantic work the rest of the
+  line doesn't (a product name, a quoted term, a number being contrasted
+  with another number), which is a decision about the content, not about
+  the headline's temperature.
+- **An eyebrow above every heading.** §5A.4 says how to *set* an
+  all-caps micro-label; it does not say a heading needs one. A tracked-
+  out ALL-CAPS category label stacked above every section title is
+  chrome, not hierarchy — the same default `CLAUDE.md` §4 already turns
+  off for the hero's eyebrow pill, arriving as type instead of as a
+  chip. The test is `64-ai-aesthetic-detector` §4's Cluster 8 strip
+  test: remove every one of them and re-read the page. If nothing was
+  lost, nothing was being said.
+- **Monospace as a texture.** A mono face on small labels because it
+  reads as "technical," applied to content with no data, no code, and no
+  fixed-width alignment need. Mono is a signal that columns line up or
+  characters are countable; used decoratively it spends that signal and
+  the next real table has nothing left to say it with.
+- **A label restating the content beneath it.** A typographic label
+  added above a block that the block's own first line already names —
+  structure applied as decoration rather than as information.
 
 ---
 
@@ -589,6 +614,9 @@ weight/color adjustments?
       size alone
 - [ ] Body copy capped at ~50–75 characters per line
 - [ ] No all-caps or heavy tracking on body copy or long headings
+- [ ] No headline emphasis carried by accenting a single word (§8)
+- [ ] Every all-caps micro-label above a heading survives the strip
+      test — removing it loses something (§8)
 - [ ] Heading levels match actual document structure, not just visual
       size
 - [ ] Every text/background pairing passes accessibility contrast

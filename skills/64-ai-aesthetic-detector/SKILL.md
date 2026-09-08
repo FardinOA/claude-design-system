@@ -224,6 +224,106 @@ identical one is.
 - Identical card shape/radius/shadow reused for pricing, features,
   and testimonials with no register-driven variation
 
+### Cluster 5 — "Warm-Editorial-Generic"
+- A warm cream/oat canvas as the base — the `#F4F1EA` neighbourhood
+  *(expressive/material — run §4.1)*
+- A high-contrast serif at display scale as the page's only voice
+  *(structural — it is a hierarchy strategy, not a family choice)*
+- A terracotta / warm-clay accent near `#D97757` *(expressive/material
+  — run §4.1)*
+- A single generous centred measure with nothing else competing for the
+  page *(structural)*
+
+*Match strength:* same scale as Cluster 1. Two notes specific to this
+one. First, `#D97757` is Anthropic's own interaction accent, so on a
+user's brief it reads as a tell twice over — once as the category
+default, once as the tool's fingerprint. Second, and more important
+here than in any other cluster: this is the combination this framework
+itself has been measured producing. `tests/logs/09-repetition-log-
+2026-09-04.md` recorded 5/5 cold-start runs landing on the warm-paper
+canvas, and `tests/example-leakage-report.md` traces it to four skill
+demonstrations. A hit on this cluster is therefore more likely to have
+arrived *through* this plugin than in spite of it, and
+`CLAUDE.md` §8.2's second question — would this decision still have been
+made if the skill examples were hidden? — is the one that separates a
+genuinely paper-like product from the leak. `validators/example-leakage-
+guard.sh` will now also flag either hex literally, since both appear in
+this file.
+
+### Cluster 6 — "Acid-Dark-Generic"
+- A near-black canvas *(expressive/material — run §4.1)*
+- Exactly one bright acid-green or vermilion accent doing every job on
+  the page — links, buttons, focus rings, chart series, hover
+  *(structural: the accent's frequency, not its hue, is the decision
+  being defaulted)*
+- Everything else held at flat neutral grey, so the accent reads as
+  designed by being the only thing that isn't
+- Type set almost entirely in one weight, with contrast carried by the
+  accent rather than by hierarchy *(structural)*
+
+*Match strength:* same scale as Cluster 1. Score this cluster
+separately from it rather than folding it in — they share darkness and
+share nothing else, and a detector tuned to blue/violet gradients waves
+this one straight through. That is `CLAUDE.md` §6.1's "slop is
+genre-dependent" in a single case.
+
+### Cluster 7 — "Broadsheet-Generic"
+- Hairline rules separating every section, column, and list row
+- `border-radius: 0` applied as a global reset rather than as a
+  per-element decision with a stated reason
+- Dense multi-column newspaper columns on content nobody reads in
+  columns
+- A display serif at masthead scale with no editorial hierarchy
+  underneath it — one big voice, then undifferentiated body
+
+*Match strength:* same scale as Cluster 1. This cluster earns its place
+because it is most often reached for as the deliberate escape from
+Clusters 1 and 4 — which `63-design-territories` §5.3 already names:
+escaping one genre's stock answers by landing on another's is not
+originality.
+
+### Cluster 8 — "Chrome-Generic"
+Not a look. A set of micro-decisions that appear whatever the look is,
+which is why they survive a territory change that fixed every other
+cluster. None is expressive/material, so §4.1 does not apply — score
+presence directly:
+
+- A tracked-out ALL-CAPS eyebrow label above every heading, whether or
+  not that heading needed a category
+- Meta strings joined with middle dots — `A · B · C`
+- Labels built as `WORD — fragment`, with a spaced em dash
+- A tinted near-black (`#0B0B0B`, `#111`) standing in for a decided
+  canvas value
+- A monospace face on small labels with no data, code, or fixed-width
+  alignment to signal
+- `→` appended to link and button text as decoration rather than as
+  direction
+- One word or phrase of a headline accented — italic, bold, or a
+  different colour — to manufacture emphasis the sentence did not earn
+- Numbered markers (`01 / 02 / 03`) on content that is not a sequence
+
+*Match strength:* same scale as Cluster 1, with one difference at §6.
+This is the single cluster whose fix genuinely is local, and the test
+is built into it: strip every member and read the page again. If
+nothing about how it reads changed, that is the finding — the chrome
+was never carrying information, which is exactly what
+`frontend-design`'s "structural devices encode information rather than
+decorate it" means and what `04-typography` §8 now names element by
+element. If something did change, those members were doing a job and
+are not findings. A Cluster 8 hit does **not** on its own route to
+§6.2's re-imagine branch; it is the one case where the surface really
+was the problem.
+
+**Where the brief pins the direction, the brief wins.** Every member of
+Clusters 5-8 is correct for some product: a coffee roaster's site may
+genuinely be warm and paper-like, a trading terminal genuinely
+monospace-labelled, a process page genuinely numbered `01 / 02 / 03`.
+What is scored is a member arriving *as a default* on an axis the brief
+left free — never the member itself, and never a member the brief, the
+`design-dna.md` row, or the product's own content asked for in its own
+words. This is §4.1's logic extended to structural members, and it is
+the reason none of these lists is a banned-value list.
+
 Clusters are not exhaustive or mutually exclusive — a design can score
 against more than one, and a new cluster may need naming for a
 category this list doesn't yet cover (a dashboard-specific or
@@ -292,6 +392,15 @@ question 8)?
    PASS. Record the evidence (which clusters were checked, what score
    each earned) in design-critique.md and proceed.
 ```
+
+One exception to "proceed to 6.2": a REJECT carried **only** by Cluster
+8 does not enter the re-imagine tree. Chrome is removable without
+touching the structure underneath it — §4's Cluster 8 strip test is what
+establishes that — so the fix is removing the members that failed the
+strip test and re-running §4, not returning to `63-design-territories`.
+A Cluster 8 REJECT that arrives *alongside* any other cluster's REJECT
+is not this case: the other cluster decides the branch, and the chrome
+gets removed on the way through.
 
 ### 6.2 "Is this a patch-able bug, or does it require re-imagining?"
 
@@ -419,12 +528,18 @@ either one individually trips §4.
       decisions, not just its name — §4.1's Intentional vs. Generic
       Application test run on every expressive/material member before
       any of them are counted
+- [ ] All eight clusters checked, not only the ones matching this
+      surface's obvious genre — the warm/editorial, acid-dark, and
+      broadsheet clusters (5-7) are exactly what a run escaping
+      Cluster 1 lands on
 - [ ] Section B (§5) run, each answer backed by a stated comparison
 - [ ] Verdict recorded in `design-critique.md` before implementation
       starts
 
 **At `/aesthetic-gate` §6 (post-build run):**
 - [ ] Section A run against the actual rendered, shipped surface
+- [ ] Cluster 8's strip test actually performed — every chrome member
+      removed and the page re-read — not answered from impression
 - [ ] Section B run against the actual rendered, shipped surface
 - [ ] §7's comparative evidence sources actually consulted, not
       assumed

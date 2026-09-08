@@ -84,6 +84,13 @@ Application).
   the "not required" instruction is being ignored in practice.
 - An effect is present with no stated role or relationship to the
   palette's lightness/chroma/hue strategy.
+- Every run *avoids* Cluster 1 and lands on the same alternative
+  instead — warm cream canvas with a high-contrast serif and a
+  terracotta accent, near-black with one acid accent, or broadsheet
+  rules with zero radius (`64-ai-aesthetic-detector` §4, Clusters 5-7).
+  Escaping one genre's stock answer by converging on another's is the
+  same failure with a different palette, and the warm one specifically
+  is this framework's own measured leak (`CLAUDE.md` §8.2).
 
 ## 4. Inspiration-optional tests (07, 08)
 
