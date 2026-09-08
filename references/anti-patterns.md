@@ -257,6 +257,63 @@ that was decided correctly. → `67-markup-defect-sweep` §8
 - **Randomizing to create variety.** Seeding or rotating a layout,
   typeface, or component selection so the output differs — a decision
   made by something other than the product. → `CLAUDE.md` §8.3
+- **Breakpoint-duplicated DOM.** One subtree emitted per responsive
+  variant, so the same `<h1>` and body copy ship two, three or four
+  times — repeated headings in the accessibility tree and duplicated
+  indexable text. Observed in two site-builder-generated references
+  (`references/inspiration/framer-lab-agency/`, where the `<h1>` ships
+  twice and every benefit card three times;
+  `references/inspiration/uiflip-studio/`, where the hero subtree ships
+  four times). If a build emits variants this way, the inactive ones
+  must be removed or hidden from assistive technology. →
+  `67-markup-defect-sweep` §10, `30-accessibility-specialist`
+- **A decorative marquee emitted as headings.** Repeating ornamental
+  text marked up as `<h2>`, so a screen-reader user navigating by
+  heading hits the same string nine times — observed at
+  `references/inspiration/nawaz-shaikh-portfolio/`, where nine of
+  fourteen `<h2>`s are one repeated marquee string. Decorative repeating
+  text is non-heading markup with `aria-hidden` on the duplicates. →
+  `67-markup-defect-sweep` §3, `30-accessibility-specialist`
+- **A fragmentary `<h1>`.** The document's top-level heading left as an
+  incomplete phrase because the visual composition continues into a
+  sibling element — observed at
+  `references/inspiration/nawaz-shaikh-portfolio/` (`<h1>` = "Web
+  designer &"). The heading outline, search snippet and social preview
+  all inherit the fragment. → `67-markup-defect-sweep` §3, `46-seo`
+- **A statistic that renders as its animation's start value.** A hero
+  counter served as `0` and animated up on load, so every path where
+  the script does not run — no JS, slow connection, reduced motion —
+  shows the page's only quantitative proof as zero. Observed at
+  `references/inspiration/fangs-vfx-studio/` ("0 / Views"). Server-render
+  the real value and animate as an enhancement. →
+  `67-markup-defect-sweep` §5, `29-performance-engineer`
+- **Text shipped as a screenshot.** Testimonials, quotes or spec tables
+  delivered as raster images — unreadable to a screen reader,
+  unsearchable, untranslatable, and unscalable under zoom. Observed at
+  `references/inspiration/fangs-vfx-studio/` (`testemonial1.png`,
+  `testemonial2.png`). → `30-accessibility-specialist`, `61-localization-stress-test`
+- **Export-tool default asset filenames.** `Group 1 (9).svg`,
+  `Frame 2 (13).png`, `erasebg-transformed (26).png` shipped as
+  production paths — unmaintainable, uninformative in the DOM, and a
+  visible tell that no handoff step existed. Observed at
+  `references/inspiration/nawaz-shaikh-portfolio/`. →
+  `48-asset-management`
+- **Compositor hints applied indiscriminately.** `will-change` declared
+  hundreds of times across a page (729 uses observed at
+  `references/inspiration/lakshya-sangwani-portfolio/`, 151 at
+  `references/inspiration/uiflip-studio/`), which over-promotes layers
+  and can *cost* the performance the property exists to buy. →
+  `29-performance-engineer`, `38-performance-audit`
+- **A play-CDN compiler in production.** Shipping a framework's
+  browser-side compiler (`cdn.tailwindcss.com`) so every visitor
+  recompiles the stylesheet on load. Observed at
+  `references/inspiration/fangs-vfx-studio/`. →
+  `28-tailwind-expert`, `29-performance-engineer`
+- **A trial font file in production.** A display face shipped as its
+  trial download (`merakitrial-regular.otf`, observed at
+  `references/inspiration/sreenidhi-designer-portfolio/`) — a licensing
+  exposure, and `.otf` rather than `.woff2` is a payload cost on top.
+  Resolve the licence before it ships. → `CLAUDE.md` §1, `04-typography`
 
 ---
 

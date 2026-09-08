@@ -328,7 +328,7 @@ sudo-designer/
 │       ├── icons/            #   105 icons keyed on semantic role, not visual style
 │       ├── stacks/           #   22 frameworks, raw CSV (incl. SwiftUI, Flutter, Compose, Three.js)
 │       └── fonts/            #   1934 Google Fonts families + resolved per-family licenses
-├── patterns/                  # accumulating library, populated by website-case-study
+├── patterns/                  # accumulating library, populated by website-case-study + inspiration-add
 │   ├── hero/
 │   ├── navigation/
 │   ├── footer/
@@ -341,7 +341,11 @@ sudo-designer/
 │   ├── search/
 │   ├── buttons/               # component-level, sourced from real shipped code
 │   ├── layout/                # cross-section composition techniques
-│   └── commerce/              # product cards, catalog rows, promo treatments
+│   ├── commerce/              # product cards, catalog rows, promo treatments
+│   ├── backgrounds/           # canvas/WebGL architecture + the still layer behind it
+│   ├── conversion/            # framing, objection handling, proof placement, CTA anatomy
+│   ├── storytelling/          # narrative structure across a page or a scroll
+│   └── tokens/                # how a token layer is authored — naming, storage, theme pairing
 └── skills/                   # all 67 skills, each with SKILL.md
     ├── 01-design-philosophy/
     ├── 02-design-tokens/
@@ -484,10 +488,14 @@ sudo-designer/
   invented examples. `39-website-case-study` writes every pattern it
   extracts here (in addition to that run's report), so real research
   compounds across sessions instead of starting from zero each time.
-  Thirteen categories (hero, navigation, footer, pricing, dashboard,
-  forms, onboarding, empty-states, motion, search, buttons, layout,
-  commerce), each with a `README.md` explaining what belongs there and
-  cross-referencing the skill that governs it.
+  `/inspiration-add` writes here too. Seventeen categories (hero,
+  navigation, footer, pricing, dashboard, forms, onboarding,
+  empty-states, motion, search, buttons, layout, commerce, backgrounds,
+  conversion, storytelling, tokens), each with a `README.md` explaining
+  what belongs there and cross-referencing the skill that governs it.
+  Two of those READMEs carry an exclusion the directory enforces:
+  `conversion/` refuses fabricated urgency and fabricated price anchors,
+  and `tokens/` refuses files that end in a recommended palette.
 
 ## The 67 skills
 

@@ -97,3 +97,25 @@ swap. Also ensure keyboard users have an equivalent way to trigger the
 same action (e.g. an Escape key handler for dismissing an overlay),
 since a cursor-based affordance communicates nothing to non-pointer
 input.
+
+## Variation — theme-swapped cursor asset (second source)
+**Source:** Parth Sharma (parthh.in), inspiration study dated 2026-09-08.
+**Evidence type:** DOM-source evidence — `--app-cursor: url(/cursor.svg)
+6 5, auto` and `--app-cursor: url(/cursor-dark.svg) 6 5, auto` were read
+directly from the compiled stylesheets, as a light/dark pair.
+
+A second, different reason to swap a cursor asset: not by *context* but by
+*theme*. The cursor is the one element definitionally outside the page's
+own surface, so a theme change that does not reach it leaves a light-mode
+pointer on a dark-mode page. Tokenising the cursor as
+`--app-cursor` and pairing it per theme
+(`patterns/tokens/paired-theme-token-authoring.md`) puts it under the same
+authoring discipline as every other themed asset, including the explicit
+hotspot coordinates (`6 5`) which must be re-stated per asset.
+
+This variation strengthens the parent pattern's core claim — that a custom
+cursor should be a *scoped, reasoned* swap rather than a site-wide
+replacement — by supplying a second legitimate reason for the swap. It
+carries the same touch and keyboard caveats: a theme-paired cursor
+communicates nothing on touch devices, and nothing to keyboard users, so it
+must never be the only signal that the theme changed.

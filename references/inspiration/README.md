@@ -669,3 +669,571 @@ anywhere in this study.
 
 Full study: `nicolai-palmkvist-portfolio/analysis.md`. Extracted
 patterns: `patterns/layout/opacity-graded-monochrome-text-hierarchy.md`.
+
+---
+
+# Batch: 14 independent designer / studio / service sites (2026-09-08)
+
+Added in one `/inspiration-add` run from 14 supplied URLs. Unlike the
+studies above, these use the `/inspiration-add` file split —
+`source.md` (provenance + Observation Capability Check),
+`observations.md` (eight dimensions, each finding carrying Evidence /
+Evidence type / Confidence), `implications.md` (Level 3 transferable
+principles with boundaries) and `card.md` (the retrieval unit). None was
+run with `--deep`, so none has an `analysis.md`.
+
+**Observation limits that apply to the whole batch.** Every study is
+source-derived: HTML plus, where externally linked, the compiled
+stylesheets, fetched with `curl`. **No site was rendered, screenshotted,
+scrolled, hovered, clicked or measured.** Every claim about motion,
+interaction, responsive behaviour or performance is therefore either
+absent or explicitly marked `Unknown`. Three method cautions came out of
+the batch and are recorded in the individual cards:
+
+- **Site-builder output distorts frequency counts.** `rgb(0, 153, 255)`
+  appears 805 times on `lakshya-sangwani-portfolio` and 195 times on
+  `uiflip-studio` — it is Framer's own default `#09f`, not a design
+  decision. Identify the builder before reading a palette off compiled
+  CSS.
+- **Framer emits one DOM subtree per breakpoint variant.** Headings and
+  body copy appear two to four times in source. Text counts are variant
+  counts, and the duplication is itself a defect
+  (`references/anti-patterns.md` § Build & Emitted Markup).
+- **Webflow's stylesheet is external.** On `quick14-studio` and
+  `nawaz-shaikh-portfolio` the visual system was not retrievable, so
+  those two entries are scoped to copy, IA and emitted markup only.
+
+Two of the fourteen are kept primarily as **category-default records**
+rather than as directions — `taste-skill-landing` and `fangs-vfx-studio`
+each land on clusters `CLAUDE.md` §4 names, and are useful to
+`63-design-territories` §5.3's Category Default Analysis for exactly that
+reason.
+
+## Blake Cyze — Product Engineer portfolio
+
+**Directory:** `blake-cyze-portfolio/`
+**Category:** personal site / portfolio / developer tools
+**Studied:** 2026-09-08
+
+**Best references for:**
+- sorting and filtering a rendered collection with no client-side layout
+  runtime (`--order-newest` / `--order-oldest` per item, consumed by CSS
+  `order`)
+- per-item aspect ratio (`--card-aspect`, eight values in one grid) as a
+  signal that a collection is heterogeneous
+- entrance stagger as per-item data (`--entrance-delay` in 20–40ms steps)
+- naming theme roles after a world metaphor (`--c-horizon`,
+  `--c-night-ground`, `--sky-bleed-*`) rather than after lightness
+- OKLCH authored end to end, with a hand-built ~20-step single-hue ramp
+  shipped as literal values
+- reduced motion as **substitution** (`reduced-fade-in` /
+  `reduced-fade-out` keyframes) rather than removal
+- gating hover motion on input capability (`(hover:hover)`,
+  `(pointer:fine)`, `(pointer:coarse)`) separately from viewport width
+
+**Use when building:** catalogues, archives, changelogs, documentation
+indexes, portfolios — anything needing sort/filter over a large static
+collection; also any design system deciding how to name theme roles or
+write a reduced-motion policy.
+
+**Do NOT use as:** a conversion reference (there is no CTA anatomy on the
+page at all); a source of specific colour values (the OKLCH ramp is tuned
+to this site's sky metaphor and transfers as a method only); evidence of
+how the motion, grain or the four direction-aware view-transition wipes
+actually look — none was observed.
+
+Card: `blake-cyze-portfolio/card.md`. Extracted patterns:
+`patterns/layout/custom-property-sort-order.md`,
+`patterns/layout/per-item-aspect-ratio-index.md`,
+`patterns/motion/custom-property-entrance-stagger.md`,
+`patterns/motion/reduced-motion-decision-model.md`.
+
+## Christopher Cherupil — Creative Developer portfolio
+
+**Directory:** `christopher-cherupil-portfolio/`
+**Category:** personal site / portfolio / creative software
+**Studied:** 2026-09-08
+
+**Best references for:**
+- **the immersive reference of this batch** — nine claim-named sections
+  (`pixel-perfect`, `animation`, `interactive`, `accessible`,
+  `dimensions`), each containing the artefact that proves its claim
+- the still layer as a deliverable: six authored PNG fallbacks per
+  animated section (3 breakpoints × 2 DPR), `<noscript>`-wrapped where
+  lazy-loaded
+- per-beat rendering medium selection — `getContext("2d")` ×4 and
+  `getContext("webgl")` ×1 across eight canvases, a production instance
+  of `58-webgl-3d` §6.1's Medium Ladder
+- a scroll spine that is one continuous sentence across nine beats,
+  per-word wrapped
+- accessibility built into an immersive layer from the markup outward
+  (`aria-hidden` on all eight canvases, a `tabindex="-1"` skip target,
+  reduced motion handled globally *and* at `max-width:799px`)
+- scroll choreography offsets declared in markup (`data-focus`)
+
+**Use when building:** creative-developer, studio or creative-software
+portfolios where the medium is the proof; any immersive or scroll-driven
+build deciding what its still / reduced-motion / no-JS layer must
+contain; any Level 3–5 build choosing technology per beat.
+
+**Do NOT use as:** a source for what the animations look like (no canvas
+was observed drawing, and whether `interactive-game` is playable is
+`Unknown`); a colour-token reference (there are none — 45KB of CSS
+contains four custom properties, none of them a colour); a structure for
+products whose claims cannot be performed in a browser.
+
+Card: `christopher-cherupil-portfolio/card.md`. Extracted patterns:
+`patterns/storytelling/claim-named-section-demonstration.md`,
+`patterns/storytelling/single-sentence-scroll-spine.md`,
+`patterns/backgrounds/authored-still-layer-per-canvas.md`,
+`patterns/motion/per-beat-rendering-medium.md`.
+
+## Sreenidhi — Designer portfolio
+
+**Directory:** `sreenidhi-designer-portfolio/`
+**Category:** personal site / portfolio / design tools
+**Studied:** 2026-09-08
+
+**Best references for:**
+- the most disciplined token-naming scheme in this library: every colour
+  token named for an optical material — `chrome-*` (ink/edge/contour/
+  deep/rim/shadow), `glass-*` (clear/sky, each with `-strong`),
+  `bloom-*` (soft/mid/deep), `line-*` (bright/edge)
+- colours stored as bare RGB triplets with the solid derived and every
+  translucent form composed at the point of use
+- alpha promoted to its own token where it is a design decision
+  (`rgba(255,255,255,var(--chrome-rim, .4))`)
+- three type families with strictly enforced role separation — serif on
+  every `--display-*`, sans on intro/UI, mono on exactly eight small
+  chrome selectors
+- reduced motion decided **per effect** in separate blocks, plus an
+  explicit `scroll-behavior:auto` reset for the Lenis hijack
+- `Work` / `Craft` / `Play` as three equal registers, with experiments
+  labelled by technique
+
+**Use when building:** any design system deciding how to name colour
+tokens or store colours needing many opacities; two- or three-family type
+systems needing enforced roles; a per-effect reduced-motion policy;
+portfolio IA that must give unpaid experiments real evidential weight.
+
+**Do NOT use as:** a palette source (one blue-navy hue band, tuned to
+this site); a typeface decision to copy — **the display face ships as a
+trial file** (`merakitrial-regular.otf`), a licensing exposure and a
+performance cost; a radius scale (`3/4/6/8/10/29/36px` is
+component-measured and unteachable); a source for the arrow-glyph and
+small-mono chrome, which are `CLAUDE.md` §4 Cluster 8 tells and are
+flagged as such in the study.
+
+Card: `sreenidhi-designer-portfolio/card.md`. Extracted patterns:
+`patterns/tokens/material-named-color-vocabulary.md`,
+`patterns/tokens/rgb-triplet-alpha-composition.md`,
+`patterns/motion/reduced-motion-decision-model.md`.
+
+## Parth Sharma — developer / freelancer / founder portfolio
+
+**Directory:** `parth-sharma-portfolio/`
+**Category:** personal site / portfolio / developer tools
+**Studied:** 2026-09-08
+
+**Best references for:**
+- the most complete two-theme authoring discipline in this library —
+  every colour, **shadow strength**, cursor asset, icon file and even the
+  *existence* of an effect declared as a light/dark pair
+- an accent ramp that changes hue between themes (`--chili-400/500`),
+  matched to the ground rather than held constant
+- effects tokenised as `none` in one theme (`--skill-text-shadow`,
+  `--skill-flower-overlay`) so the absence is a recorded decision
+- the "guardrail": page margin as a designed, bordered, patterned rail
+  (`clamp(36px, 4.4vw, 72px)` with a `max(0px, …)` offset guard)
+- a View Transitions circular theme reveal, with a matching cursor swap
+- nav items carrying a description each ("Uses → My gear & software",
+  "Guestbook → Sign my wall")
+
+**Use when building:** two-theme design systems; ultrawide layout
+behaviour outside a max content width; theme-toggle motion; nav IA where
+the labels are conventions rather than descriptions.
+
+**Do NOT use as:** any kind of typographic reference — **eight-plus
+families ship on one page** (Cabinet Grotesk, Clash Display, Nyght Serif,
+Outfit, Fjalla One, Agile, Helvetica, plus three script faces) with no
+readable role assignment, and this is the study's largest weakness; a
+radius or spacing scale (25 distinct radii, no scale); a reduced-motion
+reference (none found in the three stylesheets fetched, alongside GSAP,
+Lenis and three continuous loops); a source for the ALL-CAPS one-word
+section headings, which are Cluster 8 chrome.
+
+Card: `parth-sharma-portfolio/card.md`. Extracted patterns:
+`patterns/layout/patterned-page-guardrail.md`,
+`patterns/tokens/paired-theme-token-authoring.md`,
+`patterns/motion/view-transition-theme-reveal.md`, plus a second-source
+variation appended to `patterns/motion/custom-cursor-contextual-swap.md`.
+
+## Quick14 — web design studio
+
+**Directory:** `quick14-studio/`
+**Category:** agency / studio / productized service
+**Studied:** 2026-09-08
+
+**Best references for:**
+- a complete productized-service offer IA in eleven named sections
+- two-tier pricing with **no "Most Popular" pill**, differentiated by a
+  buyer-situation line, with turnaround stated as a line item inside each
+  tier
+- testimonials distributed singly at the section seams, each attributed
+  to a named CEO with company, *before* the reviews section itself
+- objections pre-empted at the point of friction ("Book a 15-minute
+  call… No BS, no sales pitch") and an FAQ that answers four purchase
+  objections rather than product questions
+- a thin portfolio explained rather than padded ("While new projects are
+  loading… check out some of our non-NDA projects")
+- four near-identical warm creams separating sections without spending
+  contrast, and one saturated colour (`#FF6800`) reserved entirely for
+  SVG ornament and the logo
+- a keyboard shortcut as the nav CTA ("Press B to Book a Call")
+
+**Use when building:** productized-service and agency landing pages —
+offer sequencing, pricing anatomy without template chrome, objection-led
+FAQ, testimonial placement.
+
+**Do NOT use as:** any visual-system reference (Webflow's external
+stylesheet was not fetched — type, spacing, geometry and the rendered use
+of the creams are all `Unknown`); a responsive reference (Webflow's three
+defaults only); **and specifically not** as a source for the "4 Spots
+left" scarcity counter or the struck higher price beside each tier — both
+fail `44-product-psychology`'s real-versus-fabricated urgency test as
+presented, and both are flagged in the study as parts not to transfer.
+
+Card: `quick14-studio/card.md`. Extracted patterns:
+`patterns/pricing/no-recommended-badge-two-tier.md`,
+`patterns/conversion/seam-distributed-testimonials.md`,
+`patterns/layout/near-identical-ground-sequence.md`.
+
+## Framer Lab — Framer development agency
+
+**Directory:** `framer-lab-agency/`
+**Category:** agency / studio / B2B SaaS services
+**Studied:** 2026-09-08
+
+**Best references for:**
+- a quantitative claim rendered as its own scale — a `0.5D`…`15.0D` day
+  ladder directly above "Launch in Days, Not Months"
+- differentiators stated as specific, falsifiable **removals** ("No
+  juniors, no subcontracting"; "no account managers in the middle")
+- a proof number placed above the `<h1>` so the headline can stay about
+  the offer
+- case studies tagged by discipline (`DESIGN & DEVELOPMENT`, `MIGRATION`,
+  `MOTION DESIGN`) rather than by client industry
+- one service page per migration **source** (`figma-to-framer`,
+  `webflow-to-framer`, `wix-to-framer`, `wordpress-to-framer`)
+- dark-surface elevation built from a five-step lightness ladder plus one
+  border alpha (1361 uses), with no shadow
+
+**Use when building:** agency and productized-service positioning;
+migration-service IA; dark-ground elevation systems.
+
+**Do NOT use as:** a markup-quality or accessibility reference — Framer
+emits a separate DOM subtree per breakpoint, so the `<h1>` ships twice
+and every benefit card three times; a typography reference (20+ hashed
+woff2 behind a `--framer-font-family` chain ending in Inter — the
+rendered families are `Unknown`); a motion reference (zero CSS keyframes,
+runtime-generated easing, one `prefers-reduced-motion` reference in
+770KB).
+
+Card: `framer-lab-agency/card.md`. Extracted patterns:
+`patterns/conversion/removal-shaped-differentiators.md`,
+`patterns/conversion/quantity-scale-as-graphic.md`,
+`patterns/layout/per-source-migration-service-pages.md`,
+`patterns/layout/closed-device-band-responsive.md` (with Gabe Abadilla as
+the second source).
+
+## UI Flip — SaaS product & web design studio
+
+**Directory:** `uiflip-studio/`
+**Category:** agency / studio / design services
+**Studied:** 2026-09-08
+
+**Best references for:**
+- a failure-first subhead that names a cost the buyer is *already
+  paying* ("You shipped without a designer. Now it's costing you
+  growth.")
+- the offer priced against the specific alternative hire, naming **both**
+  of its costs ("without the headcount and the equity")
+- ROI argued in the buyer's own accounting, with the mechanism spelled
+  out ("more signups, more retained users, and less churn")
+- an FAQ that answers **commitment mechanics** — pausing, spot
+  retention, request limits, scope exclusions — rather than product
+  questions
+- a trust row of five **named founders** instead of a company logo wall
+- emphasis applied inside a long testimonial to steer a skimmer
+
+**Use when building:** retainer, subscription and embedded-service
+positioning; deciding between a logo wall and named individuals as trust
+proof.
+
+**Do NOT use as:** a typography reference (six families including a
+handwriting face, no role assignment); a colour-system reference (three
+saturated accents on one page, one of which is Framer's `#09f` default);
+a geometry reference (Framer emits hashed per-node variables); a markup
+or accessibility reference — **the hero subtree ships four times**, one
+per breakpoint variant, putting four `<h1>`s in the accessibility tree.
+
+Card: `uiflip-studio/card.md`. Extracted patterns:
+`patterns/conversion/failure-first-subhead.md`,
+`patterns/conversion/named-alternative-cost-framing.md`,
+`patterns/conversion/commitment-mechanics-faq.md`.
+
+## Lakshya Sangwani — designer & creative director
+
+**Directory:** `lakshya-sangwani-portfolio/`
+**Category:** portfolio / studio / media
+**Studied:** 2026-09-08
+
+**Best references for:**
+- total commitment to the work carrying the argument: one `<h1>`
+  sentence, zero other headings, four nav items and thirteen links across
+  1.7MB of page
+- one crop ratio (~16:9) across an entire body of work, from source
+  assets of widely differing native dimensions — curation performed at
+  the crop
+- `Playground` at top level beside `Information`, giving experiments the
+  same navigational weight as the biography
+- **a method caution**: `rgb(0, 153, 255)` appears 805 times and is
+  Framer's own default, not a design decision
+
+**Use when building:** visual-practice portfolios (art direction, brand,
+photography) where the work is self-evidently the argument; crop-ratio
+discipline; portfolio nav minimalism.
+
+**Do NOT use as:** a reference for any product that must explain itself,
+convert, or argue a service; a performance reference — every image is
+served at 3840px with `lossless=1` from sources up to 7510×4224, and
+`will-change` is used **729 times**, the highest count in this batch by an
+order of magnitude; a type, geometry or token reference (nothing is
+inspectable as a system).
+
+Card: `lakshya-sangwani-portfolio/card.md`. Extracted pattern:
+`patterns/layout/single-crop-ratio-portfolio.md`.
+
+## Gabe Abadilla — Design Director
+
+**Directory:** `gabe-abadilla-portfolio/`
+**Category:** portfolio / personal site / agency-adjacent
+**Studied:** 2026-09-08
+
+**Best references for:**
+- the library's **attribution discipline** reference: every project
+  states what the designer personally led, then who they did it with,
+  then which disciplines it exercised — with the contribution verb
+  varying by actual depth ("I led the design of…" on four projects, "I
+  provided website design concepts for…" on two)
+- per-project discipline lists that differ in length and content, so each
+  list is evidence rather than a fixed skills section
+- a `<h1>` that is a two-sentence paragraph and a `<h2>` that is a
+  credibility sentence with a duration in it
+- 22 colour values, essentially monochrome, with exactly one saturated
+  colour used once — the client work carries all the colour
+- five **closed device bands** with paired min *and* max queries, plus
+  `@media print`
+- desktop and mobile frame pairs per case study, systematically named
+
+**Use when building:** portfolio and case-study writing; senior-
+practitioner positioning where specificity replaces slogan; a
+closed-device-band responsive model (read its costs first); restraint in
+portfolio chrome.
+
+**Do NOT use as:** a typography reference (faces live behind Adobe
+Typekit; the site's own CSS declares no `font-family`); a motion or
+accessibility reference (GSAP + ScrollTrigger with **no**
+`prefers-reduced-motion` anywhere); a modern build reference — Modernizr
+2.6.2 and an HTML5-Boilerplate "activate Google Chrome Frame" notice
+still ship, referring to a product retired in 2014.
+
+Card: `gabe-abadilla-portfolio/card.md`. Extracted patterns:
+`patterns/layout/contribution-credit-discipline-template.md`,
+`patterns/layout/closed-device-band-responsive.md` (with Framer Lab as
+the second source).
+
+## Ayushi Sharma — product, brand & visual designer
+
+**Directory:** `ayushi-sharma-portfolio/`
+**Category:** portfolio / personal site / fintech + AI project context
+**Studied:** 2026-09-08
+
+**Best references for:**
+- a compressed case-study template applied across five projects: problem
+  sentence → action sentence naming the mechanism → labelled result rows
+- **result-row labels that change per project** (`Conversions` / `CTR` /
+  `Creatives tested` / `Grade` / `Token variables`), so the label itself
+  says what kind of work this was
+- the same labelled-row component reused to render a *system's output*
+  (a persona spec: `Name: Miara`, `Insight: Bone Health Risk`,
+  `Linked to: Vitamin D genes`, `Action: DEXA scan`)
+- motion queried in **both** directions — `prefers-reduced-motion:
+  reduce` and `no-preference` — making animation opt-in at the platform
+  level
+- a handwriting face confined to an annotation layer over a neutral
+  interface type system
+
+**Use when building:** portfolio case-study structure; results components
+reused for system output; a reduced-motion policy gated on
+`no-preference`; an annotation layer with one job.
+
+**Do NOT use as:** a type-system reference (seven families, no legible
+role assignment beyond the handwriting layer); a radius or spacing scale
+(25 radii including exported measurements like `14.451px` and `28.4px`);
+**or a model for the metrics row as shipped** — `User Satisfaction:
+Strong!` and `Grade: 4.3 GPA` sit in the same slot as `Conversions: +12%`,
+and one unfalsifiable value invites the reader to discount the measured
+ones. The study records this as the pattern's failure mode, not as part
+of it.
+
+Card: `ayushi-sharma-portfolio/card.md`. Extracted patterns:
+`patterns/layout/problem-action-result-case-study.md`,
+`patterns/motion/reduced-motion-decision-model.md`.
+
+## Minh Pham — multidisciplinary designer
+
+**Directory:** `minh-pham-portfolio/`
+**Category:** portfolio / personal site / creative software
+**Studied:** 2026-09-08
+
+**Best references for:**
+- **link gloss labels** — every social link labelled by what it actually
+  contains rather than by the platform ("Serious me", "Random
+  tutorials", "Mostly dog stories", "The Jurassic Park")
+- capability descriptions that undercut the capability, each specific to
+  the skill being described
+- a headline pair whose second version reframes the first ("making good
+  shit since 2009" / "Hiding bad shit since 2009")
+- six enterprise client names as bare headings, with no supporting prose
+- `NOW` as a timeline's current-year marker
+
+**Use when building:** copywriting and voice work — link glosses,
+capability descriptions, timeline markers, headline pairs; deciding when
+client names should stand alone.
+
+**Do NOT use as:** any visual, layout, typographic, colour or motion
+reference — **the visual system is entirely unobservable** (no linked
+stylesheet, zero `font-family` declarations, three colour values, zero
+media queries, zero keyframes; everything is injected by the JS bundle);
+a register to copy onto a practice whose competence is not already
+evidenced on the same page — this study flags the self-deprecating voice
+as **the most context-dependent finding in this library**.
+
+Card: `minh-pham-portfolio/card.md`. Extracted pattern:
+`patterns/navigation/link-gloss-labels.md`.
+
+## Nawaz Shaikh — freelance web designer & Webflow developer
+
+**Directory:** `nawaz-shaikh-portfolio/`
+**Category:** portfolio / personal site / freelance service
+**Studied:** 2026-09-08
+
+**Best references for:**
+- a hero **path split phrased as the visitor's own self-identification**
+  ("you need a designer" / "you need a developer")
+- reframe-shaped positioning: "You don't just need a website / you need a
+  website that performs. That's the difference between a visitor and a
+  customer."
+- two-sentence service blocks — one promise, one delivery, no filler
+- work items tagged only with the build platform and linking to the live
+  site rather than to a case study
+
+**Use when building:** two-audience freelance or agency hero sections;
+reframe copy for symptom-level buyer requests.
+
+**Do NOT use as:** any visual, typographic or colour reference (Webflow's
+external stylesheet was not fetched; exactly one colour value appears in
+the document); **a markup-quality model — it is the batch's clearest
+markup anti-example**: a decorative marquee is emitted as **nine
+duplicate `<h2>` elements**, nine of the page's fourteen h2s, and the
+`<h1>` is the incomplete fragment "Web designer &". Every image ships
+with an export-tool default filename (`Group 1 (9).svg`,
+`erasebg-transformed (26).png`).
+
+Card: `nawaz-shaikh-portfolio/card.md`. Extracted pattern:
+`patterns/hero/self-identification-path-split.md`.
+
+## Taste Skill — "the anti-slop frontend framework for AI agents"
+
+**Directory:** `taste-skill-landing/`
+**Category:** developer tools / AI product
+**Studied:** 2026-09-08
+
+**Kept in the library for two reasons**, and the second is the more
+useful: it is the closest **direct peer** to this plugin — same problem,
+same claim, different implementation — and it is a documented case of a
+product whose stated purpose is escaping generic AI aesthetics landing on
+two of `CLAUDE.md` §4's named escape-clusters at once.
+
+**Best references for:**
+- distribution-shaped IA for an open-source developer tool: sponsors →
+  "Works with every agent" → current skills → what's new in v2 →
+  projects built with it → contributor wall. Compatibility *is* the value
+  proposition; there is no benefits ladder
+- version honesty at the artefact — each distributed skill states its
+  install name, its status, and when you would still choose the legacy
+  one
+- an argument for a deliberately tiny token set (six colours, one radius,
+  three font stacks, all in one `:root` line)
+- a hero with its own ground token rather than a section modifier
+- sponsors as readable one-line descriptions; a 16-handle contributor
+  wall that doubles as its own "Join the wall" CTA
+- **`63-design-territories` §5.3 Category Default Analysis** for
+  AI-tooling and developer-tool products — this is the category's current
+  stock answer, named and evidenced
+
+**Use when building:** open-source developer-tool landing pages; a
+deliberately small token layer; a category-default analysis for AI
+tooling.
+
+**Do NOT use as:** a visual-direction reference. Its token set matches
+Cluster 5 (warm cream canvas `#f4efe6` + Playfair Display) in the hero
+*and* Cluster 6 (near-black `#0e1011` + a single vermilion accent
+`#ff6b00` at 61 uses doing every job) in the body, with Cluster 8 chrome
+in the `01`/`02`/`03` agent markers — adopting it would fail
+`64-ai-aesthetic-detector` on three clusters simultaneously. Also not a
+reference for showing a visual product's output: no screenshots,
+illustration or photography were found in the fetched HTML.
+
+Card: `taste-skill-landing/card.md`. No patterns extracted — the
+transferable findings are IA-level and recorded in the card and
+`implications.md`.
+
+## Fangs VFX — video editor & VFX artist
+
+**Directory:** `fangs-vfx-studio/`
+**Category:** portfolio / personal site / media / solo creator service
+**Studied:** 2026-09-08
+
+**Kept primarily as a category-default record.** This is the most
+convention-bound reference in the batch: measured against `CLAUDE.md` §4
+it lands on Cluster 6 with three Cluster 8 chrome tells, and its accent
+ramp is Tailwind's stock `red-500`/`red-700`/`red-800`/`red-900` rather
+than a chosen one.
+
+**Best references for:**
+- attention-first CTA ordering — "Watch The Work" before "Hire Me"
+- a work grid derived from YouTube IDs at runtime (`thumbUrl(item.id)`)
+  rather than from hosted images
+- depth built from one accent at 19 distinct alpha levels, with almost no
+  compositing
+- `prefers-reduced-motion: reduce` shipping on the smallest site in the
+  batch, where several much larger ones omit it
+- `63-design-territories` §5.3 Category Default Analysis for solo-creator
+  VFX/editing services
+
+**Use when building:** media-portfolio CTA ordering; platform-derived
+thumbnail grids; alpha-ladder depth systems; a category-default analysis
+for solo creative services.
+
+**Do NOT use as:** a visual-direction reference (see the cluster
+exposure above); a performance or build reference (Tailwind's play CDN
+compiles the stylesheet in the browser on every load); an accessibility
+reference — testimonials ship as PNG screenshots
+(`testemonial1.png`, `testemonial2.png`) and a hero statistic renders as
+`0` in the served HTML ("0 / Views"), so the page's only quantitative
+proof shows zero whenever the count-up does not run.
+
+Card: `fangs-vfx-studio/card.md`. Extracted pattern:
+`patterns/conversion/attention-first-cta-order.md`.
