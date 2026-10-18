@@ -136,6 +136,20 @@ than before.
   Visual Density Test (6.3) classifies any major viewport's space as
   unresolved or decorative emptiness — clean-looking whitespace is not
   automatically intentional whitespace.
+- Never let a score the author gave its own work stand as the gate's
+  score. Inline self-review is recorded as **SELF-REVIEW** and is a
+  preparation step; the ten scores `/aesthetic-gate` §25 records come
+  from `agents/design-reviewer.md`, dispatched blind with the surface
+  and the product documents only — not the conversation, not the
+  author's notes. A reviewer that shares the author's context shares
+  the author's blind spots, and a rubric does not fix that; it gives
+  the blind spot a number.
+- Never write a number for a category that was not observed. Every
+  score carries a basis — **OBSERVED** (seen rendered, at a stated
+  breakpoint), **SOURCE-DERIVED** (read from markup/tokens; capped at
+  8 for any category whose rubric needs rendering), or **NOT
+  VERIFIED**, written as **BLOCKED**, never as a 9. "The tokens look
+  right" is not a Color score.
 
 ---
 
@@ -223,7 +237,10 @@ adding decoration to fill it.
 
 ## 9. Checklists
 
-- [ ] All ten categories scored explicitly, each ≥9
+- [ ] Scores produced by `agents/design-reviewer.md`, dispatched blind
+      — any inline pass is labeled SELF-REVIEW
+- [ ] All ten categories scored explicitly, each ≥9, each with a basis
+      (OBSERVED / SOURCE-DERIVED / NOT VERIFIED → BLOCKED)
 - [ ] Every score below 9 traced to a specific upstream skill rule and
       fixed
 - [ ] Re-reviewed after every fix, including adjacent-category

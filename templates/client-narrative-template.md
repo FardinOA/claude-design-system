@@ -54,7 +54,7 @@ integration step" beats "onboarding is confusing."
 Recap from `experience-model.md` (the chosen journey, category
 experience model, hero shape) and `design-dna.md` (the selected
 territory and why it won against the alternatives that were also
-built, per `63-design-territories` §1.4). State the bet as a sentence
+built, per `CLAUDE.md` §1.4). State the bet as a sentence
 a stranger could repeat back — not "we made it look premium," but what
 specifically changes about how a visitor experiences the product and
 why that's the right bet for this audience.

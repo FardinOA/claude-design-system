@@ -19,13 +19,17 @@ by silently editing an earlier section once work has started against it.
 Recap, don't re-derive — link back to the source documents rather than
 re-typing them, so there's exactly one place each fact lives.
 
-| Input | Source | Summary |
-|---|---|---|
-| Positioning (one sentence) | `41-product-strategist` | |
-| Primary persona(s) | `42-ux-researcher` | |
-| Primary goal / metric | `business-context.md` §1 | |
-| Constraints | `business-context.md` §2 | |
-| Invariants | `business-context.md` §3 | |
+| Input | Source | Summary | Provenance |
+|---|---|---|---|
+| Positioning (one sentence) | `41-product-strategist` | | `[supplied]` / `[source: …]` / `[assumed]` |
+| Primary persona(s) | `42-ux-researcher` | | |
+| Primary goal / metric | `business-context.md` §1 | | |
+| Constraints | `business-context.md` §2 | | |
+| Invariants | `business-context.md` §3 | | |
+
+Provenance follows `business-context-template.md` §0: a row whose
+summary this session inferred rather than was told is `[assumed]`, goes
+in §7 below, and cannot be cited as evidence downstream.
 
 ## 2. Scope
 
@@ -81,6 +85,15 @@ of what changed and why instead of just its current state.
 | Date | What changed | Why | Approved by |
 |---|---|---|---|
 | | | | |
+
+## 7. Assumptions Register
+
+Every `[assumed]` claim in this document, as a question with what
+would settle it (same shape as `business-context.md` §6).
+
+| Assumed claim (section) | What would verify it | Status |
+|---|---|---|
+| | | Open / Confirmed / Dropped |
 
 ---
 

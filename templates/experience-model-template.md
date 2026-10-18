@@ -17,13 +17,17 @@ capable of carrying.
 
 ## 0. Inputs recap
 
-| Input | Source | Summary |
-|---|---|---|
-| Positioning (one sentence) | `business-context.md` / `41-product-strategist` | |
-| Primary audience | `42-ux-researcher` | |
-| Primary business goal | `business-context.md` §1 | |
-| Emotional register | `01-design-philosophy` §3 | |
-| Primary anxiety/mechanism | `44-product-psychology` | |
+| Input | Source | Summary | Provenance |
+|---|---|---|---|
+| Positioning (one sentence) | `business-context.md` / `41-product-strategist` | | |
+| Primary audience | `42-ux-researcher` | | |
+| Primary business goal | `business-context.md` §1 | | |
+| Emotional register | `01-design-philosophy` §3 | | |
+| Primary anxiety/mechanism | `44-product-psychology` | | |
+
+Provenance per `business-context-template.md` §0 — `[supplied]`,
+`[source: …]`, or `[assumed]`. A journey step below that rests on an
+`[assumed]` audience fact inherits the tag; list it in §10.
 
 ---
 
@@ -153,8 +157,14 @@ Run before handing off to `63-design-territories`/implementation.
 | Narrative | Does the experience have real progression? | |
 | Brand | Does it communicate the intended positioning? | |
 | Originality | Does the journey feel generic, independent of palette? | |
-| Premium | Does the craft justify this product's specific positioning? | |
+| Specificity | Could this journey only have been designed for this product? (Swappable Design Test against the section sequence, both stages) | |
+| Craft | Does the execution justify this product's specific positioning? | |
 | Accessibility | Can people actually use it? | |
+
+The table above is the author's own pass. The gate's verdict on this
+layer comes from a blind reviewer (`/aesthetic-gate` §6's Experience-
+Layer Check, dispatched), and each answer there carries a basis —
+OBSERVED / SOURCE-DERIVED / NOT VERIFIED.
 
 ### Final Quality Test
 
@@ -170,6 +180,18 @@ Run before handing off to `63-design-territories`/implementation.
 **Verdict:** ☐ Approved — proceed to `63-design-territories`
 ☐ Re-imagine at execution level (fix in place)
 ☐ Re-imagine at journey/structure level (return to §2-§4 above)
+
+---
+
+## 10. Assumptions Register
+
+Every `[assumed]` claim this journey rests on — an audience behavior,
+an objection, a reason a section exists — as a question with what would
+settle it. Same shape as `business-context.md` §6.
+
+| Assumed claim (section) | What would verify it | Status |
+|---|---|---|
+| | | Open / Confirmed / Dropped |
 
 ---
 

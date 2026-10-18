@@ -23,6 +23,11 @@
           },
           {
             "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/validators/provenance-scan.sh --hook",
+            "timeout": 10
+          },
+          {
+            "type": "command",
             "command": "${CLAUDE_PLUGIN_ROOT}/validators/specificity-scan.sh --hook",
             "timeout": 10
           },

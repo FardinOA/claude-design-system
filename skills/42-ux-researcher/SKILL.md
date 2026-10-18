@@ -95,6 +95,15 @@ when the real drop-off is at consideration) wastes the fix.
 - Never present a pain point without its specific journey stage —
   "onboarding is confusing" isn't actionable; "step 3 of 5 asks for
   information the user doesn't have yet" is.
+- Never present a pain point, persona, or journey step without its
+  provenance — `[supplied]`, `[source: …]`, or `[assumed]`
+  (`templates/business-context-template.md` §0). With no user data,
+  interviews, tickets, or analytics in the session, every entry is
+  `[assumed]`, the output is a hypothesis list with what would verify
+  each, and the journey map is a draft for the user to correct. That
+  is the honest deliverable; a persona written in the confident
+  register of research, from nothing, is the hallucination this
+  framework's Evidence Binding will later cite.
 
 ---
 
@@ -105,9 +114,10 @@ when the real drop-off is at consideration) wastes the fix.
 Is this grounded in a stated user complaint, a support ticket pattern,
 or observed behavior/analytics — or is it "I imagine users would find
 this annoying"?
-├─ Grounded → Real pain point. Document it with its stage.
-└─ Ungrounded → Flag explicitly as an assumption needing validation,
-   not a fact to design against.
+├─ Grounded → Real pain point. Document it with its stage and its
+│  source: [supplied] or [source: path/url].
+└─ Ungrounded → Tag it [assumed], state what would verify it in the
+   Assumptions Register, and never let design-dna.md cite it.
 ```
 
 ### 6.2 "What stage of the journey does this belong to?"
@@ -159,8 +169,10 @@ the user ever reaches onboarding.
 
 **Strong (stage-tagged, specific, actionable):**
 > First-use stage, step 3 of 5 ("connect your calendar"): 40% of signups
-> stall here per analytics (grounded, high confidence). Root cause from
-> 12 support tickets: users don't have calendar access at signup time
+> stall here `[source: analytics/funnel-2026-Q3.csv]` (grounded, high
+> confidence). Root cause from 12 support tickets
+> `[source: support export, tickets #4411–#4502]`: users don't have
+> calendar access at signup time
 > (they're evaluating on a personal device, calendar is on a work
 > account) — this is an Expectation Gap, not a UI clarity problem.
 > Redesign target: make this step skippable and resumable later, not

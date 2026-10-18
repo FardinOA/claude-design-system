@@ -16,7 +16,10 @@ before implementation begins, to catch a "winning" territory that
 quietly reconstructed the generic default under a different name; (b)
 against the shipped, rendered surface as `/aesthetic-gate` §6 — this
 skill is that section's canonical detection logic, referenced rather
-than duplicated.
+than duplicated. Both runs are dispatched as
+`agents/genericness-detector.md`, blind, with the surface and the
+product documents only — the author running this skill inline on its
+own work is a self-review, not a verdict (§8, first anti-pattern).
 
 **Depends on:** `63-design-territories` (`design-territories.md`'s
 rejected alternatives are the evidence this skill checks the shipped
@@ -113,8 +116,9 @@ survives a surface-only patch (§6.2).
 **Comparative, Not Absolute, Distinctiveness.** "Is this distinctive"
 is not answerable by staring at the design alone — it requires an
 explicit comparison set: the territories that lost (`design-territories.md`),
-5-10 genuinely current genre-relevant sites (reuse `awwwards-judge`
-§24.2's genre comparison, don't re-derive it), and — if this session
+5-10 genuinely current genre-relevant sites (reuse `33-awwwards-judge`
+§3's Genre Comparison Test and `/aesthetic-gate` §24.2, don't
+re-derive it), and — if this session
 has produced other builds — whether they're all converging on the same
 hero/nav/footer shape regardless of product (§7.3).
 
@@ -374,9 +378,23 @@ to a concrete comparison, not a gut check:
    This is the integrative question the other seven feed — answer it
    last, and answer it against the genre-comparison set (§7), not in
    the abstract.
+9. **Does it match the Attractor Declaration?** Read `design-dna.md`'s
+   Attractor Declaration (`63-design-territories` §5.5) and score the
+   shipped surface against it, dimension by dimension: `N/7`. This is
+   the only question here with no complement — the eight before it
+   compare against things that can be enumerated, and five cold-start
+   runs have already produced one design that cleared all of them
+   while matching each other
+   (`tests/logs/09-repetition-log-2026-09-05-regression.md`). If no
+   declaration exists, write a cold one now from the brief alone —
+   before looking further at the surface — and score against that;
+   its absence is a §5.5 finding in its own right.
 
-Any "no" (not distinctive) on 3 or more of the first seven, or a "yes"
-on question 8, means: do not proceed. Go to §6.
+Any "no" (not distinctive) on 3 or more of the first seven, a "yes"
+on question 8, **or ≥ 4/7 on question 9**, means: do not proceed. Go
+to §6. Question 9's threshold is not softened by a strong §4 result —
+a clean cluster score is exactly what the regression log showed to be
+compatible with total convergence.
 
 ---
 
@@ -385,13 +403,25 @@ on question 8, means: do not proceed. Go to §6.
 ### 6.1 Combined verdict
 
 ```
-Section A (§4) REJECT, OR Section B (§5) fails (3+ "no"s or a "yes" on
-question 8)?
+Attractor match (§5 Q9) ≥ 4/7, OR the Swappable Design Test
+(`34-design-review` §3, stage 2) survives all five substitutes?
+├─ Yes → REJECT, whatever §4 scored. These two are the checks without
+│  a complement; a clean cluster score does not outrank them.
+└─ No ↓
+Section A (§4) REJECT, OR Section B (§5) fails (3+ "no"s on Q1-7 or
+a "yes" on Q8)?
 ├─ Yes → REJECT. Full genericness verdict — proceed to 6.2.
-└─ No, both sections pass or return only isolated LOW/MEDIUM notes →
-   PASS. Record the evidence (which clusters were checked, what score
-   each earned) in design-critique.md and proceed.
+└─ No → PASS. Record the attractor table, the five swap substitutes
+   and survivors, and the cluster scores in design-critique.md as the
+   evidence. A PASS whose only evidence is "0/N on every cluster" is
+   not a PASS; it is the unchecked case.
 ```
+
+A verdict is the gate's verdict only when it comes from
+`agents/genericness-detector.md`, dispatched blind with the surface
+and the product documents — not from the author running this section
+on its own work in the same context (§8, first anti-pattern). The
+inline run is preparation; it does not record a PASS.
 
 One exception to "proceed to 6.2": a REJECT carried **only** by Cluster
 8 does not enter the re-imagine tree. Chrome is removable without
@@ -474,7 +504,7 @@ because they were built *for this exact product* and explicitly not
 chosen.
 
 ### 7.2 Genre comparison
-Reuse `33-awwwards-judge` §24.2's process: review 5-10 current,
+Reuse `33-awwwards-judge` §3 (Genre Comparison Test) / `/aesthetic-gate` §24.2's process: review 5-10 current,
 genuinely relevant sites. Do not rely on memory alone; if current
 references aren't actually available, say so rather than inventing
 named competitors.
@@ -491,6 +521,18 @@ either one individually trips §4.
 
 ## 8. Anti-patterns (this skill's own failure modes)
 
+- **Self-certification.** The author runs this skill on its own
+  output in the same context and records PASS. Four of five
+  cold-start runs did exactly this — 0/N on every cluster, "PASS", no
+  re-imagine — while producing the same design as each other
+  (`tests/logs/09-repetition-log-2026-09-05-regression.md`, finding
+  3). The verdict comes from `agents/genericness-detector.md`,
+  dispatched blind; an inline run is a self-review and is labeled as
+  one.
+- **Certifying by complement.** Treating "no cluster matched" as
+  evidence of distinctiveness. An enumerated list certifies whatever
+  is not on it; §5 Q9 and the Swappable Design Test are the checks
+  that do not, and a PASS rests on them.
 - **Flagging on a single element.** Rejecting a design because it uses
   dark mode, or a gradient, or a pill, in isolation — the whole point
   of §4 is combination scoring, not element-banning.
@@ -523,7 +565,11 @@ either one individually trips §4.
 ## 9. Checklists
 
 **Before implementation (territory-stage run):**
-- [ ] `design-territories.md` and `design-dna.md` exist and are read
+- [ ] Dispatched as `agents/genericness-detector.md`, blind — not run
+      inline by the author on its own territory
+- [ ] `design-territories.md` and `design-dna.md` exist and are read;
+      the Attractor Declaration is present and §5 Q9 scored against it
+- [ ] Swappable Design Test run, both stages, five substitutes named
 - [ ] Section A (§4) run against the *selected* territory's stated
       decisions, not just its name — §4.1's Intentional vs. Generic
       Application test run on every expressive/material member before
@@ -573,7 +619,7 @@ either one individually trips §4.
   accent's execution (color relationships, palette coherence, explicit
   purpose/placement/intensity) is actually specified, the evidence
   §4.1's "intentional" classification checks against.
-- `34-design-review`, `33-awwwards-judge` §24.2 — the distinctiveness
+- `34-design-review`, `33-awwwards-judge` §3 (Genre Comparison Test) / `/aesthetic-gate` §24.2 — the distinctiveness
   and genre-comparison disciplines this skill draws evidence from
   rather than re-deriving.
 - `01-design-philosophy` §8, §9 (Anti-patterns/Examples) — the original

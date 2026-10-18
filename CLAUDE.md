@@ -102,7 +102,7 @@ Do not apply every skill to every task. Route by task shape.
 | Auditing already-shipped motion for quality, with a fix roadmap | `/improve-animations` — 8-category counterpart to the row above; writes executable plans to `plans/` |
 | Any React/Next.js code | staff-frontend-engineer → react-architect → (nextjs-architect) → typescript-expert → performance-engineer |
 | Styling with Tailwind | design-tokens → tailwind-expert |
-| Markup built and needs checking before review, or a specific build defect is reported | markup-defect-sweep, after implementation and before `34-design-review` (§1.9) |
+| Markup built and needs checking before review, or a specific build defect is reported | markup-defect-sweep, after implementation and before `34-design-review` (see §1.9 below) |
 | Before calling anything "done" | `/aesthetic-gate` for any design-facing surface — design-review, code-review, accessibility, performance, browser verification, awwwards-judge + apple-judge, reconciled per §3. `ux-review` on top for cross-surface flows |
 | Security-sensitive surface (auth, payments, input, upload) | security-review, always, non-negotiable |
 | More than one supported language/region, or translation/RTL mentioned | localization-stress-test, alongside responsive-design and accessibility-specialist — render real or pseudo-localized content, never answer "does this support RTL" from code alone |
@@ -223,7 +223,17 @@ to `63-design-territories`. Hard stop, same as `SPEC CONFLICT`.
 Once selected, `design-dna.md` is binding — a contradiction raises
 **DESIGN DNA CONFLICT**.
 
-→ [`docs/architecture.md` §1.4](docs/architecture.md)
+**Declare the attractor before the territories.** `63-design-territories`
+§5.5 records, in seven lines, the design the model would produce for
+this brief with no skills loaded. It competes like any candidate and is
+never banned (§8.3). A selected territory matching it on ≥4/7 needs
+evidence that rules the alternatives *out*, and `64-ai-aesthetic-
+detector` §5 treats that match as a finding whatever the cluster scores
+say — an enumerated cluster list certifies its own complement
+(`tests/logs/09-repetition-log-2026-09-05-regression.md`, finding 3);
+the attractor comparison is the check that has none.
+
+→ [`docs/architecture.md` §1.4, §5.2](docs/architecture.md)
 
 ### 1.5 The knowledge layer is consulted late, and never generates
 
@@ -383,6 +393,23 @@ obscures the design.
   produced alongside the decision is circular and rejected. Category
   Default Analysis runs *before* territories — escaping one genre's stock
   answers by landing on another's is not originality.
+- **No provenance → not evidence.** Every factual claim in
+  `business-context.md`, `product-spec.md`, `experience-model.md` or any
+  research output carries `[supplied]`, `[source: …]` or `[assumed]`.
+  Untagged reads as assumed. An `[assumed]` claim is a hypothesis in the
+  document's Assumptions Register — it may shape a question to the user,
+  never a row in Evidence Binding. `validators/provenance-scan.sh` reports
+  untagged claims; `specificity-scan.sh` rejects a citation into an
+  assumed or untagged section. A research skill with no user data writes
+  hypotheses and what would verify them; it does not write findings.
+- **No self-certified PASS.** A score the author gives its own work in the
+  same context is SELF-REVIEW, recorded as such and never the gate's
+  verdict. Design review (`34`) and genericness (`64`) are dispatched
+  blind to `agents/design-reviewer.md` and `agents/genericness-
+  detector.md` with the surface and product documents only, the way
+  `apple-judge`/`awwwards-judge` already run. Every score carries a basis
+  — OBSERVED / SOURCE-DERIVED / NOT VERIFIED — and NOT VERIFIED is
+  BLOCKED, never a 9.
 - **Knowledge is consulted, never obeyed.** `references/knowledge/` is
   tier-5 advisory (§7), forbidden as evidence for a visual decision, and enters
   at Implementation only. If it and art direction disagree, art direction
@@ -545,9 +572,18 @@ cannot be narrated past. Registered in `hooks/hooks.json`.
 |---|---|---|
 | `validators/design-dna-gate.sh` | `PreToolUse` on `Write` of `.tsx/.jsx/.vue/.svelte/.astro/.css/.scss` | **Blocks** if no `design-dna.md` exists — §1.4 made non-optional. `Edit` exempt; tests/configs/`globals.css` exempt |
 | `validators/slop-scan.sh` | `PostToolUse` on `Write`/`Edit` | **Reports back** when ≥3 markers co-occur, across three independently counted groups (atmospheric; Cluster 8 chrome; Cluster 5 documented convergence) — a cream canvas and a near-black one cannot be the same finding. A coherence prompt, not a violation notice: a grep cannot judge intentionality, so it asks the agent to confirm each marker has a stated role |
-| `validators/specificity-scan.sh` | `PostToolUse` on `design-dna.md` / `design-territories.md` | **Reports back** on reasoning-by-adjective, lightness convergence in either direction, fewer than 3 theses, and — the check prose cannot satisfy — **Evidence Binding**: resolves every citation, failing a missing file, an absent `§N`, a circular source, or an unbound decision |
+| `validators/provenance-scan.sh` | `PostToolUse` on `business-context.md` / `product-spec.md` / `experience-model.md` / research outputs | **Reports back** factual claims with no `[supplied]` / `[source: …]` / `[assumed]` tag, and `[assumed]` claims with no Assumptions Register — the step upstream of Evidence Binding where an invented fact would otherwise become citable |
+| `validators/specificity-scan.sh` | `PostToolUse` on `design-dna.md` / `design-territories.md` | **Reports back** on reasoning-by-adjective, lightness convergence in either direction, fewer than 3 theses, and — the check prose cannot satisfy — **Evidence Binding**: resolves every citation, failing a missing file, an absent `§N`, a circular source, an unbound decision, or a citation into a section whose facts are `[assumed]` or untagged; and the **Attractor Declaration** (§1.4): missing, unscored, or ≥4/7 with no rule-out statement |
 | `validators/example-leakage-guard.sh` | `PostToolUse` on `design-dna.md` / `design-territories.md` | **Reports back** when a decision overlaps this framework's *own* worked examples — near-identical color values, skill-named fonts, skill-example phrasing, or ≥3 dimensions of conceptual overlap in different words (§8) |
 | `validators/token-scan.sh` | Manual / CI | Raw hex and px leaks |
+| `validators/skill-budget.sh` | Manual / CI | Instruction load per skill and per command chain — the measured precondition for narrated compliance (a build command currently loads 20-30 skills, 430-685 KB) |
+
+Two checks are agents, not hooks, because a hook cannot see a score
+written into the conversation: `agents/design-reviewer.md` (`34`) and
+`agents/genericness-detector.md` (`64`), dispatched blind by
+`/aesthetic-gate` §25 and §6. The measured failure they replace is four
+of five converged runs self-scoring 0/N on every cluster and passing
+(§2, "No self-certified PASS").
 
 Both hooks **fail open** on infrastructure problems (no `jq`, unparseable
 payload) and closed on design violations — a hook that blocks work for its

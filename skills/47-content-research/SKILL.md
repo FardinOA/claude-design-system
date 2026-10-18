@@ -97,6 +97,13 @@ heard of the category — fails regardless of its quality.
   one-liner for a genuine deep-evaluation need.
 - Never use internal terminology in user-facing content once
   `42-ux-researcher` has documented the term users actually use instead.
+- Never state a question, objection, gap, or competitor finding
+  without its provenance — `[supplied]`, `[source: …]`, or `[assumed]`
+  (`templates/business-context-template.md` §0). A competitor whose
+  help center was not actually read this session is `[assumed]`; a
+  "most common question" with no tickets behind it is `[assumed]`. The
+  content brief lists these in an Assumptions Register and they never
+  become evidence for a visual decision.
 
 ---
 
@@ -162,8 +169,10 @@ decision (Funnel-Stage Format Fit, §3)?
 
 **Strong (grounded, gap-driven, stage-fit):**
 > Support tickets show 30+ users this quarter asking "why does my
-> calendar sync take so long" (`42-ux-researcher` pain point, high
-> confidence). Reviewing 4 competitor help centers, none explain the
+> calendar sync take so long" `[source: support export Q3, tag
+> sync-slow]` (`42-ux-researcher` pain point, high confidence).
+> Reviewing 4 competitor help centers `[source: the four URLs read this
+> session]`, none explain the
 > actual sync mechanism — they all just say "try again." Gap
 > identified. This is a consideration-stage question for someone
 > already evaluating whether the product actually works — format:

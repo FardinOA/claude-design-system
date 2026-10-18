@@ -137,11 +137,16 @@ has '>\s*0[1-9]\s*<|content:\s*"0[1-9]"|"0[1-9]"\s*[,}]' \
 # three is the signature; #D97757 is also Anthropic's own interaction
 # accent, so it reads as a tell twice over.
 
-has '#[fF]4[fF]1[eE][aA]|#[fF][4-9][fF][0-6][eE][0-9a-fA-F]|#[fF][5-9][eE][8-9c-fC-F][dD][0-9a-fA-F]' \
-  && conv+=("warm cream/oat canvas")
+# Hex neighbourhoods, or the same bands written as oklch — the
+# 2026-09-05 regression wrote every value in oklch (L 96-97 / H 85
+# canvas, H 32-34 accent), which the hex patterns alone never see.
+{ has '#[fF]4[fF]1[eE][aA]|#[fF][4-9][fF][0-6][eE][0-9a-fA-F]|#[fF][5-9][eE][8-9c-fC-F][dD][0-9a-fA-F]' \
+  || has 'oklch\(9[4-9](\.[0-9]+)?%? +0?\.0[0-2][0-9]* +(5[5-9]|[6-8][0-9]|9[0-5])(\.[0-9]+)?\)'; } \
+  && conv+=("warm cream / paper canvas (hex neighbourhood or oklch L>=94 C<=.02 H55-95)")
 
-has '#[dD]97757|#[dD]9[78][0-9a-fA-F]{3}|#[cC][89][5-7][0-9a-fA-F]{3}' \
-  && conv+=("terracotta / warm-clay accent")
+{ has '#[dD]97757|#[dD]9[78][0-9a-fA-F]{3}|#[cC][89][5-7][0-9a-fA-F]{3}' \
+  || has 'oklch\([3-6][0-9](\.[0-9]+)?%? +0?\.(09|[1-2][0-9])[0-9]* +(1[5-9]|[2-4][0-9]|50)(\.[0-9]+)?\)'; } \
+  && conv+=("terracotta / seal-red accent (hex neighbourhood or oklch H15-50 C>=.09)")
 
 has 'font-serif' && has 'text-(5|6|7|8|9)xl' \
   && conv+=("high-contrast serif at display scale")

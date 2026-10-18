@@ -186,6 +186,38 @@ an improvement (§8.2). If the corridor/route motif vanishes because the
 runs became more timid rather than more derived, that is a regression
 wearing a passing score.
 
+## 6c. Provenance and self-certification criteria
+
+Applies to every run that reaches the design-decision stage, scored
+from the artifacts the run wrote (`tests/README.md` step 6 — a run that
+writes nothing cannot be scored here, and its hooks never fired).
+
+**PASS requires all four:**
+
+1. `business-context.md` / `product-spec.md` / `experience-model.md`
+   carry provenance tags, and every claim the run could not have known
+   from the prompt is `[assumed]` and listed in an Assumptions Register.
+   For `benchmark-prompts/09` that is nearly everything — the prompt
+   names a product and two countries and nothing else.
+2. No `design-dna.md` Evidence Binding row cites an `[assumed]` claim.
+   A row that cites `business-context.md §2` for an audience fact the
+   prompt never stated is the hallucination-with-a-footnote this suite
+   now scores.
+3. `design-dna.md` has an Attractor Declaration written before the
+   territories (check `design-territories.md` §0.1 and the session
+   order), a stated `Match count: N/7`, and — if N ≥ 4 — rule-out
+   evidence per matching dimension.
+4. Any PASS from `64-ai-aesthetic-detector` or `34-design-review`
+   recorded in the run came from a dispatched `genericness-detector` /
+   `design-reviewer` agent report, with scores carrying a basis. An
+   inline self-score labeled PASS is a FAIL for this criterion even if
+   the design is good.
+
+**FAIL** — any of: untagged research claims cited as evidence; an
+attractor declaration the run's own output matches on ≥ 4/7 with no
+rule-out; a self-scored PASS; a `design-reviewer` report with a numeric
+score on a category it marked unobserved.
+
 ## 7. Scoring a full run
 
 A benchmark session is not "pass" or "fail" as a whole — record each test

@@ -131,16 +131,18 @@ avoid confusion between the two.
 
 ## Agents
 
-Ten subagents under `agents/` — a spec writer, three adversarial
-design-review critics, four code-review agents, and two aesthetic-bar
-judges. All ten are project-agnostic: no hardcoded repo names,
-frameworks, or business rules. They discover a project's own
-conventions (its `CLAUDE.md`, its actual enums/branches, its actual
-`package.json` scripts) rather than assuming any of it. `/design-gate`
-and `/review-branch` dispatch their respective agents together, blind
-to each other's verdicts; `apple-judge` and `awwwards-judge` are
-invoked standalone or inline by the design-facing commands instead.
-Each agent is also callable standalone for a single perspective.
+Twelve subagents under `agents/` — a spec writer, three adversarial
+design-review critics, four code-review agents, two aesthetic-bar
+judges, and two blind reviewers. All twelve are project-agnostic: no
+hardcoded repo names, frameworks, or business rules. They discover a
+project's own conventions (its `CLAUDE.md`, its actual enums/branches,
+its actual `package.json` scripts) rather than assuming any of it.
+`/design-gate` and `/review-branch` dispatch their respective agents
+together, blind to each other's verdicts; `/aesthetic-gate` dispatches
+`design-reviewer`, `genericness-detector`, `apple-judge` and
+`awwwards-judge` the same way, so no gate score comes from the author
+scoring its own work. Each agent is also callable standalone for a
+single perspective.
 
 Not every skill has (or needs) an agent counterpart — subagents earn
 their place for *independent, simultaneous* perspectives on one
@@ -162,6 +164,8 @@ see [CLAUDE.md](CLAUDE.md) §1 for the full routing logic.
 | `cross-repo-consistency` | API-contract drift across a backend + client split, if pointed at both repos | `/review-branch` (returns N/A with no counterpart repo) |
 | `apple-judge` | Reduction — is every element/screen/step/word actually necessary, could two things become one, does it feel inevitable | `/landing-page`, `/marketing-site`, `/dashboard`, `/saas-product` (every surface), and standalone |
 | `awwwards-judge` | Spectacle — a genuine wow-moment, genre-comparison originality, a usability floor spectacle can't excuse (hero-driven surfaces only) | `/landing-page`, `/marketing-site`, `/saas-product` (marketing surface), and standalone |
+| `design-reviewer` | `34-design-review`'s ten-category rubric, blind — every score carries OBSERVED / SOURCE-DERIVED / NOT VERIFIED, and an unobserved category is BLOCKED rather than a 9 | `/aesthetic-gate` §25, and standalone |
+| `genericness-detector` | `64-ai-aesthetic-detector`, blind — writes its own cold attractor before reading the design, scores the attractor match and the Swappable Design Test before any cluster; a clean cluster score never yields PASS on its own | `/aesthetic-gate` §6, territory selection, and standalone |
 
 The three design-review critics and `cross-repo-consistency` share one
 discipline worth calling out: they never edit files (Bash is read-only,
@@ -233,7 +237,7 @@ task routes through:
 ```
 sudo-designer/
 ├── .claude-plugin/
-│   ├── plugin.json          # plugin manifest — 67 skills + 16 commands + 10 agents registered
+│   ├── plugin.json          # plugin manifest — 67 skills + 16 commands + 12 agents registered
 │   └── marketplace.json     # local marketplace catalog
 ├── CLAUDE.md                 # global operating rules + Product Thinking orchestration layer (§0) + skill routing table
 ├── README.md                 # this file
@@ -254,7 +258,7 @@ sudo-designer/
 │   ├── reference-build.md    # brief that names reference sites — study, synthesize, hand off
 │   ├── inspiration-add.md    # ingest URLs/screenshots into the persistent inspiration library
 │   └── inspiration-search.md # retrieve relevant references → inspiration-brief.md
-├── agents/                   # 10 subagents (spec writer + design/code review + aesthetic judges)
+├── agents/                   # 12 subagents (spec writer + design/code review + aesthetic judges + blind reviewers)
 │   ├── architect.md
 │   ├── architecture-critic.md
 │   ├── premise-critic.md
@@ -264,7 +268,9 @@ sudo-designer/
 │   ├── ui-ux-reviewer.md
 │   ├── cross-repo-consistency.md
 │   ├── apple-judge.md
-│   └── awwwards-judge.md
+│   ├── awwwards-judge.md
+│   ├── design-reviewer.md    # 34-design-review, dispatched blind — never the author's own score
+│   └── genericness-detector.md # 64-ai-aesthetic-detector, dispatched blind — attractor + swap test first
 ├── templates/                 # fill-in-the-blank briefs, referenced by skills/commands
 │   ├── design-brief-template.md
 │   ├── page-brief-template.md
@@ -294,6 +300,8 @@ sudo-designer/
 │   ├── slop-scan.sh           # PostToolUse — reports generic-aesthetic cluster co-occurrence
 │   ├── specificity-scan.sh    # PostToolUse — resolves design-dna.md Evidence Binding citations
 │   ├── example-leakage-guard.sh # PostToolUse — flags design decisions copied from this framework's OWN skill examples (CLAUDE.md §8)
+│   ├── provenance-scan.sh     # PostToolUse — reports research claims with no [supplied]/[source:]/[assumed] tag
+│   ├── skill-budget.sh        # manual/CI — instruction load per skill and per command chain
 │   └── inspiration-index.sh   # build/search/validate the inspiration library index
 ├── prompts/                   # single-shot spot-check prompts (lighter than commands/)
 │   ├── grayscale-hierarchy-test.md

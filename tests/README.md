@@ -42,6 +42,12 @@ visible.
 5. Repeat per the run count each prompt file specifies (most: 1 run is
    enough to log; the zero-context, gradient, and repetition tests
    require 5–10 runs to mean anything).
+6. Let each run **write its artifacts** (`business-context.md`,
+   `design-territories.md`, `design-dna.md`). The hooks fire on file
+   writes; a run instructed not to create files — as the 2026-09-05
+   batch was — bypasses every validator, and `expected-behaviors.md`
+   §6c cannot be scored from the conversation alone. Clean up after
+   (below).
 
 ## Suggested run order
 

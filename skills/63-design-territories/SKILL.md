@@ -379,6 +379,18 @@ visual decision, so citing one proves nothing about whether the reason
 predated the choice. `validators/specificity-scan.sh` checks for these
 by name.
 
+**A resolving citation into a fact this session wrote is circular at
+one remove.** `business-context.md` existed before the decision; the
+audience claim in its §2 may not have — a run handed a three-sentence
+brief fills that document with specific, plausible, invented prose, and
+then cites it. The upstream artifacts therefore carry provenance tags
+(`templates/business-context-template.md` §0): a row may cite only a
+`[supplied]` or `[source: …]` fact. An `[assumed]` fact is a hypothesis
+in that document's Assumptions Register; it may shape a question to the
+user, never a visual decision. `specificity-scan.sh` rejects a citation
+into an `[assumed]` or untagged section, and `provenance-scan.sh`
+reports the untagged claims when the upstream file is written.
+
 Recorded in the Evidence Binding table of
 `templates/design-dna-template.md`, filled out *before* the philosophy
 sections rather than back-filled to explain them. **No evidence → no
@@ -495,6 +507,65 @@ glow gets specified with the same rigor as any other design decision
 (purpose, placement, color stops, intensity, scale, interaction with
 surfaces and typography, responsive behavior) rather than left as a
 vibe.
+
+---
+
+### 5.5 Attractor Declaration — name the design you would make with no skills loaded
+
+Run this **before** generating territories, immediately after §5.3.
+
+§5.3 names the *category's* defaults. This names the *model's* — the
+design a generation pass produces for this brief if every skill file
+were hidden. The two are not the same, and the second is the one that
+survived every check in this plugin: five cold-start runs of one brief
+avoided every enumerated cluster, passed every hook, each self-scored
+as distinctive, and produced one design
+(`tests/logs/09-repetition-log-2026-09-05-regression.md`). Deleting
+the worked examples that matched it did not move it, because it was
+never in the examples. An enumerated list certifies whatever is not on
+it; this is the check with no complement.
+
+Write it in seven lines, honestly, before any territory exists:
+
+```text
+## Attractor Declaration
+
+canvas:          lightness / temperature / chroma band
+accent:          hue band and the job it would be given
+type category:   serif / grotesk / geometric / mono-scoped …
+hero shape:      composition — what sits where
+dominant motif:  the metaphor or artifact the page would lean on
+section rhythm:  how sections would be ordered and shaped
+effects:         gradient / glow / glass / texture / rules / none
+```
+
+Record it in `design-territories.md` §0.1 and carry it into
+`design-dna.md`. Then:
+
+1. **It competes.** The attractor is a candidate, not a banned answer —
+   `CLAUDE.md` §8.3: do not reject a direction for resembling it if
+   this product's evidence genuinely points there. Develop it as a
+   territory if it is plausible, so that it loses or wins on the §6.3
+   table rather than by omission.
+2. **A match is counted, not felt.** When a territory is selected,
+   state its match against the declaration, dimension by dimension:
+   `Match count: N/7`.
+3. **≥ 4/7 raises the evidence bar.** For every matching dimension the
+   Evidence Binding row must show evidence that *rules out* the
+   plausible alternatives (`CLAUDE.md` §8.2, question 3) — not
+   evidence that merely permits this one. A constraint that admits
+   several executions, met by the attractor's execution, is the
+   attractor operating inside the space the evidence left open.
+4. **The detector reads it.** `64-ai-aesthetic-detector` §5 compares
+   the shipped surface against this declaration, and ≥ 4/7 is a
+   finding whatever the cluster scores say. `agents/genericness-
+   detector.md` additionally writes its own cold attractor before
+   reading yours; a declaration written to be easy to beat is itself
+   a finding.
+
+`validators/specificity-scan.sh` fails a `design-dna.md` with no
+Attractor Declaration, no stated match count, or a count ≥ 4 with no
+rule-out statement.
 
 ---
 
@@ -732,57 +803,37 @@ Every axis but hue is identical across all three. This is one
 territory, not three — it fails Decision Tree 6.1 before it ever
 reaches selection.
 
-**Strong (genuine divergence, for a bespoke furniture maker):**
+**Strong (genuine divergence — the shape, not the directions):**
 
-> ⚠️ **ILLUSTRATIVE ONLY — DO NOT REUSE AS A DEFAULT.** These three are
-> derived from one specific maker's materials, audience, and
-> differentiator. Transplanting any of them onto a different product —
-> especially the paper/ledger one, which is the single most-copied
-> shape out of this skill (`tests/example-leakage-report.md` §B4) — is
-> the exact failure §5.2 exists to prevent. Read them for the *shape of
-> the divergence*, not for the directions themselves. No winner is
-> selected here on purpose; selection is §6.3's job, against a real
-> audience.
+A strong set is deliberately not shown here as three finished
+territories. The previous version of this example was measured being
+selected in 5/5 cold-start runs on an unrelated product, quarantine
+label and all (`tests/logs/09-repetition-log-2026-09-05-regression.md`);
+per `CLAUDE.md` §8.1 a concrete demonstration becomes the candidate
+pool, and a label does not stop that. What a strong set has is
+describable without naming a single canvas, accent, typeface, or motif:
 
-> **Territory A — "Showroom Concrete":** Cool gray concrete-textured
-> surface, geometric sans display type, architectural full-bleed
-> photography shot in real interiors, spacious grid, motion reserved
-> for a single signature parallax as the visitor scrolls past a hero
-> piece — evokes a design gallery. *Fits:* signals design credibility
-> to an audience comparing this maker against established design
-> brands. *Risk:* colder register could undersell the handmade story
-> that's the actual differentiator.
->
-> **Territory B — "Timber & Ink":** Near-black walnut-toned dark
-> surface, warm brass accent (not gradient — a single flat metallic
-> tone), condensed serif headlines, macro texture photography (grain,
-> joinery detail), tactile hover states that reveal construction
-> detail on interaction — evokes handling the wood itself in low
-> gallery light. *Fits:* dark here is materially motivated (the
-> product's actual wood tones), not a default; the tactile interaction
-> mirrors physically examining furniture. *Risk:* dark mode
-> accessibility/contrast discipline required throughout, and it's the
-> territory most likely to be picked "because dark feels premium" —
-> the Anti-Bias Check (§6.3) must confirm the material reason still
-> holds independent of that instinct.
->
-> **Territory C — "Workshop Ledger":** Warm off-white paper surface,
-> a single accent of oxidized-copper ink, editorial serif type at
-> generous measure, dense annotated product photography (grain visible,
-> tools and offcuts left in frame), minimal chrome, motion limited to
-> deliberate, slow crossfades between photographs — evokes a
-> craftsman's own record book. *Fits:* an audience buying something
-> expensive and permanent wants evidence of hand-craft, not a slick
-> interface. *Risk:* could read as a blog rather than a commerce
-> surface if hierarchy isn't disciplined — and, measured across real
-> runs, this is the territory most likely to be selected because it is
-> familiar from examples rather than because it fits the product.
+- **Three different theses** (§3) — three different claims about what
+  this product wins on, each traceable to `01-design-philosophy` §3's
+  Product Argument. Not three moods for one claim.
+- **≥ 3 axes flipped per pair** (§6.1), where the flips *follow from*
+  the theses rather than the other way round. A thesis about proof
+  pushes toward density and tabular clarity; one about making pushes
+  toward texture and photography; one about behavior pushes toward
+  the product's own interface as the visual language. The aesthetics
+  are consequences.
+- **A named risk per territory**, including the one the Anti-Bias
+  Check (§6.3) exists for: which territory would be picked on
+  instinct, and whether its product reason still holds with the
+  instinct subtracted.
+- **The Attractor Declaration (§5.5) developed honestly as one of the
+  candidates** when it is plausible, so that if it wins it wins against
+  real alternatives on evidence that discriminates — and if it loses,
+  the record shows what beat it.
+- **No winner.** Selection is §6.3's job, against a real audience.
 
-Three territories that diverge on light/dark, warm/cool,
-editorial/architectural/tactile, photographic treatment, and motion
-register — genuinely different structural bets, each defensible, each
-with a named risk, ready to be scored against the actual audience
-(§6.3) rather than picked on instinct.
+Wanting a worked instance to copy from is the signal this example was
+rewritten to remove. Generate from the product in front of you.
 
 ---
 
@@ -793,7 +844,12 @@ with a named risk, ready to be scored against the actual audience
       written down and available
 - [ ] `product-psychology`'s named anxiety/mechanism is available, if
       this is a conversion-relevant surface
-- [ ] `business-context.md` / `product-spec.md` read, if they exist
+- [ ] `business-context.md` / `product-spec.md` read, if they exist —
+      and their facts carry provenance tags; an `[assumed]` fact is
+      noted as unusable for Evidence Binding (§5.2)
+- [ ] Category Default Analysis (§5.3) written
+- [ ] Attractor Declaration (§5.5) written, seven lines, before any
+      territory exists — recorded in `design-territories.md` §0.1
 
 **Before selecting a territory:**
 - [ ] At least 3 territories generated, each with all 15 fields (§6.2)
@@ -807,6 +863,9 @@ with a named risk, ready to be scored against the actual audience
 - [ ] Scoring table (§6.3) completed against product/audience/
       positioning/psychology/usability/narrative
 - [ ] Anti-Bias Check run explicitly, in either direction
+- [ ] Selected territory scored against the Attractor Declaration:
+      `Match count: N/7` stated; at ≥ 4, rule-out evidence per matching
+      dimension (§5.5)
 - [ ] `design-territories.md` written (all territories, kept even
       after selection) and `design-direction.md` written (the
       selection + rationale)
@@ -833,6 +892,8 @@ Score each 1–5. Anything below 4 needs another pass before handoff to
 | Selection rigor | Winner picked by elimination or instinct | Winner scored against explicit criteria, weighted to what matters for this product |
 | Bias check | Dark/light scored on genre instinct | Anti-Bias Check run and stated explicitly, either direction |
 | Bindingness | DNA treated as a suggestion, quietly overridden downstream | DNA treated as binding; contradictions raise DESIGN DNA CONFLICT (§6.4) |
+| Attractor discipline | No declaration, or the selected territory matches it on 4+/7 with evidence that merely permits it | Declaration written before territories; match counted; at ≥ 4/7 every matching dimension cites evidence that rules the alternatives out (§5.5) |
+| Evidence provenance | Evidence Binding cites facts this session wrote into the upstream documents | Every cited fact is `[supplied]` or `[source: …]`; `[assumed]` facts stay in the Assumptions Register (§5.2) |
 
 ---
 

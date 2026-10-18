@@ -606,6 +606,64 @@ own reasons gets disabled, and a disabled hook enforces nothing.
 
 ---
 
+## §5.2 — Why provenance, blind review, and the attractor declaration
+
+Three failures survived §5.1's machinery. All three were found by
+measurement rather than reasoning, and each is a hallucination with a
+different shape.
+
+**Fabricated evidence, one step upstream.** Evidence Binding resolves a
+citation. It cannot tell whether the cited fact was supplied by the user
+or written by the same session that then cited it. Cold-start runs of a
+three-sentence brief wrote `business-context.md` — audience, pain points,
+metrics, an economic mechanism — and cited it; every citation resolved.
+The chain was sound and the root was invented, because an invented fact
+and a supplied fact are written in the same sentence shape. Provenance
+tags (`[supplied]`, `[source: …]`, `[assumed]`) make the difference a
+property of the text; `provenance-scan.sh` reports claims that lack one,
+and `specificity-scan.sh` refuses a citation into a section whose facts
+are assumed. The research skills still run with no data. They write
+hypotheses and what would verify them, which is the honest output and the
+one the user can act on.
+
+**Self-certification.** The gate dispatched `apple-judge` and
+`awwwards-judge` blind, and ran design review and the genericness
+detector inline. Four of five converged runs invoked the detector on
+their own output, scored 0/N on every cluster, and passed — while
+producing the same design as each other. A reviewer that shares the
+author's context shares the author's blind spots, and a scored rubric
+does not fix that; it gives the blind spot a number. The two inline
+reviews are now agents, dispatched with the artifact and the product
+documents only, and every score carries a basis — OBSERVED,
+SOURCE-DERIVED, NOT VERIFIED — so a category nobody looked at is
+BLOCKED instead of 9.
+
+**Certification by complement.** The detector's clusters enumerate known
+defaults. Anything not on the list passes, so a convergence the list does
+not name is certified as distinctive with full confidence — and the
+measured convergence was exactly that: not on the list, not in the
+examples once they were deleted, in the base model. The Attractor
+Declaration (`63-design-territories` §5.5) asks the one question with no
+complement: what would this run have produced with no skills loaded?
+Written before territories, carried into the DNA, scored against the
+shipped surface by the detector, and written a second time, cold, by the
+blind agent so that a declaration tuned to be easy to beat is itself
+visible. It does not ban the attractor — §8.3 still holds — it makes the
+attractor compete on evidence that rules alternatives out.
+
+**What this still does not close.** The attractor is self-reported by the
+same model that holds it. The agent's second, cold declaration narrows
+that; a cross-run comparison
+(`tests/benchmark-prompts/09-repetition-stress-test.md`) is the only
+check that sees it from outside, and nothing inside a single session
+substitutes for running it. And `skill-budget.sh` measures a cause none
+of the above addresses: a build command loads 20-30 skills, 430-675 KB
+of instruction, and past a certain load a model paraphrases procedure
+from memory instead of executing it. The hooks catch the paraphrase;
+shrinking the load is the structural fix, and it is not done.
+
+---
+
 ## §6 — Example convergence: when this framework becomes the default
 
 `CLAUDE.md` §2's first non-negotiable targets the model's *native*

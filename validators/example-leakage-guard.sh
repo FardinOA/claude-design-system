@@ -168,7 +168,10 @@ done
 # Dimension-level conceptual overlap, in different words. Clusters are
 # declared here rather than derived, because "same idea, other words" is
 # not greppable from the source. Add a cluster whenever a rerun of
-# tests/benchmark-prompts/09 surfaces a new recurring shape.
+# tests/benchmark-prompts/09 surfaces a new recurring shape — and accept
+# that every cluster added here certifies its complement. The check that
+# does not is 63-design-territories §5.5's Attractor Declaration, which
+# specificity-scan.sh enforces; this guard is the enumerated half.
 
 # Bash 3.2 (macOS default) errors on "${arr[@]}" when the array is empty
 # under `set -u`, so every expansion here is written defensively.
@@ -181,9 +184,23 @@ gravity_report() {
   findings+=("GRAVITY · $count dimensions match the \"$name\" example cluster: $joined")
 }
 
+# Numeric bands, so a value rewritten by a few degrees still counts.
+# The 2026-09-05 regression put 5/5 canvases at L 96.4–97.2 / H 85 and
+# 4/5 accents at H 32–34 — none of which any text pattern names.
+band_paper=0; band_seal=0; band_dark=0; band_violet=0
+while read -r L C H; do
+  [[ -n "${L:-}" && -n "${C:-}" && -n "${H:-}" ]] || continue
+  awk -v l="$L" -v c="$C" -v h="$H" 'BEGIN{exit !(l>=94 && c<=0.02 && h>=55 && h<=95)}' && band_paper=1
+  awk -v l="$L" -v c="$C" -v h="$H" 'BEGIN{exit !(l>=35 && l<=65 && c>=0.09 && h>=15 && h<=50)}' && band_seal=1
+  awk -v l="$L" 'BEGIN{exit !(l<=22)}' && band_dark=1
+  awk -v c="$C" -v h="$H" 'BEGIN{exit !(c>=0.08 && h>=255 && h<=310)}' && band_violet=1
+done <<<"$(grep -oE 'oklch\([0-9.]+%? +[0-9.]+ +[0-9.]+\)' <<<"$body" | sed -E 's/oklch\(//; s/%//; s/\)//')"
+
 m=()
 grep -qiE 'warm (paper|ivory|off-white|neutral)|paper-like canvas|ivory canvas|paper surface' <<<"$body" \
   && m+=("canvas character: warm paper")
+(( band_paper )) \
+  && m+=("numeric: a canvas value sits in the warm-paper band (L>=94, C<=0.02, H55-95)")
 grep -qiE 'cool accent|temperature contrast|warm canvas.*cool|cool.*against.*warm' <<<"$body" \
   && m+=("accent relationship: warm field / cool accent")
 grep -qiE 'ledger|manifest|document metaphor|record book|dossier|paper association' <<<"$body" \
@@ -196,9 +213,39 @@ grep -qiE 'asymmetric split|off-center focal|two-column split hero|left copy.*ri
   && m+=("composition: asymmetric split")
 gravity_report "warm-paper editorial" ${m[@]+"${m[@]}"}
 
+# The shape the 2026-09-05 regression converged on, in its own
+# vocabulary — the editorial cluster above missed it (it scored 2 of
+# the 3 needed on that run's wording), which is how five identical
+# designs passed. Measured, not guessed: every pattern here is a word
+# that appeared in 3+ of those 5 runs.
+m=()
+grep -qiE 'warm (bond[- ]|manila[- ]|ivory )?paper|bond paper|manila|warm ivory|paper (canvas|surface|field)|paper-like' <<<"$body" \
+  && m+=("canvas: warm paper")
+(( band_paper )) \
+  && m+=("numeric: canvas in the warm-paper band")
+grep -qiE '\b(seal|stamp|dojang|cinnabar|vermilion|red[- ]oxide|rust|terracotta|oxidi[sz]ed)\b' <<<"$body" \
+  && m+=("accent: seal / stamp / terracotta red")
+(( band_seal )) \
+  && m+=("numeric: accent in the seal band (H15-50, C>=0.09)")
+grep -qiE '\b(ledger|manifest|counterfoil|specimen|dossier|record (book|system|hero)|line-record|order[- ]record|issued (line|record|phone))\b' <<<"$body" \
+  && m+=("motif: document / record artifact")
+grep -qiE 'hairline|rule weights?|ruled[- ](grid|paper)|rules? (for|as|carry) (depth|elevation|separation)|no (internal )?light source|elevation by rules|depth from (three )?rule' <<<"$body" \
+  && m+=("depth: rules instead of shadow")
+grep -qiE 'mono(space)? (scoped|for (codes|references|ids|reference marks))|reference marks|field[- ]label column|label[- ]rail' <<<"$body" \
+  && m+=("type: scoped mono for references")
+grep -qiE 'colophon|ledger (footer|spine|rail)|numbered field|0?1(–|-)0?9\b' <<<"$body" \
+  && m+=("chrome: colophon / ledger rail / numbered fields")
+grep -qiE 'at document scale|full-bleed.*(record|specimen|board|manifest)|bleeding off|flush into|cropped by the (right )?viewport' <<<"$body" \
+  && m+=("hero: record artifact at document scale, full-bleed")
+gravity_report "warm-paper record / ledger (the 2026-09-05 regression shape)" ${m[@]+"${m[@]}"}
+
 m=()
 grep -qiE 'dark (navy|canvas|surface|background)|near-black|deep charcoal background' <<<"$body" \
   && m+=("canvas character: dark")
+(( band_dark )) \
+  && m+=("numeric: a canvas value at L<=22")
+(( band_violet )) \
+  && m+=("numeric: an accent in the violet/indigo band (H255-310, C>=0.08)")
 grep -qiE 'gradient|violet|purple|indigo' <<<"$body" \
   && m+=("accent relationship: cool gradient")
 grep -qiE 'glow|bloom|halo|luminous orb|blob' <<<"$body" \

@@ -24,6 +24,11 @@
 #   1 — findings (standalone use / CI)
 #   2 — findings, reported to the agent (hook use)
 #
+# Also checked (CLAUDE.md §2 and 63-design-territories §5.5): a citation
+# into a section whose facts carry no provenance tag or are [assumed]
+# — an invented fact cited one step downstream — and the Attractor
+# Declaration's presence, match count, and rule-out statement.
+#
 # What this can and cannot do: adjective-without-mechanism and
 # lightness convergence are mechanically checkable and checked here.
 # Whether a stated mechanism is *honest* — whether "because our users
@@ -220,6 +225,35 @@ case "$TARGET" in
               bad+="    [$dec] — cites $cited §$anchor, but that section"$'\n'
               bad+="      is not in the file. Check the anchor, or record the"$'\n'
               bad+="      evidence there before citing it."$'\n'
+              continue
+            fi
+          fi
+
+          # Provenance of what was cited (CLAUDE.md §2, "No provenance →
+          # not evidence"). A citation that resolves to a section this
+          # same session wrote from nothing is circular at one remove —
+          # the file existed first, the fact did not. The tags that
+          # provenance-scan.sh asks for are what make the two cases
+          # distinguishable here.
+          if ! grep -qE '\[(supplied|source:[^]]*|assumed|unknown)\]' "$path"; then
+            bad+="    [$dec] — cites $cited, which carries no provenance tags."$'\n'
+            bad+="      A fact the user supplied and a fact this session wrote"$'\n'
+            bad+="      look identical there. Tag the cited facts ([supplied] /"$'\n'
+            bad+="      [source: …] / [assumed]) — validators/provenance-scan.sh"$'\n'
+            bad+="      — then re-cite. An untagged section binds nothing."$'\n'
+            continue
+          fi
+          if [[ -n "$anchor" ]]; then
+            sec=$(awk -v a="$anchor" '
+              /^#+[[:space:]]*(§[[:space:]]*)?[0-9]+[.[:space:])]/ {
+                inside = ($0 ~ ("^#+[[:space:]]*(§[[:space:]]*)?" a "[.[:space:])]"))
+              }
+              inside' "$path")
+            if grep -qE '\[assumed\]' <<<"$sec" && ! grep -qE '\[(supplied|source:)' <<<"$sec"; then
+              bad+="    [$dec] — cites $cited §$anchor, whose facts are all"$'\n'
+              bad+="      [assumed]. An assumption is a hypothesis, not evidence."$'\n'
+              bad+="      Confirm it with the user (→ [supplied]), find a source"$'\n'
+              bad+="      (→ [source: …]), or drop the decision."$'\n'
             fi
           fi
         fi
@@ -256,6 +290,48 @@ case "$TARGET" in
       add "  tuned to one waves the other through."
       add ""
     fi
+
+    # --- Check 5: Attractor Declaration (§5.5) -----------------------
+    # The one check with no complement. Category Default Analysis names
+    # the genre's defaults; this names the model's. Five cold-start
+    # runs cleared every enumerated cluster and converged anyway
+    # (tests/logs/09-repetition-log-2026-09-05-regression.md) — the
+    # convergence was never on any list. The declaration is written
+    # before territories exist; here we check it exists, states a
+    # match count, and — at >= 4/7 — carries a rule-out statement.
+    if ! grep -qiE '^\s*##\s*Attractor Declaration' "$TARGET"; then
+      findings=$((findings + 1))
+      add "## No Attractor Declaration (63-design-territories §5.5)"
+      add "  Before territories: write, in seven lines, the design this"
+      add "  brief would get with no skills loaded — canvas, accent, type"
+      add "  category, hero shape, motif, section rhythm, effects. Then"
+      add "  state the selected territory's match: 'Match count: N/7'."
+      add "  Without it the detector can only check enumerated clusters,"
+      add "  which certify whatever they do not name."
+      add ""
+    else
+      attr=$(awk '/^##[[:space:]]*[Aa]ttractor [Dd]eclaration/{f=1;next} /^##[[:space:]]/{if(f)exit} f' "$TARGET")
+      mc=$(grep -oiE 'match count[^0-9]{0,12}[0-9]+' <<<"$attr" | grep -oE '[0-9]+' | head -1)
+      if [[ -z "$mc" ]]; then
+        findings=$((findings + 1))
+        add "## Attractor Declaration has no match count (§5.5)"
+        add "  State 'Match count: N/7' for the selected territory against"
+        add "  the declaration, dimension by dimension. A declaration that"
+        add "  is never scored against is decoration."
+        add ""
+      elif (( mc >= 4 )) && ! grep -qiE 'rules? out|ruled out|exclude[sd]?|discriminat' <<<"$attr"; then
+        findings=$((findings + 1))
+        add "## Selected territory matches the attractor on $mc/7 with no rule-out (§5.5)"
+        add "  At >= 4/7 the bar rises: for each matching dimension, name"
+        add "  the evidence that RULES OUT the plausible alternatives"
+        add "  (CLAUDE.md §8.2, question 3) — not evidence that permits"
+        add "  this one. 'Rules out' / 'excludes' / 'discriminates' must"
+        add "  appear here with the evidence row it refers to. A constraint"
+        add "  that admits several executions, met by the attractor's, is"
+        add "  the attractor operating inside the space evidence left open."
+        add ""
+      fi
+    fi
     ;;
 esac
 
@@ -265,9 +341,12 @@ esac
   echo "sudo-designer / specificity-scan: $findings finding(s) in $TARGET"
   echo
   printf '%s' "$report"
-  echo "Scope: this catches reasoning with no mechanism (§5.1) and"
-  echo "citations that do not resolve — a missing file, an absent section,"
-  echo "a source produced at the same moment as the decision (§5.2)."
+  echo "Scope: this catches reasoning with no mechanism (§5.1); citations"
+  echo "that do not resolve — a missing file, an absent section, a source"
+  echo "produced at the same moment as the decision (§5.2); citations into"
+  echo "a section whose facts are [assumed] or untagged (CLAUDE.md §2); and"
+  echo "a selected territory matching the Attractor Declaration without"
+  echo "evidence that rules the alternatives out (§5.5)."
   echo "It cannot verify that a resolving citation SAYS what the row"
   echo "claims it says; that remains 63-design-territories §6.3's job and"
   echo "the judges'. Writing a more convincing sentence does not clear"

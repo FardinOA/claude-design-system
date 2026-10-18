@@ -15,6 +15,35 @@ answer if strategy is written down somewhere specific.
 
 ---
 
+## 0. Provenance — read before filling anything in
+
+Every factual claim in this document carries one tag, on its line or on
+the heading above it:
+
+| Tag | Meaning |
+|---|---|
+| `[supplied]` | The user or the brief said it. |
+| `[source: <path or url>]` | Something this session actually read — a file, a page, a dataset. |
+| `[assumed]` | This session's inference. A hypothesis, not a finding. |
+| `[unknown]` | Asked; no answer available. |
+
+An untagged claim reads as `[assumed]`. Every `[assumed]` claim is also
+listed in §6 with what would verify it. **An `[assumed]` claim can never
+be cited in `design-dna.md`'s Evidence Binding table** —
+`validators/specificity-scan.sh` rejects the citation, and
+`validators/provenance-scan.sh` reports untagged claims when this file is
+written. This is the step upstream of Evidence Binding where an invented
+fact would otherwise become citable: a session given a three-sentence
+brief can fill every row below with confident, specific, plausible
+prose, and nothing downstream can tell that prose from research. The
+tag can.
+
+If the brief gives you nothing for a row, write the question, tag it
+`[unknown]`, and leave it — a blank row the user can answer is worth
+more than a filled row they have to catch.
+
+---
+
 ## 1. Goals
 
 Per `41-product-strategist` §10 — restate the already-decided positioning
@@ -88,6 +117,17 @@ doesn't have the admin/permissions depth that would need." -->
 |---|---|
 | Owner | |
 | Last reviewed | |
+
+## 6. Assumptions Register
+
+Every `[assumed]` claim above, restated as the question it actually is,
+with what would settle it. This is where the user contests what the
+session guessed — and the list a research skill hands back when it had
+no data to research.
+
+| Assumed claim (section) | What would verify it | Status |
+|---|---|---|
+| | | Open / Confirmed → `[supplied]` / Dropped |
 
 ---
 

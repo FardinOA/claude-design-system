@@ -98,6 +98,15 @@ downstream.
   positioning, not an inclusive one.
 - Never let a features list ("we have AI, integrations, analytics")
   stand in for a value proposition (the specific problem, for whom).
+- Never write a positioning fact without its provenance. The audience,
+  the alternative, the benefit, the metric — each is `[supplied]` (the
+  user or brief said it), `[source: …]` (something read this session),
+  or `[assumed]` (`templates/business-context-template.md` §0). Untagged
+  reads as assumed. An `[assumed]` audience is a question to ask, not a
+  positioning to build on — it goes in the Assumptions Register and can
+  never be cited as evidence by `design-dna.md`. A brief that names a
+  product and nothing else yields a page of questions, not a page of
+  findings; that is the correct output.
 
 ---
 
@@ -166,6 +175,14 @@ demote it explicitly (11-landing-page-design §5).
 > app that pairs directly with any Bluetooth speaker already in the
 > room — unlike a PA system rental, there's nothing to carry, charge, or
 > return.
+>
+> Audience `[supplied — brief §1]` · alternative (PA rental) `[assumed]`
+> → Assumptions Register: "Is rental actually what these users do
+> today? Verify: 5 customer calls."
+
+The tags are part of the deliverable. Without them the second sentence
+is indistinguishable from a researched one, and `design-dna.md` will
+cite it.
 
 ---
 

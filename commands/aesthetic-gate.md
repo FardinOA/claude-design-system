@@ -94,6 +94,21 @@ not:
 
 > `PASS`
 
+Every piece of evidence carries a basis:
+
+* `OBSERVED` — seen rendered, at a stated breakpoint, or measured
+* `SOURCE-DERIVED` — read from markup, tokens, or documents; says a
+  thing is implemented, not that it renders or behaves that way
+* `SUPPLIED` — the user stated it
+* `NOT VERIFIED` — the check was not performed; the row is `BLOCKED`
+
+A review score the author gives its own work in this context is
+`SELF-REVIEW`. It is preparation, never evidence. The scores this gate
+records for design review (§25), genericness (§6), reduction and
+spectacle (§24) come from the dispatched agents — `design-reviewer`,
+`genericness-detector`, `apple-judge`, `awwwards-judge` — each given
+the surface and the product documents, none given this conversation.
+
 ---
 
 # SEVERITY
@@ -380,11 +395,21 @@ A palette change does NOT count as product specificity.
 
 # 6 — ANTI-AI / ANTI-TEMPLATE GATE
 
-Run `64-ai-aesthetic-detector` in full against the shipped, rendered
-surface — this section does not keep its own copy of the pattern list;
-that skill is the canonical detection logic, and its cluster
-definitions (§4) are updated in one place instead of drifting across
-every command that references genericism.
+Dispatch the `genericness-detector` subagent against the shipped,
+rendered surface, blind: give it the surface (paths, screenshots if
+any), `design-dna.md`, `design-territories.md`, `experience-model.md`
+and the product documents — not this conversation, not the author's
+own cluster scores. It applies `64-ai-aesthetic-detector` in full;
+this section does not keep its own copy of the pattern list. The
+agent writes its own cold attractor before reading the design,
+scores the attractor match (§5 Q9) and the Swappable Design Test
+before any cluster, and a clean cluster score alone never yields
+PASS. If the author already ran the detector inline, that result is
+recorded as `SELF-REVIEW` and is not the verdict here. Fallback
+dispatch as in `/design-gate` Phase 2 (a `general-purpose` agent
+executing `agents/genericness-detector.md` verbatim, read-only).
+
+From the agent's report, confirm:
 
 * [ ] Section A (Combination Signature) run — scored per cluster, not
   as isolated element flags. The presence of one pattern (a dark
@@ -396,7 +421,14 @@ every command that references genericism.
   answered with an actual comparison (§7's evidence sources:
   `design-territories.md`'s rejected alternatives, genre comparison,
   session cross-check), not asserted from impression.
-* [ ] Verdict recorded in `design-critique.md`, per that skill's §6.3.
+* [ ] Attractor match reported, both attractors (the DNA's declaration
+  and the agent's cold one), `N/7` each — ≥ 4/7 is `FAIL` whatever the
+  clusters scored.
+* [ ] Swappable Design Test reported with the five substitutes named and
+  which survived — all five surviving is `FAIL`.
+* [ ] Every finding carries OBSERVED / SOURCE-DERIVED / NOT VERIFIED.
+* [ ] Verdict recorded in `design-critique.md`, per that skill's §6.3,
+  with the agent's report attached — not a summary of it.
 
 **Coherence & Intentionality Check** — answer these against the shipped
 surface, not from impression:
@@ -1280,11 +1312,15 @@ merely because it's memorable — see §27 when this disagrees with
 
 # 25 — FINAL DESIGN REVIEW
 
-Run:
+Dispatch the `design-reviewer` subagent, blind: the surface, the
+product documents, `design-dna.md`, `experience-model.md` — not this
+conversation, not the author's scores, not `design-critique.md`. It
+applies `34-design-review`'s rubric and returns ten scores, each with
+a basis (OBSERVED / SOURCE-DERIVED / NOT VERIFIED → BLOCKED) and the
+rule it rests on. Any pass the author ran inline is `SELF-REVIEW` and
+is not recorded here. Fallback dispatch as in `/design-gate` Phase 2.
 
-`34-design-review`
-
-Score all ten categories:
+The agent's ten categories, and the bar:
 
 | Category          | Minimum |
 | ----------------- | ------: |
@@ -1299,7 +1335,11 @@ Score all ten categories:
 | Content / Copy    |       9 |
 | Distinctiveness   |       9 |
 
-Every score must be explicit. Every score must have evidence.
+Every score must be explicit. Every score must have evidence and a
+basis. A category the agent marked NOT VERIFIED is `BLOCKED` in this
+gate — give it what it needs to observe (a rendered build, a
+screenshot set, a breakpoint) and re-dispatch; do not fill the number
+in from source.
 
 No:
 
@@ -1356,18 +1396,21 @@ Identify:
 Run the applicable judges independently — at minimum, for an
 award-driven surface:
 
-1. Design Review (§25)
-2. Apple Judge (§24.1, §24.7)
-3. Awwwards Judge (§24.1–§24.6)
-4. Accessibility (§15)
-5. Performance (§18)
-6. Code Review (§16)
+1. Design Reviewer (§25, dispatched)
+2. Genericness Detector (§6, dispatched)
+3. Apple Judge (§24.1, §24.7)
+4. Awwwards Judge (§24.1–§24.6)
+5. Accessibility (§15)
+6. Performance (§18)
+7. Code Review (§16)
 
-Do not let one judge's findings silently overwrite another's. Collect
-every finding into one table:
+The four dispatched judges are blind to each other and to this
+conversation; the three checks after them may be run inline but carry
+the same basis vocabulary. Do not let one judge's findings silently
+overwrite another's. Collect every finding into one table:
 
-| Finding | Source | Severity | Conflict | Action |
-| ------- | ------ | -------- | -------- | ------ |
+| Finding | Source | Basis | Severity | Conflict | Action |
+| ------- | ------ | ----- | -------- | -------- | ------ |
 
 When judges disagree — most commonly Apple Judge wanting to cut
 something Awwwards Judge flagged as the wow-moment — do not resolve it
@@ -1645,6 +1688,12 @@ Return:
 | Apple Judge      | PASS   |   ... | ...      |
 | Awwwards Judge   | PASS   |   ... | ...      |
 | Storytelling     | PASS   |   ... | ...      |
+
+Each row's evidence names its basis (OBSERVED / SOURCE-DERIVED /
+SUPPLIED). A row that would need NOT VERIFIED is not PASS — it is
+`BLOCKED`, listed below. Design, Distinctiveness, Apple Judge and
+Awwwards Judge rows cite the dispatched agents' reports; a SELF-REVIEW
+score in any of them is a reporting error.
 
 ## Blocking Issues
 

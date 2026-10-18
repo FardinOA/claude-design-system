@@ -474,6 +474,15 @@ experience layer:
 6. Does this feel like the same AI-generated premium site seen
    hundreds of times? — If yes: **REJECT AND RE-IMAGINE**, per §9.1.
 
+Run inline, this table and these six questions are the author's own
+pass, recorded as SELF-REVIEW. The gate's verdict on the experience
+layer (`/aesthetic-gate` §6, Experience-Layer Check) comes from a
+reviewer dispatched blind with `experience-model.md`, the product
+documents, and the surface — and every lens answer there carries a
+basis: OBSERVED, SOURCE-DERIVED, or NOT VERIFIED. A journey judged
+"has real progression" from the section list alone is SOURCE-DERIVED
+and says so.
+
 ### 9.1 Patch vs. Re-Imagine, at the Experience Layer
 
 ```

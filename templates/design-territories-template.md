@@ -26,6 +26,28 @@ any of them gets developed toward implementation.
 | Positioning (one sentence) | `business-context.md` / `41-product-strategist` | |
 | Primary audience | `business-context.md` / `42-ux-researcher` | |
 
+### 0.1 Attractor Declaration (§5.5) — written before any territory below
+
+The design this brief would get with no skills loaded. Seven lines,
+honest, before a single territory exists. It is a candidate like any
+other (`CLAUDE.md` §8.3 — never banned for being the default); writing
+it down is what lets it lose on evidence instead of winning by being
+the thing that was going to be produced anyway.
+
+```text
+canvas:          lightness / temperature / chroma band
+accent:          hue band, and the job it would be given
+type category:   serif / grotesk / geometric / mono-scoped …
+hero shape:      composition — what sits where
+dominant motif:  the metaphor or artifact the page would lean on
+section rhythm:  how sections would be ordered and shaped
+effects:         gradient / glow / glass / texture / rules / none
+```
+
+Carried into `design-dna.md`'s Attractor Declaration, where the
+selected territory's `Match count: N/7` is stated and, at ≥ 4, each
+matching dimension's rule-out evidence.
+
 ---
 
 ## 1. Territory [A / B / C / …]

@@ -45,6 +45,14 @@ NOT valid, and rejected as circular by validators/specificity-scan.sh:
 These are produced at or after the moment of the visual decision, so
 citing them proves nothing about whether the reason predated the choice.
 
+A resolving citation is still not evidence if the cited fact was written
+by this session rather than supplied to it. The upstream artifacts carry
+provenance tags (business-context-template.md §0): [supplied],
+[source: …], [assumed]. A row may cite only [supplied] or [source: …]
+facts. Citing an [assumed] or untagged section is rejected by
+validators/specificity-scan.sh — it is the same circularity one step
+upstream, with a footnote.
+
 If a decision has no prior evidence, that is a finding, not a formatting
 problem. Either locate the evidence, add it to the appropriate upstream
 artifact where it can be checked (and where the user can contest it), or
@@ -89,6 +97,43 @@ logo on it.
 **Category:** <!-- e.g. AI research tooling -->
 
 | Common strategy in this category | Used here? | If used, evidence row |
+|---|---|---|
+| | | |
+
+## Attractor Declaration
+
+<!--
+Copied from design-territories.md §0.1 — the seven-line design this
+brief would have got with no skills loaded, written BEFORE territories
+existed (63-design-territories §5.5). Category Default Analysis names
+the genre's defaults; this names the model's. Five cold-start runs
+cleared every enumerated cluster and converged on one design anyway
+(tests/logs/09-repetition-log-2026-09-05-regression.md); it was never
+on any list. This is the check with no complement.
+
+Then score the SELECTED territory against it, dimension by dimension,
+and state "Match count: N/7". At >= 4/7, for every matching dimension,
+name the Evidence Binding row whose evidence RULES OUT the plausible
+alternatives — not evidence that merely permits this one. Use the
+words "rules out" / "excludes" / "discriminates"; the validator looks
+for them. 64-ai-aesthetic-detector §5 Q9 compares the shipped surface
+against this same declaration, and >= 4/7 is a finding whatever the
+cluster scores say.
+-->
+
+```text
+canvas:
+accent:
+type category:
+hero shape:
+dominant motif:
+section rhythm:
+effects:
+```
+
+**Match count:** _/7
+
+| Matching dimension | Evidence row | What it rules out, and how |
 |---|---|---|
 | | | |
 
