@@ -387,6 +387,35 @@ and nothing in that directory is about any particular product.
 `validators/specificity-scan.sh` treats such a citation as it treats a
 circular one.
 
+### Why there is no house-style catalog
+
+The recurring outside proposal — and the one a reader of §6 will make —
+is a *house style*: eight to twelve named palettes, type pairings and
+layout recipes the model picks from, so every task starts from a curated
+direction instead of the trained-in one. It is attractive because it is
+small, and because it would work, in the sense of making output
+consistent.
+
+It is refused for the same reason `products.csv` was. A catalog keyed on
+mood or product type is a product-category-keyed table with the owner's
+taste in the value column; "pick from the house style" is tier 5 of §7
+promoted to generator, with better entries. And consistency is exactly
+the measured failure: §6 records that a catalog of *one* — this
+framework's own worked examples — produced 5/5 convergence. A catalog of
+twelve produces twelve-way convergence, the same failure with a larger
+modulus, and every entry it holds is one the next product cannot escape.
+The legitimate form of the idea already exists: the inspiration library
+(§1.7), which stores references as Level 3 principles, retrieves by task
+profile, filters by per-dimension preference and never averages — and
+whose Mode B says explicitly that retrieving nothing is not a lesser
+outcome.
+
+What the proposal gets right is kept. A four-line rule that fires every
+time beats a 600 KB one that is paraphrased, which is `skill-budget.sh`'s
+measurement and §5.2's open problem. Imagery is where most of the visible
+gap to art-directed reference work sits, and a loop that never looks at
+the rendered page cannot close — both are §5.3.
+
 ---
 
 ## §1.6 — Why reference-grounded builds are synthesized, never cloned
@@ -661,6 +690,47 @@ of the above addresses: a build command loads 20-30 skills, 430-675 KB
 of instruction, and past a certain load a model paraphrases procedure
 from memory instead of executing it. The hooks catch the paraphrase;
 shrinking the load is the structural fix, and it is not done.
+
+---
+
+## §5.3 — Why imagery has a source table and the loop has a capture script
+
+Two gaps survived §5.1 and §5.2. Both were found by holding the
+framework's output against art-directed reference work rather than
+against its own rules.
+
+**The DNA could decide imagery the build could not produce.** Image
+Direction is a philosophy section; it got an Evidence Binding row like
+any other, and the row resolved. Then the build reached the hero, found
+no photograph, and shipped a tinted `aspect-video` box, a gradient wash
+or a random-image URL — the decision honoured in the document and
+substituted for in the markup, with nothing between the two to notice.
+Measured against the references, this is most of the visible gap: their
+impact is carried by photography, renders and illustration, and a build
+with no asset for the slot fills it with the thing that looks most like
+an asset. The Imagery Sources table is Evidence Binding applied to
+*origin* instead of *reason* — every role names where it comes from,
+`[none]` is a gap resolved where the territory was chosen, and
+`asset-sufficiency.sh` resolves a `[supplied]` path the way
+`specificity-scan.sh` resolves a citation. Its companion check on markup
+is `67` §5.7 made executable: a stand-in may exist, labeled, so it can be
+found; it may not pass as final.
+
+**The loop said "verify in a browser" and nothing produced a browser.**
+§22 was prose, and the blind agents of §5.2 were honest about it: they
+recorded SOURCE-DERIVED, capped the category at 8 or BLOCKED it, and the
+gate stopped there — or the author, holding a BLOCKED row and a deadline,
+described the page in words and moved on. `render-capture.sh` is the
+evidence step the loop was missing: one script, one directory, one
+manifest that says what each PNG is and is not evidence for, so a capture
+can upgrade a composition claim to OBSERVED and cannot upgrade a hover or
+motion claim to anything. When no renderer exists it says so in the
+manifest and exits non-zero rather than letting the gate proceed on
+source.
+
+Neither mechanism judges anything — the right photograph, the right
+composition — and neither narrows §5.1's gap about honesty. They close
+the two places where the loop had no evidence at all.
 
 ---
 

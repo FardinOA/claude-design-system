@@ -92,6 +92,7 @@ Do not apply every skill to every task. Route by task shape.
 | New product / landing page / marketing site / agency / portfolio / product launch | (Product Intelligence chain, if not done) → design-philosophy → **experience-strategist** (§0 gate, journey → `experience-model.md`) → **design-territories** → art-director → design-tokens → layout-system → landing-page-design → scroll-storytelling (if scroll carries narrative — §1.1) → typography → color-system → component-design → copywriting → asset-management → staff-frontend-engineer → accessibility-specialist → seo → performance-engineer → `/aesthetic-gate` |
 | Brief names specific reference sites to build "in the spirit of" | `/reference-build` (§1.6) — `website-case-study` per reference → Reference Synthesis → the row above, unchanged, seeded at experience-strategist's journey and design-territories §5.3 |
 | Dashboard / internal tool / SaaS app | (product-strategist → ux-researcher, if not done) → design-philosophy → **experience-strategist** (§0 gate routes utility here directly) → **design-territories** → design-tokens → layout-system → dashboard-design → data-visualization → component-design → react/nextjs-architect → accessibility-specialist → performance-engineer → `/aesthetic-gate` |
+| Mobile app screen or flow (native, React Native, Flutter, Compose) or a mobile-first web surface | (product-strategist → ux-researcher, if not done) → design-philosophy → **experience-strategist** (§0 gate — usually utility) → **design-territories** → design-tokens → **mobile-design** (the platform layer: touch, thumb reach, safe areas, keyboard-open state, dynamic type, platform navigation) → component-design → apple-fluid-motion (anything a finger can interrupt) → the matching engineering row, or `references/knowledge/stacks/<stack>.csv` at Implementation only (§1.5) → accessibility-specialist → performance-engineer → `/aesthetic-gate`, with §22.1's phone matrix (`validators/render-capture.sh --mobile-app`) |
 | Pricing, onboarding, checkout, any conversion flow | product-psychology, alongside whichever row applies |
 | Any page meant to be publicly indexed | seo, before calling it done — crawlability is structural, not a post-launch pass |
 | Adding/organizing images, icons, fonts, assets | asset-management, alongside whichever chain applies |
@@ -402,6 +403,15 @@ obscures the design.
   untagged claims; `specificity-scan.sh` rejects a citation into an
   assumed or untagged section. A research skill with no user data writes
   hypotheses and what would verify them; it does not write findings.
+- **No source → no imagery.** Every imagery role `design-dna.md`'s Image
+  Direction produces carries one source class in its Imagery Sources
+  table — `[supplied: path]`, `[generate: method]`, `[code-made:
+  technique]` — before a surface is built. `[none]` is a gap resolved at
+  `63-design-territories`, by changing the direction or dropping the
+  role — never at build time with a placeholder service, a tinted box or
+  a gradient wash standing in. A stand-in that must exist for now is
+  labeled `data-placeholder="<role>"`. `validators/asset-sufficiency.sh`
+  reports the unsourced row and the unlabeled stand-in.
 - **No self-certified PASS.** A score the author gives its own work in the
   same context is SELF-REVIEW, recorded as such and never the gate's
   verdict. Design review (`34`) and genericness (`64`) are dispatched
@@ -432,6 +442,11 @@ obscures the design.
   parallel review → reconcile per §3 → fix everything blocking → browser
   verification again → re-review → sign-off. `/aesthetic-gate` *is* this
   loop; hand off to it rather than re-deriving a thinner version inline.
+  The loop's evidence is captured, not described: `validators/render-
+  capture.sh` produces the screenshot set §22.1 needs and the dispatched
+  judges are handed. A judge that received source only reports
+  SOURCE-DERIVED, and the category is capped or BLOCKED — never filled
+  in from the markup.
 - **Immersion is never added without purpose, and never defaults to Level
   5.** `57-immersive-experience` §6.2's gate applies to every individual
   technique, not just the overall level. Never judge immersive work from
@@ -545,6 +560,15 @@ top, not a replacement.
   or visual change — not intentional negative space, just unresolved space
   with nothing left to say. `22-scroll-storytelling` §7's Visual Density
   classification and Scroll Frame Test catch this.
+- **Imagery by substitution.** The DNA says photography, 3D or
+  illustration; the slot ships a tinted box, a gradient wash, an empty
+  `aspect-video`, or a random-image URL, because nothing asked where the
+  image would come from. Held against art-directed reference work, most
+  of the visible gap is here — their impact is carried by photography,
+  renders and illustration a build has no asset for — not in layout or
+  type. The slot's origin is decided in `design-dna.md`'s Imagery
+  Sources before the build (§2), and a stand-in that must exist for now
+  is labeled so it can be found.
 
 ---
 
@@ -571,10 +595,12 @@ cannot be narrated past. Registered in `hooks/hooks.json`.
 | Check | Fires | Effect |
 |---|---|---|
 | `validators/design-dna-gate.sh` | `PreToolUse` on `Write` of `.tsx/.jsx/.vue/.svelte/.astro/.css/.scss` | **Blocks** if no `design-dna.md` exists — §1.4 made non-optional. `Edit` exempt; tests/configs/`globals.css` exempt |
-| `validators/slop-scan.sh` | `PostToolUse` on `Write`/`Edit` | **Reports back** when ≥3 markers co-occur, across three independently counted groups (atmospheric; Cluster 8 chrome; Cluster 5 documented convergence) — a cream canvas and a near-black one cannot be the same finding. A coherence prompt, not a violation notice: a grep cannot judge intentionality, so it asks the agent to confirm each marker has a stated role |
+| `validators/slop-scan.sh` | `PostToolUse` on `Write`/`Edit` | **Reports back** when ≥3 markers co-occur, across three independently counted groups (atmospheric; Cluster 8 chrome; Cluster 5 documented convergence) — a cream canvas and a near-black one cannot be the same finding — plus a fourth, single-marker group: a default typeface (Inter/Roboto/Open Sans/system-ui first in a stack, or imported from `next/font/google`), `04-typography` §4.7's ban as a leak check. A coherence prompt, not a violation notice: a grep cannot judge intentionality, so it asks the agent to confirm each marker has a stated role |
 | `validators/provenance-scan.sh` | `PostToolUse` on `business-context.md` / `product-spec.md` / `experience-model.md` / research outputs | **Reports back** factual claims with no `[supplied]` / `[source: …]` / `[assumed]` tag, and `[assumed]` claims with no Assumptions Register — the step upstream of Evidence Binding where an invented fact would otherwise become citable |
 | `validators/specificity-scan.sh` | `PostToolUse` on `design-dna.md` / `design-territories.md` | **Reports back** on reasoning-by-adjective, lightness convergence in either direction, fewer than 3 theses, and — the check prose cannot satisfy — **Evidence Binding**: resolves every citation, failing a missing file, an absent `§N`, a circular source, an unbound decision, or a citation into a section whose facts are `[assumed]` or untagged; and the **Attractor Declaration** (§1.4): missing, unscored, or ≥4/7 with no rule-out statement |
 | `validators/example-leakage-guard.sh` | `PostToolUse` on `design-dna.md` / `design-territories.md` | **Reports back** when a decision overlaps this framework's *own* worked examples — near-identical color values, skill-named fonts, skill-example phrasing, or ≥3 dimensions of conceptual overlap in different words (§8) |
+| `validators/asset-sufficiency.sh` | `PostToolUse` on `design-dna.md`, and on `Write`/`Edit` of design surfaces | **Reports back** an Image Direction role with no source class, a `[none]`, or a `[supplied]` path not on disk; and, in markup, a placeholder-service URL, an empty media source, or a sized empty box with no `data-placeholder` label — §2's "no source → no imagery" and `67` §5.7 made executable |
+| `validators/render-capture.sh` | Manual — `/aesthetic-gate` §22.1, before §6/§24/§25 dispatch | **Produces** the screenshot set (1440/1280/390/375 full-page, reduced-motion, optional scroll frames, `--mobile-app` phone matrix) with a manifest stating what each capture is and is not evidence for. Records `NO RENDERER` and exits non-zero rather than letting the gate proceed on source |
 | `validators/token-scan.sh` | Manual / CI | Raw hex and px leaks |
 | `validators/skill-budget.sh` | Manual / CI | Instruction load per skill and per command chain — the measured precondition for narrated compliance (a build command currently loads 20-30 skills, 430-685 KB) |
 
@@ -595,6 +621,7 @@ Deliberate waivers, for work that genuinely isn't design-led:
 touch .no-design-dna                    # per project: skip the DNA gate
 export SUDO_DESIGNER_SKIP_DNA_GATE=1    # per session
 export SUDO_DESIGNER_SKIP_SLOP_SCAN=1   # per session
+export SUDO_DESIGNER_SKIP_ASSET_SCAN=1  # per session
 export SUDO_DESIGNER_SLOP_THRESHOLD=4   # default 3, atmospheric group
 export SUDO_DESIGNER_CHROME_THRESHOLD=4 # default 3, chrome group
 ```

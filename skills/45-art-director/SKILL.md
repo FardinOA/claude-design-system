@@ -244,6 +244,19 @@ on competes with it rather than setting a mood for it.
   sequence built from text-fade/image-fade/text-slide with no actual
   Imagery Decision Stack behind it has satisfied the motion requirement
   without becoming visual storytelling.
+- Never leave an Imagery Decision Stack role without a source class.
+  Every role this skill produces is written into `design-dna.md`'s
+  Imagery Sources table — `[supplied: path]`, `[generate: method]`,
+  `[code-made: technique]` or `[none]` — before a surface is built;
+  `validators/asset-sufficiency.sh` reports a `[none]`, an unclassified
+  row, or a `[supplied]` path that is not on disk. A role that cannot be
+  sourced is resolved where the territory was chosen
+  (`63-design-territories`): change the direction, or drop the role.
+  Never a placeholder service, a tinted box, or a gradient wash standing
+  in for it — that is the direction honoured on paper and substituted
+  for in markup, and it is where most of the visible gap between a
+  build and art-directed reference work sits: their impact is carried by
+  photography, renders and illustration the build had no asset for.
 
 ---
 
@@ -404,6 +417,9 @@ sit on design-philosophy §3's axes?
       `prefers-reduced-motion` fallback
 - [ ] Any hover-reveal or texture layer checked against foreground text
       contrast (WCAG AA)
+- [ ] Every Imagery Decision Stack role has a source class in
+      `design-dna.md`'s Imagery Sources table; no `[none]` remains once a
+      surface is built; every stand-in is labeled `data-placeholder`
 
 ---
 

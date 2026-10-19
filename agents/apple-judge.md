@@ -253,6 +253,12 @@ Summarize:
 
 Anything requiring the actual rendered page (not inferable from source)
 goes in `## Needs human verification`, stated as exactly what to check.
+A capture set from `validators/render-capture.sh` (a `render-captures/`
+directory with a `manifest.md`) is rendered evidence for what its
+manifest says it holds — composition, density, what is on screen at a
+breakpoint — so Read the PNGs and judge those from them; a removal or
+merge that depends on hover, motion or a state the captures do not show
+still goes under human verification.
 
 ## Final constraints
 

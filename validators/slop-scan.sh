@@ -26,7 +26,7 @@
 #   0 — below threshold, or not a design surface
 #   2 — generic-aesthetic combination detected, reported to the agent
 #
-# Three independent marker groups, counted separately because they are
+# Four independent marker groups, counted separately because they are
 # different failure modes and mixing them produces incoherent reports
 # (a cream canvas and a near-black one cannot both be the same finding):
 #
@@ -37,6 +37,9 @@
 #   C. convergence   — 64 §4 Cluster 5's specific palette pairing, the
 #                      one this framework itself was measured producing
 #                      (tests/logs/09-repetition-log-2026-09-04.md)
+#   D. default type  — a leak, not a cluster: Inter / Roboto / Open Sans
+#                      / system-ui as the primary family, 04-typography
+#                      §4.7's ban. One marker is enough.
 #
 # Tuning:
 #   export SUDO_DESIGNER_SLOP_THRESHOLD=4   (default 3, group A)
@@ -151,12 +154,27 @@ has '>\s*0[1-9]\s*<|content:\s*"0[1-9]"|"0[1-9]"\s*[,}]' \
 has 'font-serif' && has 'text-(5|6|7|8|9)xl' \
   && conv+=("high-contrast serif at display scale")
 
+# --- D. default typeface — a leak, not a cluster -------------------------
+# Only the PRIMARY family is matched: `"Fraunces", system-ui, sans-serif`
+# is a chosen face with a correct fallback and is not a finding.
+font=()
+has 'font-family:[[:space:]]*["'"'"']?(Inter|Roboto|Open Sans)["'"'"']?[[:space:]]*[,;]' \
+  && font+=("font-family beginning with Inter / Roboto / Open Sans")
+has 'font-family:[[:space:]]*(system-ui|-apple-system)[[:space:]]*[,;]' \
+  && font+=("system-ui / -apple-system as the primary family")
+has '[-][-]font-(sans|serif|display|body|heading|text):[[:space:]]*["'"'"']?(Inter|Roboto|Open Sans|system-ui)' \
+  && font+=("Tailwind v4 @theme font variable set to a default")
+has 'next/font/google' && has '\b(Inter|Roboto|Open_Sans)\(' \
+  && font+=("next/font/google import of Inter / Roboto / Open Sans")
+
 count=${#hit[@]}
 chrome_count=${#chrome[@]}
 conv_count=${#conv[@]}
 
+font_count=${#font[@]}
+
 (( count >= THRESHOLD )) || (( chrome_count >= CHROME_THRESHOLD )) \
-  || (( conv_count >= 2 )) || exit 0
+  || (( conv_count >= 2 )) || (( font_count >= 1 )) || exit 0
 
 # --- Report ----------------------------------------------------------
 {
@@ -237,6 +255,25 @@ the alternatives rather than merely permit this one? A product whose
 own materials, brand, or content genuinely point at warm paper keeps
 it and says so, citing the design-dna.md row. Anything else is example
 convergence, and the fix is at 63-design-territories, not here.
+EOF
+    echo
+  fi
+
+  if (( font_count >= 1 )); then
+    echo "GROUP D · default typeface ($font_count, 04-typography §4.7 / §5):"
+    for c in "${font[@]}"; do echo "  - $c"; done
+    cat <<'EOF'
+
+This is a leak, not a cluster, so one marker is enough. 04-typography
+§5A selects a Display + Text pair by anatomy, from
+references/knowledge/fonts/google-fonts.csv against the brief, with the
+reason recorded in design-dna.md's Typography Philosophy. Inter, Roboto,
+Open Sans or a system-ui stack as the PRIMARY family is the trained-in
+default arriving by omission — the typographic form of the generic hero.
+system-ui after a chosen family, as a fallback, is correct and is not
+matched here. If this family was selected through §5A and the DNA says
+why, say so and continue; otherwise run §5A now, before more surfaces
+inherit the stack.
 EOF
     echo
   fi

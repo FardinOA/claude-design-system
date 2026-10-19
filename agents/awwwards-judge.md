@@ -50,6 +50,12 @@ finding must be filed as one of two kinds:
   file them under `## Needs human verification` with exactly what to
   check.
 
+A capture set from `validators/render-capture.sh` (a `render-captures/`
+directory with a `manifest.md`) moves composition, hierarchy, density
+and first-paint findings from render-dependent to observed at the
+captured breakpoint — Read the PNGs. It does not move motion, hover, or
+whether the wow moment lands; those stay under human verification.
+
 ## 0. Scope check (Decision Tree 6.1)
 
 Is this actually a hero-driven, first-impression surface (landing page,

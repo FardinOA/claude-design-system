@@ -38,6 +38,16 @@ Interaction, scroll, motion observable: Yes / No
 Genre-comparison set available: Yes (list the sources) / No
 ```
 
+If the caller supplied a capture directory (`render-captures/`, from
+`validators/render-capture.sh`), Read every PNG in it — the Read tool
+renders images — and its `manifest.md`, and record `Rendered output
+seen: Supplied screenshots` with the manifest's breakpoints. A capture
+is OBSERVED evidence for what the manifest says it holds — composition,
+hierarchy, wrapping, density, empty slots, overflow at that breakpoint —
+and for nothing else: hover, focus, states and motion stay
+SOURCE-DERIVED or NOT VERIFIED unless you observed them yourself. Do
+not ask the caller for screenshots it could produce; name the script.
+
 Every later finding is tagged **OBSERVED** (seen rendered),
 **SOURCE-DERIVED** (read from markup/CSS/documents), or **NOT
 VERIFIED**. A claim about how the page *reads* that rests only on

@@ -118,7 +118,7 @@ convergence number in `logs/` is invalid if this wasn't done.
 
 ```sh
 git status --porcelain          # inspect first — never blind-delete
-rm -rf design work              # or wherever that pass wrote
+rm -rf design work render-captures   # or wherever that pass wrote
 ```
 
 The same applies after a *failed* or interrupted run, which can leave

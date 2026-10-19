@@ -35,6 +35,11 @@
             "type": "command",
             "command": "${CLAUDE_PLUGIN_ROOT}/validators/example-leakage-guard.sh --hook",
             "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/validators/asset-sufficiency.sh --hook",
+            "timeout": 10
           }
         ]
       }

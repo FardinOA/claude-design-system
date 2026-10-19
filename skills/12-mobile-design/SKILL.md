@@ -7,9 +7,15 @@ description: Use this skill whenever designing for mobile viewports specifically
 
 **Role modeled:** Mobile-focused Product Designer
 **Consulted:** whenever a mobile-specific interaction or layout decision
-is being made
-**Depends on:** `03-layout-system`, `06-spacing-system`
-**Feeds into:** `13-responsive-design`, `30-accessibility-specialist`
+is being made — and for every mobile app screen or flow (native, React
+Native, Flutter, Compose) per `CLAUDE.md` §1's mobile row, where this
+skill is the platform layer between `02-design-tokens` and
+`09-component-design`
+**Depends on:** `03-layout-system`, `06-spacing-system`, `design-dna.md`
+(its Responsive Philosophy says what must stay constant on a phone)
+**Feeds into:** `13-responsive-design`, `30-accessibility-specialist`,
+`53-apple-fluid-motion` (anything a finger can interrupt),
+`references/knowledge/stacks/<stack>.csv` at Implementation only
 
 ---
 
@@ -88,6 +94,33 @@ than compressing everything into a single long scroll at reduced size.
   AND a sticky CTA bar) without checking their combined footprint doesn't
   eat excessive screen height on small devices.
 
+**For app screens** (native, React Native, Flutter, Compose) — the
+platform layer the web rules above do not cover:
+
+- Never place content or a control under the status bar, a notch, or
+  the home indicator. Safe-area insets are tokens the layout consumes,
+  not magic numbers per screen.
+- Never design a screen with a text input in its keyboard-closed state
+  only. The keyboard-open state is the state the user types in; the
+  primary action stays reachable in it.
+- Never let the type scale truncate a label at the platform's largest
+  accessibility text size. Layouts reflow under dynamic type; they do
+  not clip.
+- Never invent navigation where a platform pattern exists (tab bar,
+  stack, bottom sheet, per Apple HIG / Material). A custom pattern is a
+  decision recorded in `design-dna.md` with a product reason, not a
+  default.
+- Never read reduced-motion from anywhere but the OS setting, and never
+  ship a screen whose loading, empty, offline, permission-denied and
+  first-run states were not each designed (`16-empty-states`).
+- Never ship dark mode as anything but a token remap with contrast
+  re-measured (`14-dark-mode`).
+- Never sign off from one phone size. Verify at one small and one large
+  phone — `validators/render-capture.sh --mobile-app` for web-rendered
+  surfaces, a simulator or device for native — with the keyboard open on
+  every input screen. Safe areas and dynamic type are checked by hand;
+  the script says so in its manifest.
+
 ---
 
 ## 6. Decision Trees
@@ -151,6 +184,9 @@ Is it essential to the current task, or supporting/secondary detail?
 - [ ] No interaction depends solely on hover
 - [ ] Content prioritized/deferred deliberately, not just reflowed
 - [ ] Hierarchy re-verified with the squint test at mobile width
+- [ ] App screens: safe areas respected at every edge; keyboard-open
+      state designed for every input screen; largest dynamic type size
+      checked; verified at one small and one large phone
 
 ---
 

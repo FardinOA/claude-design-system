@@ -241,6 +241,11 @@ useful than inventing a duration here.
 7. **Placeholder assets are labeled as placeholders in the markup** and
    listed in the sweep output. A placeholder that ships unlabeled is a
    defect regardless of how good it looks (`48-asset-management`).
+   `validators/asset-sufficiency.sh` runs this check on every
+   design-surface write and standalone against a directory; the
+   `data-placeholder` label is what clears it, and a slot whose role has
+   no row in `design-dna.md`'s Imagery Sources is routed upstream, not
+   labeled.
 8. **A defect found at one viewport is reported with the viewport.** A
    finding without a width is not reproducible, and the fix will be
    applied at the wrong breakpoint.

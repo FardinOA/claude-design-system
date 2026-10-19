@@ -216,6 +216,9 @@ task routes through:
 > - **Tokens before values.** No raw hex, no raw px spacing, no
 >   arbitrary Tailwind value ships without checking `design-tokens`
 >   first.
+> - **No source → no imagery.** Every imagery role in `design-dna.md`
+>   names where it comes from — supplied, generated, code-made — before
+>   a surface is built; a placeholder that must exist for now is labeled.
 > - **Server Components first**, unless a skill explicitly justifies a
 >   client boundary.
 > - **Never skip straight to code.** Design-facing work starts at
@@ -301,6 +304,8 @@ sudo-designer/
 │   ├── specificity-scan.sh    # PostToolUse — resolves design-dna.md Evidence Binding citations
 │   ├── example-leakage-guard.sh # PostToolUse — flags design decisions copied from this framework's OWN skill examples (CLAUDE.md §8)
 │   ├── provenance-scan.sh     # PostToolUse — reports research claims with no [supplied]/[source:]/[assumed] tag
+│   ├── asset-sufficiency.sh   # PostToolUse — reports unsourced Image Direction roles and unlabeled placeholders in markup
+│   ├── render-capture.sh      # manual — the breakpoint screenshot set /aesthetic-gate §22.1 hands to the blind judges
 │   ├── skill-budget.sh        # manual/CI — instruction load per skill and per command chain
 │   └── inspiration-index.sh   # build/search/validate the inspiration library index
 ├── prompts/                   # single-shot spot-check prompts (lighter than commands/)
@@ -435,7 +440,12 @@ sudo-designer/
   (`validators/token-scan.sh [target-dir]`), exiting non-zero on any
   leak. The judgment layer (should-fix vs. propose-a-new-token per hit)
   stays in the prompt — the script only automates the deterministic
-  part.
+  part. `render-capture.sh` and `asset-sufficiency.sh` are the newest:
+  the first produces the breakpoint screenshot set `/aesthetic-gate`
+  §22.1 hands to the dispatched judges, with a manifest of what each
+  capture is and is not evidence for; the second holds a build to
+  `design-dna.md`'s Imagery Sources table — a decided image with no
+  origin, or a placeholder shipped unlabeled, is reported on write.
 - **`prompts/`** — short, single-shot prompts for a quick spot-check
   mid-build (grayscale/hierarchy test, a fast Awwwards-style critique,
   a token-leak grep audit, an accessibility pass, an HSL ramp

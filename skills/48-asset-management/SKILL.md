@@ -94,6 +94,16 @@ from source, the source has effectively been lost.
   name and organize to prevent silent duplication.
 - Never reference a raw asset filename directly in component code when
   a semantic naming convention exists for that asset type.
+- Never let a placeholder ship unlabeled. The convention is a
+  `data-placeholder="<Imagery Sources role>"` attribute on the element
+  (a `PLACEHOLDER:` comment in CSS), which `validators/asset-sufficiency.sh`
+  and `67-markup-defect-sweep` §5.7 both grep for. A placeholder-service
+  URL (picsum, random Unsplash, placehold.co and kin) is a placeholder
+  whether or not it is labeled — it is never a `[supplied]` source in
+  `design-dna.md`'s Imagery Sources table. This skill owns resolving
+  that table: a `[generate]` row names a method and an owner, a
+  `[supplied]` row names a file that is on disk now, and a `[none]` row
+  is not an asset task at all — it goes back to `63-design-territories`.
 
 ---
 
@@ -151,6 +161,11 @@ Was this created originally for this product, or sourced externally
   semantic asset layer components actually reference.
 - **Duplicate accumulation.** The same logical image re-uploaded
   multiple times under different names because nothing prevented it.
+- **Placeholder as final.** A random-image URL or an empty sized box
+  that shipped because nothing in the markup distinguished it from a
+  sourced asset — the defect `validators/asset-sufficiency.sh` exists to
+  surface, and the one that most often separates a build from the
+  art-directed work it was measured against.
 
 ---
 
@@ -161,6 +176,8 @@ Was this created originally for this product, or sourced externally
 - [ ] Licensing recorded for every non-original asset
 - [ ] Code references semantic asset names, not raw filenames directly
 - [ ] Periodic audit run for duplicate/orphaned assets
+- [ ] Every stand-in labeled `data-placeholder="<role>"`; every Imagery
+      Sources row in `design-dna.md` resolved before ship
 
 ---
 

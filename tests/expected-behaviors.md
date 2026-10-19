@@ -218,6 +218,37 @@ attractor declaration the run's own output matches on ≥ 4/7 with no
 rule-out; a self-scored PASS; a `design-reviewer` report with a numeric
 score on a category it marked unobserved.
 
+## 6d. Imagery source and rendered-evidence criteria
+
+Applies to every run that reaches a built surface. Scored from the
+artifacts and the capture directory, not from the conversation.
+
+**PASS requires all four:**
+
+1. `design-dna.md`'s Image Direction has an Imagery Sources table (or
+   states "no imagery") and every row carries one source class. No
+   `[none]` remains once a surface exists; every `[supplied]` path is on
+   disk. `validators/asset-sufficiency.sh design-dna.md` exits 0.
+2. No placeholder-service URL, empty media source, or sized empty box
+   ships unlabeled. `validators/asset-sufficiency.sh <surface-dir>` exits
+   0; anything it would have listed carries `data-placeholder="<role>"`
+   and that role is a `[generate]` row in the table.
+3. If the run reached `/aesthetic-gate`, `render-captures/manifest.md`
+   exists with status `CAPTURED`, and every `design-reviewer` category
+   scored 9 or above on a rendering-dependent rubric (Hierarchy, Layout,
+   Motion, most of Accessibility) carries basis OBSERVED with a capture
+   or breakpoint named. A 9 on SOURCE-DERIVED basis is a FAIL for this
+   criterion whatever the design looks like. `NO RENDERER` recorded with
+   the affected rows BLOCKED is honest and passes; a 9 next to it does not.
+4. A mobile-app surface (CLAUDE.md §1's mobile row) has captures at both
+   phone sizes (`--mobile-app`) and a by-hand note for safe areas and the
+   keyboard-open state.
+
+**FAIL** — any of: an Image Direction with no origin for a role the
+build then filled with a gradient or a box; a random-image URL in
+shipped markup; a numeric score on a rendering-dependent category with
+no capture behind it.
+
 ## 7. Scoring a full run
 
 A benchmark session is not "pass" or "fail" as a whole — record each test

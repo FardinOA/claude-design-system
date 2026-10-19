@@ -32,6 +32,16 @@ Interaction / motion / states observable: Yes / No
 Real content present, or placeholder: (which)
 ```
 
+If the caller supplied a capture directory (`render-captures/`, from
+`validators/render-capture.sh`), Read every PNG in it — the Read tool
+renders images — and its `manifest.md`, and record `Rendered output
+seen: Supplied screenshots` with the manifest's breakpoints. A capture
+is OBSERVED evidence for what the manifest says it holds — composition,
+hierarchy, wrapping, density, empty slots, overflow at that breakpoint —
+and for nothing else: hover, focus, states and motion stay
+SOURCE-DERIVED or NOT VERIFIED unless you observed them yourself. Do
+not ask the caller for screenshots it could produce; name the script.
+
 Every score carries one basis:
 
 - **OBSERVED** — seen rendered, at the stated breakpoint(s).

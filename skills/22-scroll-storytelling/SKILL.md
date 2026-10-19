@@ -345,6 +345,12 @@ to what the assets actually support, or request the missing assets
 (`48-asset-management`). Do not silently under-deliver the storyboard
 because the assets ran out partway through.
 
+The general form of this check, for every surface and not only scroll
+sequences, is `design-dna.md`'s Imagery Sources table: each needed state
+above is a role there, with a source class — `[supplied]`, `[generate]`,
+`[code-made]` or `[none]` — and `validators/asset-sufficiency.sh` holds
+the build to it.
+
 ### 7.4 Before / During / After
 
 For every major scroll animation:

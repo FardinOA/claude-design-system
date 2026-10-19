@@ -38,6 +38,19 @@ If the sweep has not been run, run it first and return. If it was run
 and findings remain open, list them here as known build-layer failures
 so no reviewer spends a finding on them.
 
+Run `validators/asset-sufficiency.sh <surface-dir>` as part of the sweep.
+Every unlabeled placeholder, empty media source or random-image URL it
+lists is a build-layer failure to record here. An Image Direction role
+it reports as unsourced is not build noise at all — it is a
+`design-dna.md` gap that returns to `63-design-territories` (CLAUDE.md
+§2, "no source → no imagery"), and no judge below should spend a
+distinctiveness finding on a slot the DNA never sourced.
+
+Run `validators/render-capture.sh <url> render-captures/` now as well
+(§22.1 describes it). The capture set is an input to §6, §24 and §25,
+so it must exist before the first agent is dispatched — not after the
+author has already formed a view of the page from its source.
+
 A cleared sweep is **not** a partial pass of this gate. It says the
 build no longer obscures the design; every check below is unaffected
 by it.
@@ -396,8 +409,9 @@ A palette change does NOT count as product specificity.
 # 6 — ANTI-AI / ANTI-TEMPLATE GATE
 
 Dispatch the `genericness-detector` subagent against the shipped,
-rendered surface, blind: give it the surface (paths, screenshots if
-any), `design-dna.md`, `design-territories.md`, `experience-model.md`
+rendered surface, blind: give it the surface (paths, and the
+`render-captures/` set §22.1 produced — the agent Reads the PNGs),
+`design-dna.md`, `design-territories.md`, `experience-model.md`
 and the product documents — not this conversation, not the author's
 own cluster scores. It applies `64-ai-aesthetic-detector` in full;
 this section does not keep its own copy of the pattern list. The
@@ -1064,10 +1078,31 @@ appearance must actually be re-checked here, in a browser.
 
 ## 22.1 Rendered-State Check
 
+Capture first, then verify. Run
+
+```sh
+validators/render-capture.sh <url> render-captures/   # --tablet · --scroll 8 · --mobile-app
+```
+
+before anything below. It writes one PNG per breakpoint (full-page,
+plus reduced-motion variants and optional scroll frames when Playwright
+is available) and a `manifest.md` stating what each capture is and is
+not evidence for. That directory is what §6, §24.1 and §25 hand to the
+dispatched agents — not a description of the page. If it reports
+`NO RENDERER`, record that here; every rendered-appearance row below is
+`BLOCKED`, not inferred from markup, until a renderer exists. A capture
+is evidence for composition, hierarchy, wrapping, density, empty slots
+and overflow at its breakpoint. It is not evidence for hover, focus,
+states or motion — those are still walked by hand in §22.2.
+
 Verify at minimum:
 
 **Desktop** — 1440px, 1280px
 **Mobile** — 390px, 375px
+**Mobile app surfaces** (CLAUDE.md §1's mobile row) — `--mobile-app`:
+375×812 and 430×932 at 3×, plus safe areas, the keyboard-open state and
+the largest dynamic type size checked on a device or simulator, which
+the script cannot emulate
 
 Check:
 
@@ -1226,8 +1261,8 @@ just its source.
 
 Dispatch the `apple-judge` and `awwwards-judge` subagents in parallel,
 blind to each other's findings — neither bar should anchor the other.
-Give both the same context (the surface under review, its register
-from §0, its scope from §2). If either returns `N/A` (out of scope —
+Give both the same context (the surface under review, the §22.1
+capture set, its register from §0, its scope from §2). If either returns `N/A` (out of scope —
 e.g. this is a dashboard), record that and skip the rest of this
 section for that judge.
 
@@ -1337,9 +1372,9 @@ The agent's ten categories, and the bar:
 
 Every score must be explicit. Every score must have evidence and a
 basis. A category the agent marked NOT VERIFIED is `BLOCKED` in this
-gate — give it what it needs to observe (a rendered build, a
-screenshot set, a breakpoint) and re-dispatch; do not fill the number
-in from source.
+gate — give it what it needs to observe (the §22.1 capture set from
+`validators/render-capture.sh`, a running build, a breakpoint) and
+re-dispatch; do not fill the number in from source.
 
 No:
 
@@ -1657,6 +1692,9 @@ Otherwise:
 
 * [ ] Desktop browser verification completed (§22.1).
 * [ ] Mobile browser verification completed (§22.1).
+* [ ] Capture set produced by `validators/render-capture.sh` and handed to
+      §6 / §24 / §25 — or `NO RENDERER` recorded and the affected rows
+      BLOCKED.
 * [ ] Primary user journey completed manually (§22.2).
 * [ ] Important interactions tested.
 * [ ] Final fixes re-reviewed (§29).

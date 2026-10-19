@@ -216,6 +216,43 @@ look like — feeds 45-art-director's Imagery Decision Stack (subject,
 style, treatment, composition) directly; this is the brief that skill
 operationalizes, not a second mood-board process. -->
 
+<!-- Every role the Imagery Decision Stack produces gets a row below with
+ONE source class, decided before any surface is built. This is the
+imagery form of Evidence Binding: a direction the build cannot source is
+an unbound decision in disguise — the row above binds the reason, and
+the slot ships a tinted box, a gradient wash or a random-image URL in
+its place. validators/asset-sufficiency.sh reports a missing table, a
+row with no class, a [none], or a [supplied] path that is not on disk.
+
+  [supplied: <path or url>]   exists now — resolves from the project
+                              root, this file's folder, public/, src/
+                              or assets/
+  [generate: <method>]        will be produced — name how (image model
+                              and where its brief lives, 3D render,
+                              photo shoot) and who / when
+  [code-made: <technique>]    SVG, CSS, canvas or WebGL — name what it
+                              depicts, not only the medium
+  [none]                      decided, unsourced — a gap. Resolved at
+                              63-design-territories by changing the
+                              direction or dropping the role; never at
+                              build time with a placeholder
+
+A stand-in that must exist before a [generate] row is fulfilled is
+labeled data-placeholder="<role>" in markup (48-asset-management §5) so
+it can be found and swapped; unlabeled, it is reported.
+
+If this system has no imagery at all, write "no imagery — typographic /
+code-made system" above and leave the table out; every media slot in
+the build is then a finding. -->
+
+### Imagery Sources
+
+| Role | Appears in | Source |
+|---|---|---|
+| <!-- e.g. Hero product visualization --> | <!-- hero --> | <!-- [supplied: public/img/hero-device.png] --> |
+| <!-- e.g. Process diagrams --> | <!-- how-it-works --> | <!-- [code-made: SVG line drawings of the three-step flow] --> |
+| | | |
+
 ## Interaction Philosophy
 
 <!-- How interfaces should respond to touch/cursor — reserved, tactile,
