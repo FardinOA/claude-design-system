@@ -17,7 +17,7 @@ from the `39-website-case-study` Design Intelligence Record instead.
 ---
 schema: 1
 id: <source-slug>                 # MUST equal the directory name
-source_type: url                  # url | screenshot
+source_type: url                  # url | screenshot | local (a build on disk — DNA + tokens)
 source: <url | "user-supplied screenshot">
 captured: <YYYY-MM-DD>
 tier: user                        # bundled | user | project — re-stamped by the indexer

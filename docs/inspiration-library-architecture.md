@@ -122,7 +122,7 @@ human (or an agent) reading one card in full.
 ---
 schema: 1
 id: linear-app-homepage                # == directory slug
-source_type: url                       # url | screenshot
+source_type: url                       # url | screenshot | local
 source: https://linear.app
 captured: 2026-09-04
 tier: user                             # bundled | user | project (stamped at index time)

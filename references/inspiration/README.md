@@ -1237,3 +1237,67 @@ proof shows zero whenever the count-up does not run.
 
 Card: `fangs-vfx-studio/card.md`. Extracted pattern:
 `patterns/conversion/attention-first-cta-order.md`.
+
+---
+
+## Owner's SaaS templates — palette cards (color only)
+
+**Directories:** one `<name>-palette/` per template:
+`apsis`, `arterial`, `atomika`, `cairn`, `cento`, `cusp`, `gnomon`,
+`heddle`, `kerr`, `kiln`, `kurenai`, `oddloaf`, `orrery`, `plinth`,
+`portfolio` (product: Juno), `scrim`, `serein`, `sinopia`, `sorrel`,
+`specimen`, `strait` (also covers `vireo`) and `virga`
+**Category:** various. These are the 23 landing-page templates in the
+owner's `~/Desktop/creation/saas/` folder that have a git repository
+(the finished, published ones)
+**Added:** 2026-10-25/26
+
+**What these are:** palette references, and only that. Every card sets
+`dim_color: use-only`, so the index never surfaces the layout, type,
+motion or imagery of these templates. Each card records the hex values
+*and* the role each value was bound to in that template's
+`design-dna.md`. The second part is what transfers. A retrieved card can
+hand a brief a principle such as "split the accent into a fill value and
+a text value" (`cento-palette`), "a rare fourth ink means look here"
+(`atomika-palette`) or "the accent is reserved for what is alive"
+(`cusp-palette`). It never hands it a hex to reuse.
+
+**Read the Limitations before using one.** These templates were built
+with this plugin, so the set carries the plugin's own convergence, and
+the cards say so case by case. As a set:
+
+- **Ten of the 23 sit on a warm paper or off-white ground**: atomika,
+  cusp, gnomon, heddle, kiln, kurenai, oddloaf (kraft), plinth,
+  portfolio and sorrel. Several carry two of Cluster 5's three markers.
+  Portfolio matches it outright.
+- **The white-plus-one-saturated-accent structure** recurs in apsis,
+  cairn, orrery, scrim and serein, and only the hue changes.
+- **Cluster 6 (near-black + one red/acid accent)** fits specimen and
+  sinopia by name, and arterial nearly.
+- **Cluster 8's accented headline word or phrase** shows up in about
+  half of the renders.
+- **Shared values:** strait and vireo have byte-identical tokens, so
+  they get one card. Apsis keeps Strait's neutrals and swaps the
+  primary. Heddle's `thread` and scrim's `silk` ramps match from step
+  200 to 950.
+- **Most palettes were fixed by a client reference**, not derived from
+  the product. Every card that applies says so.
+- **The render often contradicts the DNA**: an accent used beyond its
+  bound job, or a ground the DNA never names. Every card records what
+  was seen.
+
+A retrieval landing on a warm-paper card should therefore count as a
+reason to check the attractor declaration (`63-design-territories`
+§5.5), not as evidence for that ground.
+
+**Not a house-style catalog** (`docs/architecture.md` §1.5). These
+cards are retrieved by task profile through `/inspiration-search`, one
+role each, never averaged. Mode B (no retrieval) remains the default
+when nothing matches.
+
+**Left out:** bellows, fanlight, ondine, press-start and tain (no git
+repository), plus `test`, `vela` and `x-header` (no palette).
+
+**Confidence:** `observed` (a Contra cover render was viewed) for 21
+cards. `source-derived` (DNA + CSS only) for oddloaf, which has no
+cover.
