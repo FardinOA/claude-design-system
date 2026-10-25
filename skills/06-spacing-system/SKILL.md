@@ -1,6 +1,6 @@
 ---
 name: spacing-system
-description: Use this skill whenever whitespace, padding, margin, or the rhythm between elements is being decided — component internals, section spacing, or overall page density. Governs how the spacing scale from design-tokens is applied consistently (stack spacing, inset spacing, section spacing) and how density should shift by surface type. Trigger on requests like "fix the spacing," "this feels cramped/too spread out," "add breathing room," or any layout/component work involving gaps and padding — even if the user doesn't say "spacing" explicitly. Never eyeball a gap; every space traces to the spacing scale and a named spacing role.
+description: Use this skill whenever whitespace, padding, margin, or the rhythm between elements is being decided — component internals, section spacing, or page density. Governs applying design-tokens' spacing scale by named role, and density by surface type. Trigger on requests like "fix the spacing," "this feels cramped," "add breathing room" — even if the user doesn't say "spacing." Never eyeball gaps.
 ---
 
 # Skill 06 — Spacing System

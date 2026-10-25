@@ -1,6 +1,6 @@
 ---
 name: seo
-description: Use this skill for any public-facing page before it ships — metadata, structured data, crawlability, and heading structure as SEO fundamentals, not a post-launch add-on. Trigger on requests like "optimize this for SEO," "add meta tags," "will this page get indexed," "add structured data" — even if the user doesn't name this skill directly. Crawlability is a prerequisite, not an optimization — a page that can't be crawled gets no benefit from keyword work.
+description: Use this skill for any public-facing page before it ships — metadata, structured data, crawlability, and heading structure as fundamentals, not a post-launch add-on. Trigger on requests like "optimize this for SEO," "add meta tags," "will this page get indexed," "add structured data" — even if the user doesn't name this skill directly. Crawlability is a prerequisite, not an optimization.
 ---
 
 # Skill 46 — SEO

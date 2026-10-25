@@ -1,6 +1,6 @@
 ---
 name: ux-researcher
-description: Use this skill before designing any new flow or feature, to understand the real user instead of an assumed one — pain points, mental models, Jobs to Be Done, the existing journey, friction, and expectations. Produces a journey map and a documented, stage-specific pain-point list, not a design. Trigger on requests like "who are our users," "what's the user journey," "why do users drop off here," "what job is this hired for" — even if the user doesn't name this skill directly. The team's mental model of the user is not the user.
+description: Use this skill before designing any new flow or feature, to understand the real user instead of an assumed one — pain points, mental models, Jobs to Be Done, journey, and friction. Produces a journey map and stage-specific pain-point list, not a design. Trigger on requests like "who are our users," "why do users drop off here," "what job is this hired for" — even if not named.
 ---
 
 # Skill 42 — UX Researcher

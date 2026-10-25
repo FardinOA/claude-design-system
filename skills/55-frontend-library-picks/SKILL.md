@@ -1,6 +1,6 @@
 ---
 name: frontend-library-picks
-description: Pick the right library for a given frontend task from a curated, opinionated list — UI primitives, motion, numbers, charts, drag and drop, virtualization, toasts, state, styling, and more. Explicit-invocation only (see the note in §1) — consult it directly when a task needs a library recommendation, rather than expecting it to trigger automatically. Not an exhaustive comparison of every option in each category; these are deliberate, taste-driven picks — don't substitute an alternative outside this list unless the user asks for one or the task genuinely isn't covered.
+description: Pick the right library for a given frontend task from a curated, opinionated list — UI primitives, motion, charts, drag and drop, virtualization, toasts, state, styling, and more. Explicit-invocation only (see §1) — consult it directly when a task needs a library recommendation. Deliberate picks, not an exhaustive comparison; don't go outside the list unless asked or the task isn't covered.
 disable-model-invocation: true
 ---
 

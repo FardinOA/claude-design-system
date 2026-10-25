@@ -1,6 +1,6 @@
 ---
 name: mobile-design
-description: Use this skill whenever designing for mobile viewports specifically — touch targets, thumb reach, mobile navigation patterns, and content prioritization under constrained screen space. Trigger on requests like "design the mobile version," "mobile nav," "make this touch-friendly" — even if not explicitly named. Complements responsive-design, which governs adapting a single design across breakpoints; this skill governs mobile-specific interaction and content decisions.
+description: Use this skill whenever designing for mobile viewports specifically — touch targets, thumb reach, mobile navigation, and content priority on small screens. Trigger on requests like "design the mobile version," "mobile nav," "make this touch-friendly" — even if not named. Complements responsive-design, which governs adapting one design across breakpoints; this governs mobile-specific decisions.
 ---
 
 # Skill 12 — Mobile Design

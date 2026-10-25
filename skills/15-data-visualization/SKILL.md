@@ -1,6 +1,6 @@
 ---
 name: data-visualization
-description: Use this skill whenever charts, graphs, or any visual representation of data are being designed. Governs chart-type selection, color usage in multi-series data, axis/label clarity, and the rule that visualization must reveal the data's actual story rather than decorate it. Trigger on requests like "add a chart," "visualize this data," "which chart type should I use," "design a graph" — even if not explicitly named.
+description: Use this skill whenever charts, graphs, or any visual representation of data are being designed. Governs chart-type selection, multi-series color, axis/label clarity, and visualization that reveals the data's story rather than decorating it. Trigger on requests like "add a chart," "visualize this data," "which chart type should I use," "design a graph" — even if not explicitly named.
 ---
 
 # Skill 15 — Data Visualization

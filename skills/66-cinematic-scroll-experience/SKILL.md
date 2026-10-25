@@ -1,6 +1,6 @@
 ---
 name: cinematic-scroll-experience
-description: The production layer for scroll-scrubbed cinematic experiences — pages where scroll position drives a continuous pre-rendered camera through a chain of scenes rather than triggering discrete reveals. Owns the camera architecture decision (continuous forward take / dive-and-connector / locked glide), the frame-conditioning law that makes chained clips seamless, the provider-capability contract that decides which generation backend can hold a seam at all, the portrait-chain strategy for phones, and the scroll-scrub runtime's required behavior (blob seeking, seek coalescing, crossfade bands, poster-until-paint). Runs only after 57-immersive-experience selects Level 3-4, 22-scroll-storytelling has produced a Scroll Storyboard, and design-dna.md exists — it renders a decided experience, it never decides the art direction. Trigger on requests like "the camera should fly through as you scroll," "an Apple-style scroll-through product page," "turn our process into one continuous shot," "scroll-scrubbed video hero" — but read §6.1 first: most scroll narratives do not need a rendered camera, and this technique's cost, weight, and accessibility burden are real.
+description: Production layer for scroll-scrubbed cinematic pages, where scroll drives a continuous pre-rendered camera through chained scenes. Trigger on requests like "the camera should fly through as you scroll," "an Apple-style scroll-through product page," "turn our process into one continuous shot," "scroll-scrubbed video hero" — but run §6.1 first; most scroll stories do not need a rendered camera.
 ---
 
 # Skill 66 — Cinematic Scroll Experience
@@ -50,6 +50,14 @@ stage sequence. Eight satellite files hold the depth:
 | `manifest-and-handoff.md` | The scene-chain manifest every downstream stage reads, and the spec-table handoff when a human renders the assets |
 | `attribution.md` | Provenance of the pipeline knowledge imported into this skill |
 
+Sections moved out of this file in the size split (each keeps a stub at its old position):
+
+| File | What it holds | Read when |
+|---|---|---|
+| `rationale.md` | §2 Philosophy, §3 Mental Models (the chain, the two continuities, reversibility, the still layer) | A rule's intent is unclear, or explaining to the user why a seam or still layer is required |
+| `production-practices.md` | §8 Best Practices, §9 Anti-patterns | §6.1 has passed and production starts (§7 stage 1 onward), or a produced chain is being reviewed |
+| `references.md` | §12 cross-skill references | Tracing which skill owns an adjacent decision |
+
 ---
 
 ## 1. Purpose
@@ -72,89 +80,13 @@ correctly declined before any asset is paid for.
 
 ## 2. Philosophy
 
-**Scroll is a scrubber, not a trigger.** In this technique scroll
-position maps to *time along a single camera path*. Nothing appears,
-nothing transitions, nothing animates in — the camera simply is
-somewhere else. That is the entire effect, and it is also the entire
-constraint: the path must be continuous, must survive being played
-backwards, and must never depend on an animation the visitor cannot
-interrupt.
-
-**Continuity is manufactured, never hoped for.** Two clips generated
-from the same description of the same place will not match. They are
-two different renders. Every seam in a chain is held by handing the
-next clip the *actual rendered pixels* it must continue from. A seam
-that was not conditioned on a real extracted frame is not a seam, it
-is a cut with good intentions.
-
-**The world is inherited, not invented.** What the scenes are made of
-— material, palette, light quality, register, level of abstraction —
-is `design-dna.md`'s decision, made upstream with evidence behind it.
-This skill converts that decision into a repeatable generation
-contract. A cinematic scroll build that arrives with its own house
-look (a particular material, a particular miniature framing, a
-particular camera altitude) has smuggled art direction in through the
-production door, and is exactly the substitution `CLAUDE.md` §8 names.
-
-**Weight is the cost of the effect.** A chain of pre-rendered clips is
-tens of megabytes, a decoder under continuous seek pressure, and a
-narrative that a screen reader cannot see. Each of those has a
-designed answer here — encode budget, seek coalescing, and a still-image
-narrative that carries the same story — or the technique is not ready
-to ship.
+→ moved to `rationale.md`. Read it when a rule's intent is unclear.
 
 ---
 
 ## 3. Mental Models
 
-**The chain.** An experience is an ordered sequence of *segments*,
-each backed by one clip, each occupying a band of scroll distance:
-
-```text
-  scroll position ─────────────────────────────────────────────▶
-
-  [ segment 0 ][ join ][ segment 1 ][ join ][ segment 2 ] …
-       clip 0             clip 1              clip 2
-        ▲                   ▲                   ▲
-        │                   │                   │
-   conditioned on      conditioned on      conditioned on
-   the opening         segment 0's         segment 1's
-   still               ACTUAL last frame   ACTUAL last frame
-```
-
-Whether a *join* is a zero-length handoff between two story segments
-or its own rendered transit segment is the architecture decision
-(§6.2, `camera-architectures.md`). What never changes is the arrow:
-each clip's first frame is a frame that already exists somewhere else.
-
-**Two continuities, and only one of them is free.** *Position*
-continuity comes from the frame handoff and is mechanical — do the
-extraction and it holds. *Velocity* continuity is a directing decision
-— if the camera is moving forward at the end of one clip and backward
-at the start of the next, the join reads as a rewind even though the
-pixels match perfectly. Position is enforced by the pipeline; velocity
-is enforced by the prompt contract and by looking at the footage.
-
-**Inside a clip the camera is free.** There is no seam mid-clip, so
-orbits, crane-ups, lateral tracking, and push-in-then-ease-back are
-all safe *within* one render. Expressiveness belongs inside segments;
-restraint belongs at their edges. This is the inverse of the instinct
-to keep every clip simple and get interesting at the transitions.
-
-**Reversibility.** Visitors scroll up. Every move plays backwards for
-free, which is not a bug — but it means a join that reads as
-acceptable in one direction and jarring in the other is a defect, and
-it means nothing in the chain may depend on having been played in
-order.
-
-**The still layer is a parallel deliverable, not a fallback
-afterthought.** Every segment's opening frame exists as an image
-before the clip does, and continues to exist afterwards as the poster,
-the reduced-motion experience, the no-JS experience, the printed
-experience, and the thing a slow connection sees first. The story must
-be legible in that layer alone. If it is not, the chain is decoration
-over an untold story — `22-scroll-storytelling` §7.7's Scroll Frame
-Test applied to this medium.
+→ moved to `rationale.md`. Read it when the chain, velocity vs. position continuity, reversibility, or the still layer needs its full statement.
 
 ---
 
@@ -373,59 +305,13 @@ significant relative to what the user has.
 
 ## 8. Best Practices
 
-- Derive segments from narrative beats, never from a section list. A
-  page with nine headings may be a four-segment journey.
-- Give the beats that matter more scroll distance, and let the camera
-  settle mid-segment exactly where the copy peaks — pacing lives in
-  the scroll mapping as much as in the footage (`scrub-runtime.md`).
-- Keep the focal subject where the camera is actually going. A
-  composition whose subject drifts to the frame edge fights every
-  crop, poster, and portrait render downstream.
-- Look at every boundary frame as a human before feeding it forward.
-  It should look like a frame from the motion you asked for — the
-  cheapest quality gate in the whole pipeline.
-- Archive prompts, seeds, conditioning frames, and manifest together.
-  A chain that cannot be partially re-rendered six months later is a
-  one-shot asset, and `48-asset-management` treats it accordingly.
-- Budget re-rolls explicitly (a fixed headroom per expressive
-  segment), because expressive moves fail more often than plain ones.
-- When a single clip is repeatedly refused or unusable, dropping that
-  transit and letting the runtime hold the join directly is a better
-  outcome than a mismatched substitute.
-- Encode once at native resolution with a short GOP and let the
-  runtime's seeking strategy do the rest — softness introduced by
-  downscaling to "help scrubbing" cannot be recovered.
+→ moved to `production-practices.md`. Read it when §6.1 has passed and production starts.
 
 ---
 
 ## 9. Anti-patterns
 
-- **Conditioning on the still instead of the rendered frame.** The
-  single most common failure; produces a visible pop at exactly the
-  moment the effect is supposed to be invisible.
-- **Trusting the crossfade.** A dissolve hides codec-level drift. It
-  cannot hide different props, different light, or a different camera
-  position.
-- **Mixing renderers to save money.** Position continuity survives;
-  grain and motion character do not, and the join reads as a cut.
-- **Reversing direction at a join in an embodied register.** Pixel-
-  perfect and still wrong — this is a velocity failure, not a position
-  failure, and no amount of re-extraction fixes it.
-- **Treating the still layer as a fallback.** It is the accessible,
-  no-JS, slow-connection, reduced-motion experience. A container with
-  a spinner in it is not a story.
-- **A chain with no story.** Beautiful continuous travel through
-  beats that carry no narrative payload is `CLAUDE.md` §4's beautiful
-  emptiness with a bigger download.
-- **Auto-advancing the camera.** The moment the chain plays itself,
-  the visitor is a passenger in an animation they cannot exit.
-- **Shipping the desktop chain to phones and calling it responsive.**
-  A tall viewport shows the middle third of a wide composition; the
-  story was composed for a different frame (`portrait-chain.md`).
-- **Deciding the world here.** Choosing material, palette, or framing
-  at production time because the storyboard did not specify it — go
-  back to `63-design-territories` and get a decision with evidence
-  behind it.
+→ moved to `production-practices.md`. Read it when production starts, or a produced chain is being reviewed.
 
 ---
 
@@ -479,24 +365,4 @@ significant relative to what the user has.
 
 ## 12. References
 
-- `22-scroll-storytelling` §7 — owns the storyboard, narrative payload,
-  Asset Sufficiency Check, and Scroll Frame Test this skill executes
-  against; it decides what the story is, this skill renders it.
-- `57-immersive-experience` §6.1 — the Level selection that gates this
-  skill; Level 3-4 only.
-- `63-design-territories` §5.2 — `design-dna.md` and Evidence Binding;
-  the camera architecture is a visual decision recorded there.
-- `45-art-director` — imagery, metaphor, depth and materiality for the
-  world this skill photographs.
-- `58-webgl-3d` §3, §6.1 — the real-time alternative and the Medium
-  Ladder; §6.3 above is the boundary between them.
-- `59-immersive-performance` — the byte, decode, and frame budget the
-  encodes must fit.
-- `60-immersive-accessibility` — reduced motion, escape routes, and the
-  non-visual narrative path.
-- `62-immersive-visual-qa` — the scroll-state and viewport evidence
-  matrix seam verification feeds.
-- `48-asset-management` — naming, optimization, provenance, and
-  licensing for everything generated here.
-- `attribution.md` — provenance of the pipeline knowledge imported
-  into this skill.
+→ moved to `references.md`. Read it when tracing which skill owns an adjacent decision.

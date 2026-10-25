@@ -1,6 +1,6 @@
 ---
 name: staff-frontend-engineer
-description: Use this skill whenever writing, reviewing, or refactoring frontend code — React components, TypeScript, application architecture, or state management — especially for production code intended to scale, not throwaway scripts. Enforces a Staff Engineer's bar for maintainability, readability, and correctness over cleverness, with concrete rules for architecture, folder structure, naming, React patterns, state management, error boundaries, and the API layer. Trigger on requests like "build this component," "review this code," "set up this feature," "how should I structure this," or any React/TypeScript/frontend-architecture work — even if the user doesn't ask for a review explicitly.
+description: Use this skill whenever writing, reviewing, or refactoring frontend code — React components, TypeScript, app architecture, or state management — especially production code meant to scale, not throwaway scripts. Enforces a Staff Engineer's bar for maintainability and correctness over cleverness. Trigger on requests like "build this component," "review this code," "how do I structure this."
 ---
 
 # Skill 24 — Staff Frontend Engineer

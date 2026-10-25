@@ -1,6 +1,6 @@
 ---
 name: microinteractions
-description: Use this skill when designing small, high-frequency feedback moments — button presses, toggles, form field feedback, loading indicators, success confirmations, hover states. Governs the four-part microinteraction structure (trigger, rules, feedback, loop/mode) and defaults for the most common cases. Trigger on requests like "add feedback when this is clicked," "make this feel responsive," "add a loading indicator," "hover state" — even if not explicitly named.
+description: Use this skill when designing small, high-frequency feedback moments — button presses, toggles, form field feedback, loading indicators, success confirmations, hover states. Governs the trigger/rules/feedback/loop structure and common-case defaults. Trigger on requests like "add feedback when this is clicked," "make this feel responsive," "add a loading indicator" — even if not named.
 ---
 
 # Skill 23 — Microinteractions

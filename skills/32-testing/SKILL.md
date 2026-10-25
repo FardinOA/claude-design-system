@@ -1,6 +1,6 @@
 ---
 name: testing
-description: Use this skill whenever writing or reviewing tests for frontend code, or deciding what and how to test. Governs the testing pyramid balance, what deserves a test vs. what doesn't, and testing-library philosophy (test behavior, not implementation). Trigger on requests like "write tests for this," "how should I test this," "add test coverage," or any frontend work involving unit/integration/e2e tests — even if not explicitly named.
+description: Use this skill whenever writing or reviewing tests for frontend code, or deciding what and how to test. Governs testing pyramid balance, what deserves a test, and testing behavior rather than implementation. Trigger on requests like "write tests for this," "how should I test this," "add test coverage," or any unit/integration/e2e test work — even if not explicitly named.
 ---
 
 # Skill 32 — Testing

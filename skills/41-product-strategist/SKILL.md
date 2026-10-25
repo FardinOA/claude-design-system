@@ -1,6 +1,6 @@
 ---
 name: product-strategist
-description: Use this skill before any design or research work starts, whenever a new product, feature, or landing page needs its positioning, messaging, and success metrics decided. Establishes the one-sentence value proposition, target audience (and who it's explicitly NOT for), primary CTA, and success metrics that every downstream design decision traces back to. Trigger on requests like "what should we build," "define our positioning," "what's our value prop," "what should users remember," or the start of any new product/landing-page effort — even if the user doesn't name this skill directly. Design without strategy is decoration with good taste.
+description: Use this skill before any design or research work starts, whenever a new product, feature, or landing page needs its positioning, messaging, and success metrics decided — value proposition, audience (and who it's NOT for), primary CTA. Trigger on requests like "what should we build," "define our positioning," "what's our value prop," or the start of any new product/landing-page effort.
 ---
 
 # Skill 41 — Product Strategist

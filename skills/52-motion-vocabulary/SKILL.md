@@ -1,6 +1,6 @@
 ---
 name: motion-vocabulary
-description: Reverse-lookup glossary that turns a vague description of a web animation or motion effect into its exact term ("the bouncy thing when a popover opens" → Pop in; "the iOS rubber-band scroll" → Rubber-banding). Use when the user asks "what's it called when…," or describes a motion effect without knowing its name and wants the right word to prompt an AI or designer with. For naming an effect, not designing or building one — see `50-motion-craft` for the underlying values and `51-motion-implementation` for actually building it.
+description: Reverse-lookup glossary that turns a vague description of a web animation or motion effect into its exact term ("the bouncy thing when a popover opens" → Pop in). Use when the user asks "what's it called when…" or describes a motion effect without knowing its name. For naming an effect, not designing or building one (`50-motion-craft`, `51-motion-implementation`).
 ---
 
 # Skill 52 — Motion Vocabulary
@@ -17,6 +17,14 @@ or reading someone else's spec that already uses this vocabulary
 `23-microinteractions` — every one of those skills already uses this
 vocabulary (stagger, spring, ease-out, transform-origin, and so on)
 without redefining it; this is where those terms are defined once
+
+
+**Satellite file** — the glossary (§5), rules, and decision trees stay
+here because every naming answer needs them:
+
+| File | Holds | Read when |
+|---|---|---|
+| `examples-and-anti-patterns.md` | §9 Anti-patterns, §10 Examples | unsure of the answer format, or self-review (§12) scores a category below 5 |
 
 ---
 
@@ -270,48 +278,14 @@ Layout animation)?
 
 ## 9. Anti-patterns
 
-- **Paraphrasing the glossary.** Rewording a definition instead of
-  quoting it verbatim — erodes the fixed vocabulary this skill exists
-  to provide.
-- **Inventing a term.** Naming something that isn't in §5 as if it
-  were a real, established term.
-- **Silent disambiguation.** Picking one of two competing terms without
-  surfacing that a choice was made.
-- **Essay instead of answer.** Explaining animation theory at length
-  when the user asked what one effect is called.
-- **Keyword matching over intent.** Fixating on the specific words the
-  user used ("springy") instead of the sensation they're describing,
-  and missing a better-fitting term as a result.
+→ moved to `examples-and-anti-patterns.md`. Read it when self-review (§12) scores a category below 5.
 
 ---
 
 ## 10. Examples
 
-**Feel-based:**
-> User: "What's it called when a popover seems to grow out of the
-> button you clicked instead of from its middle?"
->
-> **Origin-aware animation** — An element animates out of its trigger,
-> like a popover growing from the button that opened it instead of
-> from its own center, which is the default in CSS.
+→ moved to `examples-and-anti-patterns.md`. Read it when unsure of the answer format (term first, quoted definition, alternates).
 
-**Disambiguation:**
-> User: "The thing where one image turns into another image."
->
-> **Morph** — One shape smoothly turns into another shape, e.g. Dynamic
-> Island.
->
-> Close alternates:
-> - **Crossfade** — if they simply fade over each other in the same spot.
-> - **Shared element transition** — if an element travels and transforms
->   from one position into another.
-
-**Physics feel:**
-> User: "That iOS scroll where it resists and snaps back when you pull
-> too far."
->
-> **Rubber-banding** — Resistance and snap-back when you drag past a
-> boundary (the iOS overscroll feel).
 
 ---
 

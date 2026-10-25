@@ -1,6 +1,6 @@
 ---
 name: reimagine
-description: Use this skill whenever an existing product — a live site, a running app, or an inherited codebase the user owns or is directly responsible for — needs to be rethought and rebuilt, not just restyled. This is an orchestration layer that sits above the rest of this plugin's routing table: it decides WHAT deserves rebuilding (via a five-lens parallel diagnosis, an explicit Keep/Rebuild/Remove triage, Chesterton's Fence before any removal, and impact-ranked prioritization); the specialist skills (design-philosophy through security-review) still decide HOW to rebuild it. Also governs pattern selection from `patterns/` for each rebuild, migration/rollout strategy as part of the design itself, before/after validation against the original, and a regression check against unrelated surfaces before anything is called done. Trigger on requests like "redesign this site," "modernize this app," "rebuild this repo," "this codebase/product feels dated, rethink it," "reimagine this" — even if the user doesn't name this skill directly. Distinct from `39-website-case-study`: that skill studies a third-party site you don't have access to, for reusable lessons; this skill rebuilds a product you actually own or are responsible for. Reimagining a template-recolored hero into a differently-recolored hero is not a reimagine — it still owes every rule the rest of this plugin enforces.
+description: Use this skill when an existing product the user owns (live site, running app, inherited codebase) must be rethought and rebuilt, not restyled. Decides WHAT to rebuild via five-lens diagnosis, Keep/Rebuild/Remove triage, priority, rollout, validation; specialist skills decide HOW. Trigger on "redesign this site," "modernize this app," "rebuild this repo," "reimagine this." Not for unowned sites.
 ---
 
 # Skill 49 — Reimagine
@@ -17,18 +17,20 @@ five diagnosis lenses), `patterns/` (pattern selection for rebuilds)
 decided — this skill decides *what* to rebuild, *in what order*, and
 *how carefully*; it never rebuilds anything itself
 
-```
-                          49-reimagine
-                               │
-            ┌──────────┬───────┼───────┬──────────┐
-         diagnose    triage  prioritize        route
-                                                    │
-        ┌───────────┬────────────┬─────────────────┼──────────┬───────────┐
-   landing-page   dashboard   component          forms      motion   accessibility
-     -design       -design     -design                                performance
-                                                                          SEO
-                                                                        security
-```
+**Satellite files** — phase gates, rules, trees, checklist and rubric
+stay here:
+
+| File | Holds | Read when |
+|---|---|---|
+| `chestertons-fence.md` | §3 Chesterton's Fence; a §7 item | a surface heads for Remove or a non-trivial rewrite |
+| `equity-and-migration.md` | §3 Preserve Equity, Migration; a §7 item | a surface carries SEO/brand/muscle-memory equity or is conversion-critical (§6.2) |
+| `prioritization.md` | §3 Rebuild Prioritization | ranking more than one Rebuild item (§6.4 gates) |
+| `pattern-selection.md` | §3 Pattern Selection | choosing a `patterns/` entry for a Rebuild surface |
+| `validation-and-regression.md` | §3 Before/After, Regression | a tier is implemented, before calling it done |
+| `philosophy.md` | §2 | defending the diagnose-first sequence |
+| `anti-patterns.md` | §8 | naming a failure mode |
+| `examples.md` | §9 | writing the triage, or two lenses flag one surface |
+| `references.md` | §12; routing diagram | finding the lens or skill to route to |
 
 ---
 
@@ -55,53 +57,7 @@ kept as two separate phases.
 
 ## 2. Philosophy
 
-**Diagnose before you rebuild.** The current state is data. Running
-this plugin's own review skills (`design-review`, `code-review`,
-`accessibility-specialist`, `performance-audit`, `seo`) against what
-already exists — before deciding what changes — turns "this feels
-dated, redo it" into a specific, evidenced list of what's actually
-broken, generic, or debt-laden versus what's simply unfamiliar because
-it's a few years old. Not everything old is bad, and not everything
-new is automatically better; trend-chasing a rebuild is the same
-failure `design-philosophy` already names for a first build, just
-aimed at something that used to work.
-
-**Diagnosis and implementation are separate phases.** Findings get
-gathered, reconciled, and triaged completely before a single line of
-rebuild work starts. Beginning implementation while diagnosis is still
-running means building on an incomplete picture — the undiagnosed-
-rebuild failure this skill exists to prevent, arrived at anyway just
-by rushing the sequence.
-
-**Chesterton's Fence applies to code and design equally.** Don't remove
-a fence until you know why it was put up. A component that looks
-over-engineered might be handling an edge case discovered in
-production. A hero element that looks arbitrary might be there because
-analytics showed it converts. A URL structure that looks messy might be
-carrying years of accumulated search ranking. The instinct to "clean
-this up" needs to survive an actual check of what depends on it first.
-
-**A live product carries migration risk a greenfield build doesn't.**
-Changing a checkout flow, a primary nav, or an indexed URL isn't just a
-design decision — it's a decision with existing users and existing
-search equity on the other side of it. Rollout strategy (phased,
-flagged, monitored) is part of the redesign, not a deployment detail
-decided after the design is "done."
-
-**New is not automatically better.** A rebuilt surface has to be
-checked against the original, not assumed superior because it shipped
-more recently. If a rebuild doesn't measurably or observably improve on
-what it replaced — in design, UX, accessibility, performance, SEO, or
-code health — that's a finding to report, not a footnote to skip.
-
-**A reimagine still owes every rule this plugin already enforces.**
-The existing product's genericism is not a lower bar just because it's
-already shipped. A hero rebuilt from one recolored template into
-another recolored template, a button restyled without a register
-decision behind it, a background swapped from plain-blue to
-plain-purple — none of that is a reimagine. It's the same failure this
-plugin catches everywhere else, now laundered through a "redesign"
-label.
+→ moved to `philosophy.md`. Read it when defending the diagnose-first sequence.
 
 ---
 
@@ -159,77 +115,20 @@ and feature gets sorted explicitly, not left implicit:
 Nothing exists in an unexamined fourth bucket ("we just didn't get to
 it") — that's how a reimagine quietly ships as a partial reskin.
 
-**Chesterton's Fence, Applied to Code and Design.** Before removing or
-rewriting anything non-trivial: can you state *why* it's there? If not,
-find out first — check git blame/commit history and tickets for code,
-check analytics/support history/stated business reasons for design —
-before assuming it's dead weight. If the reason genuinely can't be
-established, don't confidently remove it: mark it "purpose unclear —
-requires verification" and investigate further before removal. A fence
-that turns out to guard a real edge case, a compliance requirement, or
-a proven conversion lift moves to Keep, not Remove, once its reason is
-understood.
+**Chesterton's Fence, Applied to Code and Design.** → `chestertons-fence.md`.
 
-**Preserve Equity, Rebuild Everything Else.** Three categories of
-existing equity deserve a deliberate decision before they're touched,
-not an accidental one: **SEO** (indexed URLs, metadata, backlink
-targets — changing a URL structure without redirects is a real, often
-irreversible ranking loss, see `46-seo`), **brand recognition**
-(elements users already associate with the product — a logo mark, a
-signature color, a named feature), and **critical muscle memory**
-(login, checkout, primary navigation landmarks — flows used often
-enough that even a *better* redesign carries real short-term confusion
-cost). None of these are permanently off-limits — but changing one
-needs a stated reason and a mitigation (redirects, a changelog/
-in-product callout, a phased rollout), not a silent swap.
+**Preserve Equity, Rebuild Everything Else.** / **Migration Is Part of the
+Design, Not an Afterthought.** → `equity-and-migration.md`.
 
-**Migration Is Part of the Design, Not an Afterthought.** Decide
-rollout strategy alongside the redesign itself — incremental, parallel,
-replacement, migration, or hybrid — the choice depends on how
-conversion-critical or equity-carrying the surface is (Decision Tree
-6.2), not on which is more convenient to ship. For conversion-critical
-or SEO-carrying surfaces, never replace the existing implementation
-blindly: URL continuity, redirects, metadata continuity, analytics
-continuity, conversion tracking, a rollback plan, and feature flags
-(where appropriate) all get decided before implementation starts.
-
-**Rebuild Prioritization Is Not Chronological.** Once triage produces a
-list of Rebuild items, they don't get worked in discovery order or all
-at once. Rank by impact — conversion impact, user impact, accessibility
-severity, security severity, performance impact, SEO impact, technical
-dependency, implementation complexity, in that order — then bucket into
-P0 (must change before release) through P3 (polish). See Decision Tree
-6.4. Work one tier to completion — through review and before/after
-validation — before starting the next.
+**Rebuild Prioritization Is Not Chronological.** → `prioritization.md`.
 
 **Pattern Selection Answers "Why This Product," Not "Which Pattern
-Scores Highest."** For every Rebuild surface, check `patterns/` for an
-existing, register-tagged example before designing from scratch — the
-same discipline `09-component-design` already applies to buttons.
-Selecting a pattern is not picking the most visually striking option
-available; it has to fit this product's context, register, audience,
-interaction model, information density, and implementation constraints.
-A pattern that doesn't answer "why does this fit *this* product" isn't
-a fit, however well it scored elsewhere. Never fabricate a pattern
-source — every pattern used gets cited to where it actually came from.
+Scores Highest."** → `pattern-selection.md`.
 
-**Before/After Validation Closes the Loop.** A rebuild isn't done when
-it ships — it's done when the new version is checked against the
-original: is the design actually more coherent, is the user's task
-easier, are known accessibility issues resolved, did performance
-improve or regress (measured, not assumed), was search visibility
-preserved, is the implementation healthier, does the surface still
-serve its original purpose. "New = better" is an assumption to verify,
-never a conclusion to state without checking.
+**Before/After Validation Closes the Loop.** / **Regression Is the Safety
+Net a Reimagine Owes the Rest of the Product.** → `validation-and-regression.md`.
 
-**Regression Is the Safety Net a Reimagine Owes the Rest of the
-Product.** A rebuild of one surface must not silently break something
-unrelated. Before the work is called done: existing routes, navigation,
-forms, authentication, billing, analytics, indexed SEO URLs and
-redirects, responsive behavior, accessibility, performance, and any
-shared component the rebuilt surface touches all get checked. A
-reimagination that fixes the hero and quietly breaks checkout has not
-succeeded.
+(Read triggers for each are in the Satellite files table.)
 
 ---
 
@@ -387,9 +286,8 @@ Work P0 to completion (through review and before/after validation,
   table: surface → findings → purpose → decision → reason), not an
   implicit understanding in one person's head — it's the thing future
   reviewers check the rebuild against.
-- For anything landing in Remove, search commit history/tickets/
-  analytics for evidence *before* finalizing — a five-minute check beats
-  discovering the removed thing was load-bearing after launch.
+- (Remove-evidence practice → `chestertons-fence.md`.)
+
 - Write the Rebuild Priority list (P0–P3) as a real, ranked artifact
   before implementation starts, not an implicit sense of "what feels
   most important."
@@ -401,82 +299,19 @@ Work P0 to completion (through review and before/after validation,
   Hero Anatomy table, a rebuilt button still owes `component-design`'s
   Button Personality model, in full, not a lighter version because "it
   already existed before."
-- For SEO-carrying surfaces, map old URL → new URL and confirm redirects
-  before the old routes are ever removed from production.
+- (Old → new URL mapping practice → `equity-and-migration.md`.)
 
 ---
 
 ## 8. Anti-patterns
 
-- **The reskin masquerading as a reimagine.** New colors, new fonts, same
-  generic hero/nav/footer/pricing/button/background structure —
-  cosmetic change with none of the underlying rethink.
-- **The undiagnosed rebuild.** Deciding what to redo from a first
-  impression ("this looks dated") instead of running the actual review
-  lenses first — ends up rebuilding things that were fine and missing
-  things that weren't.
-- **The silent fourth bucket.** Surfaces quietly left neither explicitly
-  kept nor explicitly rebuilt — they just don't get touched, and nobody
-  decided that on purpose.
-- **The fence torn down blind.** Removing a weird-looking component or
-  an oddly-placed design element without checking why it was there,
-  discovering the reason only after something breaks in production or a
-  conversion metric drops.
-- **New-equals-better.** Shipping a rebuild without checking it against
-  the original across design/UX/accessibility/performance/SEO/code —
-  assuming a more recent build is automatically an improvement.
-- **Scope creep mid-implementation.** Quietly expanding a Rebuild task
-  to cover adjacent surfaces that were triaged Keep, without stopping to
-  formally revise the triage.
-- **The highest-scoring pattern, wrong product.** Picking a pattern from
-  the library because it's visually impressive rather than because it
-  fits this product's register and constraints.
-- **Unmeasured performance claims.** Reporting a Core Web Vital or
-  bundle-size number as fact when it was estimated, not measured.
-- **The big-bang cutover on a live, conversion-critical flow.** Replacing
-  checkout or signup in one irreversible deploy with no flag, no
-  monitoring, and no rollback plan.
-- **The silently broken URL structure.** Changing indexed page paths as
-  part of a "clean redesign" with no redirect plan, quietly forfeiting
-  accumulated search ranking.
+→ moved to `anti-patterns.md`. Read it when naming a failure mode in a plan or review.
 
 ---
 
 ## 9. Examples
 
-**Weak (reskin, not reimagine):**
-> We're modernizing the site — new color palette, new font, refreshed
-> icons.
-
-**Strong (actual reimagine, diagnosis-driven):**
-> `design-review` flagged the pricing table as a generic three-card
-> template with an unearned "Most Popular" badge (`landing-page-design`
-> §3's Pricing Anatomy anti-pattern); `performance-audit` flagged the
-> hero's unoptimized background video costing 2.1s of LCP;
-> `accessibility-specialist` flagged the nav's icon-only mobile menu
-> with no accessible label. Triage: pricing table → Rebuild (purpose
-> holds, execution doesn't); hero video → Rebuild as a compositor-only
-> animated background per `art-director`'s Background Decision Stack;
-> nav → Rebuild with a labeled control; the actual product-description
-> copy block below the fold → Keep, it tested well and isn't part of
-> the diagnosis's findings. URL structure unchanged; redirects mapped
-> for the two pages whose slugs are changing.
-
-**Cross-lens findings, kept separate (different fixes):**
-```
-Hero → generic visual structure → High → design-review anti-pattern → Design agent
-Hero → 1.8MB unoptimized background asset → High → performance budget violation → Performance agent
-```
-Both findings target the hero, but they require different fixes (a
-structural/visual rebuild vs. an asset-optimization fix) — kept as two
-entries, not merged into one inflated-severity finding.
-
-**Cross-lens findings, combined (same underlying problem):**
-```
-Hero → generic structure + oversized asset → High → design + performance → Design Agent + Performance Agent
-```
-Used only when both lenses are pointing at the same root cause, not
-just the same surface.
+→ moved to `examples.md`. Read it when writing the triage, or when two lenses flag one surface.
 
 ---
 
@@ -535,24 +370,4 @@ just the same surface.
 
 ## 12. References
 
-- `39-website-case-study` — the counterpart skill for a site you don't
-  own or can't rebuild; this skill's the one for a product you do.
-- `34-design-review`, `35-code-review`, `30-accessibility-specialist`,
-  `38-performance-audit`, `46-seo` — the five diagnosis lenses this
-  skill's Phase 1 runs before any rebuild decision.
-- `24-staff-frontend-engineer` — the architecture-shape judgment call
-  behind Decision Tree 6.3's rewrite-vs-refactor branch.
-- `patterns/` — the pattern library every Rebuild surface checks before
-  designing from scratch, per `09-component-design`'s own discipline
-  for buttons.
-- `44-product-psychology`'s Trust Ledger — the mechanism behind why
-  changing a critical flow carries real short-term cost even when the
-  new version is genuinely better.
-- `CLAUDE.md` §1 — the full routing table a rebuilt surface is routed
-  through once the triage decides it needs one.
-
----
-
-**Research-adjacent skill** — standalone, independent of build order,
-sits above the rest of the routing table: it decides what deserves
-rebuilding and in what order; the specialist skills decide how.
+→ moved to `references.md` (with the routing diagram and build-order note). Read it when finding the lens or skill to route to.

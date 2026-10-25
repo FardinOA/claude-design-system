@@ -1,6 +1,6 @@
 ---
 name: security-review
-description: Use this skill for any security-sensitive frontend surface — authentication, forms handling user input, file uploads, payment flows, or any code touching user data. Non-negotiable, always consulted for these surfaces. Governs XSS prevention, input validation, secret handling, and the trust boundary between client and server. Trigger whenever auth, payments, user input, file upload, or any client/server data boundary is involved.
+description: Use this skill for any security-sensitive frontend surface — authentication, forms handling user input, file uploads, payment flows, or code touching user data. Non-negotiable for these surfaces. Governs XSS prevention, input validation, secret handling, and the client/server trust boundary. Trigger whenever auth, payments, user input, file upload, or a client/server data boundary is involved.
 ---
 
 # Skill 31 — Security Review

@@ -1,6 +1,6 @@
 ---
 name: product-review
-description: Use this skill as the highest-level sign-off, after design-review and code-review have both passed, checking whether the feature actually solves the intended problem and fits the product strategically — not just whether it's well-designed and well-built. Trigger on requests like "is this ready to ship," "final review before launch," "does this actually solve the problem" — or automatically as the last gate before shipping a substantive feature.
+description: Use this skill as the highest-level sign-off, after design-review and code-review have both passed — checking whether the feature actually solves the intended problem and fits the product strategically. Trigger on requests like "is this ready to ship," "final review before launch," "does this actually solve the problem" — or automatically as the last gate before shipping a substantive feature.
 ---
 
 # Skill 36 — Product Review

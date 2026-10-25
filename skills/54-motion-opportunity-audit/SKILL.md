@@ -1,6 +1,6 @@
 ---
 name: motion-opportunity-audit
-description: Sweep a codebase or UI for places that don't animate but should — and reject everything that shouldn't. Read-only; proposes motion with exact values (curve, duration, properties), never implements it. Use when asked "what could be animated here?" or "make this feel more alive." For fixing or reviewing motion that already exists, use `34-design-review`/`35-code-review` applying `50-motion-craft`'s rubric; for actually building a surviving suggestion, hand it to `51-motion-implementation`. Never suggest motion everywhere — a short, high-conviction list beats a wishlist, and the Rejected Candidates section is as required as the suggestions themselves.
+description: Sweep a codebase or UI for places that don't animate but should — and reject everything that shouldn't. Read-only; proposes motion with exact values, never implements it. Use when asked "what could be animated here?" For reviewing existing motion, use `34-design-review`/`35-code-review` with `50-motion-craft`; to build a surviving suggestion, hand it to `51-motion-implementation`.
 ---
 
 # Skill 54 — Motion Opportunity Audit

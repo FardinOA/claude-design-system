@@ -1,9 +1,22 @@
 ---
 name: design-tokens
-description: Use this skill before any layout, typography, or component work whenever a UI, page, dashboard, or design system is being built or styled. Defines the complete, closed set of design tokens (typography, spacing, radius, elevation, shadow, opacity, motion, container, breakpoints, border, color) that every later visual decision must be built from. Trigger on requests like "design a landing page," "build a dashboard," "create a design system," "style this component," or any front-end work involving colors, spacing, sizing, or typography — even if the user doesn't say "tokens" explicitly. Never invent a raw value (px, hex, ms, etc.) outside this closed set; if a value isn't a token, it doesn't ship.
+description: Use this skill before any layout, typography, or component work whenever a UI, page, dashboard, or design system is built or styled — it defines the closed token set every later visual decision uses. Trigger on "design a landing page," "build a dashboard," "create a design system," "style this component," or any front-end work on color, spacing, or type, even if "tokens" goes unsaid.
 ---
 
 # Skill 02 — Design Tokens
+
+This file holds the closed token set (§5), the rules, decision trees,
+checklists and rubric — everything a token decision needs. Satellites,
+read on their trigger:
+
+| File | Holds | Read when |
+|---|---|---|
+| `rationale.md` | §2 Philosophy, §3 Mental Models (primitive→semantic layers, 4/8pt grid, type ratio, elevation as meaning, tokens as budget) | Explaining why the set is closed, or extending this skill |
+| `token-craft-notes.md` | §5.5 shadow craft notes (layered stops, brand-hue tint, tier-to-state mapping), §5.7 spring worked example | Authoring `shadow-*` values, or choosing a spring damping ceiling |
+| `best-practices.md` | §8 (token storage as source of truth, drift audits, layered shadow authoring) | Setting up or auditing a token file |
+| `anti-patterns.md` | §9 | Reviewing code or a design for token leaks |
+| `examples.md` | §10 (leaking vs. token-driven CSS) | A worked example would help |
+| `references.md` | §13 | Citing an external source or format |
 
 **Role modeled:** Design Systems Engineer
 **Consulted:** immediately after `63-design-territories` has selected a
@@ -37,64 +50,13 @@ a handful of weights instead of every weight from 100–900.
 
 ## 2. Philosophy
 
-**A token system is a contract, not a suggestion.** The value of `spacing-4`
-being exactly `16px` everywhere, forever, is that a developer never has to
-wonder "is this the right gap" — they just reach for the token that matches
-the semantic role (tight, default, section) and the system stays coherent
-without anyone policing it by hand.
-
-**Small and closed beats large and flexible.** A palette of 6 hues × 11
-steps and a spacing scale of 12 values is not a limitation — it's what
-makes the product look designed instead of assembled. Every additional
-"just this once" value is a small tear in the system that compounds.
-
-**Semantic names outlive literal ones.** `color-danger` survives a rebrand
-that changes red to a different red. `color-red-600` does not. Tokens
-should almost always be referenced by role (`text-primary`,
-`surface-raised`, `spacing-section`), with the literal scale (`red-600`,
-`spacing-6`) as an implementation detail one layer down.
-
-**Tokens should be derivable from the register, not arbitrary.** The type
-scale ratio, the spacing base unit, the shadow intensity — each should
-trace back to the emotional register set in `design-philosophy` (Section 3
-of that skill). A "quiet, premium, clinical" product uses a tighter type
-scale, more restrained shadows, and higher whitespace-to-content ratio than
-a "loud, playful, accessible" one. Tokens encode that decision once so it
-doesn't have to be re-litigated on every screen.
+→ moved to `rationale.md`. Read it when explaining why the token set is closed, or extending this skill.
 
 ---
 
 ## 3. Mental Models
 
-**Two Layers: Primitive → Semantic.** Primitive tokens are the raw scale
-(`gray-50` … `gray-950`, `spacing-1` … `spacing-16`, `4px` … `128px`).
-Semantic tokens are named by role and point at a primitive
-(`surface-default: gray-50`, `text-muted: gray-500`,
-`spacing-card-padding: spacing-4`). Components and code should reference
-semantic tokens almost exclusively. Primitives are the vocabulary; semantics
-are the sentences. This is how a dark-mode or rebrand swap becomes "repoint
-12 semantic tokens" instead of "grep the whole codebase for hex values."
-
-**The 4/8pt Grid.** Spacing and sizing values are multiples of a base unit
-(4px is the most common; 8px for products with a chunkier, more spacious
-register). This isn't superstition — it keeps every gap in the product
-mutually compatible so nothing ever looks "almost aligned."
-
-**Type Scale as a Ratio, not a List.** Font sizes aren't chosen
-individually — they're generated from a base size and a ratio (1.25, 1.333,
-1.5, etc.) so the relationship between any two sizes in the UI is always
-proportionally consistent, which is what makes hierarchy feel intentional
-rather than arbitrary.
-
-**Elevation as Meaning, not Decoration.** Shadow/elevation tokens encode
-z-axis meaning — "this is above the page," "this is above that" — not
-"this looks nice." A shadow that doesn't correspond to a real stacking
-relationship is noise per `design-philosophy` §8.
-
-**Tokens are a Budget.** Same idea as the Attention Budget in
-`design-philosophy` — a closed token set forces every decision through a
-small number of "slots," which is what prevents visual sprawl as a team or
-codebase grows.
+→ moved to `rationale.md`. Read it when explaining the primitive→semantic layering, grid, type ratio, or elevation model.
 
 ---
 
@@ -244,33 +206,9 @@ shadow-lg    → modal, dialog — above an overlay
 shadow-xl    → toast/notification — above everything
 ```
 
-The three notes below are **craft guidance, not enforced values** — no
-validator checks them, and the exact numbers are a register decision
-(`design-philosophy` §3), not a recipe. Components still reference a
-single `shadow-*` token regardless of how the stack is composed.
-
-**Compose each level as a layered shadow, not one drop shadow.** A lone
-`0 4px 12px rgba(0,0,0,0.15)` reads as a hard slab hovering over the
-page. Depth comes from 2–3 stops per level: a tight, near-opaque
-contact shadow (small offset, small blur) for where the element meets
-the surface below, plus a wide, heavily blurred, low-opacity ambient
-shadow for dispersed light. A quiet/premium register keeps every stop
-shallow and low-contrast; a louder register can push the ambient stop
-further.
-
-**Tint shadows toward the brand hue rather than pure black.** Pure-black
-or pure-gray shadows look muddy and cut-out against any surface that
-isn't neutral. Mixing roughly 2–5% of the brand hue into each stop's
-color makes elevation feel part of the same palette. This is a
-qualitative nudge — the test is whether the shadow reads as integrated
-or as dirt, not whether it hits a percentage.
-
-**Map elevation tiers to interaction states, not to taste.** §9's
-shadow-as-decoration anti-pattern covers static misuse; the dynamic
-version is changing elevation arbitrarily on interaction. An element
-rests at one tier, lifts one tier on hover to signal "pickable," and
-drops to a lower or inset/`shadow-none` tier on press to signal
-"pushed" — the movement through the scale mirrors the physical action.
+Craft guidance for composing and tinting each level, and mapping tiers
+to interaction states → moved to `token-craft-notes.md`. Read it when
+authoring the `shadow-*` values or changing elevation on interaction.
 
 ### 5.6 Border
 
@@ -317,17 +255,8 @@ energetic (ratio ≈0.6)   → loud/playful/accessible registers — a real,
   visible bounce is part of the product's character, not a flaw
 ```
 
-Worked example: `spring-snappy` (stiffness 500) in a controlled register
-→ damping = 0.85 × 2 × √500 ≈ 38 → very little overshoot. The same
-`spring-snappy` tier in an energetic register → damping = 0.6 × 2 ×
-√500 ≈ 27 → the same speed, but a visibly livelier settle. Same
-mechanism, different personality — which ceiling to reach for is
-`19-motion-principles`' Damping Ceiling decision (§3), tied directly to
-`design-philosophy` §3's register axes. **Neither ceiling is the
-default for every product** — defaulting every product to the
-controlled/Apple-calibrated feel regardless of register is the exact
-genericism failure this token system exists to prevent everywhere else
-(§9).
+Worked example of the damping formula → moved to `token-craft-notes.md`.
+Read it when choosing a spring's damping ceiling for a register.
 
 ### 5.8 Opacity
 
@@ -423,86 +352,19 @@ levels (none/sm/md/lg/xl)?
 
 ## 8. Best Practices
 
-- Store tokens as the actual source of truth (e.g., a `tokens.json` or CSS
-  custom properties file) that Tailwind config, code, and design tools all
-  read from — not as documentation that code quietly drifts away from.
-- Define both light and dark values for every semantic color token at the
-  same time you create it, even if dark mode isn't launching yet.
-- Keep the primitive color ramps generated programmatically (HSL steps)
-  rather than picked by eye stop-by-stop, so the ramp stays perceptually
-  even.
-- Name semantic tokens by role and context (`surface-raised`,
-  `text-on-brand`) not by appearance (`dark-blue-text`) — appearance-based
-  names break the moment the value changes.
-- Audit for token drift periodically: grep the codebase for raw hex
-  values, raw px values in inline styles, and arbitrary Tailwind bracket
-  values (`[13px]`, `[#3b82f6]`) — each hit is a system leak.
-- When a rebrand or theme change happens, the test of a healthy token
-  system is that it's achievable by editing the token file alone, with
-  zero component code changes.
-- Author each `shadow-*` token as a layered stack (contact stop + ambient
-  stop) with a faint brand-hue tint, and tie any on-interaction elevation
-  change to the state it represents — see §5.5. Craft guidance, not an
-  enforced value; the token still resolves to one reference in components.
+→ moved to `best-practices.md`. Read it when setting up or auditing a token file.
 
 ---
 
 ## 9. Anti-patterns
 
-- **Bracket-value Tailwind.** `p-[13px]`, `text-[#3b82f6]`,
-  `rounded-[7px]` — each one is a token-system leak. If it needs a bracket
-  value, the token set is missing something or the value shouldn't exist.
-- **Component-level one-offs.** A single button with its own custom
-  shadow "just for this page" — this is exactly how systems rot, one
-  reasonable-seeming exception at a time.
-- **Literal references sprinkled through code.** `bg-gray-100` used
-  directly in twenty components instead of `bg-surface-page` — works fine
-  until a rebrand requires touching all twenty.
-- **Shadow-as-decoration.** Adding `shadow-lg` to a flat, page-level card
-  because it "pops more," with no actual elevation relationship being
-  represented.
-- **Unscaled type sizes.** Designers picking "23px, feels right" in a
-  design tool instead of the nearest scale step — invisible in isolation,
-  visible as inconsistency across dozens of screens.
-- **Dark mode as a separate design pass.** Building the whole light-mode
-  UI first, then trying to retrofit dark values — produces contrast bugs
-  and inconsistent token coverage. Both modes are defined together, token
-  by token.
-- **A uniform "premium" spring feel regardless of register.** Applying
-  §5.7's controlled/Apple-calibrated damping ceiling to every product by
-  default — the same recolored-template failure `landing-page-design`
-  documents for hero/nav/footer/pricing, just expressed in motion
-  instead of layout. A loud, playful product should get a livelier,
-  more energetic settle; defaulting it to Apple's restraint isn't
-  "premium," it's generic.
+→ moved to `anti-patterns.md`. Read it when reviewing code or a design for token leaks.
 
 ---
 
 ## 10. Examples
 
-**Bad (token-system leak):**
-```css
-.card {
-  padding: 18px;
-  border-radius: 7px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
-  color: #374151;
-}
-```
-Every value here is arbitrary — none traces to a scale, nothing here
-survives a rebrand or dark-mode pass without manual rework.
-
-**Good (token-driven):**
-```css
-.card {
-  padding: var(--spacing-component-padding-md);   /* 16px */
-  border-radius: var(--radius-md);                /* 8px  */
-  box-shadow: var(--shadow-sm);
-  color: var(--color-text-secondary);
-}
-```
-Every value is a semantic token. Rebrand, dark mode, and density changes
-are all achieved by editing the token layer — this file never changes.
+→ moved to `examples.md`. Read it when a worked example would help.
 
 ---
 
@@ -540,15 +402,7 @@ are all achieved by editing the token layer — this file never changes.
 
 ## 13. References
 
-- Tailwind CSS default theme scale — the de facto standard spacing/type
-  step convention this system aligns with for interoperability.
-- Material Design 3 token system — see `references/material3.md` for how
-  Google structures primitive → semantic → component token layers.
-- Refactoring UI (Wathan & Schoger) — practical guidance on limited,
-  well-chosen scales over unlimited flexibility; see
-  `references/refactoring-ui.md`.
-- W3C Design Tokens Community Group format — for teams that want
-  tool-interoperable token files (Figma ↔ code).
+→ moved to `references.md`. Read it when citing an external source or format.
 
 ---
 

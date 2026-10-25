@@ -1,6 +1,6 @@
 ---
 name: content-research
-description: Use this skill after product-strategist and before copywriting execution, to determine what content is actually needed and why — real questions/objections the audience has, what competitors already cover, and what format fits which stage of the user's journey. Trigger on requests like "what should we write about," "research this topic," "what are competitors saying," "what content do we need" — even if the user doesn't name this skill directly. Content created without a real question behind it is content nobody was looking for.
+description: Use this skill after product-strategist and before copywriting execution, to determine what content is actually needed and why — the audience's real questions and objections, competitor coverage, and format per journey stage. Trigger on requests like "what should we write about," "what are competitors saying," "what content do we need" — even if the user doesn't name this skill directly.
 ---
 
 # Skill 47 — Content Research

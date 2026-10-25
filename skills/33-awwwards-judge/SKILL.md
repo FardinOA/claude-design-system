@@ -1,6 +1,6 @@
 ---
 name: awwwards-judge
-description: Use this skill after design-review has passed, as a final subjective taste bar for any landing page, marketing site, portfolio, or hero-driven page where standing out matters — not for routine dashboards or utility UI where restraint outranks spectacle. Adopts an Awwwards-jury persona to brutally critique whether the page has a genuine wow moment, memorable typography, luxurious spacing, premium motion, and real originality, then implements fixes and re-reviews until it clears that bar. Trigger on requests like "make this award-worthy," "critique this landing page," "does this feel premium enough," "would this stand out," or any request explicitly invoking Awwwards, Land-book, Godly, or Site of the Day — even if the user doesn't name this skill directly. Never settle for "pretty good" — average is a fail state here, not a passing grade.
+description: Use this skill after design-review has passed, as a final subjective taste bar for any landing page, marketing site, portfolio, or hero-driven page where standing out matters — not for dashboards or utility UI. Critiques against an Awwwards-jury bar, then fixes and re-reviews. Trigger on requests like "make this award-worthy," "would this stand out," or any mention of Awwwards/Site of the Day.
 ---
 
 # Skill 33 — Awwwards Judge

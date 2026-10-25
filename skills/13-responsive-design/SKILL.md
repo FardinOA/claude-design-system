@@ -1,6 +1,6 @@
 ---
 name: responsive-design
-description: Use this skill whenever a layout needs to adapt across screen sizes — defining breakpoint behavior, reflow strategy, and what changes (not just resizes) between viewports. Trigger on requests like "make this responsive," "how should this look on tablet," "fix the breakpoint," or any layout work spanning multiple screen sizes — even if not explicitly named. Complements mobile-design (mobile-specific interaction rules) by governing the systematic breakpoint strategy itself.
+description: Use this skill whenever a layout needs to adapt across screen sizes — breakpoint behavior, reflow strategy, and what changes (not just resizes) between viewports. Trigger on requests like "make this responsive," "how should this look on tablet," "fix the breakpoint" — even if not named. Complements mobile-design (mobile-specific interaction) by governing the breakpoint strategy itself.
 ---
 
 # Skill 13 — Responsive Design

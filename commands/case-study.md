@@ -48,9 +48,11 @@ It will not independently browse the site.
 
 Dispatch 4 `general-purpose` agents concurrently, each given:
 
-1. the full text of `skills/39-website-case-study/SKILL.md` so it
-   inherits that skill's rules, output discipline, and
-   confidence-scaling requirements
+1. the full text of `skills/39-website-case-study/SKILL.md` plus its
+   satellites `phase-3-lenses.md`, `extraction-and-synthesis.md` and
+   `pattern-promotion.md` (the lens procedures and the pattern rules
+   live there since the v3.18.0 split), so it inherits that skill's
+   rules, output discipline, and confidence-scaling requirements
 2. the Phase 1/2 summary from Phase 1 above
 3. a scoped instruction to analyze **only** its assigned lens cluster
    and return findings in that skill's report-section format for just

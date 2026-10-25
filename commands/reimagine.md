@@ -57,10 +57,12 @@ Dispatch 5 `general-purpose` agents concurrently.
 
 Every agent receives:
 
-1. the full text of `49-reimagine/SKILL.md` §2–3, so it shares the
-   Diagnose-Before-Rebuild philosophy and the Keep/Rebuild/Remove
-   framing its findings feed into
-2. the full text of its one assigned skill
+1. the full text of `49-reimagine/philosophy.md` (§2) and
+   `49-reimagine/SKILL.md` §3, so it shares the Diagnose-Before-Rebuild
+   philosophy and the Keep/Rebuild/Remove framing its findings feed into
+2. the full text of its one assigned skill — its `SKILL.md`, plus any
+   satellite file that SKILL.md's satellite table marks for a review
+   run
 3. the shared scope from Phase 1
 4. an explicit instruction to **diagnose, not redesign** — no essays,
    no redesign proposals, no rewriting the product

@@ -1,6 +1,6 @@
 ---
 name: visual-hierarchy
-description: Use this skill as the synthesis check across typography, color, spacing, and layout whenever a screen's overall hierarchy needs to be evaluated or fixed. Governs how size, contrast, weight, whitespace, and position combine into a single ranked reading order, and provides the diagnostic method (squint test, five-second test) for catching hierarchy failures before shipping. Trigger on requests like "this doesn't feel balanced," "what should stand out here," "review this screen's hierarchy," or as a final pass on any UI screen — even if the user doesn't say "hierarchy" explicitly.
+description: Use this skill as the synthesis check across typography, color, spacing, and layout whenever a screen's overall hierarchy needs to be evaluated or fixed — how size, contrast, weight, whitespace, and position form one reading order. Trigger on requests like "this doesn't feel balanced," "what should stand out here," "review this screen's hierarchy," or as a final pass on any UI screen.
 ---
 
 # Skill 08 — Visual Hierarchy

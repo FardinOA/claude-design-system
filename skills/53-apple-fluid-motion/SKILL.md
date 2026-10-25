@@ -1,6 +1,6 @@
 ---
 name: apple-fluid-motion
-description: Apple's gesture-driven, spring-physics approach to interface motion (Designing Fluid Interfaces, WWDC 2018), translated for the web — springs and interruptibility as the default rather than fixed-duration CSS, velocity handoff between drag and animation, momentum projection, rubber-banding, and the translucent-materials/depth system that goes with it. Use when building or reviewing gesture-driven UI — drag, swipe, sheets, pull-to-refresh, anything a user can grab mid-motion — not for standard, non-gesture UI motion, which `50-motion-craft`/`51-motion-implementation` already cover. Also governs Apple's optical-sizing typography discipline and the three independent reduced-motion/transparency/contrast accessibility signals. Trigger on requests like "make this drag feel like iOS," "add momentum to this swipe," "this animation feels stiff when I interrupt it," "glassmorphism nav bar," or any spring/gesture/translucency implementation — even if the user doesn't name Apple directly. Never use a fixed-duration CSS transition for anything a user's pointer can interrupt mid-flight.
+description: Apple-style spring physics for gesture-driven web UI (WWDC 2018): interruptible springs, velocity handoff, momentum projection, rubber-banding, translucent materials, reduced-motion/transparency/contrast. Use for drag, swipe, sheets; standard UI motion is 50/51. Trigger on "make this drag feel like iOS," "add momentum to this swipe," "feels stiff when I interrupt it," "glassmorphism nav bar."
 ---
 
 # Skill 53 — Apple Fluid Motion
@@ -24,6 +24,19 @@ implementation depth, not redefines them)
 lands on "gesture, needs a spring"), `30-accessibility-specialist`
 (the three reduced-motion/transparency/contrast signals), `04-typography`
 (optical sizing extends its leading/tracking model)
+
+**Satellite files** — rules, the three decision trees, the spring
+parameter table (§7), checklist and rubric stay here:
+
+| File | Holds | Read when |
+|---|---|---|
+| `direct-manipulation.md` | §7: pointer response, spatial consistency, gesture design details, frame-level smoothness | wiring pointer input, gesture recognition, or enter/exit paths |
+| `velocity-and-momentum.md` | §7: velocity handoff, momentum projection, rubber-banding | writing gesture release, flick snapping, or boundary drag |
+| `materials-and-depth.md` | §7: translucent materials, layering, vibrancy | building a blurred/translucent surface |
+| `typography.md` | §7: optical sizing, tracking by scale | setting type under this system |
+| `multimodal-and-process.md` | §7: sound/haptic rules; prototyping process | adding sound/haptics, or planning prototyping/testing |
+| `examples.md` | §9: fixed-duration vs. interruptible sheet | a reference implementation is needed |
+| `references.md` | §12 | routing to a neighbouring skill, or citing the source |
 
 ---
 
@@ -225,33 +238,7 @@ a substitute for the others.
 
 ### Response and direct manipulation
 
-```css
-/* Feedback lives on the press, and it's instant */
-.button:active {
-  transform: scale(0.97);
-  transition: transform 100ms ease-out;
-}
-```
-
-- Audit every latency on the input path — debounces, artificial
-  timers, transition waits, the legacy ~300ms tap delay. Anything not
-  essential is a regression against directness.
-- Use Pointer Events with `setPointerCapture` so tracking continues
-  even once the pointer leaves the element's bounds, and respect the
-  offset from *where the user grabbed it* — snapping to the element's
-  center on grab breaks the illusion immediately.
-
-```js
-el.addEventListener('pointerdown', (e) => {
-  el.setPointerCapture(e.pointerId);
-  const grabOffset = e.clientY - el.getBoundingClientRect().top; // respect where they grabbed
-  // ...track position + timestamp history for velocity
-});
-```
-
-Track a short velocity/position history (the last few `pointermove`
-events), not just the current point — velocity at release is what
-feeds §7's Velocity Handoff.
+→ moved to `direct-manipulation.md`. Read it when wiring pointer input.
 
 ### Spring parameters — damping and response, not mass/stiffness/damping
 
@@ -286,183 +273,29 @@ everywhere by default; reserve bounce for momentum-driven, physical
 interactions (Decision Tree 6.2).
 
 ### Velocity handoff
-
-Pass the pointer's release velocity as the spring's initial velocity.
-Some spring APIs want *relative* velocity, normalized by the remaining
-distance to the target:
-
-```
-relativeVelocity = gestureVelocity / (targetValue − currentValue)
-```
-
-Example: element at `y=50`, target `y=150` (100px to go), finger moving
-50px/s → initial spring velocity = `50 / 100 = 0.5`. Motion/Framer
-Motion take absolute px/s velocity directly (`velocity` option), so you
-usually hand it the raw value.
-
 ### Momentum projection
-
-Apple's exact projection function, from the *Designing Fluid
-Interfaces* sample code:
-
-```js
-// decelerationRate — 0.998 for normal scroll feel; 0.99 for snappier
-function project(initialVelocity /* px/s */, decelerationRate = 0.998) {
-  return (initialVelocity / 1000) * decelerationRate / (1 - decelerationRate);
-}
-
-const projectedEndpoint = currentPosition + project(releaseVelocity);
-const target = nearestSnapPoint(projectedEndpoint);      // choose target from the projection
-animateSpringTo(target, { velocity: releaseVelocity });  // then hand off velocity (above)
-```
-
-The physics-textbook `v²/(2·decel)` form is *not* what Apple ships —
-use the exponential-decay form above. This is the standard behavior in
-good bottom-sheets and carousels (Vaul, Embla).
-
 ### Rubber-banding
 
-```js
-// The further past the bound, the less the element follows — real things slow before they stop
-function rubberband(overshoot, dimension, constant = 0.55) {
-  return (overshoot * dimension * constant) / (dimension + constant * Math.abs(overshoot));
-}
-```
+→ moved to `velocity-and-momentum.md`. Read it when writing gesture release, flick snapping, or boundary drag.
 
 ### Spatial consistency and hinting
-
-- Anchor interactions to their source — a menu, popover, or sheet
-  should originate from the element that triggered it (`transform-
-  origin` bound to the trigger), the same origin-awareness
-  `51-motion-implementation`'s recipes apply to popovers generally.
-- Mirror the easing on reversible transitions so the outbound path
-  matches the return path.
-- Intermediate motion should telegraph the outcome, not just
-  interpolate blindly toward it — Control Center modules "grow up and
-  out toward your finger" rather than simply fading in place.
-
 ### Gesture design details
-
-- **Tap:** highlight on touch-down (instant), commit on touch-up. Add
-  ~10px of hysteresis/hit padding, and allow cancel-by-dragging-away.
-- **Drag/swipe:** require a small movement threshold (~10px hysteresis)
-  before committing to a direction, then track 1:1.
-- **Detect all plausible gestures in parallel from the first move**,
-  then cancel the losers once intent is clear. Avoid recognizers that
-  only report a final state (`swipeleft`-type events) — they discard
-  the continuous tracking feedback needs.
-- **Minimize disambiguation delays** — double-tap detection
-  unavoidably delays single-tap response; only pay that cost where
-  double-tap genuinely exists.
-
 ### Frame-level smoothness
 
-- Keep the per-frame positional change below the perception threshold
-  to avoid strobing.
-- For very fast motion, a subtle motion blur/stretch encodes speed
-  better than a hard, sharp streak.
-- Animate only compositor-friendly properties (`transform`, `opacity`)
-  and hint with `will-change` where motion is imminent — the same
-  discipline `50-motion-craft` §5 enforces for standard UI motion.
+→ moved to `direct-manipulation.md`. Read it when wiring gesture recognition, enter/exit paths, or per-frame smoothness.
 
 ### Materials and depth
 
-Translucent materials act as a floating functional layer that brings
-structure without stealing focus — a deliberate depth-treatment choice
-(`45-art-director` §3's Depth & Materiality model), specified here at
-implementation depth:
-
-```css
-.toolbar {
-  background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(20px) saturate(180%);
-  border-top: 1px solid rgba(255, 255, 255, 0.4); /* bright top edge = light catching the material */
-}
-```
-
-- Build nav/toolbars/sheets as translucent layers with content
-  scrolling underneath — not opaque bars that consume a fixed strip.
-- Material weight encodes hierarchy: darker/heavier materials separate
-  structural regions (sidebars); lighter materials draw attention to
-  interactive elements (buttons). Never stack a light translucent
-  surface on another.
-- Bigger surfaces read as thicker: stronger blur + a deeper shadow than
-  small chips; consider context-aware shadow (heavier over busy/text
-  content, lighter over plain backgrounds).
-- Dim to focus, separate to keep flow: a modal task pairs the surface
-  with a dimming scrim and pushes the background back; a parallel,
-  non-blocking panel uses translucency and offset *without* a scrim.
-  For stacked sheets, progressively dim and push back each parent
-  layer.
-- Vibrancy keeps text legible over changing backgrounds — don't use
-  flat gray text on a translucent surface; use higher contrast,
-  slightly heavier weight, a small letter-spacing bump, and put actual
-  color on a solid layer, not the translucent foreground.
-- Fade a small blur/gradient mask where floating chrome overlaps
-  content, instead of a hard 1px divider under a sticky header.
-- Materialize, don't just fade: animate blur radius and scale together
-  on enter/exit so the surface reads as a real material arriving.
+→ moved to `materials-and-depth.md`. Read it when building a blurred/translucent surface.
 
 ### Typography — optical sizing and scale-specific tracking
 
-`04-typography` §3 already covers leading scaling inversely with size
-— apply that model here unchanged. This skill adds what's specific to
-Apple's system: **optical sizing** — the letterforms themselves
-reshape at different sizes (stroke weight, spacing), not merely scale
-uniformly — and a **systematic tracking-by-scale mapping**, not just
-the "don't tighten small text" boundary `04-typography` §5 already
-states:
-
-- Large display text wants *negative* tracking — letters read too far
-  apart as they grow. Small text wants slightly *positive* tracking for
-  legibility. A single fixed `letter-spacing` value is wrong somewhere
-  on the scale.
-- Build hierarchy from weight + size + leading as a set, not size
-  alone — emphasize with weight; it adds presence without taking more
-  space.
-- Respect the user's text-size setting (Dynamic Type) — scale layout
-  *with* the text (spacing in `rem`/`em`, not fixed px) so a larger
-  font doesn't break the layout.
-- Default to the platform's system font before a custom face — it
-  already ships optical sizing, tracking tables, and legibility tuning
-  the way this section describes; override only with a stated reason.
-
-```css
-:root { font: 100%/1.5 system-ui, sans-serif; } /* body: system font, comfortable leading */
-
-.display {
-  font-size: clamp(2rem, 5vw, 4rem);
-  line-height: 1.05;        /* tight leading for large text — 04-typography's inverse-scale model */
-  letter-spacing: -0.02em;  /* negative tracking as size grows */
-  font-optical-sizing: auto;
-}
-```
+→ moved to `typography.md`. Read it when setting type under this system.
 
 ### Multimodal feedback
-
-Three rules for combining motion, sound, and haptics (from *Designing
-Audio-Haptic Experiences*):
-
-1. **Causality** — it must be obvious what caused the feedback; trigger
-   it on the actual causal event and match its character to the
-   action's physicality.
-2. **Harmony** — visual, sound, and haptic fire on the *same frame*;
-   latency between them destroys the illusion of one event.
-3. **Utility** — add feedback only where it earns its place; reserve
-   haptics/sound for meaningful moments (success, error, commit, snap).
-   Over-feedback trains people to ignore all of it.
-
 ### Process
 
-- Prototype interactively — a working, interactive demo surfaces
-  problems "a million static designs" can't, and sets a concrete bar
-  that prevents a mediocre final implementation.
-- Design interaction and visuals together — motion is not a layer
-  added after the pixels are settled.
-- Test with real people in real context, and review motion with fresh
-  eyes: play it in slow motion or frame-by-frame to catch what's
-  invisible at full speed (the same discipline `51-motion-implementation`
-  §7 applies to standard UI motion).
+→ moved to `multimodal-and-process.md`. Read it when adding sound/haptics, or planning prototyping/testing.
 
 ---
 
@@ -502,31 +335,7 @@ Audio-Haptic Experiences*):
 
 ## 9. Examples
 
-**Weak (fixed-duration, non-interruptible):**
-```css
-.sheet {
-  transition: transform 300ms ease-out;
-}
-.sheet.open { transform: translateY(0); }
-.sheet.closed { transform: translateY(100%); }
-```
-Grabbing the sheet mid-close and dragging it back up either fights the
-running CSS transition or requires manually canceling and restarting
-it from the wrong value — there's no live velocity to hand off.
-
-**Strong (interruptible spring, presentation-value aware):**
-```js
-import { animate, useMotionValue } from 'motion';
-
-const y = useMotionValue(0); // presentation value — always the live, current position
-
-function onDragEnd(releaseVelocity) {
-  const target = nearestSnapPoint(y.get() + project(releaseVelocity));
-  animate(y, target, { type: 'spring', damping: 0.8, duration: 0.3, velocity: releaseVelocity });
-}
-// A subsequent pointerdown mid-animation reads y.get() — the live value — and starts the
-// next spring from there, never from whatever the previous target was.
-```
+→ moved to `examples.md`. Read it when a reference implementation of an interruptible sheet is needed.
 
 ---
 
@@ -572,36 +381,4 @@ function onDragEnd(releaseVelocity) {
 
 ## 12. References
 
-- `references/apple-hig.md` — the philosophical foundation (Clarity/
-  Deference/Depth) and the explicit caveat that Apple's own damping
-  register is Apple's register, not a universal spec; also where the
-  broader eight-principle design philosophy (Purpose, Agency,
-  Responsibility, Familiarity, Flexibility, Simplicity, Craft, Delight)
-  lives, outside this skill's motion-specific scope.
-- `52-motion-vocabulary` — spring, damping, momentum, velocity, and
-  interruptible animation are defined there; this skill applies them at
-  implementation depth rather than redefining them.
-- `50-motion-craft`, `51-motion-implementation` — standard, non-
-  gesture UI motion; this skill's Decision Tree 6.1 is the actual fork
-  between "consult this skill" and "consult those."
-- `04-typography` §3 — the leading-scales-inversely-with-size model
-  this skill's Typography section builds on rather than restates.
-- `45-art-director` §3 — the register-level "is depth/materiality the
-  right choice here" decision this skill supplies implementation
-  mechanics for.
-- `30-accessibility-specialist` — full accessibility discipline; this
-  skill's Rules restate the three motion/transparency/contrast signals
-  specifically.
-- `40-apple-judge` — the reduction/inevitability bar that Apple's own
-  "fewer, more capable controls" instinct feeds.
-- Apple, *Designing Fluid Interfaces* (WWDC 2018) and *Designing Audio-
-  Haptic Experiences* (WWDC) — primary source material for this
-  skill's gesture/spring/multimodal content.
-
----
-
-**Next in build order:** none — skill 53 is the most recently added.
-Consult it alongside `50-motion-craft`/`51-motion-implementation` (the
-fork is Decision Tree 6.1: gesture-driven and interruptible → here;
-standard UI motion → there) and `references/apple-hig.md` (the
-philosophy this skill's motion techniques serve).
+→ moved to `references.md` (with the build-order note). Read it when routing to a neighbouring skill or citing the source.

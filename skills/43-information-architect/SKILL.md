@@ -1,6 +1,6 @@
 ---
 name: information-architect
-description: Use this skill for any multi-page or multi-section product, before layout-system's single-page structure work — mapping the sitemap, content grouping, and IA shape (hub-and-spoke, linear, or nested) the whole product needs, before navigation gets designed. Trigger on requests like "what pages do we need," "how should this be organized," "design the sitemap," "what goes in the nav" — even if the user doesn't name this skill directly. Findability is a design decision made before any pixel, not a byproduct of good visual design.
+description: Use this skill for any multi-page or multi-section product, before layout-system's single-page structure work — mapping the sitemap, content grouping, and IA shape before navigation is designed. Trigger on requests like "what pages do we need," "how should this be organized," "design the sitemap," "what goes in the nav" — even if the user doesn't name this skill directly.
 ---
 
 # Skill 43 — Information Architect

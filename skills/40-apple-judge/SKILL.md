@@ -1,6 +1,6 @@
 ---
 name: apple-judge
-description: Use this skill after design-review (and awwwards-judge, if in scope) as a third, different bar — reduction, not correctness or spectacle. Interrogates whether every remaining element, screen, step, and word actually needs to exist, whether two things could become one, and whether the result feels inevitable rather than accumulated. Trigger on requests like "make this simpler," "would Apple ship this," "what can be removed here," "does this feel over-designed" — even if the user doesn't name this skill directly. A visually sparse UI hiding a complicated flow underneath fails this bar just as hard as a cluttered one.
+description: Use this skill after design-review (and awwwards-judge, if in scope) as a third, different bar — reduction, not correctness or spectacle. Asks whether every element, screen, step, and word needs to exist, and whether two could become one. Trigger on requests like "make this simpler," "would Apple ship this," "what can be removed here," "does this feel over-designed."
 ---
 
 # Skill 40 — Apple Judge

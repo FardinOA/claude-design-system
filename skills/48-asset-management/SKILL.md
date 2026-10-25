@@ -1,6 +1,6 @@
 ---
 name: asset-management
-description: Use this skill when establishing or reviewing how a project's images, icons, fonts, and other assets are organized — naming conventions, a responsive image pipeline, design-to-code handoff, and licensing tracking. Trigger on requests like "organize our assets," "set up image optimization," "what's our asset naming convention," "is this stock image licensed" — even if the user doesn't name this skill directly. An asset without a naming convention is a liability — it can't be found, can't be deduplicated, and quietly accumulates duplicates.
+description: Use this skill when establishing or reviewing how a project's images, icons, fonts, and other assets are organized — naming conventions, a responsive image pipeline, design-to-code handoff, and licensing tracking. Trigger on requests like "organize our assets," "set up image optimization," "is this stock image licensed" — even if the user doesn't name this skill directly.
 ---
 
 # Skill 48 — Asset Management

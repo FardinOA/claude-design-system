@@ -1,6 +1,6 @@
 ---
 name: motion-craft
-description: Use this skill whenever the actual implementation-level craft of an animation or micro-interaction is being decided or reviewed — exact duration, easing curve, spring config, transform-origin, clip-path technique, gesture/drag physics, or the performance cost of an animated property. Governs the layer beneath `19-motion-principles`' "why does this animate": frequency-gated animation (never animate keyboard-triggered actions), a concrete duration/easing decision tree, spring vs. duration-based motion, CSS transform and clip-path techniques, drag/gesture momentum and damping, and the specific properties/patterns that keep animation off the main thread. Also defines this plugin's Before/After/Why review-table format for critiquing motion code. Trigger on requests like "does this animation feel right," "review this transition," "what easing should I use," "make this button feel responsive," "this animation feels janky," or any code-level animation/gesture implementation — even if the user doesn't name this skill directly. Never let an animation ship whose duration, easing, and triggering frequency weren't each a deliberate decision.
+description: Use this skill when the implementation-level craft of an animation or micro-interaction is decided or reviewed: duration, easing, spring config, transform-origin, clip-path, gesture physics, animated-property cost. Trigger on "does this animation feel right," "review this transition," "what easing should I use," "make this button feel responsive," "this animation feels janky."
 ---
 
 # Skill 50 — Motion Craft
@@ -23,6 +23,19 @@ performance-engineer` (the transform/opacity-only discipline), `30-
 accessibility-specialist` (`prefers-reduced-motion`), `35-code-review`
 (this skill's review-table format for motion-specific findings)
 
+**Satellite files** — every-invocation gates stay here (frequency table,
+rules, §6 trees with §7's curve values, §9 review format, §10-§11):
+
+| File | Holds | Read when |
+|---|---|---|
+| `css-techniques.md` | §7: press, popover origin, tooltip delay-skip, transitions vs. keyframes, blur crossfade, `@starting-style`, transforms, `clip-path` | implementing/reviewing one of those patterns |
+| `gestures-and-springs.md` | §7: drag momentum, damping, pointer capture; spring config | §6.4 says Spring, or drag/swipe/dismiss |
+| `performance-stagger-accessibility.md` | §7: compositor-only, CSS-var thrash, Framer shorthand, WAAPI; stagger; reduced-motion/hover-gate code | load-sensitive motion, a staggered list, or writing the fallback |
+| `component-building-and-debugging.md` | §7: Sonner principles; debugging | building a reusable motion component, or motion feels off |
+| `philosophy.md` | §2 | defending a rule's rationale |
+| `anti-patterns.md` | §8 | naming a failure mode in findings |
+| `references.md` | §12 | another motion skill may own the task, or citing the source |
+
 ---
 
 ## 1. Purpose
@@ -44,27 +57,7 @@ right, and the user never has to think about why.
 
 ## 2. Philosophy
 
-**Taste is trained, not innate.** Good taste is a trained instinct —
-the ability to recognize what elevates an interface, developed by
-studying great work, reverse-engineering why it feels the way it does,
-and practicing relentlessly. It is not a fixed personal preference, and
-it is not optional for this skill's work.
-
-**Unseen details compound.** Most of what's governed here — a
-transform-origin that matches its trigger, a tooltip that skips its
-delay on the second hover, a button that scales 3% on press — is never
-consciously noticed individually. That's exactly the goal: when a
-detail matches what someone already assumes should happen, they proceed
-without a second thought. As Paul Graham put it, "all those unseen
-details combine to produce something that's just stunning, like a
-thousand barely audible voices all singing in tune." Every rule below
-exists because the aggregate of invisible correctness is what people
-actually respond to.
-
-**Beauty is leverage.** In a market where most software is functionally
-good enough, the interaction quality is a real, measurable
-differentiator in what people choose to keep using — not a decorative
-afterthought applied after the product works.
+→ moved to `philosophy.md`. Read it when explaining or defending the rationale behind a craft rule.
 
 ---
 
@@ -279,300 +272,37 @@ and [easings.co](https://easings.co/) have stronger, tested variants of
 the standard curves.
 
 ### Buttons must feel responsive
-
-```css
-.button {
-  transition: transform 160ms ease-out;
-}
-.button:active {
-  transform: scale(0.97); /* keep the range subtle: 0.95–0.98 */
-}
-```
-
-Applies to any pressable element, not just `<button>`.
-
 ### Popovers are origin-aware; modals are not
-
-```css
-.popover {
-  transform-origin: var(--transform-origin); /* set to the trigger */
-}
-```
-
-`transform-origin: center` is wrong for almost every trigger-anchored
-popover — but correct, and the explicit exception, for modals, which
-aren't anchored to a specific trigger.
-
 ### Tooltips skip delay after the first is open
-
-Delay before the *first* tooltip's appearance prevents accidental
-activation. Once one tooltip is open, adjacent tooltips should open
-instantly, no animation, no delay — it reads as faster without
-defeating the original delay's purpose.
-
-```css
-.tooltip {
-  transition: transform 125ms ease-out, opacity 125ms ease-out;
-  transform-origin: var(--transform-origin);
-}
-.tooltip[data-starting-style],
-.tooltip[data-ending-style] {
-  opacity: 0;
-  transform: scale(0.97);
-}
-.tooltip[data-instant] {
-  transition-duration: 0ms; /* subsequent tooltips */
-}
-```
-
 ### Transitions over keyframes for anything interruptible
-
-```css
-/* Interruptible — retargets smoothly, good for UI */
-.toast {
-  transition: transform 400ms ease;
-}
-
-/* Not interruptible — restarts from zero, avoid for dynamic UI */
-@keyframes slideIn {
-  from { transform: translateY(100%); }
-  to { transform: translateY(0); }
-}
-```
-
 ### Use blur to mask an imperfect crossfade
-
-When two states crossfade and no combination of easing/duration makes
-it feel clean, add `filter: blur(2px)` during the transition — it
-blends the two overlapping states into one perceived transformation
-instead of two objects visibly swapping. Keep blur under ~20px; it's
-expensive, especially in Safari.
-
-```css
-.button-content {
-  transition: filter 200ms ease, opacity 200ms ease;
-}
-.button-content.transitioning {
-  filter: blur(2px);
-  opacity: 0.7;
-}
-```
-
 ### `@starting-style` for entry animation without JS
-
-```css
-.toast {
-  opacity: 1;
-  transform: translateY(0);
-  transition: opacity 400ms ease, transform 400ms ease;
-
-  @starting-style {
-    opacity: 0;
-    transform: translateY(100%);
-  }
-}
-```
-
-Replaces the `useEffect(() => setMounted(true), [])` + `data-mounted`
-pattern where browser support allows; fall back to that pattern
-otherwise.
-
 ### CSS transform mastery
-
-- **Percentage `translate()` is relative to the element's own size** —
-  `translateY(100%)` moves an element by its own height regardless of
-  actual pixel dimensions (how Sonner positions toasts, how Vaul hides
-  a drawer pre-entrance). Prefer this over hardcoded pixel offsets.
-- **`scale()` scales children too** — unlike `width`/`height`, scaling
-  a button on press proportionally scales its icon and label content.
-  This is a feature: it reinforces that the whole element responded.
-- **3D transforms create real depth** — `rotateX()`/`rotateY()` with
-  `transform-style: preserve-3d` produce genuine 3D effects (orbiting,
-  coin-flips) without JavaScript or a canvas library.
-
 ### `clip-path` as an animation tool, not just a shape tool
 
-`clip-path: inset(top right bottom left)` defines a rectangular
-clipping region; each value "eats" into the element from that side.
-
-```css
-.overlay {
-  clip-path: inset(0 100% 0 0); /* fully hidden from the right */
-  transition: clip-path 200ms ease-out;
-}
-.button:active .overlay {
-  clip-path: inset(0 0 0 0); /* fully revealed */
-  transition: clip-path 2s linear; /* slow, deliberate hold */
-}
-```
-
-Reusable techniques built on this primitive:
-
-- **Perfect-color tab transitions** — duplicate the tab list, style the
-  copy as "active" (different background/text color), clip the copy so
-  only the active tab shows, animate the clip on tab change. Produces a
-  seamless color transition timing individual color transitions can't
-  match.
-- **Hold-to-delete** — `inset(0 100% 0 0)` → `inset(0 0 0 0)` over 2s
-  `linear` on `:active`; snap back with 200ms `ease-out` on release
-  (the Asymmetric Enter/Exit Timing model, §3). Pair with
-  `scale(0.97)` on the button itself.
-- **Scroll-triggered image reveals** — start `inset(0 0 100% 0)`
-  (hidden from bottom), animate to `inset(0 0 0 0)` on viewport entry
-  via `IntersectionObserver` or `useInView({ once: true, margin:
-  "-100px" })`.
-- **Comparison sliders** — overlay two images, clip the top one with
-  `inset(0 50% 0 0)`, drive the right-inset value from drag position.
-  No extra DOM elements, fully hardware-accelerated.
+→ the eight subsections above moved to `css-techniques.md`. Read it when implementing or reviewing one of those patterns.
 
 ### Gesture and drag interactions
-
-- **Momentum, not just distance, triggers dismissal.** Compute
-  `velocity = Math.abs(dragDistance) / elapsedTime`; dismiss if
-  velocity exceeds roughly `0.11`, regardless of whether the distance
-  threshold was crossed — a quick flick should be enough on its own.
-- **Damping at boundaries, not a hard stop.** Dragging past a natural
-  boundary (a drawer already at its top) should move less the further
-  it's pulled, not stop dead — friction reads as physical, a hard wall
-  doesn't.
-- **Pointer capture once dragging starts**, so the drag continues even
-  if the pointer leaves the element's bounds.
-- **Ignore additional touch points after the drag begins** — without
-  this, switching fingers mid-drag makes the element jump to the new
-  touch's position.
-
 ### Spring configuration
 
-```js
-// Apple's approach — easier to reason about
-{ type: "spring", duration: 0.5, bounce: 0.2 }
-
-// Traditional physics — more control
-{ type: "spring", mass: 1, stiffness: 100, damping: 10 }
-```
-
-Keep `bounce` subtle (0.1–0.3) when used at all; avoid bounce in most
-UI contexts, reserve it for drag-to-dismiss and explicitly playful
-interactions. Spring-based mouse-tracking (`useSpring` interpolating
-raw pointer position) is legitimate specifically because it's
-decorative — never apply the same technique to a functional data
-visualization, where no animation beats an artificially-smoothed one.
+→ moved to `gestures-and-springs.md`. Read it when §6.4 lands on Spring or the work involves drag/swipe/dismiss.
 
 ### Performance
-
-- **Only `transform` and `opacity` skip layout and paint** — everything
-  else costs a rendering step animating `padding`/`margin`/`height`/
-  `width` doesn't.
-- **A CSS custom property set on a parent recalculates every child** —
-  in a list with many items, updating a shared `--offset` variable on
-  the container is expensive; set `transform` directly on the one
-  element that's actually moving.
-- **Framer Motion's `x`/`y`/`scale` shorthand is not hardware-
-  accelerated** — it runs via `requestAnimationFrame` on the main
-  thread and drops frames when that thread is busy (page load,
-  script execution). Use the full `transform: "translateX(100px)"`
-  string for GPU compositing.
-- **CSS animations survive main-thread load better than JS-driven
-  ones** — use CSS for predetermined animations, reserve JS-driven
-  motion for genuinely dynamic/interruptible cases.
-- **WAAPI gives JS control with CSS performance** when programmatic
-  control is actually needed:
-  ```js
-  element.animate(
-    [{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }],
-    { duration: 1000, fill: 'forwards', easing: 'cubic-bezier(0.77,0,0.175,1)' }
-  );
-  ```
-
 ### Stagger
-
-```css
-.item:nth-child(1) { animation-delay: 0ms; }
-.item:nth-child(2) { animation-delay: 50ms; }
-.item:nth-child(3) { animation-delay: 100ms; }
-```
-
-Keep delays short (30–80ms between items) — longer reads as slow, not
-elegant. Stagger is decorative: never block interaction while it plays.
-
 ### Accessibility
 
-```css
-@media (prefers-reduced-motion: reduce) {
-  .element {
-    animation: fade 0.2s ease; /* comprehension-aiding transitions stay */
-    /* no transform-based movement */
-  }
-}
-```
-```jsx
-const shouldReduceMotion = useReducedMotion();
-const closedX = shouldReduceMotion ? 0 : '-100%';
-```
-
-Gate hover-only motion behind `@media (hover: hover) and (pointer:
-fine)` — touch devices fire hover-on-tap and produce false positives
-without it.
+→ moved to `performance-stagger-accessibility.md`. Read it when motion is load-sensitive, a list entrance is staggered, or the reduced-motion/hover-gate fallback is written.
 
 ### The Sonner principles (building a component people keep using)
-
-1. **Minimal developer friction** — no hooks, no context, no setup
-   ceremony; one mount point, call from anywhere. Adoption friction is
-   real cost.
-2. **Good defaults matter more than options** — most consumers never
-   customize; the shipped default has to already be excellent.
-3. **Handle edge cases invisibly** — pause timers on a hidden tab, fill
-   visual gaps between stacked elements to preserve hover state,
-   capture pointer events during drag. Nobody notices these when
-   they're right, which is exactly correct.
-4. **Transitions over keyframes for anything added rapidly** —
-   restated from §4/§7 because it's the single most load-bearing
-   implementation choice for list-like dynamic UI.
-5. **Match motion to the component's register** — see Cohesion, §3.
-
 ### Debugging
 
-- **Play in slow motion** (2–5×) to catch what's invisible at full
-  speed: colors overlapping instead of blending, easing that starts or
-  stops abruptly, a `transform-origin` anchored to the wrong point,
-  multiple animated properties drifting out of sync.
-- **Step frame-by-frame** in the browser's animation inspector for
-  timing issues between coordinated properties.
-- **Test gesture interactions on a real device**, not only a simulator
-  — touch/drag physics on a simulator routinely feel different from
-  hardware.
-- **Review with fresh eyes the next day** — imperfections that were
-  invisible during implementation are often obvious 24 hours later.
+→ moved to `component-building-and-debugging.md`. Read it when building a reusable motion component or debugging motion that feels off.
 
 ---
 
 ## 8. Anti-patterns
 
-- **Animating a 100×/day keyboard action.** A command-palette toggle or
-  shortcut-triggered action with any entrance/exit animation at all —
-  no duration is short enough to make this correct; remove it.
-- **`ease-in` on a UI element.** Delays visible movement exactly when
-  the user is watching closest, making an objectively equal duration
-  feel slower.
-- **Entering from `scale(0)`.** Reads as materializing from nothing
-  instead of a natural entrance.
-- **`transform-origin: center` on a trigger-anchored popover.** Scales
-  from the wrong point; the one legitimate exception is a modal.
-- **Animating layout-triggering properties** (`padding`, `margin`,
-  `width`, `height`) for anything performance-sensitive.
-- **A shared CSS custom property driving many children's per-frame
-  motion** — cheap-looking code, expensive style recalculation.
-- **Framer Motion `x`/`y`/`scale` shorthand relied on for a heavy,
-  load-sensitive animation** — drops frames under main-thread pressure;
-  use the full `transform` string.
-- **All list items appearing at once**, with no stagger, on any
-  meaningful list-entrance moment.
-- **Identical enter and exit speed** by default, with no stated reason
-  — see Asymmetric Enter/Exit Timing, §3.
-- **Hover animation with no `(hover: hover) and (pointer: fine)`
-  gate** — false-positive triggers on every touch tap.
-- **A scroll-reactive or otherwise non-trivial animation shipped with
-  no `prefers-reduced-motion` fallback.**
+→ moved to `anti-patterns.md`. Read it when writing up findings and naming the failure mode; §5's rules gate each one.
 
 ---
 
@@ -641,49 +371,4 @@ mechanism (not just "looks weird") behind the fix.
 
 ## 12. References
 
-- `19-motion-principles` — the "why" layer this skill's "how" serves;
-  every animation this skill helps implement must already have passed
-  that skill's purpose test.
-- `51-motion-implementation` — the construction skill that actually
-  writes the code, running a build sequence that cites this skill's
-  tables rather than re-deriving them; consult that skill when the task
-  is "build this animation," not "what value should I use."
-- `52-motion-vocabulary` — the reverse-lookup glossary for naming an
-  effect described in feel rather than technical terms; consult that
-  skill when the task is "what is this called," not "what value should
-  I use."
-- `20-framer-motion`, `21-gsap` — the library-specific implementation
-  skills this one supplies exact duration/easing/spring values for.
-- `53-apple-fluid-motion` — the deeper, gesture-specific layer for
-  anything a user can grab mid-flight (drag, swipe, sheets); this skill
-  covers standard, non-interruptible UI motion, that one covers springs
-  as the default, velocity handoff, and momentum projection.
-- `54-motion-opportunity-audit` — the read-only sweep that finds
-  candidates for this skill's tables to begin with; it gates every
-  candidate against this skill's frequency/duration model before
-  reporting it.
-- `/improve-animations` (`commands/improve-animations.md`) — audits
-  already-shipped motion across a codebase; every one of its 8 audit
-  categories cites this skill's values rather than re-deriving them.
-- `23-microinteractions` — the trigger/rules/feedback/loop structure;
-  this skill is where that structure's actual timing values come from.
-- `09-component-design` — states (hover/focus/active/loading) this
-  skill's button/popover/tooltip techniques attach motion to.
-- `29-performance-engineer` — the transform/opacity-only and
-  off-main-thread discipline this skill enforces at the CSS/JS level.
-- `30-accessibility-specialist` — `prefers-reduced-motion` and
-  touch/hover gating requirements this skill's Rules restate at the
-  implementation level.
-- `35-code-review` — where this skill's Before/After/Why table format
-  is the expected shape for any motion-specific finding.
-- Sourced from Emil Kowalski's published design-engineering practice
-  (Sonner; Vercel) — the frequency-gating model, the easing/duration
-  tables, the clip-path and gesture techniques, and the Sonner-specific
-  component-building principles in §7 all originate there.
-
----
-
-**Next in build order:** none — skill 50 is the most recently added.
-Consult it alongside `19-motion-principles`, `20-framer-motion`/
-`21-gsap`, and `23-microinteractions` rather than in strict sequence;
-see `CLAUDE.md`'s Animation row for where it sits in the routing chain.
+→ moved to `references.md` (with the build-order note). Read it when deciding whether a neighbouring motion skill owns the task, or citing the source.

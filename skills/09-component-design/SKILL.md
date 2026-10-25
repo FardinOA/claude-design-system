@@ -1,6 +1,6 @@
 ---
 name: component-design
-description: Use this skill whenever a reusable UI component is being designed or built — buttons, inputs, cards, badges, modals, or any element that will be used more than once. Governs the six required properties every component must define (purpose, variants, states, motion, accessibility, responsive behavior) plus concrete baselines for buttons, inputs, and cards. Trigger on requests like "build a button component," "design an input field," "create a card component," "make this reusable," or any front-end work producing a component library or design system — even if the user doesn't say "component" explicitly. A component missing any of the six properties is not done, regardless of how it looks.
+description: Use this skill whenever a reusable UI component is being designed or built — buttons, inputs, cards, badges, modals, or any element used more than once. Requires six properties per component (purpose, variants, states, motion, accessibility, responsive behavior). Trigger on requests like "build a button component," "design an input field," "make this reusable" — even if not named.
 ---
 
 # Skill 09 — Component Design

@@ -1,0 +1,16 @@
+# Skill 64 — AI Aesthetic Detector: §9 Checklists (post-build run)
+
+## 9. Checklists
+
+**At `/aesthetic-gate` §6 (post-build run):**
+- [ ] Section A run against the actual rendered, shipped surface
+- [ ] Cluster 8's strip test actually performed — every chrome member
+      removed and the page re-read — not answered from impression
+- [ ] Section B run against the actual rendered, shipped surface
+- [ ] §7's comparative evidence sources actually consulted, not
+      assumed
+- [ ] If REJECT: Decision Tree 6.2 run, branch taken stated explicitly
+- [ ] If RE-IMAGINE branch taken: confirmed `63-design-territories` was
+      actually re-entered, not just a surface value changed
+- [ ] Re-run of §4/§5 after any fix, to confirm the underlying finding
+      actually cleared

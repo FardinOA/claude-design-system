@@ -1,6 +1,6 @@
 ---
 name: motion-principles
-description: Use this skill whenever animation, transitions, hover effects, loading states, or page/state changes are being designed — after components exist, since motion is applied to things that already exist rather than designed in isolation. Governs the requirement that every animation answers "why," the motion language (fade, scale, blur, slide, parallax, stagger, spring, depth), microinteraction defaults (hover, focus, loading, page transition), and reduced-motion accessibility. Trigger on requests like "animate this," "add a transition," "make this feel more alive," "add a loading state," "how should this page change," or any front-end work involving movement or timing — even if the user doesn't say "motion" explicitly. Never add animation that isn't answering a specific communicative question.
+description: Use this skill whenever animation, transitions, hover effects, loading states, or page/state changes are being designed — after components exist. Governs why each animation exists, the motion language, and reduced motion. Trigger on requests like "animate this," "make this feel more alive," "how should this page change" — even if not named. Every animation must answer a communicative question.
 ---
 
 # Skill 19 — Motion Principles

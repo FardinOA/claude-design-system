@@ -3,7 +3,7 @@
 One section per defect class. Each states what to measure, how to
 isolate the cause, and where the repair lands. None of them states what
 a surface should look like — a procedure that starts recommending an
-appearance has left this skill's lane (`SKILL.md` §2).
+appearance has left this skill's lane (`SKILL.md` §2, held in `rationale.md`).
 
 Throughout: **record whether a finding was observed or computed.** If
 the session can render, render. If it cannot, show the arithmetic and

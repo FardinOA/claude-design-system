@@ -1,6 +1,6 @@
 ---
 name: performance-audit
-description: Use this skill as the formal, metrics-based final performance gate before shipping — measuring Core Web Vitals, bundle size, and runtime cost against defined budgets, distinct from performance-engineer's ongoing implementation-time discipline. Trigger on requests like "audit performance," "check Core Web Vitals," "is this fast enough to ship," "performance review before launch" — or automatically before shipping a substantive feature.
+description: Use this skill as the formal, metrics-based final performance gate before shipping — Core Web Vitals, bundle size, and runtime cost against budgets, distinct from performance-engineer's implementation-time discipline. Trigger on requests like "audit performance," "check Core Web Vitals," "is this fast enough to ship" — or automatically before shipping a substantive feature.
 ---
 
 # Skill 38 — Performance Audit

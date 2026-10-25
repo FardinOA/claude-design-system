@@ -1,6 +1,6 @@
 ---
 name: localization-stress-test
-description: Use this skill whenever a product declares support for more than one language, region, or reading direction — before calling any surface done. Governs text-expansion resilience, real RTL rendering (not a blanket CSS flip), locale-aware date/currency/number formatting, correct pluralization, and graceful missing-translation fallback. Trigger on requests like "add a language," "support RTL," "translate this," "is this ready for international users," or whenever `business-context-template.md` §2 lists more than one supported region/locale — even if the user doesn't name this skill directly. Never answer "does this support RTL" by reading the code; render real bidi content and check.
+description: Use this skill whenever a product supports more than one language, region, or reading direction — before calling any surface done. Covers text expansion, real RTL rendering, locale formatting, pluralization, and translation fallback. Trigger on requests like "add a language," "support RTL," "is this ready for international users." Never judge RTL support from code; render real bidi content.
 ---
 
 # Skill 61 — Localization Stress Test

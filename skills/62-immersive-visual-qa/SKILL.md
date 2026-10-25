@@ -1,6 +1,6 @@
 ---
 name: immersive-visual-qa
-description: Use this skill to verify a built immersive experience (57-immersive-experience Level 2+) actually works — never judge immersive work from source code alone. Extends /aesthetic-gate §22's Browser & Interaction Verification with the specific evidence immersive surfaces need: a viewport matrix, scroll-state testing, interaction-state testing, motion review, and an explicit multi-dimension experience score that can't be compensated by a high aesthetic score. Requires actual browser inspection whenever tooling is available. Trigger before any Level 2+ immersive surface is signed off, as part of or alongside /aesthetic-gate.
+description: Use this skill to verify a built immersive experience (57-immersive-experience Level 2+) actually works in a browser — never judged from source code alone. Extends /aesthetic-gate §22 with a viewport matrix, scroll- and interaction-state testing, motion review, and a multi-dimension experience score. Trigger before any Level 2+ immersive surface is signed off, with /aesthetic-gate.
 ---
 
 # Skill 62 — Immersive Visual QA

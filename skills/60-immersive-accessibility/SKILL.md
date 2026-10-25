@@ -1,6 +1,6 @@
 ---
 name: immersive-accessibility
-description: Use this skill whenever immersive interaction (57-immersive-experience Level 2+) introduces accessibility problems standard WCAG guidance doesn't specifically anticipate — scroll-hijacking, custom cursors, spatial/3D navigation, WebGL content, or motion-heavy sequences. Does not duplicate 30-accessibility-specialist's WCAG AA baseline; integrates with it and addresses only what immersive interaction specifically adds risk to. Trigger whenever Level 2+ immersive work is being built or reviewed, especially anything involving scroll-driven sequences, custom navigation, or WebGL/3D.
+description: Use this skill whenever immersive interaction (57-immersive-experience Level 2+) adds accessibility risks standard WCAG guidance doesn't anticipate — scroll-hijacking, custom cursors, spatial/3D navigation, WebGL, or motion-heavy sequences. Does not duplicate 30-accessibility-specialist's WCAG AA baseline; it extends it. Trigger whenever Level 2+ immersive work is being built or reviewed.
 ---
 
 # Skill 60 — Immersive Accessibility

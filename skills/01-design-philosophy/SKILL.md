@@ -1,6 +1,6 @@
 ---
 name: design-philosophy
-description: Use this skill first, before any other design or UI work, whenever the task involves creating a UI, page, component, product, or visual layout — landing pages, dashboards, apps, marketing sites, design systems. Establishes the mindset and taste filter that all downstream design decisions (tokens, layout, typography, components, motion, code) must pass through. Trigger on requests like "design a landing page," "build a premium-feeling dashboard," "make this look expensive," "create a product," or any front-end/product work where visual and emotional quality matters — even if the user doesn't name this skill directly.
+description: Use first, before any other design or UI work, for any new UI, page, component, product, or layout (landing pages, dashboards, apps, marketing sites, design systems). Sets the taste filter, emotional register, and product argument downstream skills build on. Trigger on "design a landing page," "build a premium-feeling dashboard," "make this look expensive," "create a product," even if not named.
 ---
 
 # Skill 01 — Design Philosophy
@@ -14,6 +14,22 @@ get designed against) and, through it, `63-design-territories` (whose
 territory generation and selection are scored against both this
 skill's register and `65`'s journey), and through both, every other
 skill in `design/`, `motion/`, and the visual half of `engineering/`
+
+## Satellite files
+
+Everything that runs on every invocation stays in this file: the
+register, product argument, attention and craft models, Design
+Precedent Review, the rules, all four decision trees, the checklists
+and the rubric. Each moved section keeps its heading here with a
+pointer.
+
+| File | Holds | Read when |
+|---|---|---|
+| `precedent-transfer.md` | §3 Originality Through Transformation (reference → principle → new execution) | Decision Tree 6.4 rates a candidate HIGH, MEDIUM or LOW (anything you will borrow from) |
+| `rationale.md` | §2 Philosophy; §3's note on why premium ↔ accessible is not a register axis | a rule's intent is unclear, or someone asks to put "premium" on the register |
+| `practice.md` | §7 Best Practices; §8 Anti-patterns | reviewing a finished screen against known failure shapes, or stuck between two directions |
+| `examples.md` | §9 Examples (generic vs. deliberate hero; craft allocation) | you need to see a rule applied. Not a hero composition to reuse (`CLAUDE.md` §8.1) |
+| `references.md` | §12 References; next skill in build order | looking up a source or the next step in the pipeline |
 
 ---
 
@@ -35,36 +51,7 @@ downstream decision accountable to that.
 
 ## 2. Philosophy
 
-**Design is an argument, not a preference.** Every visual decision should be
-defensible in terms of what it does for the user or the message — not "I
-liked it." If you can't say why a decision serves clarity, trust, hierarchy,
-or emotion, it's decoration, and decoration is the first thing that should
-be cut under pressure.
-
-**Restraint is a skill, not an absence of ideas.** The instinct of a junior
-designer is to add: another gradient, another shadow, another animation. The
-instinct of a senior designer is to ask what can be removed without losing
-meaning. Most interfaces are worse for what they include, not better for
-what they lack.
-
-**Not every screen deserves the same investment.** A dashboard's 40th data
-table does not need the same craft budget as the landing page hero. Spend
-craft where attention naturally concentrates — first five seconds, key
-conversion moments, error states, empty states — and be efficiently plain
-everywhere else. Spreading effort evenly produces an interface that is
-mediocre everywhere instead of excellent somewhere.
-
-**Consistency is a trust signal, not a style rule.** Users don't consciously
-notice that your spacing is systematic. They notice, subconsciously, that
-the product feels "solid," "considered," "safe to trust with my data." That
-feeling is manufactured by hundreds of small consistent decisions, not one
-big flashy one.
-
-**Personality lives in constraints, not flourishes.** A product's character
-should show up in restrained, specific choices — a particular type pairing,
-a particular easing curve, a particular tone of copy — repeated
-consistently, not in one-off "creative" moments that don't recur anywhere
-else in the product.
+→ moved to `rationale.md`. Read it when a rule's intent is unclear.
 
 ---
 
@@ -84,15 +71,7 @@ learning app should never converge on the same type scale, motion timing, or
 color saturation even if both are "well designed." Write the register down.
 Refer back to it when a decision feels arbitrary.
 
-Note what is deliberately *not* an axis here: **premium ↔ accessible**,
-which this model used to include. "Premium" is an evaluation someone
-makes about finished work, not a direction you can point at — putting
-it on an axis meant every product aiming high got pointed at the same
-trained-in median (dark, gradient, glass, oversized type) before a
-single product fact was consulted. Loudness, warmth, and restraint are
-real, choosable feelings; price positioning is a business fact that
-belongs in `business-context.md`, and it constrains *material and
-content* decisions, never a palette directly.
+→ The note on why **premium ↔ accessible** is deliberately not an axis moved to `rationale.md`. Short form: premium is an evaluation of finished work, not a direction; price positioning belongs in `business-context.md`.
 
 **The Product Argument.** Register says how it should feel. This says
 what it has to *prove*, and it is the more load-bearing of the two —
@@ -145,31 +124,7 @@ inventing from a blank page without ever having looked (`CLAUDE.md`
 §1.7's Mode A/Mode B distinction is this same rule, applied to the
 inspiration library specifically).
 
-**Originality Through Transformation.** A reference is evidence of a
-*principle*, never a template to reskin. When a precedent from the
-review above is genuinely relevant, don't copy its execution — trace it
-down to the underlying principle, then re-derive a new execution from
-that principle against *this* product's actual problem:
-
-```
-REFERENCE (a specific pattern that worked somewhere else)
-  ↓
-UNDERLYING PRINCIPLE (why it worked — the mechanism, not the pixels)
-  ↓
-USER PROBLEM (what this product's user actually needs solved)
-  ↓
-NEW PRODUCT CONTEXT (this product's register, constraints, content)
-  ↓
-TRANSFORMED SOLUTION (a new execution of the principle, not the
-  reference's execution with the logo swapped)
-```
-
-Run the result through `11-landing-page-design` §6.3's swapped-logo
-test as the check: if the transformed solution would look just as at
-home on the original reference's product, the transformation didn't
-actually happen — only the surface was redecorated. A transformed
-solution should be traceable back to the principle it came from, and
-unrecognizable as the reference's specific execution.
+**Originality Through Transformation.** → moved to `precedent-transfer.md`. Read it whenever Decision Tree 6.4 lets a candidate through: a reference is evidence of a principle, never a template to reskin.
 
 ---
 
@@ -334,100 +289,19 @@ which ones earn a place in the new design.
 
 ## 7. Best Practices
 
-- Write the product's emotional register down explicitly (see Mental
-  Models §3) before any visual work starts, and reference it in design
-  reviews — "this shadow is too loud for our register" is a real, usable
-  critique.
-- Rank the product's key "moments" by attention and stakes before starting,
-  so craft budget is allocated on purpose, not by whoever designed that
-  screen last.
-- Run Design Precedent Review (§3) before designing any major surface:
-  pull 3-7 candidates from `patterns/<category>/` and
-  `references/inspiration/`, filter them through Decision Tree 6.4, then
-  transform whatever survives through Originality Through Transformation
-  (§3) rather than executing it as found. Prefer editing an existing,
-  appropriately-transferable pattern to inventing a new one from
-  scratch — a new pattern has to earn its place; reuse of a *principle*
-  (never a reused execution) is free trust.
-- Look at the product with color and imagery temporarily stripped
-  (grayscale, no icons). If the hierarchy still reads clearly from type
-  size/weight and spacing alone, the structure is sound. If it collapses,
-  fix structure before adding color back — color should reinforce
-  hierarchy, not create it.
-- Sit with a design for a day before calling it final. Flourishes that felt
-  necessary in the moment often reveal themselves as noise on a second
-  look.
-- When stuck between two directions, ask which one is easier to explain in
-  one sentence to a new team member. Simplicity of explanation usually
-  correlates with simplicity of experience.
+→ moved to `practice.md`.
 
 ---
 
 ## 8. Anti-patterns
 
-- **Template shape by default.** Centered hero, three feature cards,
-  logo cloud, testimonial carousel, pricing table, FAQ accordion, footer —
-  in that order, on every project, regardless of what the product actually
-  needs to communicate. This is the single most common failure mode and the
-  fastest way to look like every other AI-generated site.
-- **The other template shape.** Badge pill above the headline, a big
-  bold headline stacked across 3-5 lines, a gray one-paragraph subhead,
-  a solid-brand-color primary button next to an outline/dark secondary
-  button, and a floating card or abstract diagram on the right — applied
-  to a loud consumer utility app and a calm enterprise SaaS platform
-  alike, with only the palette swapped. This is just as generic as the
-  centered template; it just doesn't feel that way because it isn't
-  centered. Two products with different registers producing this same
-  anatomy is the signal, not the color difference between them.
-- **Decoration as a substitute for hierarchy.** Adding a gradient or a
-  glow to make something "pop" instead of fixing its size, weight, or
-  position in the actual hierarchy.
-- **Uniform craft.** Spending equal polish on the settings page and the
-  landing hero, which either wastes effort or under-serves the moment that
-  actually matters.
-- **One-off delight.** A single animated mascot or confetti burst that
-  never recurs — reads as a demo trick, not a product trait.
-- **Copying without understanding why.** Lifting a pattern from a popular
-  product (e.g., a glassmorphic card) without understanding what problem it
-  solved there, then applying it somewhere the underlying problem doesn't
-  exist.
-- **Inventing without checking precedent.** The mirror image of copying
-  without understanding: designing a surface from scratch without first
-  running Design Precedent Review (§3), and so re-solving a problem
-  `patterns/` already has a rated answer for — or worse, landing on the
-  same generic template shape (§8, "Template shape by default") that
-  precedent review would have surfaced and ruled out on purpose.
-- **Treating polish as the last 10%.** Leaving accessibility, empty states,
-  loading states, and error states unstyled until "later," which
-  communicates — accurately — that they were an afterthought.
-- **Confusing busy with rich.** Filling whitespace because it "feels
-  empty" rather than trusting that whitespace is doing hierarchy work.
+→ moved to `practice.md`. Read it when reviewing a finished screen against known failure shapes.
 
 ---
 
 ## 9. Examples
 
-**Generic (template-driven) hero:**
-> Centered headline, centered subhead, centered CTA button, centered
-> illustration below. Same shape as ten thousand other SaaS landing pages.
-> No decision was made — a default was accepted.
-
-**Deliberate hero (same content, philosophy applied):**
-> Headline left-aligned and oversized to dominate the attention budget
-> immediately (Mental Model: Attention Budget). Subhead reduced to a single
-> clarifying sentence — cut from three to one because two were redundant
-> with the headline (Principle: nothing ships without a reason). CTA is the
-> only saturated color on the screen so it's unambiguous what to do next
-> (Principle: hierarchy is the whole job). Supporting visual placed
-> asymmetrically right, sized to *not* compete with the headline for first
-> glance (Decision Tree 6.1).
-
-**Craft allocation in practice:**
-> An analytics dashboard spends its craft budget on the primary chart
-> (custom empty state, custom loading skeleton, careful number formatting)
-> and deliberately uses plain, systematic, unremarkable styling for the
-> 12 secondary settings pages nobody visits in their first month. This is
-> not laziness — it's the correct allocation per Decision Tree 6.2.
+→ moved to `examples.md`.
 
 ---
 
@@ -474,25 +348,4 @@ Score each 1–5. Anything below 4 needs another pass before handoff to
 
 ## 12. References
 
-- Dieter Rams, *Ten Principles for Good Design* — the restraint argument in
-  its original, strongest form.
-- Refactoring UI (Wathan & Schoger) — practical hierarchy and contrast
-  techniques; see `references/refactoring-ui.md` for condensed notes.
-- Apple Human Interface Guidelines — clarity, deference, depth as design
-  values; see `references/apple-hig.md`.
-- Material Design 3 — systematic token-driven design at scale; see
-  `references/material3.md`.
-- Nielsen Norman Group — usability and hierarchy research backing the
-  "clarity beats cleverness" principle; see `references/nng.md`.
-
----
-
-**Next skill in build order:** `65-experience-strategist` — takes the
-register and hierarchy decisions made here and turns them into a user
-journey, a category-aware experience model, and a section-job map
-(`experience-model.md`) *before* `63-design-territories` generates and
-scores at least 3 genuinely divergent visual directions capable of
-carrying that journey. That territory's output (`design-dna.md`) is
-what `02-design-tokens` then translates into the concrete, closed set
-of values (color, type, spacing, radius, shadow, motion) every later
-skill must draw from. See `CLAUDE.md` §0 for the full sequence.
+→ moved to `references.md`, with the next skill in build order.

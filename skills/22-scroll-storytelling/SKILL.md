@@ -1,9 +1,20 @@
 ---
 name: scroll-storytelling
-description: Use this skill when designing scroll-driven narrative experiences — pages where scrolling reveals a sequence, drives an animation, or tells a story (product showcases, editorial features, portfolio case studies). Requires a Scroll Storyboard, Narrative Payload per section, an Asset Sufficiency Check, and a Scroll Frame Test — all produced BEFORE implementation, not inferred after the fact — plus governs pacing and scroll-hijacking restraint. Trigger on requests like "scroll-triggered animation," "make this page tell a story as you scroll," "parallax effect," "a vast/rich/immersive experience" — even if not explicitly named. A page can pass every other check and still be beautiful but empty if this skill's storyboard was skipped.
+description: Use this skill when designing scroll-driven narrative — pages where scrolling reveals a sequence, drives an animation, or tells a story (product showcases, editorial features, portfolio case studies). Trigger on "scroll-triggered animation," "make this page tell a story as you scroll," "parallax effect," "a vast/rich/immersive experience," even if not named.
 ---
 
 # Skill 22 — Scroll Storytelling
+
+This file holds the rules, the decision trees, and §7's Story
+Architecture — the mandatory pre-implementation artifacts — plus the
+checklist and rubric. Satellites, read on their trigger:
+
+| File | Holds | Read when |
+|---|---|---|
+| `rationale.md` | §2 Philosophy, §3 Mental Models (trigger-once vs. scrubbed, narrative budget, distance ≠ time, narrative density, three meanings of whitespace) | Explaining a rule to the user, or extending this skill |
+| `best-practices.md` | §8 (progress indicator, trackpad vs. wheel testing, short pins, re-running the tests post-build) | Implementing or testing a scroll sequence |
+| `anti-patterns.md` | §9 | Reviewing a built scroll experience, or diagnosing why one feels empty |
+| `references.md` | §12 (the skills this one hands to, including `66-cinematic-scroll-experience`'s gate) | Routing to implementation, assets, review, or a continuous-camera build |
 
 **Role modeled:** Storytelling Director / Interactive Designer
 **Consulted:** for any page where scroll position drives narrative or
@@ -40,71 +51,13 @@ Architecture) is the mandatory answer to that question, produced
 
 ## 2. Philosophy
 
-**Scroll-jacking is a loan against user trust, and it's expensive.**
-Overriding native scroll behavior (locking scroll, hijacking velocity)
-removes a control the user expects to have. It can only be justified when
-the resulting experience is dramatically better than normal scrolling —
-not merely different.
-
-**A scroll story needs a real narrative arc**, the same way a landing
-page needs a real argument (`11-landing-page-design` §3). Scroll effects
-applied to content with no actual sequential story to tell are motion for
-motion's sake — the same anti-pattern `motion-principles` §8 warns
-against, just scroll-triggered instead of state-triggered.
-
-**Scroll distance is a claim, and the claim has to be paid off.**
-Allocating 8000px of scroll to a section is a promise that 8000px of
-narrative or visual change exists to fill it. A page can have
-"whitespace" that's genuinely intentional (breathing room around a
-strong statement) or "whitespace" that's actually unpaid narrative debt
-— the scroll distance was decided before the story was, and nothing
-was ever added to fill it. Section 7.6 exists to catch the difference.
-
-**Users can always bail.** No matter how good the scroll story, the
-experience must remain skippable — a way to jump past it, and normal
-scroll/keyboard/back-button behavior must keep working, or the page
-becomes hostile rather than delightful for anyone not in the mood for
-the full experience.
+→ moved to `rationale.md`. Read it when explaining a rule to the user, or extending this skill.
 
 ---
 
 ## 3. Mental Models
 
-**Trigger-Once vs. Scroll-Scrubbed.** Trigger-once reveals (content fades
-in as it enters the viewport) are low-risk, widely tolerated, and require
-almost no special justification. Scroll-scrubbed sequences (animation
-progress directly tied to scroll position, especially with pinned/locked
-sections) are high-risk, high-reward — reserve for a genuine hero
-narrative moment, not applied throughout an entire page.
-
-**The Narrative Budget.** Like the Attention Budget in
-`design-philosophy` §3, a page has a limited tolerance for scroll-driven
-spectacle before it becomes fatiguing rather than impressive. One or two
-well-executed scroll-scrubbed moments beat five mediocre ones.
-
-**Scroll Distance ≠ Time.** Users scroll at wildly different speeds.
-A scroll-scrubbed sequence paced for a slow, deliberate scroll will feel
-either rushed (fast scroller) or endless (someone testing the limits) —
-design for a distance-based progress model, and test at multiple scroll
-speeds, not just the designer's own habitual pace.
-
-**Narrative Density, Not Section Count.** A brief for "a vast/rich
-experience" is a request for more *story*, not more *sections*. Reading
-it as "add more sections" produces Hero → About → Features → Process →
-Quality → Testimonials → FAQ → CTA → Footer — a checklist, not a story.
-Reading it correctly produces one continuous sequence with a
-transformation at every interval: catch → boat → handling → cooling →
-packing → journey → arrival. Section 7.6 is the concrete test for this.
-
-**Whitespace Has Three Different Meanings, and Only Two Pass.**
-*Intentional negative space* (composed room around a strong element,
-carrying hierarchy or atmosphere) and *narrative silence* (a deliberate
-pause between beats, earning its place in the story's pacing) both
-pass. *Unresolved emptiness* — space that exists only because the
-section's scroll distance was decided before anyone worked out what
-fills it — fails, regardless of how visually clean it looks. This is
-`34-design-review`'s Visual Density Test, applied at the section level
-here.
+→ moved to `rationale.md`. Read it when explaining trigger-once vs. scrubbed, the narrative budget, narrative density, or the three meanings of whitespace (§6.3 and §7.6 apply them).
 
 ---
 
@@ -454,61 +407,13 @@ beats got compressed, cut, or watered down along the way.
 
 ## 8. Best Practices
 
-- Do §7.1's storyboard the same way a film sequence would be
-  storyboarded — on paper/in a doc, before any implementation — so
-  pacing problems surface while they're still cheap to fix.
-- Provide a visible scroll-progress indicator for long scroll-scrubbed
-  sequences so users understand they're in an extended interactive
-  section, not stuck.
-- Test on both trackpad (smooth, variable-speed) and mouse-wheel
-  (discrete, chunkier) scroll input — pacing that feels right on one can
-  feel broken on the other.
-- Keep pinned sections short in actual scroll distance — long pins feel
-  like the page is "stuck" more than they feel cinematic.
-- Run the Boredom Test (§7.5) and Scroll Frame Test (§7.7) again after
-  implementation, not just on the storyboard — beats can get lost
-  between plan and build.
+→ moved to `best-practices.md`. Read it when implementing or testing a scroll sequence.
 
 ---
 
 ## 9. Anti-patterns
 
-- **Scroll-jacking the whole page.** Every section pinned and
-  scroll-controlled, removing the user's normal sense of scroll control
-  throughout the entire experience.
-- **Scroll effects with no story.** Parallax and scroll-triggers applied
-  to a standard feature-list page with no actual sequential narrative,
-  purely because scroll effects "feel modern."
-- **Untestable pacing.** A sequence tuned only for the designer's own
-  scroll speed, breaking down (racing past or dragging) at other speeds.
-- **No escape hatch.** A scroll story that traps the user — back button
-  or normal scroll doesn't behave as expected.
-- **Narrative budget overspend.** Five different pinned, scroll-scrubbed
-  moments on one page, each individually well-crafted but collectively
-  exhausting.
-- **Skipping the storyboard.** Writing GSAP timelines directly against a
-  vague idea of "make it feel like a journey," discovering the pacing
-  problems only after the whole sequence is built and expensive to
-  rework.
-- **Beautiful but empty.** Every individual section passes its own
-  spacing/typography/motion checks, but the *distance* between
-  meaningfully different visual states is large enough that the
-  Boredom Test (§7.5) and Scroll Frame Test (§7.7) both fail — the
-  exact "beautiful section → whitespace → next text → whitespace"
-  pattern this skill exists to prevent.
-- **More sections instead of more story.** Reading "I need a vast
-  experience" as an instruction to add Hero/About/Features/Process/
-  Quality/Testimonials/FAQ/CTA/Footer instead of deepening one
-  continuous narrative (§3, §7.6).
-- **Pretending the assets exist.** Building a six-state documentary
-  sequence out of two available images by reusing/cropping them into
-  stand-ins, instead of running the Asset Sufficiency Check (§7.3) and
-  choosing deliberately.
-- **Animation compensating for weak content.** A section with no real
-  Narrative Payload (§7.2) getting a GSAP treatment expensive enough
-  that the motion itself becomes the section's only content — see
-  `33-awwwards-judge`'s Narrative Craft Test for how this gets caught
-  at review time.
+→ moved to `anti-patterns.md`. Read it when reviewing a built scroll experience, or diagnosing why one feels empty.
 
 ---
 
@@ -551,33 +456,7 @@ beats got compressed, cut, or watered down along the way.
 
 ## 12. References
 
-- `21-gsap`, `20-framer-motion` — the technical implementation layer
-  this skill's storyboard and pacing decisions drive.
-- `19-motion-principles` — the underlying "does this answer a why" test
-  applied here at the section level, and the source of the Before/
-  During/After discipline this skill applies to scroll specifically.
-- `45-art-director` — mandatory alongside this skill whenever visual
-  metaphor or imagery (not just text/layout) carries the sequence; its
-  Imagery Decision Stack is what the Asset Sufficiency Check (§7.3)
-  checks coverage against.
-- `48-asset-management` — where a genuine asset gap (§7.3) gets routed
-  once the story has been simplified, illustrated, or the missing
-  assets requested.
-- `11-landing-page-design` — the Scope Challenge this skill's Section
-  Purpose Density rule (§7.6) extends to scroll distance specifically.
-- `34-design-review` — the whole-page Visual Density Test this skill's
-  §6.3 classification feeds into at the per-section level.
-- `33-awwwards-judge` — the Narrative Craft category and Scroll Frame
-  Test this skill's §7.7 is the canonical source of.
-- `66-cinematic-scroll-experience` — the production layer for the one
-  case where scroll drives a *continuous pre-rendered camera* rather
-  than discrete reveals; it executes against this skill's storyboard
-  and never substitutes for it. Its §6.1 gate exists to send most
-  scroll narratives back here, since a transform-driven sequence tells
-  them better and costs a fraction.
-- `/aesthetic-gate`'s Storytelling Surface Check — where this skill's
-  storyboard gets re-verified against the actual shipped, rendered
-  result, not just the plan.
+→ moved to `references.md`. Read it when routing to implementation, assets, review, or a continuous-camera build (`66-cinematic-scroll-experience`).
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: iconography
-description: Use this skill whenever icons are being chosen, sized, paired with text, or used to signal state or action. Governs icon set consistency, sizing tokens, stroke weight, and the rule that icons support text rather than replace it ambiguously. Trigger on requests like "add an icon," "what icon should represent this," "icon-only button," or any UI work involving iconography — even if not explicitly named. Never mix icon sets or use an icon as the sole signal for an action a label could disambiguate.
+description: Use this skill whenever icons are being chosen, sized, paired with text, or used to signal state or action. Governs icon set consistency, sizing, stroke weight, and icons supporting text rather than replacing it ambiguously. Trigger on requests like "add an icon," "what icon should represent this," "icon-only button" — even if not explicitly named. Never mix icon sets.
 ---
 
 # Skill 07 — Iconography

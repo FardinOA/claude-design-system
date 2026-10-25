@@ -1,6 +1,6 @@
 ---
 name: copywriting
-description: Use this skill whenever UI copy, microcopy, headlines, error messages, button labels, or marketing copy are being written. Governs voice consistency, clarity-over-cleverness for UI text, and the specific rules for button labels, error messages, and empty-state copy. Trigger on requests like "write the copy for this," "what should this button say," "improve this error message," "write a headline" — even if not explicitly named.
+description: Use this skill whenever UI copy, microcopy, headlines, error messages, button labels, or marketing copy are being written. Governs voice consistency, clarity over cleverness in UI text, and rules for buttons, errors, and empty states. Trigger on requests like "write the copy for this," "what should this button say," "improve this error message," "write a headline" — even if not explicitly named.
 ---
 
 # Skill 18 — Copywriting

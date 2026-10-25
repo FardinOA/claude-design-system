@@ -1,6 +1,6 @@
 ---
 name: immersive-experience
-description: Use this skill as the primary orchestrator whenever a project might warrant cinematic marketing, scroll-driven storytelling, or a spatial/3D experience — before any of that gets built. Determines whether immersion is warranted at all, selects an explicit Immersion Level (0-5), and routes to the specific existing skills (art-director, scroll-storytelling, motion-craft, webgl-3d, …) that implement that level. Never defaults to Level 5. Trigger on requests like "make this immersive," "cinematic landing page," "Awwwards-level experience," "scroll-driven story," "interactive product showcase" — even if the user doesn't name this skill directly. Immersion that doesn't answer a comprehension, storytelling, engagement, or conversion question is decoration, not immersion — simplify instead.
+description: Use this skill as the primary orchestrator whenever a project might warrant cinematic marketing, scroll-driven storytelling, or a spatial/3D experience — before any of it is built. Decides whether immersion is warranted, selects an Immersion Level (0-5, never defaulting to 5), and routes to the skills that implement it. Trigger on requests like "make this immersive," "cinematic landing page."
 ---
 
 # Skill 57 — Immersive Experience

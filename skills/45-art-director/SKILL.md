@@ -1,6 +1,6 @@
 ---
 name: art-director
-description: Use this skill whenever a product's visual mood, photography, illustration, texture, depth treatment, or visual metaphor needs to be decided — the layer between "what tokens exist" and "what does this actually look and feel like." Trigger on requests like "what should the photography style be," "should we use illustrations or photos," "pick a visual direction," "should this feel flat or dimensional" — even if the user doesn't name this skill directly. Mandatory, not optional, whenever `22-scroll-storytelling` applies and imagery/metaphor carries the sequence — for visual storytelling, editorial sites, product journeys, brand stories, scroll experiences, immersive landing pages, and award-style sites, motion requirements alone can be technically satisfied with text-fade/image-fade and never become actual visual storytelling. A palette is not a mood — correct tokens with generic imagery is still generic.
+description: Use whenever a product's visual mood, photography, illustration, texture, depth, background, or visual metaphor must be decided. Trigger on "what should the photography style be," "illustrations or photos," "pick a visual direction," "flat or dimensional," even if unnamed. Mandatory alongside 22-scroll-storytelling when imagery or metaphor carries the sequence.
 ---
 
 # Skill 45 — Art Director
@@ -26,6 +26,22 @@ Decision Tree 6.3 and swapped-logo test), `09-component-design`,
 `22-scroll-storytelling` (its Asset Sufficiency Check §7.3 checks
 coverage against this skill's Imagery Decision Stack)
 
+## Satellite files
+
+Everything that runs on every invocation stays in this file: the
+Imagery Decision Stack, Depth & Materiality, the Background Decision
+Stack's four layers, the rules (including Imagery Sources), all three
+decision trees, the checklist and the rubric. Each moved section keeps
+its heading here with a pointer.
+
+| File | Holds | Read when |
+|---|---|---|
+| `background-recipes.md` | §3's sourced implementations for the Background Decision Stack: "a beam", "an ambient gradient blob", and a process-explainer Reveal layer, each with its `patterns/backgrounds/` file | a section's background has been decided (§6.3) to use a beam, glow blob, or texture reveal and you need a concrete recipe |
+| `rationale.md` | §2 Philosophy | a rule's intent is unclear |
+| `practice.md` | §7 Best Practices; §8 Anti-patterns | auditing shipped imagery or backgrounds against known failure shapes |
+| `examples.md` | §9 Examples (weak vs. strong visual metaphor) | you need to see the swapped-logo test applied. Not a motif to reuse (`CLAUDE.md` §8.1) |
+| `references.md` | §12 References | looking up a skill or `patterns/` file this one names |
+
 ---
 
 ## 1. Purpose
@@ -42,23 +58,7 @@ correct tokens and completely generic imagery.
 
 ## 2. Philosophy
 
-**A palette is not a mood.** The right brand colors and a disciplined
-type scale can still sit under stock photography that could belong to
-any product in the category. Mood and imagery are a separate decision
-layer, not a byproduct of getting the tokens right.
-
-**Visual metaphor should be earned, not decorative.** An illustration
-style, an icon language, or a recurring visual motif should reference
-something true about the product — not be chosen because it's
-currently trending. The same swapped-logo test `11-landing-page-design`
-applies to hero visuals applies to art direction generally: would this
-visual world make just as much sense on a competitor's product?
-
-**Imagery is a system, the same discipline as color or type.**
-Photography and illustration need a closed, consistent set of decisions
-— subject matter, style, color treatment, composition rules — not ad
-hoc per-image choices that happen to look fine individually and
-incoherent together.
+→ moved to `rationale.md` (a palette is not a mood; metaphor is earned; imagery is a system).
 
 ---
 
@@ -122,61 +122,14 @@ available.
    scroll-reactive. This is `19-motion-principles`' "why" gate applied
    to atmosphere: a moving background element still needs a reason
    (reinforcing scroll position, hinting at depth) beyond "it looks
-   alive." **A sourced, concrete implementation of "a beam"** — a
-   rotated (diagonal) grid built from a parametric, CSS-custom-
-   property-driven dashed-and-faded line, with small traveling
-   gradient-spark accents aligned to the rotation angle — is
-   documented at `patterns/backgrounds/rotated-grid-traveling-beam.md`
-   (from `39-website-case-study`'s Aceternity "Startup Landing Page
-   Template" study): the grid rotation keeps the base "structured/
-   technical" convention (this section's item 2) legible while
-   varying its execution, and the beam elements are, per that study's
-   source-level reconstruction, very likely JS-driven (a `ref`
-   imperatively updating `transform`) rather than CSS-keyframe-driven
-   — the right default whenever continuous motion shouldn't trigger a
-   React re-render every frame. Use this as the concrete recipe for
-   "a beam" on a technical/developer-facing register; it is one
-   implementation of this layer, not the only one — an ambient
-   gradient blob or a particle field remain equally valid choices for
-   other registers per Decision Tree 6.3. **A sourced, concrete
-   implementation of "an ambient gradient blob"** — 2-3 overlapping
-   SVG shapes, each with its own independently-tuned Gaussian blur
-   radius (soft/wide, medium, tight/bright), composited with an
-   *additive* blend mode (`mix-blend-mode: plus-lighter`) rather than
-   normal layering, in warm or otherwise register-appropriate adjacent
-   hues — is documented at `patterns/backgrounds/layered-additive-
-   blend-glow.md` (from `39-website-case-study`'s Aceternity
-   "Productized Agency Template" study). The additive blend is the
-   detail that makes this read as a genuine glowing light source
-   rather than a flat blurred shape — a single blurred gradient blob
-   with normal blending doesn't produce the same light-falloff effect.
-   Confirmed, alongside the beam and Reveal-layer contributions above,
-   across three independent products from the same vendor, each
-   investing in a different Background Decision Stack layer/technique
-   matched to its own register (technical grid, process-explainer
-   texture, organic glow) — real-world confirmation that these layers
-   are genuinely separable, register-driven choices, not a package
-   deal or a single "correct" technique.
+   alive." (Sourced recipes for "a beam" and "an ambient gradient blob": `background-recipes.md`.)
 4. **Reveal layer** — none, or a product screenshot/UI fragment
    surfaced at low opacity (roughly 10-20%) on hover or scroll
    position. The mechanism is credibility, not decoration: it signals
    "there's a real product behind this marketing section" without the
    full commitment of showing the whole interface upfront — which is
    why it belongs on a feature-highlight or transition moment, not
-   smeared across every section as ambient wallpaper. **A sourced,
-   concrete implementation for a process-explainer context
-   specifically** — a low-opacity, canvas-rendered pixelated texture
-   (`image-rendering: pixelated`, masked-fade at one edge) behind an
-   auto-advancing multi-step tab sequence, paired with a progress-bar
-   pacing indicator — is documented at `patterns/backgrounds/
-   pixelated-canvas-reveal.md` (from `39-website-case-study`'s
-   Aceternity "Nodus Agent Template" study). This variant substitutes
-   an abstract generated texture for literal product imagery, which
-   only works because the section's actual job is explaining a
-   *sequence*, not proving the product's literal appearance — for a
-   feature-highlight or proof moment where legitimacy itself is the
-   point, real product imagery still does more credibility work than
-   an abstract texture can (see that pattern's own False Friend entry).
+   smeared across every section as ambient wallpaper. (Sourced process-explainer recipe: `background-recipes.md`.)
 
 Which layers a product actually uses, and how much, is a register
 decision (Decision Tree 6.3) — but regardless of register, **richness
@@ -327,73 +280,19 @@ sit on design-philosophy §3's axes?
 
 ## 7. Best Practices
 
-- Build an actual mood board — 3-5 concrete reference images or
-  directions — before any real screen gets imagery applied.
-- Document the Imagery Decision Stack explicitly (subject/style/
-  treatment/composition), not just a one-word mood descriptor.
-- Periodically audit shipped imagery across the product for consistency
-  — drift happens one "just this once" image at a time, the same
-  failure mode `design-tokens` warns about for raw values.
-- When choosing between photography and illustration, weigh which one
-  can actually stay consistent at the volume this product needs (a
-  fast-growing content site may not sustain custom photography; a
-  small, controlled marketing site often can).
-- Audit background treatment section-by-section down the page, not just
-  once for the hero — the same richness-decreases-with-density check
-  (§3) applies at every scroll depth, and it's easy to let a hero
-  decision "leak" into sections that should have dropped back to plain.
-- Keep a hover-reveal product image genuinely low-opacity (roughly
-  10-20%) and check it against foreground text contrast in both light
-  and dark mode — this layer is meant to be felt more than seen.
+→ moved to `practice.md`.
 
 ---
 
 ## 8. Anti-patterns
 
-- **Generic stock photography.** Imagery that could belong to any
-  product in the category, used because it was convenient rather than
-  because it says something specific.
-- **Trend-chasing depth.** Applying glassmorphism, neumorphism, or
-  heavy 3D because it's currently common, without checking it against
-  the actual register.
-- **Decorative metaphor.** A visual motif or illustration style chosen
-  because it looks appealing, with no connection to anything true about
-  the product — fails the swapped-logo test.
-- **Inconsistent imagery system.** Some screens photographic, some
-  illustrated, some abstract, with no stated reason for the mix.
-- **Mood decided per-screen.** No mood board or documented direction —
-  each screen's imagery chosen reactively as it's built.
-- **The plain-or-gradient default.** Every product's background
-  resolved to the same two options regardless of register — the same
-  recolored-template genericism already caught for hero/nav/footer/
-  pricing/motion/buttons/cursor, here applied to the surface behind
-  everything else.
-- **The stacked background.** A grid pattern, a scroll-reactive beam,
-  and an ambient gradient all animating in the same viewport at once —
-  each individually defensible, together reading as busy rather than
-  crafted, which is exactly the "clean" failure mode to check for.
-- **Atmosphere that outlives the hero.** Rich background treatment
-  copy-pasted into a pricing table, dashboard, or FAQ section because it
-  "matches the rest of the page," competing with content the user is
-  actually trying to read or decide on.
+→ moved to `practice.md`. Read it when auditing shipped imagery or backgrounds.
 
 ---
 
 ## 9. Examples
 
-**Weak (decorative, ungrounded):**
-> We'll use friendly rounded illustrations because they feel modern and
-> approachable.
-
-**Strong (traces to something true about the product, passes the test):**
-> MicBeam's illustration style uses concentric sound-wave arcs as a
-> recurring motif — not decoration, but a literal representation of the
-> product's actual function (amplified voice radiating outward). The
-> same arc motif appears in the loading state, the connection-success
-> animation, and the empty state, reinforcing one visual idea instead of
-> three unrelated ones. Swapped-logo test: this motif would not make
-> sense on an unrelated productivity app — it's specifically earned by
-> what MicBeam does.
+→ moved to `examples.md`.
 
 ---
 
@@ -438,43 +337,7 @@ sit on design-philosophy §3's axes?
 
 ## 12. References
 
-- `01-design-philosophy` — the register this skill's mood decisions
-  trace to.
-- `63-design-territories` — selects the territory and produces
-  `design-dna.md`'s Image Direction / Surface/Material Language fields
-  this skill operationalizes; this skill does not re-run divergent
-  exploration once that selection exists.
-- `02-design-tokens` §5.5 — the elevation/shadow tokens this skill's
-  Depth & Materiality model extends into expressive territory.
-- `58-webgl-3d` — where a Depth & Materiality decision that
-  needs true 3D (real camera movement, GPU-driven particles,
-  interactive lighting) gets handed off and actually built.
-- `11-landing-page-design` Decision Tree 6.3 — the swapped-logo test
-  this skill reuses for visual metaphor generally.
-- `33-awwwards-judge` — genre-comparison discipline, relevant when
-  judging whether an imagery direction is genuinely distinctive.
-- `01-design-philosophy`'s Signal vs. Noise model — the reasoning behind
-  why background richness must decrease as content density increases.
-- `03-layout-system`'s "Every Recurring Section Is a Decision" model —
-  per-section background variation is one instance of that general
-  check.
-- `19-motion-principles` §5, `30-accessibility-specialist` —
-  reduced-motion and contrast requirements a scroll-reactive or
-  hover-reveal background layer must still satisfy.
-- `22-scroll-storytelling` §7.1, §7.3 — the Scroll Storyboard this
-  skill's Imagery Decision Stack supplies visuals for, and the Asset
-  Sufficiency Check this skill's imagery decisions are checked against.
-- `patterns/backgrounds/` — sourced, concrete implementations of this
-  skill's Background Decision Stack layers, accumulated by
-  `39-website-case-study`; `rotated-grid-traveling-beam.md` and
-  `layered-additive-blend-glow.md` document two different Motion
-  element options ("a beam" and "an ambient gradient blob"
-  respectively), `pixelated-canvas-reveal.md` documents the Reveal
-  layer for a process-explainer context (§3) — three different
-  products from the same vendor independently confirming the Stack's
-  four layers, and even multiple options within one layer, are
-  separately choosable, not a package deal or a single "correct"
-  technique.
+→ moved to `references.md`.
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: forms
-description: Use this skill whenever designing or reviewing any form — signup, checkout, settings, multi-step wizards, or any data-entry UI. Governs field grouping, validation timing, error messaging, and the rule that every field must justify its own existence. Trigger on requests like "design a form," "signup flow," "checkout form," "add form validation," or any input-collection UI — even if not explicitly named.
+description: Use this skill whenever designing or reviewing any form — signup, checkout, settings, multi-step wizards, or any data-entry UI. Governs field grouping, validation timing, error messaging, and every field justifying its existence. Trigger on requests like "design a form," "checkout form," "add form validation," or any input-collection UI — even if not explicitly named.
 ---
 
 # Skill 17 — Forms

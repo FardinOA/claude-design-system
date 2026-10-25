@@ -1,6 +1,6 @@
 ---
 name: accessibility-specialist
-description: Use this skill for every UI or front-end task, as a non-negotiable gate applied alongside — not after — layout, typography, color, components, and motion work. Governs WCAG AA compliance, keyboard navigation, ARIA usage, visible focus states, minimum touch targets, semantic HTML, non-color indicators, reduced motion, and screen reader support. Trigger on any request to build, style, or review a UI, page, component, or design system — even if the user doesn't mention accessibility explicitly, since it is a requirement of shipping, not an optional add-on. Never treat accessibility as a final pass; it is checked at every step, not bolted on at the end.
+description: Use this skill for every UI or front-end task, as a non-negotiable gate applied alongside — not after — layout, typography, color, components, and motion work. Governs WCAG AA, keyboard navigation, ARIA, focus states, touch targets, semantic HTML, and reduced motion. Trigger on any request to build, style, or review a UI, page, component, or design system — even if unmentioned.
 ---
 
 # Skill 30 — Accessibility Specialist

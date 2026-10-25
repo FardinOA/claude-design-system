@@ -1,6 +1,6 @@
 ---
 name: layout-system
-description: Use this skill after design-philosophy and design-tokens are established, whenever a page, landing page, dashboard, or section is being structured — before any component or copy placement. Governs grid structure, whitespace, asymmetry, and attention flow so pages never default to generic centered templates. Trigger on requests like "lay out this page," "structure this landing page," "build a hero section," "design a dashboard layout," or any front-end work involving arranging sections/content on a page — even if the user doesn't say "layout" explicitly. Never default to a centered, symmetric, template-shaped page; every layout must be a deliberate choice about where the eye goes.
+description: Use this skill after design-philosophy and design-tokens, whenever a page, landing page, dashboard, or section is being structured — before component or copy placement. Governs grid, whitespace, asymmetry, and attention flow. Trigger on "lay out this page," "structure this landing page," "build a hero section," "design a dashboard layout" — even if "layout" isn't said.
 ---
 
 # Skill 03 — Layout System
@@ -12,6 +12,13 @@ component placement or copy is written into a page
 **Depends on:** `01-design-philosophy`, `02-design-tokens`
 **Feeds into:** `09-component-design`, `10-dashboard-design`,
 `11-landing-page-design`, `13-responsive-design`
+
+**Satellite files** — read only on the branch named:
+
+| File | Holds | Read when |
+|---|---|---|
+| `nav-and-footer.md` | §3 Navigation Is Not Fixed, Footer Is Not Fixed; §6.6 top bar vs. sidebar | the surface has a navigation bar, sidebar, or footer, or Decision Tree 6.5 flags one |
+| `anti-patterns-and-examples.md` | §8 Anti-patterns (incl. Fake Asymmetry), §9 Examples | checking a finished layout against known failure shapes, §6.2 cites Fake Asymmetry, or a worked generic-vs-deliberate example is needed |
 
 ---
 
@@ -98,42 +105,9 @@ content is similar. This is the primary tool for communicating grouping
 without borders or dividers — see `02-design-tokens` §5.3 semantic
 spacing tokens (`stack-tight` vs `section-gap`).
 
-**Navigation Is Not Fixed.** "Logo left, links centered, one CTA button
-right, in a fixed-height horizontal bar" is not a neutral starting
-point for navigation any more than the badge-pill hero is neutral for a
-hero (`11-landing-page-design` §3) — it's one specific, extremely common
-composition. Every piece of it is a decision: does this product even
-need a persistent top bar (a single-purpose tool might not), how many
-items belong in it (fewer reads as more premium/confident, more reads
-as comprehensive/trustworthy), whether there's one CTA or a
-primary+secondary pairing, whether it's sticky or scrolls away, whether
-it's transparent over the hero or solid from the first pixel, and
-whether a horizontal bar is even the right shape at all versus a
-sidebar (`10-dashboard-design` §3) for a dense, deeply-nested app. Two
-products with different registers producing the identical nav shape —
-same item count, same CTA treatment, same position, just recolored — is
-the same failure as the recolored hero, and just as easy to default
-into without noticing, because nav gets built once early and then never
-revisited.
+**Navigation Is Not Fixed.** → moved to `nav-and-footer.md`. Read it when the surface has a navigation bar, sidebar, or footer, or Decision Tree 6.5 flags one.
 
-**Footer Is Not Fixed.** The same failure, one section further down and
-even easier to miss: logo + one-line tagline on the left, three or four
-label-and-links columns (Product/Company/Resources/Legal), a divider,
-then a copyright line and a stray tagline in the bottom bar. This is the
-single most common footer shape regardless of what the product actually
-is, because a footer is built last, treated as pure utility, and gets
-essentially zero design attention by default — which means it's the
-section most likely to silently revert to generic chrome the moment a
-distinctive hero and nav are done. That's a real inconsistency, not a
-neutral choice: a page that commits to a specific visual identity in the
-hero and then ends on boilerplate reads as the identity being a
-costume, not a character. Column count, whether the footer needs a
-comprehensive sitemap at all (a five-page marketing site doesn't need
-four columns of links), and — the part that's easiest to skip — whether
-the footer's *visual language* (shape, texture, iconography, motion)
-still looks like this specific product or has quietly reset to generic
-SaaS chrome, are each a decision. See `11-landing-page-design` §3 for
-the concrete footer table.
+**Footer Is Not Fixed.** → moved to `nav-and-footer.md`. Read it when the surface has a navigation bar, sidebar, or footer, or Decision Tree 6.5 flags one.
 
 **Every Recurring Section Is a Decision, Not Just These Three.** Hero,
 nav, and footer are the three most commonly recolored-instead-of-
@@ -312,26 +286,7 @@ language still reads as this product or has reverted to generic chrome.
 
 ### 6.6 "Top navigation bar, sidebar, or something else?"
 
-```
-How many top-level sections does this product have, and how deep does
-navigation nest?
-├─ Few top-level sections (marketing site, single-purpose tool, a
-│  handful of app views) → A horizontal top bar fits, but still make
-│  every choice inside it deliberate: item count, CTA pairing, sticky
-│  behavior (see Navigation Is Not Fixed above) — don't stop deciding
-│  just because the bar shape itself is right.
-├─ Many sections, or nesting beyond one level (most dashboards,
-│  admin tools, anything with sub-navigation) → A sidebar almost
-│  always serves information density and wayfinding better than
-│  cramming a deep hierarchy into a horizontal bar — see
-│  `10-dashboard-design` §3.
-└─ Effectively one core task, low-frequency use (a focused conversion
-   flow, a single-page tool) → Consider whether persistent navigation
-   chrome is needed at all. Chrome that exists "because sites have
-   navigation" competes with the actual task for attention
-   (`design-philosophy` §3, Attention Budget) — the strongest choice is
-   sometimes no persistent nav bar.
-```
+→ moved to `nav-and-footer.md`. Read it when the surface has a navigation bar, sidebar, or footer, or Decision Tree 6.5 flags one.
 
 ---
 
@@ -362,51 +317,13 @@ navigation nest?
 
 ## 8. Anti-patterns
 
-- **The default template shape.** Centered hero → 3-up feature grid →
-  centered testimonial carousel → centered pricing table → centered FAQ →
-  footer. Every section symmetric, every section the same whitespace,
-  regardless of what the content needs. This is the single most common
-  failure mode this skill exists to prevent.
-- **Uniform section spacing.** Every section separated by the exact same
-  gap regardless of importance — flattens the argument, nothing reads as
-  more or less significant.
-- **Grid abandonment.** Elements placed "wherever looks good" with no
-  underlying alignment system — reads as sloppy even if individual
-  elements are well-designed.
-- **Fake asymmetry.** Nudging something 8px off-center without an actual
-  weight-balancing decision behind it — cosmetic, not structural.
-- **Density mismatch.** A dashboard with landing-page-level whitespace
-  (wastes screen real estate expert users need) or a landing page with
-  dashboard-level density (overwhelms first-time visitors).
-- **Layout before content.** Building the section grid and then trying to
-  force content into it, instead of letting the content's actual argument
-  order determine the structure.
+→ moved to `anti-patterns-and-examples.md`. Read it when checking a finished layout against known failure shapes, or when §6.2 cites Fake Asymmetry.
 
 ---
 
 ## 9. Examples
 
-**Generic layout (template default):**
-> Centered headline. Centered subhead. Centered CTA. Below: 3-column grid
-> of equally-sized, equally-spaced feature cards, each with a centered
-> icon, centered title, centered body text. No element has more weight
-> than any other. The page has no opinion about what matters most.
-
-**Deliberate layout (same content, layout system applied):**
-> Headline occupies the left ⅗ of the hero, left-aligned, at
-> `text-6xl` — the single heaviest element on the page (Decision Tree
-> 6.2: register is confident/direct, asymmetric chosen). CTA sits directly
-> under it in high-contrast brand color, isolated by extra whitespace
-> (`spacing-8` above, nothing competing beside it) to raise its visual
-> weight beyond its size (Mental Model: Visual Weight). Supporting product
-> visual placed in the right ⅖, larger in raw area than the headline block
-> but lower contrast/more detail-dense, so it reads as *supporting*
-> rather than *competing* (Mental Model: Asymmetric Balance). Feature
-% section below breaks from a 3-equal-column grid: the single most
-> differentiating feature gets a full-width row with more whitespace
-> (`spacing-24` above/below) and a supporting screenshot; the other two
-> features share a tighter 2-column row beneath (Decision Tree 6.1 —
-> section weight matches argument importance, not template convention).
+→ moved to `anti-patterns-and-examples.md`. Read it when a worked generic-vs-deliberate layout example is needed.
 
 ---
 

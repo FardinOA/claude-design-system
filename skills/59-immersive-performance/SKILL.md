@@ -1,6 +1,6 @@
 ---
 name: immersive-performance
-description: Use this skill whenever an experience built via 57-immersive-experience or 58-webgl-3d needs its performance requirements defined and enforced — not as a post-launch audit, but before and during implementation. Extends 29-performance-engineer/38-performance-audit's measure-don't-assume discipline to animation frame rate, WebGL frame budget, mobile-specific constraints, and device-adaptive quality scaling. Trigger whenever Level 2+ immersive work (per 57-immersive-experience) is being built, especially anything WebGL/3D or scroll-driven. Visual ambition never gets to destroy usability — this skill is where that trade gets enforced with numbers, not vibes.
+description: Use this skill whenever an experience built via 57-immersive-experience or 58-webgl-3d needs its performance requirements defined and enforced — before and during implementation, not as a post-launch audit. Covers frame rate, WebGL frame budget, mobile constraints, and device-adaptive quality. Trigger whenever Level 2+ immersive work is being built, especially WebGL/3D or scroll-driven.
 ---
 
 # Skill 59 — Immersive Performance

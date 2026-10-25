@@ -1,6 +1,6 @@
 ---
 name: performance-engineer
-description: Use this skill whenever writing, reviewing, or optimizing frontend code where runtime cost matters — rendering behavior, JavaScript shipped to the browser, data/loading strategy, animation, assets, or caching. Enforces that performance is treated as part of the product, not an afterthought — every feature must justify its runtime cost. Trigger on requests like "make this faster," "why is this janky," "optimize this component," "reduce bundle size," "set up loading/caching," or any frontend work touching rendering, animation, images, fonts, or Core Web Vitals — even if the user doesn't ask for optimization explicitly.
+description: Use this skill whenever writing, reviewing, or optimizing frontend code where runtime cost matters — rendering, shipped JavaScript, data loading, animation, assets, or caching. Every feature must justify its runtime cost. Trigger on requests like "make this faster," "why is this janky," "reduce bundle size," or any frontend work touching Core Web Vitals — even if optimization isn't requested.
 ---
 
 # Skill 29 — Performance Engineer

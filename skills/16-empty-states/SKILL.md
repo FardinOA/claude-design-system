@@ -1,6 +1,6 @@
 ---
 name: empty-states
-description: Use this skill whenever designing what a user sees when there's no data, no results, or nothing yet — first-use empty states, zero-results search, cleared inboxes, error-adjacent empty states. Governs treating empty states as real design surfaces (not blank boxes or afterthought spinners) with a clear next action. Trigger on requests like "design the empty state," "what happens when there's no data," "zero results screen" — even if not explicitly named.
+description: Use this skill whenever designing what a user sees when there's no data, no results, or nothing yet — first-use, zero-results search, cleared inboxes, error-adjacent empty states — as real design surfaces with a clear next action. Trigger on requests like "design the empty state," "what happens when there's no data," "zero results screen" — even if not explicitly named.
 ---
 
 # Skill 16 — Empty States

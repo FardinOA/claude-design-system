@@ -1,6 +1,6 @@
 ---
 name: product-psychology
-description: Use this skill whenever designing anything meant to persuade, build trust, or manage mental effort — pricing, onboarding, checkout, or any conversion-relevant flow. Covers cognitive load (decision fatigue, recognition vs. recall, visual noise) and conversion psychology (trust, real vs. fabricated urgency, objections) as one lens, always with a stated mechanism — never "this builds trust" left unexplained. Trigger on requests like "why isn't this converting," "reduce cognitive load," "build more trust here," "add urgency" — even if the user doesn't name this skill directly. Fabricated urgency is a rule violation here, not a growth tactic.
+description: Use this skill whenever designing anything meant to persuade, build trust, or manage mental effort — pricing, onboarding, checkout, or any conversion flow. Covers cognitive load and conversion psychology, always with a stated mechanism. Trigger on requests like "why isn't this converting," "reduce cognitive load," "add urgency." Fabricated urgency is a rule violation, not a growth tactic.
 ---
 
 # Skill 44 — Product Psychology

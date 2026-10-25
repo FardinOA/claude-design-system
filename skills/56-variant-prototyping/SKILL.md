@@ -1,6 +1,6 @@
 ---
 name: variant-prototyping
-description: Build multiple genuinely different versions of a described UI piece, rendered behind a visual picker so the user can flip through them live and promote the one that feels right. Explicit-invocation only (see §1) — a divergence tool for when the right answer should be judged live, not debated in the abstract. Does not review existing UI (no `review-animations` skill exists in this plugin yet), plan fixes for it (`/improve-animations`), or choose dependencies (`55-frontend-library-picks`). Three tints of the same idea waste the picker — every variant must be a direction defensible on its own, and every variant must meet the full production craft bar, not a rough sketch of it.
+description: Build multiple genuinely different versions of a described UI piece behind a live visual picker so the user can flip through them and promote one. Explicit-invocation only (see §1). Does not review existing UI, plan fixes for it (`/improve-animations`), or choose dependencies (`55-frontend-library-picks`). Every variant is a defensible direction at full production craft, not a tint of another.
 disable-model-invocation: true
 ---
 

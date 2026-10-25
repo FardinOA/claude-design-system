@@ -1,6 +1,6 @@
 ---
 name: design-review
-description: Use this skill as the last step before considering any UI, page, component, or design system finished — after design-philosophy, design-tokens, layout, typography, color, components, motion, and accessibility have all been applied. Runs a mandatory scored review across ten categories and requires revision until every score clears a 9/10 bar. Trigger on requests like "review this design," "is this done," "polish this," "finalize this page," or automatically at the end of any substantive design/UI task — even if the user doesn't ask for a review explicitly, since nothing in this system is considered complete without it. Never treat review as optional or as a one-time pass; if any score is below 9, fix it and review again.
+description: Use this skill as the last step before considering any UI, page, component, or design system finished — after the foundation, component, motion, and accessibility skills have run. Runs a scored ten-category review and revises until every score clears 9/10. Trigger on requests like "review this design," "is this done," "polish this," or automatically at the end of any substantive design/UI task.
 ---
 
 # Skill 34 — Design Review

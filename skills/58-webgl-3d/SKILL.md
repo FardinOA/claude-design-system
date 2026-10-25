@@ -1,6 +1,6 @@
 ---
 name: webgl-3d
-description: Use this skill only when an experience genuinely needs real 3D space — a camera moving through a scene, GPU-driven particle counts, or interactive lighting/material response — not for "make this feel more premium." Governs Three.js/React Three Fiber scene anatomy (camera, lighting, materials, post-processing), a GPU performance budget stated before building, and a mandatory graceful-degradation path for reduced-motion, WebGL-unavailable, and context-loss cases. Trigger on requests like "add a 3D hero," "build a WebGL scene," "make this immersive with particles/shaders," "camera-driven product showcase" — but first check `45-art-director`'s Depth & Materiality and this skill's own Medium Ladder (§3) for whether CSS/SVG/Canvas2D already delivers the effect without the engineering and performance cost of WebGL.
+description: Use this skill only when an experience genuinely needs real 3D space — a camera moving through a scene, GPU particles, or interactive lighting — not for "make this feel more premium." Covers Three.js/R3F scenes, GPU budget, and graceful degradation. Trigger on requests like "add a 3D hero," "build a WebGL scene" — but first check its Medium Ladder (§3); CSS/SVG/Canvas2D may suffice.
 ---
 
 # Skill 58 — WebGL / 3D

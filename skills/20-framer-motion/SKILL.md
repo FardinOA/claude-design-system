@@ -1,6 +1,6 @@
 ---
 name: framer-motion
-description: Use this skill when implementing animations in React using Framer Motion (motion/react). Governs variants-over-inline-props, layout animation usage, AnimatePresence for exit animations, and performance-conscious animated-property choices. Trigger whenever Framer Motion, motion.div, or React animation implementation is involved — even if the library isn't named explicitly, if the stack is React and animation is requested.
+description: Use this skill when implementing animations in React using Framer Motion (motion/react). Governs variants over inline props, layout animation, AnimatePresence for exits, and performant animated properties. Trigger whenever Framer Motion, motion.div, or React animation implementation is involved — even if the library isn't named, when the stack is React and animation is requested.
 ---
 
 # Skill 20 — Framer Motion

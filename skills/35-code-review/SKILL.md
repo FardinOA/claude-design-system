@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Use this skill as the mandatory final gate on any non-trivial code change before considering it done. Synthesizes staff-frontend-engineer, react-architect, typescript-expert, tailwind-expert, performance-engineer, accessibility-specialist, and security-review into a single scored review pass. Trigger on requests like "review this code," "is this PR ready," "check this implementation" — or automatically at the end of any substantive code-writing task.
+description: Use this skill as the mandatory final gate on any non-trivial code change before considering it done. Synthesizes the engineering, performance, accessibility, and security skills into one scored review pass. Trigger on requests like "review this code," "is this PR ready," "check this implementation" — or automatically at the end of any substantive code-writing task.
 ---
 
 # Skill 35 — Code Review

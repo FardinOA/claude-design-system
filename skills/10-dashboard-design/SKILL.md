@@ -1,6 +1,6 @@
 ---
 name: dashboard-design
-description: Use this skill when designing dashboards, admin panels, analytics views, or any information-dense internal tool where expert users return frequently. Governs data density, scanability, progressive disclosure, and default view selection so dashboards optimize for speed of repeated use over first-impression polish. Trigger on requests like "design a dashboard," "build an admin panel," "analytics view," "internal tool UI" — even if not explicitly named.
+description: Use this skill when designing dashboards, admin panels, analytics views, or any information-dense internal tool where expert users return often. Governs density, scanability, progressive disclosure, and default views — speed of repeated use over first-impression polish. Trigger on requests like "design a dashboard," "build an admin panel," "analytics view," "internal tool UI."
 ---
 
 # Skill 10 — Dashboard Design

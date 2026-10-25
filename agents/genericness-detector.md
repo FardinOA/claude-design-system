@@ -139,7 +139,8 @@ Otherwise                                         → PASS, with the
   clean cluster score alone is not evidence of anything.
 ```
 
-For a REJECT, run `64` §6.2: structural (return to
+For a REJECT, run `64` §6.2 (in
+`skills/64-ai-aesthetic-detector/reimagine-tree.md`): structural (return to
 `63-design-territories`) or a single surface value inconsistent with
 an already-distinct structure (a `02-design-tokens` §7.1 leak). A
 REJECT carried only by Cluster 8 is local — remove the members that
