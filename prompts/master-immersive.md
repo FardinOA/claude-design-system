@@ -64,6 +64,16 @@ Level 5" rule exist to prevent.
 > decision. Write `experience-model.md` before touching a single visual
 > direction.
 >
+> The story carries the page, not decoration. For every row of the
+> section-job map, write one sentence: *after this section, the visitor
+> knows ___ that they did not know before.* The blank names a fact
+> about this product, not a feeling. "It looks impressive," "the brand
+> feels high-end," or a blank that would fit any product in the
+> category means the section is decoration with a job label. Rewrite
+> its job (§5), merge it, or cut it. This test runs before Step 2, so
+> visual treatment never gets to stand in for a section with nothing
+> to say.
+>
 > **Step 2 — Design DNA & Tokens.** Generate and score at least 3
 > genuinely divergent visual territories (`63-design-territories`,
 > `templates/design-territories-template.md`) capable of carrying the
@@ -88,6 +98,11 @@ Level 5" rule exist to prevent.
 > [QUALITY GATES & SELF-AUDIT]
 > Before presenting final code or layout structure:
 >
+> - Re-run Step 1's "after this section, the visitor knows ___" test
+>   against the built page, section by section. The rendered page is
+>   checked, not the plan. A section whose blank is now filled only by
+>   motion, imagery, or polish is a journey-level REJECT and returns to
+>   Step 1 (`65-experience-strategist` §9), not a copy tweak.
 > - Run `64-ai-aesthetic-detector` against the result. Zero generic-AI
 >   pattern combinations should remain; any REJECT returns to Step 1 or
 >   Step 2 depending on whether the finding is journey-level or
