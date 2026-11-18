@@ -812,3 +812,52 @@ project's if this product's evidence genuinely points there. Injecting
 variance to clear a check is the same failure as copying an example to
 satisfy a rule — in both cases the decision was made by something other
 than the product.
+
+### Process convergence: why the ledger, and why only open matches
+
+`tests/logs/09-repetition-log-2026-10-26.md` is the first rerun in which
+every earlier mechanism held. The warm-paper shape was gone from all five
+runs, every run sourced its facts, declared an attractor, and scored
+itself honestly, and no skill example value recurred. Four of the five
+runs still landed on one surface: a cool near-white canvas at L ≈ 97, an
+ink button with no brand hue, and the same display face.
+
+None of the three existing sources explains that. It was not the model's
+default, because each run scored 2–4/7 against its own declaration. It
+was not an example, because no skill names those values. It was not
+retrieval, because no run retrieved inspiration. It was the procedure.
+Given the same brief, the same skills build the same evidence, and
+wherever that evidence is silent the same steps choose the same way. A
+run sees only its own context, so the default is invisible to it.
+
+The ledger makes it visible by giving each run the others. Two design
+choices follow from §8.3:
+
+- **Only open matches count.** The passport→ARC narrative repeated in
+  five of five runs, and it was the right answer, because every run found
+  the same real Korean prepaid-line rule. A ledger that counted it would
+  push the next run off a true answer. The forced/open tag separates the
+  two cases, and the blind detector re-checks every forced tag against
+  its Evidence Binding row instead of trusting it.
+- **Evidence first, tie-break second, never invention.** The durable fix
+  for an open dimension is product evidence, so each one names what would
+  decide it and that becomes a question for the user. A run that cannot
+  ask re-decides among territories it already generated and scored, and
+  the ledger value does not win the tie. Neither path creates a value in
+  order to differ.
+
+The same log shows a narrower case of the same failure. The font catalog
+filtered for "Bengali" leaves 10 families, and adding "has a width axis"
+leaves 3, two of them Noto text faces. No product document asked for a
+width axis. The filter chose the face, and `font-query.sh` exists to say
+which term did. Any lookup that narrows to almost one answer has this
+property, so the rule is general (CLAUDE.md §8.4). The script covers the
+one catalog that is measured to have done it.
+
+What this does not fix. One benchmark brief repeats; real projects
+mostly do not, so the brief-key match covers re-runs and the
+product-slug match covers repeat projects, while the category match is
+best-effort word overlap. The ledger also does not stop a batch of runs
+started in parallel from converging together, because none of them has
+recorded anything yet when the others query. It narrows the gap across
+time. More product evidence is still the only thing that closes it.

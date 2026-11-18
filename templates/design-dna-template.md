@@ -137,6 +137,73 @@ effects:
 |---|---|---|
 | | | |
 
+## Surface Fingerprint
+
+<!--
+The SELECTED territory on the Attractor Declaration's seven dimensions,
+as concrete values (an OKLCH/hex band, the actual families, the actual
+composition), each tagged:
+
+  | forced: <Evidence Binding row>   that row RULES OUT the plausible
+                                     alternatives on this dimension
+                                     (CLAUDE.md §8.2, question 3)
+  | open                             nothing did; the value was chosen
+                                     inside a space evidence left open
+
+"open" is an honest answer, not a failure. Most briefs force the
+narrative and leave the canvas, accent and type open.
+
+The Attractor Declaration above names the MODEL's default. This block is
+compared against the FRAMEWORK's: what this pipeline already produced
+for the same brief, product or category. Four clean runs of one brief
+matched each other on canvas, button and display face while each scored
+2-4/7 against its own declaration
+(tests/logs/09-repetition-log-2026-10-26.md). The PostToolUse hook
+records this block to the Output Ledger on every write. Run
+
+  validators/output-ledger.sh query --dna design-dna.md
+
+and state the match against the prior entries, counting only OPEN
+matching dimensions: "Framework match: N/7 (open: M)", or "Framework
+match: no prior entries". At open >= 3, resolve it per
+63-design-territories §5.5 step 5. specificity-scan.sh reports a
+missing tag, a missing match line, open >= 3, and an open dimension
+with no Evidence Gaps row.
+
+Set status to "approved" only when the user has signed off this
+surface. An approved entry is that product's accepted brand, and later
+runs on the same product treat it as brand evidence, not as an
+attractor.
+-->
+
+```text
+canvas:          <value> | forced: <row>   /   <value> | open
+accent:
+type category:
+hero shape:
+dominant motif:
+section rhythm:
+effects:
+status:          draft
+```
+
+**Framework match:** _/7 (open: _)
+
+| Matching dimension | Prior entry | forced / open | If forced: what the row rules out |
+|---|---|---|---|
+| | | | |
+
+### Evidence Gaps
+
+<!-- One row per OPEN dimension. Thin product documents leave surface
+choices to defaults. This table is the question that makes them
+thicker: put it to the user (CLAUDE.md §1.2). A dimension the answer
+decides becomes "forced", with a new Evidence Binding row. -->
+
+| Open dimension | What product evidence would decide it | Asked of |
+|---|---|---|
+| | <!-- e.g. existing brand colors; real photography of the service; how the audience currently reads this information; a hard constraint --> | |
+
 ## Design Thesis
 
 <!-- What is the central visual idea, in one paragraph? Should read as a
@@ -183,7 +250,13 @@ left as an unspecified visual choice. -->
 ## Typography Philosophy
 
 <!-- WHY typography behaves this way — pairing logic, scale logic, voice,
-and what it would mean to violate it. -->
+and what it would mean to violate it.
+
+Record each face per 04-typography §5A.5, including the catalog query
+and its result count: "Catalog query: <terms> → N candidates". At N <= 3,
+add "Deciding term: <term> — <Evidence Binding row>" on the same line
+(validators/font-query.sh names the term). A filter that leaves almost
+one answer made the decision (CLAUDE.md §8.4). -->
 
 ## Composition Philosophy
 

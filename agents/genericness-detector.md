@@ -1,6 +1,6 @@
 ---
 name: genericness-detector
-description: Blind, read-only run of 64-ai-aesthetic-detector against a selected territory (before build) or a shipped surface (/aesthetic-gate §6). Never run by the author on its own work in the same context — tests/logs/09-repetition-log-2026-09-05-regression.md records five identical designs each self-scoring 0/N on every cluster and passing. Compares the design against the declared attractor and runs the Swappable Design Test before any cluster is counted; a clean cluster score never produces PASS on its own. Dispatched by /aesthetic-gate and at territory selection; also callable standalone.
+description: Blind, read-only run of 64-ai-aesthetic-detector against a selected territory (before build) or a shipped surface (/aesthetic-gate §6). Never run by the author on its own work in the same context — tests/logs/09-repetition-log-2026-09-05-regression.md records five identical designs each self-scoring 0/N on every cluster and passing. Compares the design against the declared attractor and against the framework's own prior output (the Output Ledger), and runs the Swappable Design Test before any cluster is counted; a clean cluster score never produces PASS on its own. Dispatched by /aesthetic-gate and at territory selection; also callable standalone.
 tools: Read, Grep, Glob, Bash
 ---
 
@@ -97,6 +97,39 @@ permits several executions, met by the attractor's execution, is the
 attractor operating inside the space the evidence left open — not
 evidence convergence.
 
+### 2.1 Framework attractor: the Output Ledger
+
+Both attractors above are the *model's* default. The measured
+convergence that survived them is the *framework's*: four clean runs
+of one brief each scored 2–4/7 against their own declaration and
+matched each other on canvas, button and display face
+(`tests/logs/09-repetition-log-2026-10-26.md`). You can see the other
+runs; the author could not. Run, read-only:
+
+```sh
+validators/output-ledger.sh query --dna <path>/design-dna.md
+```
+
+It excludes this project's own entry. For each prior **draft** entry,
+score the surface dimension by dimension:
+
+| Dimension | Prior entry value | Surface | Match? | DNA tag | Tag holds? |
+|---|---|---|---|---|---|
+
+- **Match** means the same band (lightness/temperature/chroma band, hue
+  family, the same families or category, the same composition). A value
+  moved inside its band is a match.
+- **Tag holds?** Open the Evidence Binding row the DNA cites for a
+  `forced` dimension. Does it rule the alternatives out (`CLAUDE.md`
+  §8.2 Q3), or only permit this value? If it only permits it, the
+  dimension is **open** whatever the tag says.
+- Report `open M/7` against the worst-matching entry. Forced matches
+  that hold are evidence convergence: list them and leave them alone.
+  Category-only matches are reported, not counted. Approved entries for
+  the same product are brand evidence, not attractors.
+- "No prior entries" is NOT VERIFIED for this check, not a pass. If
+  the script is not available, record that and say so.
+
 ## 3. Swappable Design Test (`34-design-review` §3)
 
 Stage 1, same category: strip logo, name, copy, imagery, brand colors.
@@ -131,6 +164,7 @@ it is NOT VERIFIED.
 
 ```text
 Attractor match ≥ 4/7 (either attractor)        → REJECT
+Framework match (§2.1) open ≥ 3/7, any entry    → REJECT
 Swappable Test stage 2 survives all five         → REJECT
 Cluster: 4+ counted in one, or 2-3 across 2+     → REJECT
 §5: 3+ "no" on Q1-7, or "yes" on Q8              → REJECT
@@ -145,7 +179,10 @@ For a REJECT, run `64` §6.2 (in
 an already-distinct structure (a `02-design-tokens` §7.1 leak). A
 REJECT carried only by Cluster 8 is local — remove the members that
 failed the strip test. Never recommend a hue, radius, or font change
-as the fix for a structural finding.
+as the fix for a structural finding. A framework-match REJECT routes to
+`63-design-territories` §5.5 step 5. List each open matching dimension
+with the product evidence that would decide it, since that list is the
+question for the user. Do not propose an alternative value.
 
 ## Required output
 
@@ -153,7 +190,9 @@ First line: `Scope: territory-stage` or `Scope: shipped surface`.
 
 Then, in order: `## Observation Capability` · `## Cold Attractor` ·
 `## Attractor Match` (table, N/7 twice, §8.2 answers per matching
-dimension) · `## Swappable Design Test` (stage 1 answer, five named
+dimension) · `## Framework Match` (ledger entries used, the §2.1
+table for the worst-matching entry, `open M/7`, every forced tag that
+did not hold) · `## Swappable Design Test` (stage 1 answer, five named
 substitutes, survivors) · `## Cluster Scores` (eight rows) ·
 `## Diversity Questions` (eight rows, comparison named) ·
 `## Verdict` (PASS / REJECT, which rule fired, §6.2 branch if REJECT)

@@ -332,6 +332,125 @@ case "$TARGET" in
         add ""
       fi
     fi
+
+    # --- Check 6: Surface Fingerprint and framework match (§5.5 step 5)
+    # The Attractor Declaration names the MODEL's default. The framework
+    # has a default of its own: four clean runs of one brief matched
+    # each other on canvas, button and type while each scored 2-4/7
+    # against its own declaration (tests/logs/09-repetition-log-
+    # 2026-10-26.md). output-ledger.sh records each run's fingerprint;
+    # here we check the fingerprint is tagged, the framework match is
+    # stated, open matches stay under 3, and every open dimension names
+    # the evidence that would decide it.
+    if ! grep -qiE '^\s*##\s*Surface Fingerprint' "$TARGET"; then
+      findings=$((findings + 1))
+      add "## No Surface Fingerprint (63-design-territories §5.5 step 5)"
+      add "  Record the selected territory on the Attractor Declaration's"
+      add "  seven dimensions, each tagged '| forced: <Evidence Binding"
+      add "  row>' or '| open'. Then run"
+      add "    validators/output-ledger.sh query --dna design-dna.md"
+      add "  and state 'Framework match: N/7 (open: M)'. Without it, the"
+      add "  next run on this brief cannot see this one, and this one"
+      add "  cannot see the last."
+      add ""
+    else
+      fpb=$(awk '/^##[[:space:]]*[Ss]urface [Ff]ingerprint/{f=1;next} /^##[[:space:]]/{if(f)exit} f' "$TARGET")
+      untagged=""; opencount=0; seen=0
+      for dim in "canvas" "accent" "type category" "hero shape" "dominant motif" "section rhythm" "effects"; do
+        line=$(grep -iE "^[[:space:]]*\`?${dim}:" <<<"$fpb" | head -1)
+        [[ -z "$line" ]] && { untagged+="    $dim — missing"$'\n'; continue; }
+        seen=$((seen + 1))
+        if grep -qiE '\|[[:space:]]*open\b' <<<"$line"; then
+          opencount=$((opencount + 1))
+        elif ! grep -qiE '\|[[:space:]]*forced:[[:space:]]*[^[:space:]]' <<<"$line"; then
+          untagged+="    $dim — no '| forced: <row>' or '| open' tag"$'\n'
+        fi
+      done
+      if [[ -n "$untagged" ]]; then
+        n=$(grep -c . <<<"$untagged")
+        findings=$((findings + n))
+        add "## Surface Fingerprint incomplete — $n dimension(s)"
+        add ""
+        add "$untagged"
+        add "  'forced' means an Evidence Binding row RULES OUT the"
+        add "  alternatives on this dimension (CLAUDE.md §8.2 Q3). If it only"
+        add "  permits this value, the dimension is 'open', and saying so is"
+        add "  the honest answer, not a failure."
+        add ""
+      fi
+
+      fm=$(grep -iE 'framework match' <<<"$fpb" | head -1)
+      if [[ -z "$fm" ]]; then
+        findings=$((findings + 1))
+        add "## No framework match stated (§5.5 step 5)"
+        add "  Run validators/output-ledger.sh query --dna design-dna.md and"
+        add "  state 'Framework match: N/7 (open: M)', or 'Framework match:"
+        add "  no prior entries' when the query returned none."
+        add ""
+      elif ! grep -qiE 'no prior entr' <<<"$fm"; then
+        om=$(grep -oiE 'open[^0-9]{0,4}[0-9]+' <<<"$fm" | grep -oE '[0-9]+' | head -1)
+        if [[ -z "$om" ]]; then
+          findings=$((findings + 1))
+          add "## Framework match has no open count (§5.5 step 5)"
+          add "  State it as 'Framework match: N/7 (open: M)'. Only open"
+          add "  matches count; a forced match is evidence convergence."
+          add ""
+        elif (( om >= 3 )); then
+          findings=$((findings + 1))
+          add "## $om open dimensions match what the framework already produced for this brief (§5.5 step 5)"
+          add "  This surface repeats a prior run on $om dimensions that no"
+          add "  evidence chose. It is the framework's default, not this"
+          add "  product's answer. Resolve it, in this order:"
+          add "    1. Product evidence. Each open dimension's Evidence Gaps row"
+          add "       names what would decide it (a brand asset, photography,"
+          add "       audience research, a hard constraint). Ask for it. A"
+          add "       dimension it decides becomes 'forced'."
+          add "    2. If nothing can be obtained, decide the dimension on the"
+          add "       §6.3 table among territories already generated. The"
+          add "       ledger value does not win a tie."
+          add "  Never invent a new value to differ, and never move a value"
+          add "  inside its band (L 97 -> L 95 is the same canvas)."
+          add ""
+        fi
+      fi
+
+      if (( opencount > 0 )); then
+        gaps=$(awk '/^###[[:space:]]*[Ee]vidence [Gg]aps/{f=1;next} /^##/{if(f)exit} f' <<<"$fpb" \
+          | grep -E '^\|' | grep -vE '^\|[[:space:]]*-|^\|[[:space:]]*Open dimension' \
+          | grep -vE '^\|[[:space:]]*\|' | grep -c .) || gaps=0
+        if (( gaps < opencount )); then
+          findings=$((findings + 1))
+          add "## Evidence Gaps: $opencount open dimension(s), $gaps row(s)"
+          add "  Every open dimension names the product evidence that would"
+          add "  decide it and who could supply it. That table is the"
+          add "  question to put to the user. Thin product documents leave"
+          add "  surface choices to defaults; this is where they get thicker."
+          add ""
+        fi
+      fi
+    fi
+
+    # --- Check 7: a catalog lookup that left almost one answer (§8.4) --
+    # 4 of 5 runs chose one display face because "Bengali + width axis"
+    # leaves 3 families, two of them Noto text faces. The filter decided.
+    # A recorded query of <= 3 candidates needs the term that narrowed
+    # it named, with its own evidence (04-typography §5A.2).
+    while IFS= read -r q; do
+      [[ -z "$q" ]] && continue
+      nq=$(grep -oE '(→|->)[[:space:]]*[0-9]+' <<<"$q" | grep -oE '[0-9]+' | head -1)
+      [[ -z "$nq" ]] && continue
+      (( nq <= 3 )) || continue
+      grep -qiE 'deciding term' <<<"$q" && continue
+      findings=$((findings + 1))
+      add "## Catalog query left $nq candidate(s) with no deciding term (CLAUDE.md §8.4)"
+      add "    ${q#"${q%%[![:space:]]*}"}"
+      add "  When a filter leaves almost one answer, the filter made the"
+      add "  decision. Run validators/font-query.sh with that query: it"
+      add "  names the term that excluded the rest. Record 'Deciding term:"
+      add "  <term> — <Evidence Binding row>' on the same line, or drop the"
+      add "  term and query again."
+      add ""
+    done < <(grep -iE 'catalog query:' "$TARGET")
     ;;
 esac
 
@@ -346,7 +465,9 @@ esac
   echo "produced at the same moment as the decision (§5.2); citations into"
   echo "a section whose facts are [assumed] or untagged (CLAUDE.md §2); and"
   echo "a selected territory matching the Attractor Declaration without"
-  echo "evidence that rules the alternatives out (§5.5)."
+  echo "evidence that rules the alternatives out (§5.5); a surface that"
+  echo "repeats the framework's own prior output on 3+ open dimensions;"
+  echo "and a catalog query that left almost one answer (CLAUDE.md §8.4)."
   echo "It cannot verify that a resolving citation SAYS what the row"
   echo "claims it says; that remains 63-design-territories §6.3's job and"
   echo "the judges'. Writing a more convincing sentence does not clear"

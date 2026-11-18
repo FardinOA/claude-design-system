@@ -315,12 +315,15 @@ to a concrete comparison, not a gut check:
    declaration exists, write a cold one now from the brief alone —
    before looking further at the surface — and score against that;
    its absence is a §5.5 finding in its own right.
+10. **Does it match what this framework already produced?** Score it
+    against each entry from `validators/output-ledger.sh query --dna
+    design-dna.md` per `agents/genericness-detector.md` §2.1 (in-band
+    moves match; a `forced` tag that only permits is open). Report
+    `open M/7`. "No prior entries" is NOT VERIFIED.
 
-Any "no" (not distinctive) on 3 or more of the first seven, a "yes"
-on question 8, **or ≥ 4/7 on question 9**, means: do not proceed. Go
-to §6. Question 9's threshold is not softened by a strong §4 result —
-a clean cluster score is exactly what the regression log showed to be
-compatible with total convergence.
+Any "no" on 3+ of the first seven, a "yes" on Q8, **≥ 4/7 on Q9, or
+open ≥ 3/7 on Q10** means: do not proceed. Go to §6. A strong §4
+result softens neither.
 
 ---
 
@@ -329,10 +332,11 @@ compatible with total convergence.
 ### 6.1 Combined verdict
 
 ```
-Attractor match (§5 Q9) ≥ 4/7, OR the Swappable Design Test
-(`34-design-review` §3, stage 2) survives all five substitutes?
-├─ Yes → REJECT, whatever §4 scored. These two are the checks without
-│  a complement; a clean cluster score does not outrank them.
+Attractor match (§5 Q9) ≥ 4/7, OR framework match (§5 Q10) open ≥ 3/7,
+OR the Swappable Design Test (`34-design-review` §3, stage 2) survives
+all five substitutes?
+├─ Yes → REJECT, whatever §4 scored: checks without a complement.
+│  Q10 routes to `63` §5.5 step 5, never to a value nudge.
 └─ No ↓
 Section A (§4) REJECT, OR Section B (§5) fails (3+ "no"s on Q1-7 or
 a "yes" on Q8)?

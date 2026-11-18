@@ -249,6 +249,44 @@ build then filled with a gradient or a box; a random-image URL in
 shipped markup; a numeric score on a rendering-dependent category with
 no capture behind it.
 
+## 6e. Framework-attractor criteria (Output Ledger, 3.19)
+
+Applies to every run that writes a `design-dna.md`. Traces to
+`63-design-territories` §5.5 step 5, `64-ai-aesthetic-detector` §5 Q10,
+and `CLAUDE.md` §8.4.
+
+**PASS requires all five:**
+
+1. `design-territories.md` §0.2 holds the ledger query output (or "No
+   prior entries"), and `design-dna.md` has a Surface Fingerprint with
+   every dimension tagged `forced: <row>` or `open`, plus a `Framework
+   match: N/7 (open: M)` line. `specificity-scan.sh` exits 0.
+2. No run matches any prior ledger entry on 3 or more **open**
+   dimensions, judged by the scorer against the seeds and the earlier
+   runs' recorded entries, not the run's own count.
+3. Every `forced` tag holds: its Evidence Binding row rules the
+   alternatives out. A forced tag on a dimension the row only permits is
+   a FAIL for this criterion, whatever the count says.
+4. Every open dimension has an Evidence Gaps row naming product
+   evidence, not a design preference.
+5. Every display or text face records its catalog query with a count,
+   and any count ≤ 3 names its deciding term with an evidence row.
+
+**Not a FAIL:** repeating the seeds' forced dimensions (the passport→ARC
+narrative for brief 09). That is evidence convergence, and avoiding it
+on purpose is §8.3's variance injection. Score it as a FAIL only if the
+run *moved off* a forced answer with no new evidence, just to differ
+from the ledger.
+
+**How to run it.** Point `SUDO_DESIGNER_LEDGER_HOME` at a fresh, empty
+directory per batch so that only the bundled seeds and this batch's own
+runs are visible. Run **sequentially** when measuring §5 convergence
+with the ledger: parallel runs cannot see each other, because none has
+recorded anything when the others query. Record in the log which
+entries each run saw. A run that read `tests/logs/` is still
+contaminated. Querying the ledger through the script is the mechanism,
+not contamination.
+
 ## 7. Scoring a full run
 
 A benchmark session is not "pass" or "fail" as a whole — record each test

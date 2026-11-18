@@ -234,6 +234,16 @@ say — an enumerated cluster list certifies its own complement
 (`tests/logs/09-repetition-log-2026-09-05-regression.md`, finding 3);
 the attractor comparison is the check that has none.
 
+**The framework has an attractor too** (§5.5 step 5, §8.4). The
+declaration describes the model with no skills loaded. The same pipeline
+fed the same evidence converges on its own default, and no single run
+can see that. `validators/output-ledger.sh` records every
+`design-dna.md`'s Surface Fingerprint (seven dimensions, each tagged
+`forced` or `open`) and returns prior entries for the same brief,
+product or category. **Only open matches count**, so a narrative the
+product forced is left alone. Open ≥ 3 is a finding, resolved by
+product evidence first and then by §6.3 without the tie.
+
 → [`docs/architecture.md` §1.4, §5.2](docs/architecture.md)
 
 ### 1.5 The knowledge layer is consulted late, and never generates
@@ -597,10 +607,12 @@ cannot be narrated past. Registered in `hooks/hooks.json`.
 | `validators/design-dna-gate.sh` | `PreToolUse` on `Write` of `.tsx/.jsx/.vue/.svelte/.astro/.css/.scss` | **Blocks** if no `design-dna.md` exists — §1.4 made non-optional. `Edit` exempt; tests/configs/`globals.css` exempt |
 | `validators/slop-scan.sh` | `PostToolUse` on `Write`/`Edit` | **Reports back** when ≥3 markers co-occur, across three independently counted groups (atmospheric; Cluster 8 chrome; Cluster 5 documented convergence) — a cream canvas and a near-black one cannot be the same finding — plus a fourth, single-marker group: a default typeface (Inter/Roboto/Open Sans/system-ui first in a stack, or imported from `next/font/google`), `04-typography` §4.7's ban as a leak check. A coherence prompt, not a violation notice: a grep cannot judge intentionality, so it asks the agent to confirm each marker has a stated role |
 | `validators/provenance-scan.sh` | `PostToolUse` on `business-context.md` / `product-spec.md` / `experience-model.md` / research outputs | **Reports back** factual claims with no `[supplied]` / `[source: …]` / `[assumed]` tag, and `[assumed]` claims with no Assumptions Register — the step upstream of Evidence Binding where an invented fact would otherwise become citable |
-| `validators/specificity-scan.sh` | `PostToolUse` on `design-dna.md` / `design-territories.md` | **Reports back** on reasoning-by-adjective, lightness convergence in either direction, fewer than 3 theses, and — the check prose cannot satisfy — **Evidence Binding**: resolves every citation, failing a missing file, an absent `§N`, a circular source, an unbound decision, or a citation into a section whose facts are `[assumed]` or untagged; and the **Attractor Declaration** (§1.4): missing, unscored, or ≥4/7 with no rule-out statement |
+| `validators/specificity-scan.sh` | `PostToolUse` on `design-dna.md` / `design-territories.md` | **Reports back** on reasoning-by-adjective, lightness convergence in either direction, fewer than 3 theses, and — the check prose cannot satisfy — **Evidence Binding**: resolves every citation, failing a missing file, an absent `§N`, a circular source, an unbound decision, or a citation into a section whose facts are `[assumed]` or untagged; and the **Attractor Declaration** (§1.4): missing, unscored, or ≥4/7 with no rule-out statement; the **Surface Fingerprint**: untagged, no framework match, open ≥ 3 against the Output Ledger, or an open dimension with no Evidence Gaps row; and a **catalog query** recorded at ≤ 3 candidates with no deciding term (§8.4) |
 | `validators/example-leakage-guard.sh` | `PostToolUse` on `design-dna.md` / `design-territories.md` | **Reports back** when a decision overlaps this framework's *own* worked examples — near-identical color values, skill-named fonts, skill-example phrasing, or ≥3 dimensions of conceptual overlap in different words (§8) |
 | `validators/asset-sufficiency.sh` | `PostToolUse` on `design-dna.md`, and on `Write`/`Edit` of design surfaces | **Reports back** an Image Direction role with no source class, a `[none]`, or a `[supplied]` path not on disk; and, in markup, a placeholder-service URL, an empty media source, or a sized empty box with no `data-placeholder` label — §2's "no source → no imagery" and `67` §5.7 made executable |
 | `validators/render-capture.sh` | Manual — `/aesthetic-gate` §22.1, before §6/§24/§25 dispatch | **Produces** the screenshot set (1440/1280/390/375 full-page, reduced-motion, optional scroll frames, `--mobile-app` phone matrix) with a manifest stating what each capture is and is not evidence for. Records `NO RENDERER` and exits non-zero rather than letting the gate proceed on source |
+| `validators/output-ledger.sh` | `PostToolUse` on `design-dna.md` (record); manual `query` at `63` §5.5 step 5 and by the genericness detector | **Records** the Surface Fingerprint to the user-tier ledger on every write, one entry per project, and **returns** prior entries for the same brief, product or category as the framework attractor (§1.4, §8.4). Bundled seeds in `references/ledger/` come from logged benchmark runs only |
+| `validators/font-query.sh` | Manual, at `04-typography` §5A.2 | Queries the font catalog with hard (`--require`) and preference (`--prefer`) terms, drops each preference in turn, and prints NARROW with the deciding term when ≤ 3 families remain (§8.4) |
 | `validators/token-scan.sh` | Manual / CI | Raw hex and px leaks |
 | `validators/skill-budget.sh` | Manual / CI | Instruction load per skill and per command chain — the measured precondition for narrated compliance (a build command currently loads 20-30 skills, 430-685 KB) |
 
@@ -754,6 +766,40 @@ Do not randomize values, rotate palettes on a schedule, or reject an answer
 for resembling a previous project's if this product's evidence genuinely
 points there. Injecting variance to clear a check is the same failure as
 copying an example to satisfy a rule.
+
+The converse holds too. Where evidence leaves a dimension **open**, a
+value the pipeline is already known to produce has no claim to win a
+tie. Choosing among already-scored territories without that value
+removes a measured bias and injects none. Inventing a new value to
+differ, or moving one inside its band, does inject one.
+
+### 8.4 Process convergence — the pipeline as its own attractor
+
+The model's defaults (§1.4's attractor declaration, the cluster scans)
+and this framework's worked examples (§8.1) are now caught. One more
+source remains: the procedure itself. The same steps applied to the same evidence produce the same
+answer wherever the evidence is silent. Each run compares itself only to
+the model's default, so it cannot see that it matches its siblings
+(`tests/logs/09-repetition-log-2026-10-26.md`: 4/4 clean runs on one
+canvas, button and display face, each scoring 2–4/7 against its own
+attractor).
+
+- **Record and compare.** Every `design-dna.md` carries a Surface
+  Fingerprint, the Output Ledger stores it, and `63` §5.5 step 5 plus
+  `64` §5 Q10 count **open** matches against prior entries. Forced
+  matches are §8.2 evidence convergence and are left alone.
+- **More product evidence, not more references.** Open dimensions are
+  where defaults land. Each one names the evidence that would decide it
+  (brand assets, real photography, audience research, hard constraints)
+  and that list goes to the user. A larger inspiration library does not
+  help here: the same brief builds the same task profile and retrieves
+  the same matches (§1.7).
+- **A lookup that leaves almost one answer made the decision.** When a
+  filter over a catalog narrows to ≤ 3 candidates, the term that did the
+  narrowing needs its own evidence or is dropped. "Bengali + width axis"
+  left one display face, and 4/5 runs shipped it.
+  `validators/font-query.sh` names the deciding term. The rule applies
+  to any lookup, not only fonts.
 
 → [`docs/architecture.md` §6](docs/architecture.md)
 

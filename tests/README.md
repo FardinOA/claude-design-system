@@ -125,6 +125,21 @@ The same applies after a *failed* or interrupted run, which can leave
 partial artifacts behind — observed on 2026-09-05, when a rate-limited
 batch left two half-written `business-context.md` files in the repo.
 
+**The Output Ledger is the one carry-over that is on purpose.** Every
+`design-dna.md` write records a fingerprint to the user-tier ledger
+(`~/.claude/sudo-designer/ledger/`), and the next run is meant to see it
+(`expected-behaviors.md` §6e). Give each batch its own ledger directory
+so that one batch does not leak into the next:
+
+```sh
+export SUDO_DESIGNER_LEDGER_HOME="$(mktemp -d)/ledger"   # per batch
+```
+
+To measure cold-start convergence *without* the mechanism, for
+comparison with logs before 3.19, point it at an empty directory and
+move `references/ledger/seed-*` aside for that batch. Say in the log
+which of the two was measured.
+
 ## What a finding here should turn into
 
 If a run fails, the fix is never a prompt patch to this suite ("tell it

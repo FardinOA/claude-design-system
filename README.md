@@ -446,6 +446,11 @@ sudo-designer/
   capture is and is not evidence for; the second holds a build to
   `design-dna.md`'s Imagery Sources table — a decided image with no
   origin, or a placeholder shipped unlabeled, is reported on write.
+  `output-ledger.sh` records each `design-dna.md`'s Surface Fingerprint
+  and returns what the framework already produced for the same brief,
+  product or category, so a run can see the convergence it cannot
+  observe alone. `font-query.sh` names the filter term that decided a
+  font lookup leaving three or fewer families.
 - **`prompts/`** — short, single-shot prompts for a quick spot-check
   mid-build (grayscale/hierarchy test, a fast Awwwards-style critique,
   a token-leak grep audit, an accessibility pass, an HSL ramp

@@ -438,6 +438,11 @@ From the agent's report, confirm:
 * [ ] Attractor match reported, both attractors (the DNA's declaration
   and the agent's cold one), `N/7` each — ≥ 4/7 is `FAIL` whatever the
   clusters scored.
+* [ ] Framework match reported against the Output Ledger (§5 Q10,
+  agent §2.1): the entries used, `open M/7`, and every `forced` tag the
+  agent found did not hold. Open ≥ 3/7 is `FAIL`. "No prior entries"
+  is `NOT VERIFIED`, not `PASS`. On `FAIL`, the open dimensions' Evidence
+  Gaps rows go to the user before any re-selection.
 * [ ] Swappable Design Test reported with the five substitutes named and
   which survived — all five surviving is `FAIL`.
 * [ ] Every finding carries OBSERVED / SOURCE-DERIVED / NOT VERIFIED.

@@ -363,9 +363,33 @@ Record it in `design-territories.md` §0.1 and carry it into
    attractor operating inside the space the evidence left open.
 → Item 4 (how `64-ai-aesthetic-detector` and `agents/genericness-detector.md` read the declaration later) moved to `rationale.md`.
 
+5. **The framework has an attractor too** (→ why: `rationale.md`).
+   Before territories, run `validators/output-ledger.sh query --brief
+   <key> --product <name> --category "<§5.3 category>"` and record the
+   output in `design-territories.md` §0.2. At selection, write
+   `design-dna.md`'s **Surface Fingerprint**: the seven dimensions as
+   concrete values, each tagged `| forced: <Evidence Binding row>`
+   (the row rules the alternatives out) or `| open`. Run `query --dna
+   design-dna.md` and state `Framework match: N/7 (open: M)`. **Only
+   open matches count.** A forced match is evidence convergence
+   (`CLAUDE.md` §8.2).
+
+   **At open ≥ 3, do not hand off.** Resolve in this order:
+   (a) **product evidence**: each open dimension's Evidence Gaps row
+   names what would decide it (a brand asset, real photography,
+   audience research, a hard constraint), and those rows go to the
+   user. (b) If none can be had, re-decide on §6.3 among territories
+   already generated, and **the ledger value does not win a tie**.
+   Never invent a value to differ, and never move one inside its band
+   (L 97 → L 95 is the same canvas), per `CLAUDE.md` §8.3. An
+   `approved` entry for the same product is the accepted brand: cite
+   it as `[supplied]`.
+
 `validators/specificity-scan.sh` fails a `design-dna.md` with no
 Attractor Declaration, no stated match count, or a count ≥ 4 with no
-rule-out statement.
+rule-out statement. It also fails an untagged or missing Surface
+Fingerprint or framework match, open ≥ 3, and an open dimension with no
+Evidence Gaps row. A hook records the fingerprint on every write.
 
 ---
 
@@ -500,6 +524,8 @@ the exploration record and the decision record don't blur together.
 - [ ] Category Default Analysis (§5.3) written
 - [ ] Attractor Declaration (§5.5) written, seven lines, before any
       territory exists — recorded in `design-territories.md` §0.1
+- [ ] Output Ledger queried (§5.5 step 5) — result, or "No prior
+      entries", recorded in `design-territories.md` §0.2
 
 **Before selecting a territory:**
 - [ ] At least 3 territories generated, each with all 15 fields (§6.2)
@@ -516,6 +542,10 @@ the exploration record and the decision record don't blur together.
 - [ ] Selected territory scored against the Attractor Declaration:
       `Match count: N/7` stated; at ≥ 4, rule-out evidence per matching
       dimension (§5.5)
+- [ ] Surface Fingerprint written with every dimension tagged forced or
+      open; `Framework match: N/7 (open: M)` stated; at open ≥ 3,
+      resolved by evidence or by §6.3 without the tie (§5.5 step 5);
+      every open dimension has an Evidence Gaps row
 - [ ] `design-territories.md` written (all territories, kept even
       after selection) and `design-direction.md` written (the
       selection + rationale)
@@ -543,6 +573,7 @@ Score each 1–5. Anything below 4 needs another pass before handoff to
 | Bias check | Dark/light scored on genre instinct | Anti-Bias Check run and stated explicitly, either direction |
 | Bindingness | DNA treated as a suggestion, quietly overridden downstream | DNA treated as binding; contradictions raise DESIGN DNA CONFLICT (§6.4) |
 | Attractor discipline | No declaration, or the selected territory matches it on 4+/7 with evidence that merely permits it | Declaration written before territories; match counted; at ≥ 4/7 every matching dimension cites evidence that rules the alternatives out (§5.5) |
+| Framework-attractor discipline | No Surface Fingerprint, or "forced" claimed for a dimension whose row only permits the value; the surface repeats prior ledger entries on 3+ open dimensions | Every dimension honestly tagged; open matches under 3; each open dimension's Evidence Gaps row was put to the user (§5.5 step 5) |
 | Evidence provenance | Evidence Binding cites facts this session wrote into the upstream documents | Every cited fact is `[supplied]` or `[source: …]`; `[assumed]` facts stay in the Assumptions Register (§5.2) |
 
 ---

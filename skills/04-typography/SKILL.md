@@ -226,8 +226,10 @@ Is a default (Inter/Roboto/Open Sans/system-ui) about to get typed?
    ├─ No  → Derive one from design-philosophy §3's register first,
    │        write it down, then proceed. Never query the catalog with
    │        an outcome adjective ("premium," "clean").
-   └─ Yes → Query references/knowledge/fonts/google-fonts.csv (§5A.2),
-            narrow to 2–4 candidates per role, confirm the finer anatomy
+   └─ Yes → Query references/knowledge/fonts/google-fonts.csv via
+            validators/font-query.sh (§5A.2). If it leaves ≤ 3 families,
+            the filter decided: justify the deciding term or drop it.
+            Narrow to 2–4 candidates per role, confirm the finer anatomy
             against real typographic knowledge, assign one to Display
             and one to Text (§5A.3), set the tracking ramp (§5A.4), and
             record all of it in design-dna.md (§5A.5).

@@ -109,6 +109,27 @@ CSV row that narrowed it and the anatomical property you verified.
 Record the rejected candidates too: a shortlist with no rejections is a
 recalled answer wearing a query's clothes.
 
+**Narrowing check: when the filter leaves almost one answer.** Run the
+query through `validators/font-query.sh`, not by hand. Split the terms
+into two kinds:
+
+- `--require`: a hard constraint with a source, such as a script the
+  product must render (`[supplied]` or `[source: …]` in
+  `business-context.md`) or a license. These are never dropped.
+- `--prefer`: everything else, such as an axis, a category or a keyword.
+
+The script drops each preference term in turn and reports what it
+excluded. If the full query leaves **3 or fewer** families, the filter
+made the decision, not the product. Four of five runs of one brief
+shipped the same display face because "Bengali" left 10 families and
+"has a width axis" left 3, two of them Noto text faces
+(`tests/logs/09-repetition-log-2026-10-26.md`). Nothing in the product
+asked for a width axis. When this happens, the term that did the
+excluding either earns its own Evidence Binding row (why does *this
+product* need that property?) or is dropped, and the query runs again
+wider. A small script subset is a real constraint. What is chosen
+inside it still needs a reason.
+
 ### 5A.3 The two-family architecture and its functional split
 
 Every project ships **one Display face + one Text face**. They are not
@@ -141,6 +162,8 @@ Display face: <Family> — <Category>/<Classification from CSV>.
   Anatomy: <stroke model>, <contrast>, <x-height>, <aperture>, <terminals>.
   Chosen for: <register/audience/behavior citation that predates this decision>.
   Catalog row: google-fonts.csv line <n>.  License: <from google-font-licenses.json>.
+  Catalog query: <require and prefer terms> → <N> candidates.
+    At N ≤ 3, on the same line: Deciding term: <term> — <Evidence Binding row>.
 Text face: <Family> — … (same fields)
 Tracking ramp: per §5A.4, tokens <…>.
 ```
@@ -194,6 +217,9 @@ decision does.
 - [ ] Each family was resolved by querying `google-fonts.csv`, not
       recalled from memory (§5A.2), and its finer anatomy was confirmed
       against real typographic knowledge, not just the CSV's coarse tags
+- [ ] The query ran through `validators/font-query.sh`. If it left ≤ 3
+      families, the deciding term is named with its own evidence row,
+      or was dropped and the query rerun (§5A.2 Narrowing check)
 - [ ] Display face and Text face are both assigned, doing their distinct
       jobs (§5A.3) — not one face doing both without a recorded exception
 - [ ] Typeface pairing tested against real content, not lorem ipsum

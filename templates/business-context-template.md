@@ -13,6 +13,14 @@ downstream skill's "traceability" checks are actually checking against —
 "does this design decision trace back to strategy" only has a real
 answer if strategy is written down somewhere specific.
 
+**Product:** <!-- the product's name, as the user gives it -->
+**Brief key:** <!-- validators/output-ledger.sh key "<the brief, verbatim>" -->
+
+The two lines above key this project in the Output Ledger
+(`63-design-territories` §5.5 step 5): the record of what this framework
+has already produced for the same brief or product. Compute the key from
+the brief exactly as the user wrote it, not a paraphrase.
+
 ---
 
 ## 0. Provenance — read before filling anything in
@@ -86,6 +94,7 @@ the question was asked, not skipped.
 | Roles & permissions | <!-- e.g. admins can X, members cannot --> |
 | Supported regions / locales | <!-- e.g. US + EU only at launch --> |
 | Technical / platform limitations | <!-- e.g. must run inside an existing iframe host, no third-party cookies --> |
+| Existing brand and visual assets | <!-- logo, colors already in use, printed materials, signage, photography of the real service or its customers. Ask even when the brief is silent: these are what decide canvas, accent and type. Without them those dimensions stay "open" in design-dna.md's Surface Fingerprint, and open is where the framework's own default re-enters --> |
 
 ## 3. Invariants
 

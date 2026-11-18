@@ -199,6 +199,35 @@ Item 4 of the numbered list:
    reading yours; a declaration written to be easy to beat is itself
    a finding.
 
+Why step 5 exists. The declaration did its job: in
+`tests/logs/09-repetition-log-2026-10-26.md` the 09-05 warm-paper shape
+was gone from all five runs, and every run declared an attractor and
+scored itself honestly at 2–4/7. Four of the clean runs then matched
+*each other* on canvas, button, display face and narrative. The
+declaration compares a run against the model with no skills loaded. What
+converged was the model *with* this framework loaded: the same procedure,
+fed the same evidence, makes the same choices wherever the evidence is
+silent. A run can only see its own context, so it cannot observe that.
+The ledger gives it the other runs.
+
+Why only open matches count. The narrative repeated 5/5, and that repeat
+was correct: every run sourced the same Korean prepaid-line rule, and the
+product is that sequence. Counting it would push the next run off a true
+answer, which is §8.3's variance injection. The canvas, button and type
+repeated 4/5 with no evidence behind them; one run wrote that its light
+canvas "has no product evidence behind it". The forced/open tag is what
+separates the two cases, and the detector re-checks it rather than
+trusting it.
+
+Why evidence comes before the tie-break. Thin product documents leave
+surface dimensions open, and open dimensions are where defaults land,
+whether the model's or the framework's. The durable fix is more product
+evidence, so each open dimension names what would decide it and that
+becomes a question for the user. The tie-break exists for runs that
+cannot ask. It removes a known bias and adds none: it chooses among
+territories that were already generated and scored, and it never
+invents a value.
+
 ### 6.1 "Are these territories genuinely different, or fake diversity?"
 
 This rule is deliberately **symmetric and is not a quota.** It does not

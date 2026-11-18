@@ -7,6 +7,9 @@
       inline by the author on its own territory
 - [ ] `design-territories.md` and `design-dna.md` exist and are read;
       the Attractor Declaration is present and §5 Q9 scored against it
+- [ ] Output Ledger queried and §5 Q10 scored: open matches counted
+      per prior entry, every `forced` tag checked against its Evidence
+      Binding row
 - [ ] Swappable Design Test run, both stages, five substitutes named
 - [ ] Section A (§4) run against the *selected* territory's stated
       decisions, not just its name — §4.1's Intentional vs. Generic

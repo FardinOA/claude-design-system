@@ -48,6 +48,26 @@ Carried into `design-dna.md`'s Attractor Declaration, where the
 selected territory's `Match count: N/7` is stated and, at ≥ 4, each
 matching dimension's rule-out evidence.
 
+### 0.2 Framework attractor (§5.5 step 5) — the Output Ledger, before any territory below
+
+What this framework has already produced for this brief, product or
+category. Paste the output of:
+
+```sh
+validators/output-ledger.sh query --brief "$(validators/output-ledger.sh key '<the brief, verbatim>')" \
+  --product "<product name>" --category "<the Category line from §5.3>"
+```
+
+or write `No prior entries`. Like 0.1, it competes. A ledger value is not
+banned, and a territory may land on it when evidence rules the
+alternatives out. What it changes is the tie-break: where evidence
+leaves a dimension open, the value the pipeline is already known to
+produce does not win a tie.
+
+```text
+(query output)
+```
+
 ---
 
 ## 1. Territory [A / B / C / …]
