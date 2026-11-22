@@ -378,8 +378,12 @@ Record it in `design-territories.md` §0.1 and carry it into
    (a) **product evidence**: each open dimension's Evidence Gaps row
    names what would decide it (a brand asset, real photography,
    audience research, a hard constraint), and those rows go to the
-   user. (b) If none can be had, re-decide on §6.3 among territories
-   already generated, and **the ledger value does not win a tie**.
+   user. (b) If none can be had, re-score on §6.3 among territories
+   already generated. **The ledger value does not win a tie**, and it
+   does not lose a non-tie: if the selected territory still scores
+   highest, it stays, and the open matches are listed at the top of the
+   handoff as unresolved Evidence Gaps. Never trade a higher-scoring
+   territory for a lower one to clear this check.
    Never invent a value to differ, and never move one inside its band
    (L 97 → L 95 is the same canvas), per `CLAUDE.md` §8.3. An
    `approved` entry for the same product is the accepted brand: cite
@@ -513,48 +517,24 @@ the exploration record and the decision record don't blur together.
 
 ## 10. Checklists
 
-**Before generating territories:**
-- [ ] `design-philosophy`'s register (§3) and ranked moments are
-      written down and available
-- [ ] `product-psychology`'s named anxiety/mechanism is available, if
-      this is a conversion-relevant surface
-- [ ] `business-context.md` / `product-spec.md` read, if they exist —
-      and their facts carry provenance tags; an `[assumed]` fact is
-      noted as unusable for Evidence Binding (§5.2)
-- [ ] Category Default Analysis (§5.3) written
-- [ ] Attractor Declaration (§5.5) written, seven lines, before any
-      territory exists — recorded in `design-territories.md` §0.1
-- [ ] Output Ledger queried (§5.5 step 5) — result, or "No prior
-      entries", recorded in `design-territories.md` §0.2
+Each item is a rule stated in full in the section named.
 
-**Before selecting a territory:**
-- [ ] At least 3 territories generated, each with all 15 fields (§6.2)
-- [ ] Every pair checked against Decision Tree 6.1 — genuine divergence
-      confirmed, not fake diversity
-- [ ] Every structural default (§5) present in any territory has a
-      stated, product-specific reason
-- [ ] Every expressive/material technique (§5.4) present has a defined
-      role and controlled execution — not flagged merely for being
-      present
-- [ ] Scoring table (§6.3) completed against product/audience/
-      positioning/psychology/usability/narrative
-- [ ] Anti-Bias Check run explicitly, in either direction
-- [ ] Selected territory scored against the Attractor Declaration:
-      `Match count: N/7` stated; at ≥ 4, rule-out evidence per matching
-      dimension (§5.5)
-- [ ] Surface Fingerprint written with every dimension tagged forced or
-      open; `Framework match: N/7 (open: M)` stated; at open ≥ 3,
-      resolved by evidence or by §6.3 without the tie (§5.5 step 5);
-      every open dimension has an Evidence Gaps row
-- [ ] `design-territories.md` written (all territories, kept even
-      after selection) and `design-direction.md` written (the
-      selection + rationale)
+**Before territories:** register and ranked moments (`01` §3) at hand ·
+named anxiety (`44`) if conversion-relevant · product documents read,
+`[assumed]` facts marked unusable (§5.2) · Category Default Analysis
+(§5.3) · Attractor Declaration in `design-territories.md` §0.1 (§5.5) ·
+Output Ledger query output in §0.2 (§5.5 step 5).
 
-**Before handing off to `art-director`/`design-tokens`:**
-- [ ] `design-dna.md` completed using
-      `templates/design-dna-template.md`, every section reasoned, not
-      adjective-only
-- [ ] Anti-patterns (§8) rechecked against the finished document
+**Before selecting:** ≥3 territories, all 15 fields (§6.2) · every pair
+passes 6.1 · every structural default has a product reason (§5) · every
+material technique has a role (§5.4) · §6.3 scored · Anti-Bias Check ·
+`Match count: N/7`, rule-out evidence at ≥ 4 (§5.5) · Surface
+Fingerprint tagged, `Framework match: N/7 (open: M)`, open ≥ 3 handled
+per §5.5 step 5, Evidence Gaps row per open dimension ·
+`design-territories.md` and `design-direction.md` written.
+
+**Before handoff:** `design-dna.md` from the template, no adjective-only
+section · §8 anti-patterns rechecked (`practice.md`).
 
 ---
 

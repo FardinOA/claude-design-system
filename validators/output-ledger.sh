@@ -249,9 +249,9 @@ cmd_query() {
         else { nb++; if (mt[e] == "category") ncat++ }
       }
       if (ne == 0) {
-        print "No prior entries. Record \"Framework match: no prior entries\" in"
-        print "design-dna.md. This is not a PASS: the next run on this brief will"
-        print "be compared against this one."
+        print "No prior entries. Record \"Framework match: no prior entries (open 0/7)\""
+        print "in design-dna.md. The next run on this brief will be compared"
+        print "against this one."
         exit
       }
       printf "Prior draft entries: %d (category-only matches: %d). Approved priors for this product: %d.\n\n", nb, ncat, na

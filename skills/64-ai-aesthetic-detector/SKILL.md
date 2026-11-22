@@ -319,11 +319,10 @@ to a concrete comparison, not a gut check:
     against each entry from `validators/output-ledger.sh query --dna
     design-dna.md` per `agents/genericness-detector.md` §2.1 (in-band
     moves match; a `forced` tag that only permits is open). Report
-    `open M/7`. "No prior entries" is NOT VERIFIED.
+    `open M/7`. A query that ran with no entries is `open 0/7`.
 
 Any "no" on 3+ of the first seven, a "yes" on Q8, **≥ 4/7 on Q9, or
-open ≥ 3/7 on Q10** means: do not proceed. Go to §6. A strong §4
-result softens neither.
+open ≥ 3/7 on Q10** means: go to §6. A strong §4 result softens neither.
 
 ---
 

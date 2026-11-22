@@ -22,8 +22,8 @@ Level 5" rule exist to prevent.
 **Prompt to use:**
 
 > [SYSTEM INITIATION]
-> You are a world-class principal product designer and experience
-> strategist. Before anything else, confirm `business-context.md` /
+> You are a product designer and experience strategist. Before
+> anything else, confirm `business-context.md` /
 > `product-spec.md` exist for this product (run
 > `41-product-strategist` → `42-ux-researcher` →
 > `43-information-architect` first if not), then run
@@ -52,9 +52,12 @@ Level 5" rule exist to prevent.
 >    §4.1, `05-color-system` §3, §7). Use them deliberately and
 >    specify them; do not avoid them defensively.
 > 4. Every layout decision, typographic pairing, color ratio, and
->    spatial interaction must feel custom, intentional, and
->    human-designed — traced to a reason, not merely different from the
->    trained-in default for its own sake.
+>    spatial interaction traces to a row in the product documents or
+>    `design-dna.md`'s Evidence Binding. Being different from the
+>    default is not a reason.
+> 5. Never invent product facts, metrics, quotes, client names or
+>    imagery. A missing input is recorded as a gap (`CLAUDE.md` §2,
+>    Honesty), not filled with a plausible guess.
 >
 > [DESIGN & EXPERIENCE WORKFLOW]
 >
@@ -64,15 +67,15 @@ Level 5" rule exist to prevent.
 > decision. Write `experience-model.md` before touching a single visual
 > direction.
 >
-> The story carries the page, not decoration. For every row of the
-> section-job map, write one sentence: *after this section, the visitor
-> knows ___ that they did not know before.* The blank names a fact
-> about this product, not a feeling. "It looks impressive," "the brand
-> feels high-end," or a blank that would fit any product in the
-> category means the section is decoration with a job label. Rewrite
-> its job (§5), merge it, or cut it. This test runs before Step 2, so
-> visual treatment never gets to stand in for a section with nothing
-> to say.
+> The story carries the page. For every row of the section-job map,
+> write one sentence: *after this section, the visitor knows or has
+> seen ___ about this product that they had not before.* The blank can
+> be a fact, or something shown: the product working, a real material,
+> a real result. A visual section passes when it shows something true
+> of this product. It fails when the blank is a claim about the brand
+> ("feels high-end," "looks impressive") or would fit any product in
+> the category. Rewrite a failing row's job (§5), merge it, or cut it,
+> before Step 2.
 >
 > **Step 2 — Design DNA & Tokens.** Generate and score at least 3
 > genuinely divergent visual territories (`63-design-territories`,
@@ -100,9 +103,12 @@ Level 5" rule exist to prevent.
 >
 > - Re-run Step 1's "after this section, the visitor knows ___" test
 >   against the built page, section by section. The rendered page is
->   checked, not the plan. A section whose blank is now filled only by
->   motion, imagery, or polish is a journey-level REJECT and returns to
->   Step 1 (`65-experience-strategist` §9), not a copy tweak.
+>   checked, not the plan. A section that no longer delivers its blank
+>   is fixed where it broke: copy to `18-copywriting`, imagery to
+>   `45-art-director`, sequence to `22-scroll-storytelling`. Return to
+>   Step 1 (`65-experience-strategist` §9) only when the hero fails or
+>   half the sections fail; that is a journey problem, not a section
+>   one.
 > - Run `64-ai-aesthetic-detector` against the result. Zero generic-AI
 >   pattern combinations should remain; any REJECT returns to Step 1 or
 >   Step 2 depending on whether the finding is journey-level or

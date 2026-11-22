@@ -441,8 +441,9 @@ From the agent's report, confirm:
 * [ ] Framework match reported against the Output Ledger (§5 Q10,
   agent §2.1): the entries used, `open M/7`, and every `forced` tag the
   agent found did not hold. Open ≥ 3/7 is `FAIL`. "No prior entries"
-  is `NOT VERIFIED`, not `PASS`. On `FAIL`, the open dimensions' Evidence
-  Gaps rows go to the user before any re-selection.
+  from a query that ran is `open 0/7`; only a query that could not run is
+  `NOT VERIFIED`. On `FAIL`, the open dimensions' Evidence Gaps rows go to
+  the user before any re-selection.
 * [ ] Swappable Design Test reported with the five substitutes named and
   which survived — all five surviving is `FAIL`.
 * [ ] Every finding carries OBSERVED / SOURCE-DERIVED / NOT VERIFIED.

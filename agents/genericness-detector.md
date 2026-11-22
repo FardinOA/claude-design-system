@@ -127,8 +127,9 @@ score the surface dimension by dimension:
   that hold are evidence convergence: list them and leave them alone.
   Category-only matches are reported, not counted. Approved entries for
   the same product are brand evidence, not attractors.
-- "No prior entries" is NOT VERIFIED for this check, not a pass. If
-  the script is not available, record that and say so.
+- If the query ran, quote its output line. "No prior entries" from a
+  query that ran is a verified `open 0/7`. NOT VERIFIED means only that
+  the script could not run; record why.
 
 ## 3. Swappable Design Test (`34-design-review` §3)
 
