@@ -139,6 +139,14 @@ What's the emotional register (design-philosophy §3)?
 - **Decorative icons with no function.** An icon placed next to every
   single label "for visual interest" with no recognition or scanning
   benefit — pure noise per `design-philosophy` §8.
+- **Emoji as an icon set.** Emoji standing in for icons, bullets or
+  section markers. They render differently on every platform, cannot
+  take the product's stroke or color, and are a `64` §4 Cluster 9
+  member. Emoji that are part of the product's own content are not
+  icons and are not covered by this rule.
+- **The icon tile as illustration.** The same icon-in-a-tinted-square
+  repeated once per feature card, standing in for imagery that was
+  never sourced (`64` Cluster 9).
 - **Icon size as fake hierarchy.** Making an icon huge to signal
   importance instead of using real hierarchy tools.
 

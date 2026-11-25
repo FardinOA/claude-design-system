@@ -40,6 +40,12 @@
 #   D. default type  — a leak, not a cluster: Inter / Roboto / Open Sans
 #                      / system-ui as the primary family, 04-typography
 #                      §4.7's ban. One marker is enough.
+#   E. iconic        — 64 §4 Cluster 9's greppable members: emoji in
+#                      markup (2+ occurrences) and the icon-in-a-tinted-
+#                      square tile repeated 3+ times. Mascots and abstract
+#                      3D shapes cannot be seen from source; the judge
+#                      scores those on the render. Needs perl for the
+#                      Unicode match; without it this group is skipped.
 #
 # Tuning:
 #   export SUDO_DESIGNER_SLOP_THRESHOLD=4   (default 3, group A)
@@ -167,14 +173,35 @@ has '[-][-]font-(sans|serif|display|body|heading|text):[[:space:]]*["'"'"']?(Int
 has 'next/font/google' && has '\b(Inter|Roboto|Open_Sans)\(' \
   && font+=("next/font/google import of Inter / Roboto / Open Sans")
 
+# --- E. iconic (64 §4 Cluster 9) -----------------------------------------
+# Emoji: the pictographic planes plus the handful of BMP symbols that
+# ship as emoji in practice (sparkles, lightning, star, check/cross
+# marks, heart). Plain typographic marks
+# (arrows, middle dot, ✓ U+2713) are not counted here.
+emoji_count=0
+if command -v perl >/dev/null 2>&1; then
+  emoji_count=$(printf '%s' "$body" | perl -CSD -ne '
+    $n += () = /[\x{1F300}-\x{1FAFF}\x{2728}\x{26A1}\x{2B50}\x{2705}\x{274C}\x{2764}]/g;
+    END { print $n + 0 }' 2>/dev/null) || emoji_count=0
+fi
+# Icon tile: a small fixed square, rounded, with a fill, in one class
+# string. Three in one file is a repeated feature-card tile.
+tile_count=$(grep -oE 'class(Name)?="[^"]*\b(size|w)-(8|9|10|11|12|14)\b[^"]*\brounded(-[a-z0-9]+)?\b[^"]*\bbg-[a-z]+-(50|100|[0-9]{3}/(5|10|15|20))\b[^"]*"' \
+  <<<"$body" 2>/dev/null | wc -l | tr -d ' ')
+iconic=()
+(( emoji_count >= 2 )) && iconic+=("$emoji_count emoji in markup")
+(( tile_count >= 3 )) && iconic+=("icon-in-tinted-square tile x$tile_count")
+
 count=${#hit[@]}
 chrome_count=${#chrome[@]}
 conv_count=${#conv[@]}
 
 font_count=${#font[@]}
+iconic_count=${#iconic[@]}
 
 (( count >= THRESHOLD )) || (( chrome_count >= CHROME_THRESHOLD )) \
-  || (( conv_count >= 2 )) || (( font_count >= 1 )) || exit 0
+  || (( conv_count >= 2 )) || (( font_count >= 1 )) \
+  || (( iconic_count >= 1 )) || exit 0
 
 # --- Report ----------------------------------------------------------
 {
@@ -274,6 +301,23 @@ system-ui after a chosen family, as a fallback, is correct and is not
 matched here. If this family was selected through §5A and the DNA says
 why, say so and continue; otherwise run §5A now, before more surfaces
 inherit the stack.
+EOF
+    echo
+  fi
+
+  if (( iconic_count >= 1 )); then
+    echo "GROUP E · iconic ($iconic_count, 64 §4 Cluster 9):"
+    for c in "${iconic[@]}"; do echo "  - $c"; done
+    cat <<'EOF'
+
+These usually stand in for imagery nobody sourced. Check each against
+design-dna.md's Imagery Sources table. Emoji that are the product's own
+content (a chat transcript, a reaction picker) are not findings; say so
+and continue. Emoji in chrome (bullets, section markers, buttons) are a
+local fix: remove them, or use the product's icon set (07-iconography).
+A repeated icon tile in place of a sourced picture of the product is
+not fixed by changing icon sets. It goes back to 45-art-director and
+the Imagery Sources table.
 EOF
     echo
   fi

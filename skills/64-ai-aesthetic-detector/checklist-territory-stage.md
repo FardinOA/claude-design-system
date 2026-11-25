@@ -15,7 +15,7 @@
       decisions, not just its name — §4.1's Intentional vs. Generic
       Application test run on every expressive/material member before
       any of them are counted
-- [ ] All eight clusters checked, not only the ones matching this
+- [ ] All nine clusters checked, not only the ones matching this
       surface's obvious genre — the warm/editorial, acid-dark, and
       broadsheet clusters (5-7) are exactly what a run escaping
       Cluster 1 lands on

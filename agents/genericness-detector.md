@@ -152,11 +152,14 @@ product. That is a REJECT regardless of §4.
 
 ## 4. Cluster scoring (`64` §4)
 
-All eight clusters, not only the ones matching the obvious genre. Run
+All nine clusters, not only the ones matching the obvious genre. Run
 §4.1's Intentional-vs-Generic test on every expressive/material member
 before counting it; check `design-dna.md` for a stated role. For
 Cluster 8, perform the strip test — remove every chrome member and
-re-read — rather than judging members one at a time. Report each
+re-read — rather than judging members one at a time. For Cluster 9,
+count an emoji, icon tile, mascot or abstract 3D shape only when no
+row in `design-dna.md`'s Imagery Sources or Brand Mark gives it a
+source. Report each
 cluster as `counted/members` with the members named.
 
 ## 5. Diversity questions (`64` §5)

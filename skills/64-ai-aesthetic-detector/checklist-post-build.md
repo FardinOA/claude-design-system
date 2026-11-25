@@ -6,6 +6,9 @@
 - [ ] Section A run against the actual rendered, shipped surface
 - [ ] Cluster 8's strip test actually performed — every chrome member
       removed and the page re-read — not answered from impression
+- [ ] Cluster 9 checked against `design-dna.md`'s Imagery Sources and
+      Brand Mark: every icon tile, emoji, mascot or abstract 3D shape
+      fills a sourced role, or it is counted
 - [ ] Section B run against the actual rendered, shipped surface,
       including Q10 against the Output Ledger: a surface that drifted
       back to a prior entry during build is a match even if the DNA

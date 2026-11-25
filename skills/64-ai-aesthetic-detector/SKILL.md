@@ -28,7 +28,7 @@ own work is a self-review, not a verdict (§8, first anti-pattern).
 | File | Holds | Read when |
 |---|---|---|
 | `rationale.md` | §2, §3 | a rule's intent is unclear |
-| `cluster-notes.md` | §4 notes on Clusters 5, 7 | either cluster counts a member |
+| `cluster-notes.md` | §4 notes on Clusters 5, 7, 9; naming a new cluster | one of those counts, or none fits |
 | `reimagine-tree.md` | §6.1 Cluster 8 exception, §6.2 | §6.1 returns REJECT |
 | `session-cross-check.md` | §7.3 | other surfaces were built this session |
 | `anti-patterns.md` | §8 | before recording a verdict |
@@ -244,8 +244,19 @@ are not findings. A Cluster 8 hit does **not** on its own route to
 §6.2's re-imagine branch; it is the one case where the surface really
 was the problem.
 
+### Cluster 9 — "Iconic-Generic"
+Stand-ins for unsourced imagery. §4.1 does not apply.
+
+- Emoji as icons or bullets in chrome
+- An icon in a tinted square, once per card
+- A stock icon set as the only visual language
+- A mascot not listed as a brand asset
+- Abstract 3D shapes depicting nothing
+
+Scoring: `cluster-notes.md`.
+
 **Where the brief pins the direction, the brief wins.** Every member of
-Clusters 5-8 is correct for some product: a coffee roaster's site may
+Clusters 5-9 is correct for some product: a coffee roaster's site may
 genuinely be warm and paper-like, a trading terminal genuinely
 monospace-labelled, a process page genuinely numbered `01 / 02 / 03`.
 What is scored is a member arriving *as a default* on an axis the brief
@@ -253,13 +264,6 @@ left free — never the member itself, and never a member the brief, the
 `design-dna.md` row, or the product's own content asked for in its own
 words. This is §4.1's logic extended to structural members, and it is
 the reason none of these lists is a banned-value list.
-
-Clusters are not exhaustive or mutually exclusive — a design can score
-against more than one, and a new cluster may need naming for a
-category this list doesn't yet cover (a dashboard-specific or
-mobile-specific generic shape, for instance). When that happens, name
-it explicitly with its own member list rather than forcing it into an
-existing cluster.
 
 ### Verdict scale
 

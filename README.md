@@ -419,7 +419,14 @@ sudo-designer/
   reports into a Category Default Analysis input and a pre-authorized,
   Level-3-only citation pool for `design-dna.md`'s Evidence Binding
   table; advisory (tier 3, `CLAUDE.md` §7), never binding the way
-  `design-dna.md` itself is.
+  `design-dna.md` itself is. `brand-rules-template.md` condenses a
+  finished DNA and its tokens into a one-screen digest for another AI
+  tool or a team. It is derived and never edited on its own: when it
+  disagrees with the DNA, the DNA wins and the digest is regenerated.
+- **`checklists/60-second-slop-check.md`** — the one check written for
+  a person, not an agent: cover the logo, then six things to look for,
+  each mapped to the `64` cluster that decides it. A hit means "run the
+  real review". A clean pass is not a PASS.
 - **`business/`** — prose reference behind
   `business-context-template.md`'s fields (`CLAUDE.md` §1.3), the same
   relationship `references/` has to the skills it supports. Fill out

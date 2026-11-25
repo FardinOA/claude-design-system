@@ -282,6 +282,44 @@ tactile, glass, paper, metal, none. This is what 02-design-tokens'
 elevation/shadow tokens and 45-art-director's Depth & Materiality model
 must express, not redecide. -->
 
+## Brand Mark
+
+<!-- The logo is product material. This pipeline records it; it does not
+design it (CLAUDE.md §2, "never invent"). Each asset gets one source
+class, as in Imagery Sources below:
+
+  [supplied: <path or url>]   the brand's own file, on disk now
+  [code-made: <technique>]    only when the user has confirmed there is
+                              no mark and a typeset wordmark is the
+                              answer. Name the face and who confirmed it
+  [none]                      no asset yet. That is an Evidence Gap.
+                              Ask for the file. Never draw a stand-in
+
+A mascot or character counts as a brand asset only if it is listed
+here. One that is not listed is a 64-ai-aesthetic-detector Cluster 9
+member.
+
+validators/asset-sufficiency.sh reports a [none], a row with no class,
+or a [supplied] path that does not resolve.
+
+Usage rules go in the list under the table, not in it. Take them from
+the brand's own guidelines when they exist and tag them [supplied]. A
+rule the brand never set is either decided here with a reason or
+written "not specified by brand". -->
+
+| Asset | Source |
+|---|---|
+| <!-- Mark (symbol) --> | <!-- [supplied: public/brand/mark.svg] --> |
+| <!-- Wordmark --> | <!-- [supplied: ...] --> |
+| <!-- Version for dark canvas, if any surface ships dark --> | <!-- [supplied: ...] --> |
+| | |
+
+- **Clear space:** <!-- in a unit of the mark itself, e.g. the wordmark's cap height -->
+- **Minimum size:** <!-- the smallest size at which the mark stays legible, per medium -->
+- **Placement:** <!-- where it sits in nav, footer, favicon, social card -->
+- **On light / on dark:** <!-- which asset on which canvas; both if both themes ship -->
+- **Never:** <!-- stretching, recoloring, effects, a container shape the brand did not set -->
+
 ## Image Direction
 
 <!-- What photography, illustration, or product visualization should

@@ -27,6 +27,11 @@
 #                      Missing table, unclassified row, [none], a [generate]
 #                      or [code-made] with no method, or a [supplied] path
 #                      that does not resolve on disk is reported.
+#                      ## Brand Mark gets the same check, stricter: a
+#                      logo is [supplied] or a user-confirmed typeset
+#                      [code-made] wordmark, so [generate] and [none]
+#                      are both reported. A DNA with no Brand Mark
+#                      section gets a note, not a finding.
 #
 #   design surface     placeholder-service URLs, empty media sources, and
 #   (.tsx .jsx .vue    sized empty boxes with no media — unless the element
@@ -221,6 +226,63 @@ scan_dna() {
   fi
 }
 
+# --- Brand Mark check ------------------------------------------------------
+# The logo is supplied, or a typeset wordmark the user confirmed. It is
+# never generated, and never drawn as a stand-in. A DNA written before
+# the section existed has none; that is noted, not counted.
+scan_brand() {
+  local file="$1" dir section rows row asset src kind val resolved p hits=""
+  dir=$(dirname "$file")
+  if ! grep -qE '^## Brand Mark' "$file"; then
+    add "  Note: no ## Brand Mark section (templates/design-dna-template.md)."
+    add "  Where the logo comes from is not recorded."
+    return
+  fi
+  section=$(awk '/^## Brand Mark/{f=1; next} /^## /{f=0} f' "$file" \
+            | sed -e 's/<!--.*-->//g' -e '/<!--/,/-->/d')
+  rows=$(grep -E '^\|' <<<"$section" | grep -vE '^\|[[:space:]]*-+' | tail -n +2 \
+         | grep -vE '^[| \t]*$')
+  if [[ -z "$rows" ]]; then
+    findings=$((findings + 1))
+    add "  - ## Brand Mark lists no assets. Record the mark and wordmark with a"
+    add "    source class, or [none] as an Evidence Gap to ask the user about."
+    return
+  fi
+  while IFS= read -r row; do
+    [[ -n "$row" ]] || continue
+    asset=$(awk -F'|' '{gsub(/^[ \t]+|[ \t]+$/, "", $2); print $2}' <<<"$row")
+    src=$(grep -oE '\[(supplied|generate|code-made|none)[^]]*\]' <<<"$row" | head -1)
+    if [[ -z "$src" ]]; then
+      hits+="    - Brand Mark \"$asset\": no source class. [supplied: path], [code-made: typeset wordmark, confirmed by …] or [none]."$'\n'
+      continue
+    fi
+    kind=$(sed -E 's/^\[([a-z-]+).*/\1/' <<<"$src")
+    val=$(sed -E 's/^\[[a-z-]+:?[[:space:]]*//; s/\]$//' <<<"$src")
+    case "$kind" in
+      none)
+        hits+="    - Brand Mark \"$asset\": [none]. Ask the user for the file; do not draw a stand-in."$'\n' ;;
+      generate)
+        hits+="    - Brand Mark \"$asset\": [generate] is not a source for a logo. It is supplied, or a typeset wordmark the user confirmed."$'\n' ;;
+      code-made)
+        [[ -n "$(tr -d '[:space:]' <<<"$val")" ]] || hits+="    - Brand Mark \"$asset\": [code-made] names no face and no confirmation."$'\n' ;;
+      supplied)
+        if [[ -z "$(tr -d '[:space:]' <<<"$val")" ]]; then
+          hits+="    - Brand Mark \"$asset\": [supplied] names no path or URL."$'\n'
+        elif ! grep -qE '^https?://' <<<"$val"; then
+          resolved=0
+          for p in "$val" "$CWD/$val" "$dir/$val" "$CWD/public/$val" "$CWD/public$val" "$CWD/src/$val" "$CWD/assets/$val"; do
+            [[ -e "$p" ]] && { resolved=1; break; }
+          done
+          (( resolved )) || hits+="    - Brand Mark \"$asset\": [supplied: $val] does not resolve on disk."$'\n'
+        fi ;;
+    esac
+  done <<<"$rows"
+  if [[ -n "$hits" ]]; then
+    findings=$((findings + $(grep -c . <<<"$hits")))
+    add "$hits"
+  fi
+}
+
 dna_header() {
   add "  Image Direction decides what imagery looks like; it does not decide"
   add "  where it comes from. Each role needs one source class before any"
@@ -240,7 +302,7 @@ if (( HOOK_MODE )); then
       [[ "$dna_file" = /* ]] || dna_file="$CWD/$dna_file"
       [[ -f "$dna_file" ]] || exit 0
       dna_header
-      scan_dna "$dna_file" ;;
+      scan_dna "$dna_file"; scan_brand "$dna_file" ;;
     *)
       is_surface "$TARGET" || exit 0
       [[ -n "$BODY" ]] || exit 0
@@ -257,7 +319,7 @@ else
   if [[ -n "$dna_file" && -f "$dna_file" ]]; then
     before=$findings
     dna_header
-    scan_dna "$dna_file"
+    scan_dna "$dna_file"; scan_brand "$dna_file"
     (( findings == before )) && report=""      # drop the header when clean
   fi
   if [[ -n "$TARGET" ]]; then

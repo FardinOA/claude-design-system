@@ -75,6 +75,8 @@ Route by task shape. The **order** is non-negotiable when a step applies.
 |---|---|
 | Brand new product, before design | product-strategist → ux-researcher → information-architect (multi-page) → content-research (content-heavy) → fill `business-context.md` + `product-spec.md` from `templates/` (§1.2) → next row |
 | Client must sign off strategy | (row above) → `templates/client-narrative-template.md`, filled from those documents, never instead of them |
+| Hand the system to another AI tool or team | `templates/brand-rules-template.md`, derived from `design-dna.md` + tokens, never edited on its own |
+| Quick human look at a rendered page | `checklists/60-second-slop-check.md`; a hit routes to `/aesthetic-gate`, a clean look is not a PASS |
 | Landing / marketing / agency / portfolio / launch | design-philosophy → **experience-strategist** → **design-territories** → art-director → design-tokens → layout-system → landing-page-design → scroll-storytelling (§1.1) → typography → color-system → component-design → copywriting → asset-management → staff-frontend-engineer → accessibility-specialist → seo → performance-engineer → `/aesthetic-gate` |
 | Brief names reference sites | `/reference-build` (§1.6) |
 | Dashboard / internal tool / SaaS app | design-philosophy → **experience-strategist** → **design-territories** → design-tokens → layout-system → dashboard-design → data-visualization → component-design → react/nextjs-architect → accessibility-specialist → performance-engineer → `/aesthetic-gate` |
@@ -355,6 +357,8 @@ Skills assume their predecessors: `component-design` assumes tokens,
 - **Imagery by substitution**: tinted box, gradient wash, empty
   `aspect-video` or random-image URL where the DNA said photography, 3D
   or illustration. Decided in Imagery Sources before the build (§2).
+  Emoji in chrome, a repeated icon tile, or a mascot the Brand Mark
+  section never listed is the same substitution (Cluster 9).
 
 ---
 
@@ -373,11 +377,11 @@ script's header documents exactly what it checks.
 | Check | Fires | Effect |
 |---|---|---|
 | `design-dna-gate.sh` | PreToolUse, Write of `.tsx/.jsx/.vue/.svelte/.astro/.css/.scss` | **Blocks** without `design-dna.md` |
-| `slop-scan.sh` | PostToolUse Write/Edit | Reports ≥3 co-occurring markers per group (atmospheric, Cluster 8 chrome, Cluster 5) and any default typeface. Answer by citing the DNA clause or returning to `63` |
+| `slop-scan.sh` | PostToolUse Write/Edit | Reports ≥3 co-occurring markers per group (atmospheric, Cluster 8 chrome, Cluster 5), any default typeface, and Cluster 9 emoji / icon tiles. Answer by citing the DNA clause or returning to `63` |
 | `provenance-scan.sh` | PostToolUse, product docs / research | Reports untagged claims and a missing Assumptions Register |
 | `specificity-scan.sh` | PostToolUse, `design-dna.md` / `design-territories.md` | Resolves Evidence Binding citations; checks Attractor Declaration, Surface Fingerprint, catalog-query narrowing |
 | `example-leakage-guard.sh` | PostToolUse, same | Reports overlap with this framework's own examples (§8) |
-| `asset-sufficiency.sh` | PostToolUse, DNA and surfaces | Reports unsourced imagery roles and unlabeled stand-ins |
+| `asset-sufficiency.sh` | PostToolUse, DNA and surfaces | Reports unsourced imagery roles, an unsourced or generated Brand Mark, and unlabeled stand-ins |
 | `output-ledger.sh` | PostToolUse, `design-dna.md`; manual `query` | Records the Surface Fingerprint; returns prior entries (§1.4) |
 | `render-capture.sh` | Manual, `/aesthetic-gate` §22.1 | Produces the screenshot set; `NO RENDERER` exits non-zero |
 | `font-query.sh` | Manual, `04` §5A.2 | Names the deciding term at ≤ 3 candidates (§8.4) |

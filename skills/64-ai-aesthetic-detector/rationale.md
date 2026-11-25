@@ -2,6 +2,13 @@
 
 ## 2. Philosophy
 
+**Slop is defaults nobody chose.** Brand is choices made on purpose.
+Every cluster in §4 is a list of defaults that tend to arrive
+together, and every test in this skill asks the same thing: did
+something choose this, and can the choice be traced to this product?
+A technique the product chose is never slop. The same technique that
+arrived because nothing else was decided always is.
+
 **Detect combinations, not elements — and for expressive/material
 elements, detect execution, not presence.** The presence of one
 pattern from §4's cluster list is not automatically a failure. For
