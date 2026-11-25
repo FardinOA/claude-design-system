@@ -88,6 +88,11 @@ Now read the surface (or the selected territory). Score it against
 | Dimension | Cold attractor (yours) | Author's declaration | Surface | Match? |
 |---|---|---|---|---|
 
+If the surface ships more than one theme (light and dark, or follows
+the system setting), score each theme as its own surface, from its own
+capture. The worse score is the one reported. A secondary theme that
+lands on the attractor is a finding even when the primary does not.
+
 Report `N/7` for each attractor. **≥ 4/7 on either is a finding**,
 independent of every cluster score below. Then apply `CLAUDE.md`
 §8.2's three questions to each matching dimension, using the Evidence

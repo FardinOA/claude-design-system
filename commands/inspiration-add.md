@@ -58,6 +58,12 @@ Notes (optional, per reference):
 - Do not use the colors from screenshot 2.
 ```
 
+An inbox folder from `tools/reference-collect.py` (Pinterest, Behance,
+Dribbble via its bookmarklet) is a valid input: take `url`, `author` and
+`note` from its `meta.json` and the image from `preview.*`. Credit the
+author in the entry. A folder with no preview image is URL-only, and
+its Observation Capability says so.
+
 Flags: `--deep` (full case study per source) · `--project` (write to
 `<project>/inspiration/` instead of the user library) · `--bundled`
 (maintainer only — write into the plugin's shipped seed).

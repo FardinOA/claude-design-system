@@ -152,6 +152,9 @@ a skip.
   DNA's Surface Fingerprint. Only `open` matches with prior entries
   count; open ≥ 3 is resolved per `63` §5.5 step 5. A query that ran and
   returned no entries is a verified 0/7.
+- **Every shipped theme is scored.** A site that follows the system
+  theme ships both. Each is scored separately against the Attractor
+  Declaration and the ledger; the worse score is the verdict.
 
 Once selected, `design-dna.md` is binding: **DESIGN DNA CONFLICT**.
 
@@ -230,7 +233,24 @@ library. A clean sweep is not a passed review.
 - **No source, no imagery.** Every imagery role has a source class:
   `[supplied: path]`, `[generate: method]` or `[code-made: technique]`.
   `[none]` is resolved at `63`, never at build time with a placeholder. A
-  stand-in that must exist is labeled `data-placeholder="<role>"`.
+  stand-in that must exist is labeled `data-placeholder="<role>"`. Real
+  work that is live is never `[none]`: it is `[generate: capture <url>]`
+  via `render-capture.sh`.
+- **A brief's examples are not answers.** An "Example:" headline,
+  palette or layout in the user's brief illustrates intent. Shipping it
+  verbatim needs the user's confirmation, and it cannot be its own
+  Evidence Binding row. A brief that lists sections, nav links or button
+  count fixes the *content*; the arrangement and color are still decided
+  at `63`.
+- **Memories are constraints, not evidence.** A saved preference from
+  earlier projects can rule an option out; it cannot be the reason one
+  is chosen. A DNA bound only to memories is a ban list plus whatever was
+  left over, and what is left over is the default. `specificity-scan.sh`
+  flags an Evidence Binding row that cites a memory.
+- **Material before direction.** A surface with no product material
+  (work, people, product UI, photography, a reference) has nothing to be
+  specific about. Ask for it before territories, and list what is
+  missing as Evidence Gaps rather than designing around its absence.
 
 **Honesty: what may be reported**
 
@@ -248,6 +268,11 @@ library. A clean sweep is not a passed review.
   same context is SELF-REVIEW. Design review (`34`) and genericness
   (`64`) are dispatched blind to `agents/design-reviewer.md` and
   `agents/genericness-detector.md`.
+- **When the user has declined judge agents, the scripts still run.**
+  Minimum, all zero-token: `render-capture.sh` (light and dark),
+  `specificity-scan.sh` and `output-ledger.sh query --dna` on the DNA,
+  `slop-scan.sh` on the surface. Quote their output and report the
+  result as SELF-REVIEW with the open findings listed, never as PASS.
 - **Predictions are labeled as predictions.** Simulated users, predicted
   heatmaps and estimated impact are hypotheses to validate, never results.
 - **A review where everything passes first time is suspect.** Re-read the

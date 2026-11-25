@@ -31,6 +31,9 @@
 #                     primary desktop and phone widths, for 22-scroll-
 #                     storytelling §7.7's Scroll Frame Test (Playwright only)
 #   --no-reduced      skip the prefers-reduced-motion captures
+#   --no-dark         skip the prefers-color-scheme: dark captures. Keep
+#                     them for any site that follows the system theme:
+#                     each shipped theme is scored (CLAUDE.md §1.4)
 #
 # Default breakpoints: 1440×900, 1280×800 (desktop) · 390×844, 375×812 @3×
 # (mobile web) — §22.1's minimum set. Full-page where the renderer allows.
@@ -48,7 +51,7 @@
 #      Every rendered-appearance row in the gate is then BLOCKED, not
 #      inferred from markup.
 #
-# Output: <out-dir>/<breakpoint>[-reduced|-scroll-NNN].png and
+# Output: <out-dir>/<breakpoint>[-reduced|-dark|-scroll-NNN].png and
 #         <out-dir>/manifest.md — the one path to hand the agents.
 #         Default out-dir: render-captures/ (SUDO_DESIGNER_CAPTURE_DIR).
 #
@@ -62,7 +65,7 @@
 set -uo pipefail
 
 OUT="${SUDO_DESIGNER_CAPTURE_DIR:-render-captures}"
-TABLET=0; MOBILE_APP=0; SCROLL=0; REDUCED=1
+TABLET=0; MOBILE_APP=0; SCROLL=0; REDUCED=1; DARK=1
 args=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -70,6 +73,7 @@ while [[ $# -gt 0 ]]; do
     --mobile-app) MOBILE_APP=1; shift ;;
     --scroll)     SCROLL="${2:-0}"; shift 2 ;;
     --no-reduced) REDUCED=0; shift ;;
+    --no-dark)    DARK=0; shift ;;
     -h|--help)    grep '^#' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     -*)           echo "render-capture: unknown option $1" >&2; exit 1 ;;
     *)            args+=("$1"); shift ;;
@@ -78,7 +82,7 @@ done
 TARGET="${args[0]:-}"
 [[ -n "${args[1]:-}" ]] && OUT="${args[1]}"
 if [[ -z "$TARGET" ]]; then
-  echo "usage: validators/render-capture.sh <url | html-file> [out-dir] [--tablet] [--mobile-app] [--scroll N] [--no-reduced]" >&2
+  echo "usage: validators/render-capture.sh <url | html-file> [out-dir] [--tablet] [--mobile-app] [--scroll N] [--no-reduced] [--no-dark]" >&2
   exit 1
 fi
 
@@ -117,12 +121,12 @@ resolve_pw() {
 run_playwright() {
   local mod="$1"
   RC_MOD="$mod" RC_URL="$URL" RC_OUT="$OUT" RC_BPS="$(printf '%s\n' "${BPS[@]}")" \
-  RC_SCROLL="$SCROLL" RC_REDUCED="$REDUCED" NODE_PATH="$(npm root -g 2>/dev/null || true)" \
+  RC_SCROLL="$SCROLL" RC_REDUCED="$REDUCED" RC_DARK="$DARK" NODE_PATH="$(npm root -g 2>/dev/null || true)" \
   node - <<'JS'
 const { chromium } = require(process.env.RC_MOD);
 const fs = require('fs'), path = require('path');
 const url = process.env.RC_URL, out = process.env.RC_OUT;
-const scroll = +process.env.RC_SCROLL || 0, reduced = process.env.RC_REDUCED === '1';
+const scroll = +process.env.RC_SCROLL || 0, reduced = process.env.RC_REDUCED === '1', dark = process.env.RC_DARK === '1';
 const bps = process.env.RC_BPS.trim().split('\n').map(l => {
   const [name, w, h, dpr] = l.trim().split(/\s+/); return { name, w: +w, h: +h, dpr: +dpr };
 });
@@ -139,15 +143,16 @@ const primary = b => b.name === 'desktop-1440' || b.name === 'mobile-390' || b.n
     const ctx = await browser.newContext({
       viewport: { width: bp.w, height: bp.h }, deviceScaleFactor: bp.dpr,
       reducedMotion: o.reduced ? 'reduce' : 'no-preference',
+      colorScheme: o.dark ? 'dark' : 'light',
       isMobile: bp.w < 500, hasTouch: bp.w < 500,
     });
     const page = await ctx.newPage();
     try { await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 }); }
     catch (e) { await page.goto(url, { waitUntil: 'load', timeout: 60000 }); }
     await page.waitForTimeout(800);
-    const file = `${bp.name}${o.reduced ? '-reduced' : ''}.png`;
+    const file = `${bp.name}${o.reduced ? '-reduced' : ''}${o.dark ? '-dark' : ''}.png`;
     await page.screenshot({ path: path.join(out, file), fullPage: true });
-    rows.push([file, bp.name, `${bp.w}×${bp.h}`, bp.dpr, 'full-page', o.reduced ? 'reduce' : 'no-preference', '']);
+    rows.push([file, bp.name, `${bp.w}×${bp.h}`, bp.dpr, 'full-page', (o.reduced ? 'reduce' : 'no-preference') + (o.dark ? ', dark' : ', light'), '']);
     if (o.scroll) {
       const total = await page.evaluate(() => Math.max(0, document.documentElement.scrollHeight - window.innerHeight));
       for (let i = 0; i <= o.scroll; i++) {
@@ -163,6 +168,7 @@ const primary = b => b.name === 'desktop-1440' || b.name === 'mobile-390' || b.n
   };
   for (const bp of bps) await shoot(bp, { scroll: primary(bp) ? scroll : 0 });
   if (reduced) for (const bp of bps.filter(primary)) await shoot(bp, { reduced: true });
+  if (dark) for (const bp of bps.filter(primary)) await shoot(bp, { dark: true });
   await browser.close();
   fs.writeFileSync(path.join(out, 'captures.tsv'), rows.map(r => r.join('\t')).join('\n') + '\n');
   console.log('RENDERER=playwright (' + launched + ')');
@@ -189,17 +195,30 @@ find_browser() {
 }
 
 run_browser() {
-  local bin="$1" bp name w h dpr profile ok=0
+  local bin="$1" bp name w h dpr profile ok=0 scheme suffix pref
   profile=$(mktemp -d 2>/dev/null || echo "/tmp/render-capture-$$")
-  for bp in "${BPS[@]}"; do
-    read -r name w h dpr <<<"$bp"
-    if "$bin" --headless=new --disable-gpu --hide-scrollbars --no-first-run \
-         --user-data-dir="$profile" --window-size="$w,$h" \
-         --force-device-scale-factor="$dpr" --virtual-time-budget=5000 \
-         --screenshot="$OUT/$name.png" "$URL" >/dev/null 2>&1 && [[ -s "$OUT/$name.png" ]]; then
-      printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$name.png" "$name" "${w}×${h}" "$dpr" "viewport" "n/a" "" >> "$OUT/captures.tsv"
-      ok=$((ok + 1))
-    fi
+  # Blink's preferredColorScheme: 1 = light, 0 = dark. Set explicitly:
+  # left alone, headless Chrome follows the OS theme, so a "default"
+  # capture on a machine in dark mode silently shows the dark theme.
+  for scheme in 1 0; do
+    (( scheme == 0 && DARK == 0 )) && continue
+    for bp in "${BPS[@]}"; do
+      read -r name w h dpr <<<"$bp"
+      if (( scheme == 0 )); then
+        [[ "$name" == desktop-1440 || "$name" == mobile-390 || "$name" == phone-375 ]] || continue
+        suffix="-dark"; pref="dark"
+      else
+        suffix=""; pref="light"
+      fi
+      if "$bin" --headless=new --disable-gpu --hide-scrollbars --no-first-run \
+           --user-data-dir="$profile" --window-size="$w,$h" \
+           --blink-settings=preferredColorScheme=$scheme \
+           --force-device-scale-factor="$dpr" --virtual-time-budget=5000 \
+           --screenshot="$OUT/$name$suffix.png" "$URL" >/dev/null 2>&1 && [[ -s "$OUT/$name$suffix.png" ]]; then
+        printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$name$suffix.png" "$name" "${w}×${h}" "$dpr" "viewport" "$pref" "" >> "$OUT/captures.tsv"
+        ok=$((ok + 1))
+      fi
+    done
   done
   rm -rf "$profile"
   (( ok > 0 )) || return 2
@@ -222,7 +241,7 @@ write_manifest() {
     echo "Directory: $OUT"
     echo
     if [[ -s "$OUT/captures.tsv" ]]; then
-      echo "| File | Breakpoint | Viewport | DPR | Extent | Motion pref | Frame |"
+      echo "| File | Breakpoint | Viewport | DPR | Extent | Media prefs | Frame |"
       echo "|---|---|---|---|---|---|---|"
       awk -F'\t' '{printf "| %s | %s | %s | %s | %s | %s | %s |\n", $1, $2, $3, $4, $5, $6, $7}' "$OUT/captures.tsv"
       echo

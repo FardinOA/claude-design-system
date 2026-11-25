@@ -164,13 +164,23 @@ case "$TARGET" in
     else
       rows=$(awk '/^##[[:space:]]*[Ee]vidence [Bb]inding/{f=1;next} /^##[[:space:]]/{if(f)exit} f' "$TARGET")
       nrows=0; bad=""
+      # Which column holds the source. Tables are not always
+      # Decision | Evidence | Source: a "Decision | Input | Effect" table
+      # would otherwise have its Effect column checked as the source.
+      srccol=$(grep -m1 -iE '^\|[[:space:]]*Decision' <<<"$rows" | awk -F'|' '{
+        for (i = 2; i <= NF; i++) { h = tolower($i)
+          if (h ~ /source|citation/) { print i; exit } }
+        for (i = 2; i <= NF; i++) { h = tolower($i)
+          if (h ~ /input|evidence/) { print i; exit } }
+        print 4 }')
+      [[ -z "$srccol" ]] && srccol=4
 
       while IFS= read -r row; do
         [[ "$row" == \|* ]] || continue
         grep -qE '^\|[[:space:]]*-|^\|[[:space:]]*Decision' <<<"$row" && continue
         grep -q '<!--' <<<"$row" && continue
         # strip leading/trailing pipe, take field 3 (Source)
-        src=$(awk -F'|' '{print $4}' <<<"$row" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')
+        src=$(awk -F'|' -v c="$srccol" '{print $c}' <<<"$row" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')
         dec=$(awk -F'|' '{print $2}' <<<"$row" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')
         [[ -z "$dec" && -z "$src" ]] && continue
         nrows=$((nrows + 1))
@@ -203,8 +213,29 @@ case "$TARGET" in
           continue
         fi
 
+        # A saved memory is a standing preference from earlier projects.
+        # It can rule an option OUT; it says nothing about this product,
+        # so it cannot be the reason an option was chosen. A DNA bound
+        # only to memories is a ban list with what was left over.
+        if grep -qiE '(^|[^a-z])memor(y|ies)([^a-z]|$)|MEMORY\.md' <<<"$src"; then
+          bad+="    [$dec] — cites a memory (\"$src\"). A memory is a constraint:"$'\n'
+          bad+="      it can rule options out (list it under Anti-patterns), but"$'\n'
+          bad+="      it is not evidence for choosing this one. Bind the decision"$'\n'
+          bad+="      to the product: business-context.md, product-spec.md,"$'\n'
+          bad+="      experience-model.md, research, or a supplied asset."$'\n'
+          continue
+        fi
+
         # Resolve a cited .md file, if one is named.
         cited=$(grep -oE '[A-Za-z0-9_-]+\.md' <<<"$src" | head -1)
+        # The user's own words (a brief, a message, a supplied image) are
+        # supplied input even when they live in the conversation only.
+        if [[ -z "$cited" ]] && ! grep -qiE '\[(supplied|source:)|(^|[^a-z])(user|client|brief|request|supplied|screenshot|reference|wcag|a11y|accessibility)' <<<"$src"; then
+          bad+="    [$dec] — source \"$src\" names no file, so it cannot be"$'\n'
+          bad+="      resolved. Cite the document and section the fact lives in,"$'\n'
+          bad+="      or quote the user's words tagged [supplied]."$'\n'
+          continue
+        fi
         if [[ -n "$cited" ]]; then
           path=""
           for cand in "$dnadir/$cited" "./$cited"; do

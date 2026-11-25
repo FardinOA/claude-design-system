@@ -42,8 +42,20 @@ cwd=$(jq  -r '.cwd // "."'                 <<<"$payload" 2>/dev/null) || exit 0
 [[ -n "$file" ]]         || exit 0
 
 # --- Waivers ---------------------------------------------------------
+# The project is the one the FILE lives in, not the session's working
+# directory: a session opened in one folder can write into another
+# project, and searching the session folder blocks a project whose DNA
+# exists. Walk up from the file to the nearest package.json or .git.
+root=""
+d=$(dirname "$file")
+while [[ -n "$d" && "$d" != "/" ]]; do
+  if [[ -f "$d/package.json" || -d "$d/.git" ]]; then root="$d"; break; fi
+  d=$(dirname "$d")
+done
+[[ -z "$root" ]] && root="$cwd"
+
 [[ "${SUDO_DESIGNER_SKIP_DNA_GATE:-0}" == "1" ]] && exit 0
-[[ -f "$cwd/.no-design-dna" ]]                   && exit 0
+[[ -f "$root/.no-design-dna" || -f "$cwd/.no-design-dna" ]] && exit 0
 
 # --- Is this a design surface? ---------------------------------------
 # Extension-led, so a util/test/config file never trips the gate.
@@ -62,7 +74,7 @@ esac
 # --- Has a visual direction actually been chosen? --------------------
 # design-dna.md is the binding contract (templates/design-dna-template.md).
 # Accept it anywhere shallow — projects organize docs differently.
-if find "$cwd" -maxdepth 3 -name 'design-dna.md' \
+if find "$root" -maxdepth 3 -name 'design-dna.md' \
      -not -path '*/node_modules/*' -not -path '*/.git/*' \
      2>/dev/null | grep -q .; then
   exit 0
